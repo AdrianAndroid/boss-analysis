@@ -1,0 +1,3141 @@
+{
+  "date": "2026-11-22",
+  "sample": 183,
+  "result": {
+    "overall": {
+      "编程语言": {
+        "hit_jobs": 111,
+        "cover_rate": 0.607,
+        "keywords": [
+          {
+            "keyword": "python",
+            "cover": 70,
+            "freq": 91
+          },
+          {
+            "keyword": "java",
+            "cover": 59,
+            "freq": 101
+          },
+          {
+            "keyword": "c++",
+            "cover": 29,
+            "freq": 38
+          },
+          {
+            "keyword": "kotlin",
+            "cover": 21,
+            "freq": 32
+          },
+          {
+            "keyword": "typescript",
+            "cover": 20,
+            "freq": 23
+          },
+          {
+            "keyword": "javascript",
+            "cover": 15,
+            "freq": 16
+          },
+          {
+            "keyword": "go",
+            "cover": 14,
+            "freq": 20
+          },
+          {
+            "keyword": "c/c++",
+            "cover": 13,
+            "freq": 13
+          },
+          {
+            "keyword": "arkts",
+            "cover": 11,
+            "freq": 14
+          },
+          {
+            "keyword": "golang",
+            "cover": 9,
+            "freq": 9
+          },
+          {
+            "keyword": "swift",
+            "cover": 7,
+            "freq": 8
+          },
+          {
+            "keyword": "objective-c",
+            "cover": 4,
+            "freq": 5
+          },
+          {
+            "keyword": "rust",
+            "cover": 4,
+            "freq": 4
+          },
+          {
+            "keyword": "dart",
+            "cover": 3,
+            "freq": 4
+          }
+        ]
+      },
+      "Android体系": {
+        "hit_jobs": 38,
+        "cover_rate": 0.208,
+        "keywords": [
+          {
+            "keyword": "android",
+            "cover": 32,
+            "freq": 165
+          },
+          {
+            "keyword": "sdk",
+            "cover": 13,
+            "freq": 49
+          },
+          {
+            "keyword": "framework",
+            "cover": 9,
+            "freq": 17
+          },
+          {
+            "keyword": "jetpack",
+            "cover": 4,
+            "freq": 5
+          },
+          {
+            "keyword": "binder",
+            "cover": 3,
+            "freq": 5
+          },
+          {
+            "keyword": "ndk",
+            "cover": 3,
+            "freq": 5
+          },
+          {
+            "keyword": "hal",
+            "cover": 2,
+            "freq": 4
+          },
+          {
+            "keyword": "launcher",
+            "cover": 2,
+            "freq": 3
+          },
+          {
+            "keyword": "aosp",
+            "cover": 1,
+            "freq": 7
+          },
+          {
+            "keyword": "aidl",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "systemui",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "selinux",
+            "cover": 1,
+            "freq": 2
+          }
+        ]
+      },
+      "音视频/通信": {
+        "hit_jobs": 35,
+        "cover_rate": 0.191,
+        "keywords": [
+          {
+            "keyword": "视频",
+            "cover": 24,
+            "freq": 56
+          },
+          {
+            "keyword": "音视频",
+            "cover": 7,
+            "freq": 14
+          },
+          {
+            "keyword": "tcp",
+            "cover": 7,
+            "freq": 10
+          },
+          {
+            "keyword": "音频",
+            "cover": 4,
+            "freq": 7
+          },
+          {
+            "keyword": "websocket",
+            "cover": 4,
+            "freq": 6
+          },
+          {
+            "keyword": "udp",
+            "cover": 4,
+            "freq": 6
+          },
+          {
+            "keyword": "rtc",
+            "cover": 2,
+            "freq": 9
+          },
+          {
+            "keyword": "编解码",
+            "cover": 2,
+            "freq": 4
+          },
+          {
+            "keyword": "wi-fi",
+            "cover": 2,
+            "freq": 3
+          },
+          {
+            "keyword": "webrtc",
+            "cover": 1,
+            "freq": 4
+          },
+          {
+            "keyword": "opus",
+            "cover": 1,
+            "freq": 3
+          },
+          {
+            "keyword": "socket",
+            "cover": 1,
+            "freq": 3
+          },
+          {
+            "keyword": "h.264",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "h.265",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "pcm",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "kcp",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "ble",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "wifi",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "蓝牙",
+            "cover": 1,
+            "freq": 1
+          }
+        ]
+      },
+      "鸿蒙/跨端": {
+        "hit_jobs": 31,
+        "cover_rate": 0.169,
+        "keywords": [
+          {
+            "keyword": "鸿蒙",
+            "cover": 18,
+            "freq": 90
+          },
+          {
+            "keyword": "flutter",
+            "cover": 15,
+            "freq": 28
+          },
+          {
+            "keyword": "跨端",
+            "cover": 13,
+            "freq": 23
+          },
+          {
+            "keyword": "arkts",
+            "cover": 11,
+            "freq": 14
+          },
+          {
+            "keyword": "harmonyos",
+            "cover": 9,
+            "freq": 22
+          },
+          {
+            "keyword": "react native",
+            "cover": 9,
+            "freq": 11
+          },
+          {
+            "keyword": "跨平台",
+            "cover": 8,
+            "freq": 18
+          }
+        ]
+      },
+      "AI/大模型": {
+        "hit_jobs": 149,
+        "cover_rate": 0.814,
+        "keywords": [
+          {
+            "keyword": "ai",
+            "cover": 123,
+            "freq": 767
+          },
+          {
+            "keyword": "agent",
+            "cover": 99,
+            "freq": 546
+          },
+          {
+            "keyword": "大模型",
+            "cover": 90,
+            "freq": 294
+          },
+          {
+            "keyword": "llm",
+            "cover": 52,
+            "freq": 142
+          },
+          {
+            "keyword": "prompt",
+            "cover": 43,
+            "freq": 63
+          },
+          {
+            "keyword": "智能体",
+            "cover": 36,
+            "freq": 99
+          },
+          {
+            "keyword": "mcp",
+            "cover": 16,
+            "freq": 25
+          },
+          {
+            "keyword": "深度学习",
+            "cover": 12,
+            "freq": 20
+          },
+          {
+            "keyword": "ai coding",
+            "cover": 12,
+            "freq": 14
+          },
+          {
+            "keyword": "codex",
+            "cover": 10,
+            "freq": 13
+          },
+          {
+            "keyword": "机器学习",
+            "cover": 9,
+            "freq": 16
+          },
+          {
+            "keyword": "vibe coding",
+            "cover": 4,
+            "freq": 4
+          },
+          {
+            "keyword": "智能体研发",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "数据标注",
+            "cover": 3,
+            "freq": 3
+          }
+        ]
+      },
+      "架构/性能/质量": {
+        "hit_jobs": 156,
+        "cover_rate": 0.852,
+        "keywords": [
+          {
+            "keyword": "优化",
+            "cover": 133,
+            "freq": 350
+          },
+          {
+            "keyword": "架构",
+            "cover": 83,
+            "freq": 219
+          },
+          {
+            "keyword": "性能",
+            "cover": 80,
+            "freq": 192
+          },
+          {
+            "keyword": "稳定性",
+            "cover": 47,
+            "freq": 64
+          },
+          {
+            "keyword": "性能优化",
+            "cover": 40,
+            "freq": 59
+          },
+          {
+            "keyword": "监控",
+            "cover": 32,
+            "freq": 38
+          },
+          {
+            "keyword": "ci/cd",
+            "cover": 12,
+            "freq": 16
+          },
+          {
+            "keyword": "兼容性",
+            "cover": 11,
+            "freq": 17
+          },
+          {
+            "keyword": "卡顿",
+            "cover": 9,
+            "freq": 12
+          },
+          {
+            "keyword": "crash",
+            "cover": 8,
+            "freq": 13
+          },
+          {
+            "keyword": "设计模式",
+            "cover": 8,
+            "freq": 8
+          },
+          {
+            "keyword": "anr",
+            "cover": 6,
+            "freq": 8
+          },
+          {
+            "keyword": "逆向",
+            "cover": 4,
+            "freq": 6
+          },
+          {
+            "keyword": "内存优化",
+            "cover": 4,
+            "freq": 5
+          },
+          {
+            "keyword": "自动化测试",
+            "cover": 4,
+            "freq": 4
+          },
+          {
+            "keyword": "jvm",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "单元测试",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "集成测试",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "frida",
+            "cover": 1,
+            "freq": 1
+          }
+        ]
+      },
+      "后端/大数据/云": {
+        "hit_jobs": 71,
+        "cover_rate": 0.388,
+        "keywords": [
+          {
+            "keyword": "分布式",
+            "cover": 36,
+            "freq": 53
+          },
+          {
+            "keyword": "数据库",
+            "cover": 29,
+            "freq": 50
+          },
+          {
+            "keyword": "全栈",
+            "cover": 24,
+            "freq": 51
+          },
+          {
+            "keyword": "微服务",
+            "cover": 11,
+            "freq": 15
+          },
+          {
+            "keyword": "服务端",
+            "cover": 9,
+            "freq": 12
+          },
+          {
+            "keyword": "大数据",
+            "cover": 7,
+            "freq": 8
+          },
+          {
+            "keyword": "spark",
+            "cover": 6,
+            "freq": 6
+          },
+          {
+            "keyword": "hadoop",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "flink",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "hbase",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "数仓",
+            "cover": 1,
+            "freq": 1
+          }
+        ]
+      },
+      "汽车/座舱/嵌入式": {
+        "hit_jobs": 26,
+        "cover_rate": 0.142,
+        "keywords": [
+          {
+            "keyword": "linux",
+            "cover": 17,
+            "freq": 24
+          },
+          {
+            "keyword": "车载",
+            "cover": 4,
+            "freq": 16
+          },
+          {
+            "keyword": "传感器",
+            "cover": 4,
+            "freq": 16
+          },
+          {
+            "keyword": "座舱",
+            "cover": 4,
+            "freq": 14
+          },
+          {
+            "keyword": "嵌入式",
+            "cover": 4,
+            "freq": 7
+          },
+          {
+            "keyword": "智能座舱",
+            "cover": 3,
+            "freq": 4
+          },
+          {
+            "keyword": "车控",
+            "cover": 1,
+            "freq": 3
+          },
+          {
+            "keyword": "视觉算法",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "mcu",
+            "cover": 1,
+            "freq": 1
+          }
+        ]
+      },
+      "业务/管理/行业": {
+        "hit_jobs": 152,
+        "cover_rate": 0.831,
+        "keywords": [
+          {
+            "keyword": "团队",
+            "cover": 133,
+            "freq": 315
+          },
+          {
+            "keyword": "协作",
+            "cover": 85,
+            "freq": 132
+          },
+          {
+            "keyword": "解决方案",
+            "cover": 34,
+            "freq": 63
+          },
+          {
+            "keyword": "成本",
+            "cover": 28,
+            "freq": 47
+          },
+          {
+            "keyword": "金融",
+            "cover": 11,
+            "freq": 54
+          },
+          {
+            "keyword": "跨部门",
+            "cover": 11,
+            "freq": 11
+          },
+          {
+            "keyword": "战略",
+            "cover": 10,
+            "freq": 10
+          },
+          {
+            "keyword": "售前",
+            "cover": 8,
+            "freq": 24
+          },
+          {
+            "keyword": "团队管理",
+            "cover": 6,
+            "freq": 8
+          },
+          {
+            "keyword": "能源",
+            "cover": 5,
+            "freq": 5
+          },
+          {
+            "keyword": "erp",
+            "cover": 4,
+            "freq": 4
+          },
+          {
+            "keyword": "供应商",
+            "cover": 4,
+            "freq": 4
+          },
+          {
+            "keyword": "供应链",
+            "cover": 3,
+            "freq": 5
+          },
+          {
+            "keyword": "商务谈判",
+            "cover": 2,
+            "freq": 4
+          },
+          {
+            "keyword": "物流",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "采购",
+            "cover": 2,
+            "freq": 2
+          }
+        ]
+      }
+    },
+    "per_tab": {
+      "ai_agent": {
+        "n": 100,
+        "top": [
+          {
+            "keyword": "优化",
+            "cover": 83,
+            "freq": 221
+          },
+          {
+            "keyword": "ai",
+            "cover": 77,
+            "freq": 488
+          },
+          {
+            "keyword": "团队",
+            "cover": 73,
+            "freq": 165
+          },
+          {
+            "keyword": "agent",
+            "cover": 66,
+            "freq": 399
+          },
+          {
+            "keyword": "大模型",
+            "cover": 64,
+            "freq": 226
+          },
+          {
+            "keyword": "协作",
+            "cover": 50,
+            "freq": 75
+          },
+          {
+            "keyword": "python",
+            "cover": 47,
+            "freq": 61
+          },
+          {
+            "keyword": "性能",
+            "cover": 46,
+            "freq": 78
+          },
+          {
+            "keyword": "架构",
+            "cover": 42,
+            "freq": 103
+          },
+          {
+            "keyword": "llm",
+            "cover": 38,
+            "freq": 105
+          },
+          {
+            "keyword": "稳定性",
+            "cover": 31,
+            "freq": 39
+          },
+          {
+            "keyword": "java",
+            "cover": 29,
+            "freq": 54
+          },
+          {
+            "keyword": "prompt",
+            "cover": 28,
+            "freq": 38
+          },
+          {
+            "keyword": "智能体",
+            "cover": 27,
+            "freq": 84
+          },
+          {
+            "keyword": "分布式",
+            "cover": 24,
+            "freq": 34
+          },
+          {
+            "keyword": "性能优化",
+            "cover": 23,
+            "freq": 29
+          },
+          {
+            "keyword": "成本",
+            "cover": 21,
+            "freq": 29
+          },
+          {
+            "keyword": "数据库",
+            "cover": 19,
+            "freq": 36
+          },
+          {
+            "keyword": "监控",
+            "cover": 19,
+            "freq": 24
+          },
+          {
+            "keyword": "视频",
+            "cover": 17,
+            "freq": 41
+          },
+          {
+            "keyword": "c++",
+            "cover": 14,
+            "freq": 16
+          },
+          {
+            "keyword": "解决方案",
+            "cover": 12,
+            "freq": 24
+          },
+          {
+            "keyword": "mcp",
+            "cover": 12,
+            "freq": 20
+          },
+          {
+            "keyword": "全栈",
+            "cover": 11,
+            "freq": 27
+          },
+          {
+            "keyword": "深度学习",
+            "cover": 10,
+            "freq": 16
+          },
+          {
+            "keyword": "微服务",
+            "cover": 9,
+            "freq": 13
+          },
+          {
+            "keyword": "codex",
+            "cover": 9,
+            "freq": 10
+          },
+          {
+            "keyword": "go",
+            "cover": 8,
+            "freq": 10
+          },
+          {
+            "keyword": "ai coding",
+            "cover": 8,
+            "freq": 9
+          },
+          {
+            "keyword": "机器学习",
+            "cover": 7,
+            "freq": 14
+          },
+          {
+            "keyword": "linux",
+            "cover": 7,
+            "freq": 8
+          },
+          {
+            "keyword": "金融",
+            "cover": 6,
+            "freq": 48
+          },
+          {
+            "keyword": "ci/cd",
+            "cover": 6,
+            "freq": 8
+          },
+          {
+            "keyword": "typescript",
+            "cover": 6,
+            "freq": 6
+          },
+          {
+            "keyword": "跨部门",
+            "cover": 6,
+            "freq": 6
+          },
+          {
+            "keyword": "android",
+            "cover": 5,
+            "freq": 29
+          },
+          {
+            "keyword": "golang",
+            "cover": 5,
+            "freq": 5
+          },
+          {
+            "keyword": "flutter",
+            "cover": 4,
+            "freq": 8
+          },
+          {
+            "keyword": "跨端",
+            "cover": 4,
+            "freq": 8
+          },
+          {
+            "keyword": "kotlin",
+            "cover": 4,
+            "freq": 7
+          },
+          {
+            "keyword": "服务端",
+            "cover": 4,
+            "freq": 5
+          },
+          {
+            "keyword": "设计模式",
+            "cover": 4,
+            "freq": 4
+          },
+          {
+            "keyword": "大数据",
+            "cover": 4,
+            "freq": 4
+          },
+          {
+            "keyword": "vibe coding",
+            "cover": 4,
+            "freq": 4
+          },
+          {
+            "keyword": "音频",
+            "cover": 3,
+            "freq": 6
+          },
+          {
+            "keyword": "跨平台",
+            "cover": 3,
+            "freq": 4
+          },
+          {
+            "keyword": "swift",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "react native",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "卡顿",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "rust",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "jvm",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "能源",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "战略",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "spark",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "车载",
+            "cover": 2,
+            "freq": 12
+          },
+          {
+            "keyword": "座舱",
+            "cover": 2,
+            "freq": 11
+          },
+          {
+            "keyword": "售前",
+            "cover": 2,
+            "freq": 10
+          },
+          {
+            "keyword": "sdk",
+            "cover": 2,
+            "freq": 7
+          },
+          {
+            "keyword": "兼容性",
+            "cover": 2,
+            "freq": 6
+          },
+          {
+            "keyword": "供应链",
+            "cover": 2,
+            "freq": 4
+          },
+          {
+            "keyword": "binder",
+            "cover": 2,
+            "freq": 3
+          },
+          {
+            "keyword": "内存优化",
+            "cover": 2,
+            "freq": 3
+          },
+          {
+            "keyword": "音视频",
+            "cover": 2,
+            "freq": 3
+          },
+          {
+            "keyword": "智能体研发",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "objective-c",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "anr",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "hadoop",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "团队管理",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "javascript",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "flink",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "erp",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "数据标注",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "车控",
+            "cover": 1,
+            "freq": 3
+          },
+          {
+            "keyword": "商务谈判",
+            "cover": 1,
+            "freq": 3
+          },
+          {
+            "keyword": "dart",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "鸿蒙",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "harmonyos",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "自动化测试",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "framework",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "智能座舱",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "websocket",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "单元测试",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "crash",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "视觉算法",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "物流",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "tcp",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "c/c++",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "供应商",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "传感器",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "采购",
+            "cover": 1,
+            "freq": 1
+          }
+        ]
+      },
+      "recommend": {
+        "n": 15,
+        "top": [
+          {
+            "keyword": "优化",
+            "cover": 13,
+            "freq": 29
+          },
+          {
+            "keyword": "协作",
+            "cover": 10,
+            "freq": 17
+          },
+          {
+            "keyword": "团队",
+            "cover": 9,
+            "freq": 28
+          },
+          {
+            "keyword": "架构",
+            "cover": 9,
+            "freq": 26
+          },
+          {
+            "keyword": "android",
+            "cover": 8,
+            "freq": 49
+          },
+          {
+            "keyword": "ai",
+            "cover": 8,
+            "freq": 23
+          },
+          {
+            "keyword": "性能",
+            "cover": 7,
+            "freq": 16
+          },
+          {
+            "keyword": "稳定性",
+            "cover": 6,
+            "freq": 9
+          },
+          {
+            "keyword": "大模型",
+            "cover": 5,
+            "freq": 16
+          },
+          {
+            "keyword": "kotlin",
+            "cover": 5,
+            "freq": 10
+          },
+          {
+            "keyword": "agent",
+            "cover": 5,
+            "freq": 6
+          },
+          {
+            "keyword": "tcp",
+            "cover": 4,
+            "freq": 7
+          },
+          {
+            "keyword": "性能优化",
+            "cover": 4,
+            "freq": 6
+          },
+          {
+            "keyword": "兼容性",
+            "cover": 4,
+            "freq": 6
+          },
+          {
+            "keyword": "flutter",
+            "cover": 4,
+            "freq": 6
+          },
+          {
+            "keyword": "java",
+            "cover": 4,
+            "freq": 4
+          },
+          {
+            "keyword": "战略",
+            "cover": 4,
+            "freq": 4
+          },
+          {
+            "keyword": "framework",
+            "cover": 3,
+            "freq": 10
+          },
+          {
+            "keyword": "跨平台",
+            "cover": 3,
+            "freq": 8
+          },
+          {
+            "keyword": "c++",
+            "cover": 3,
+            "freq": 7
+          },
+          {
+            "keyword": "团队管理",
+            "cover": 3,
+            "freq": 5
+          },
+          {
+            "keyword": "udp",
+            "cover": 3,
+            "freq": 4
+          },
+          {
+            "keyword": "c/c++",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "react native",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "sdk",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "跨部门",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "ndk",
+            "cover": 2,
+            "freq": 4
+          },
+          {
+            "keyword": "hal",
+            "cover": 2,
+            "freq": 4
+          },
+          {
+            "keyword": "wi-fi",
+            "cover": 2,
+            "freq": 3
+          },
+          {
+            "keyword": "crash",
+            "cover": 2,
+            "freq": 3
+          },
+          {
+            "keyword": "anr",
+            "cover": 2,
+            "freq": 3
+          },
+          {
+            "keyword": "卡顿",
+            "cover": 2,
+            "freq": 3
+          },
+          {
+            "keyword": "分布式",
+            "cover": 2,
+            "freq": 3
+          },
+          {
+            "keyword": "ai coding",
+            "cover": 2,
+            "freq": 3
+          },
+          {
+            "keyword": "智能体",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "解决方案",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "成本",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "arkts",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "rtc",
+            "cover": 1,
+            "freq": 8
+          },
+          {
+            "keyword": "aosp",
+            "cover": 1,
+            "freq": 7
+          },
+          {
+            "keyword": "视频",
+            "cover": 1,
+            "freq": 7
+          },
+          {
+            "keyword": "音视频",
+            "cover": 1,
+            "freq": 6
+          },
+          {
+            "keyword": "webrtc",
+            "cover": 1,
+            "freq": 4
+          },
+          {
+            "keyword": "机器学习",
+            "cover": 1,
+            "freq": 3
+          },
+          {
+            "keyword": "深度学习",
+            "cover": 1,
+            "freq": 3
+          },
+          {
+            "keyword": "opus",
+            "cover": 1,
+            "freq": 3
+          },
+          {
+            "keyword": "socket",
+            "cover": 1,
+            "freq": 3
+          },
+          {
+            "keyword": "编解码",
+            "cover": 1,
+            "freq": 3
+          },
+          {
+            "keyword": "linux",
+            "cover": 1,
+            "freq": 3
+          },
+          {
+            "keyword": "服务端",
+            "cover": 1,
+            "freq": 3
+          },
+          {
+            "keyword": "全栈",
+            "cover": 1,
+            "freq": 3
+          },
+          {
+            "keyword": "鸿蒙",
+            "cover": 1,
+            "freq": 3
+          },
+          {
+            "keyword": "binder",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "aidl",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "systemui",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "launcher",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "selinux",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "h.264",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "h.265",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "pcm",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "kcp",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "监控",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "ble",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "wifi",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "prompt",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "swift",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "jetpack",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "金融",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "传感器",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "llm",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "音频",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "单元测试",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "集成测试",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "自动化测试",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "逆向",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "frida",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "跨端",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "智能体研发",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "售前",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "供应链",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "erp",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "能源",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "商务谈判",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "dart",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "数据库",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "内存优化",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "蓝牙",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "座舱",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "mcu",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "智能座舱",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "供应商",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "ci/cd",
+            "cover": 1,
+            "freq": 1
+          }
+        ]
+      },
+      "fde": {
+        "n": 43,
+        "top": [
+          {
+            "keyword": "ai",
+            "cover": 36,
+            "freq": 253
+          },
+          {
+            "keyword": "团队",
+            "cover": 35,
+            "freq": 95
+          },
+          {
+            "keyword": "agent",
+            "cover": 26,
+            "freq": 135
+          },
+          {
+            "keyword": "python",
+            "cover": 24,
+            "freq": 31
+          },
+          {
+            "keyword": "大模型",
+            "cover": 23,
+            "freq": 61
+          },
+          {
+            "keyword": "优化",
+            "cover": 20,
+            "freq": 50
+          },
+          {
+            "keyword": "架构",
+            "cover": 18,
+            "freq": 40
+          },
+          {
+            "keyword": "解决方案",
+            "cover": 18,
+            "freq": 35
+          },
+          {
+            "keyword": "协作",
+            "cover": 17,
+            "freq": 30
+          },
+          {
+            "keyword": "prompt",
+            "cover": 15,
+            "freq": 24
+          },
+          {
+            "keyword": "llm",
+            "cover": 14,
+            "freq": 36
+          },
+          {
+            "keyword": "java",
+            "cover": 13,
+            "freq": 21
+          },
+          {
+            "keyword": "性能",
+            "cover": 12,
+            "freq": 34
+          },
+          {
+            "keyword": "全栈",
+            "cover": 12,
+            "freq": 21
+          },
+          {
+            "keyword": "typescript",
+            "cover": 10,
+            "freq": 13
+          },
+          {
+            "keyword": "javascript",
+            "cover": 10,
+            "freq": 11
+          },
+          {
+            "keyword": "智能体",
+            "cover": 8,
+            "freq": 27
+          },
+          {
+            "keyword": "数据库",
+            "cover": 8,
+            "freq": 12
+          },
+          {
+            "keyword": "监控",
+            "cover": 8,
+            "freq": 8
+          },
+          {
+            "keyword": "go",
+            "cover": 7,
+            "freq": 11
+          },
+          {
+            "keyword": "linux",
+            "cover": 7,
+            "freq": 9
+          },
+          {
+            "keyword": "分布式",
+            "cover": 6,
+            "freq": 9
+          },
+          {
+            "keyword": "c++",
+            "cover": 6,
+            "freq": 6
+          },
+          {
+            "keyword": "成本",
+            "cover": 5,
+            "freq": 16
+          },
+          {
+            "keyword": "售前",
+            "cover": 5,
+            "freq": 13
+          },
+          {
+            "keyword": "稳定性",
+            "cover": 5,
+            "freq": 7
+          },
+          {
+            "keyword": "金融",
+            "cover": 4,
+            "freq": 30
+          },
+          {
+            "keyword": "ci/cd",
+            "cover": 4,
+            "freq": 6
+          },
+          {
+            "keyword": "性能优化",
+            "cover": 4,
+            "freq": 6
+          },
+          {
+            "keyword": "golang",
+            "cover": 4,
+            "freq": 4
+          },
+          {
+            "keyword": "c/c++",
+            "cover": 4,
+            "freq": 4
+          },
+          {
+            "keyword": "视频",
+            "cover": 3,
+            "freq": 4
+          },
+          {
+            "keyword": "大数据",
+            "cover": 3,
+            "freq": 4
+          },
+          {
+            "keyword": "嵌入式",
+            "cover": 3,
+            "freq": 4
+          },
+          {
+            "keyword": "服务端",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "战略",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "spark",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "mcp",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "传感器",
+            "cover": 2,
+            "freq": 13
+          },
+          {
+            "keyword": "深度学习",
+            "cover": 2,
+            "freq": 4
+          },
+          {
+            "keyword": "websocket",
+            "cover": 2,
+            "freq": 4
+          },
+          {
+            "keyword": "音视频",
+            "cover": 2,
+            "freq": 3
+          },
+          {
+            "keyword": "微服务",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "ai coding",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "机器学习",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "跨部门",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "framework",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "自动化测试",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "供应商",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "codex",
+            "cover": 1,
+            "freq": 3
+          },
+          {
+            "keyword": "android",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "跨端",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "udp",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "能源",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "flutter",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "集成测试",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "hbase",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "采购",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "flink",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "数据标注",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "设计模式",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "erp",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "车载",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "兼容性",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "sdk",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "rtc",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "tcp",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "数仓",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "rust",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "hadoop",
+            "cover": 1,
+            "freq": 1
+          }
+        ]
+      },
+      "android": {
+        "n": 14,
+        "top": [
+          {
+            "keyword": "android",
+            "cover": 12,
+            "freq": 84
+          },
+          {
+            "keyword": "优化",
+            "cover": 12,
+            "freq": 26
+          },
+          {
+            "keyword": "java",
+            "cover": 11,
+            "freq": 19
+          },
+          {
+            "keyword": "性能",
+            "cover": 10,
+            "freq": 23
+          },
+          {
+            "keyword": "架构",
+            "cover": 9,
+            "freq": 24
+          },
+          {
+            "keyword": "kotlin",
+            "cover": 9,
+            "freq": 12
+          },
+          {
+            "keyword": "团队",
+            "cover": 8,
+            "freq": 10
+          },
+          {
+            "keyword": "sdk",
+            "cover": 5,
+            "freq": 33
+          },
+          {
+            "keyword": "性能优化",
+            "cover": 5,
+            "freq": 7
+          },
+          {
+            "keyword": "协作",
+            "cover": 5,
+            "freq": 7
+          },
+          {
+            "keyword": "稳定性",
+            "cover": 4,
+            "freq": 8
+          },
+          {
+            "keyword": "监控",
+            "cover": 4,
+            "freq": 5
+          },
+          {
+            "keyword": "agent",
+            "cover": 3,
+            "freq": 14
+          },
+          {
+            "keyword": "c++",
+            "cover": 3,
+            "freq": 10
+          },
+          {
+            "keyword": "flutter",
+            "cover": 3,
+            "freq": 10
+          },
+          {
+            "keyword": "兼容性",
+            "cover": 3,
+            "freq": 5
+          },
+          {
+            "keyword": "crash",
+            "cover": 3,
+            "freq": 5
+          },
+          {
+            "keyword": "逆向",
+            "cover": 3,
+            "freq": 4
+          },
+          {
+            "keyword": "c/c++",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "jetpack",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "视频",
+            "cover": 2,
+            "freq": 9
+          },
+          {
+            "keyword": "framework",
+            "cover": 2,
+            "freq": 8
+          },
+          {
+            "keyword": "ai",
+            "cover": 2,
+            "freq": 7
+          },
+          {
+            "keyword": "跨平台",
+            "cover": 2,
+            "freq": 6
+          },
+          {
+            "keyword": "跨端",
+            "cover": 2,
+            "freq": 6
+          },
+          {
+            "keyword": "tcp",
+            "cover": 2,
+            "freq": 5
+          },
+          {
+            "keyword": "ndk",
+            "cover": 2,
+            "freq": 4
+          },
+          {
+            "keyword": "卡顿",
+            "cover": 2,
+            "freq": 3
+          },
+          {
+            "keyword": "鸿蒙",
+            "cover": 2,
+            "freq": 3
+          },
+          {
+            "keyword": "设计模式",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "rtc",
+            "cover": 1,
+            "freq": 8
+          },
+          {
+            "keyword": "aosp",
+            "cover": 1,
+            "freq": 7
+          },
+          {
+            "keyword": "音视频",
+            "cover": 1,
+            "freq": 6
+          },
+          {
+            "keyword": "webrtc",
+            "cover": 1,
+            "freq": 4
+          },
+          {
+            "keyword": "hal",
+            "cover": 1,
+            "freq": 3
+          },
+          {
+            "keyword": "opus",
+            "cover": 1,
+            "freq": 3
+          },
+          {
+            "keyword": "socket",
+            "cover": 1,
+            "freq": 3
+          },
+          {
+            "keyword": "编解码",
+            "cover": 1,
+            "freq": 3
+          },
+          {
+            "keyword": "linux",
+            "cover": 1,
+            "freq": 3
+          },
+          {
+            "keyword": "llm",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "binder",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "aidl",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "systemui",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "launcher",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "selinux",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "h.264",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "h.265",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "pcm",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "wi-fi",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "udp",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "kcp",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "mcp",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "react native",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "服务端",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "dart",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "音频",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "单元测试",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "集成测试",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "自动化测试",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "anr",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "frida",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "swift",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "objective-c",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "javascript",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "物流",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "分布式",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "websocket",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "数据库",
+            "cover": 1,
+            "freq": 1
+          }
+        ]
+      },
+      "harmonyos": {
+        "n": 15,
+        "top": [
+          {
+            "keyword": "arkts",
+            "cover": 20,
+            "freq": 26
+          },
+          {
+            "keyword": "鸿蒙",
+            "cover": 15,
+            "freq": 84
+          },
+          {
+            "keyword": "团队",
+            "cover": 11,
+            "freq": 22
+          },
+          {
+            "keyword": "优化",
+            "cover": 9,
+            "freq": 33
+          },
+          {
+            "keyword": "性能",
+            "cover": 8,
+            "freq": 48
+          },
+          {
+            "keyword": "harmonyos",
+            "cover": 8,
+            "freq": 21
+          },
+          {
+            "keyword": "android",
+            "cover": 7,
+            "freq": 13
+          },
+          {
+            "keyword": "架构",
+            "cover": 6,
+            "freq": 28
+          },
+          {
+            "keyword": "跨端",
+            "cover": 6,
+            "freq": 11
+          },
+          {
+            "keyword": "性能优化",
+            "cover": 5,
+            "freq": 14
+          },
+          {
+            "keyword": "java",
+            "cover": 5,
+            "freq": 7
+          },
+          {
+            "keyword": "c++",
+            "cover": 5,
+            "freq": 5
+          },
+          {
+            "keyword": "分布式",
+            "cover": 4,
+            "freq": 7
+          },
+          {
+            "keyword": "协作",
+            "cover": 4,
+            "freq": 5
+          },
+          {
+            "keyword": "c/c++",
+            "cover": 4,
+            "freq": 4
+          },
+          {
+            "keyword": "flutter",
+            "cover": 4,
+            "freq": 4
+          },
+          {
+            "keyword": "kotlin",
+            "cover": 4,
+            "freq": 4
+          },
+          {
+            "keyword": "typescript",
+            "cover": 4,
+            "freq": 4
+          },
+          {
+            "keyword": "crash",
+            "cover": 3,
+            "freq": 5
+          },
+          {
+            "keyword": "卡顿",
+            "cover": 3,
+            "freq": 5
+          },
+          {
+            "keyword": "稳定性",
+            "cover": 3,
+            "freq": 5
+          },
+          {
+            "keyword": "swift",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "javascript",
+            "cover": 3,
+            "freq": 3
+          },
+          {
+            "keyword": "sdk",
+            "cover": 2,
+            "freq": 5
+          },
+          {
+            "keyword": "react native",
+            "cover": 2,
+            "freq": 4
+          },
+          {
+            "keyword": "linux",
+            "cover": 2,
+            "freq": 4
+          },
+          {
+            "keyword": "objective-c",
+            "cover": 2,
+            "freq": 3
+          },
+          {
+            "keyword": "framework",
+            "cover": 2,
+            "freq": 3
+          },
+          {
+            "keyword": "anr",
+            "cover": 2,
+            "freq": 3
+          },
+          {
+            "keyword": "音视频",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "视频",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "ci/cd",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "解决方案",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "兼容性",
+            "cover": 2,
+            "freq": 2
+          },
+          {
+            "keyword": "车载",
+            "cover": 1,
+            "freq": 3
+          },
+          {
+            "keyword": "ai",
+            "cover": 1,
+            "freq": 3
+          },
+          {
+            "keyword": "嵌入式",
+            "cover": 1,
+            "freq": 3
+          },
+          {
+            "keyword": "座舱",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "智能座舱",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "逆向",
+            "cover": 1,
+            "freq": 2
+          },
+          {
+            "keyword": "物流",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "launcher",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "设计模式",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "内存优化",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "金融",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "agent",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "监控",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "编解码",
+            "cover": 1,
+            "freq": 1
+          },
+          {
+            "keyword": "团队管理",
+            "cover": 1,
+            "freq": 1
+          }
+        ]
+      }
+    },
+    "overall_top": [
+      {
+        "keyword": "优化",
+        "cover": 133,
+        "freq": 350
+      },
+      {
+        "keyword": "团队",
+        "cover": 133,
+        "freq": 315
+      },
+      {
+        "keyword": "ai",
+        "cover": 123,
+        "freq": 767
+      },
+      {
+        "keyword": "agent",
+        "cover": 99,
+        "freq": 546
+      },
+      {
+        "keyword": "大模型",
+        "cover": 90,
+        "freq": 294
+      },
+      {
+        "keyword": "协作",
+        "cover": 85,
+        "freq": 132
+      },
+      {
+        "keyword": "架构",
+        "cover": 83,
+        "freq": 219
+      },
+      {
+        "keyword": "性能",
+        "cover": 80,
+        "freq": 192
+      },
+      {
+        "keyword": "python",
+        "cover": 70,
+        "freq": 91
+      },
+      {
+        "keyword": "java",
+        "cover": 59,
+        "freq": 101
+      },
+      {
+        "keyword": "llm",
+        "cover": 52,
+        "freq": 142
+      },
+      {
+        "keyword": "稳定性",
+        "cover": 47,
+        "freq": 64
+      },
+      {
+        "keyword": "prompt",
+        "cover": 43,
+        "freq": 63
+      },
+      {
+        "keyword": "性能优化",
+        "cover": 40,
+        "freq": 59
+      },
+      {
+        "keyword": "智能体",
+        "cover": 36,
+        "freq": 99
+      },
+      {
+        "keyword": "分布式",
+        "cover": 36,
+        "freq": 53
+      },
+      {
+        "keyword": "解决方案",
+        "cover": 34,
+        "freq": 63
+      },
+      {
+        "keyword": "android",
+        "cover": 32,
+        "freq": 165
+      },
+      {
+        "keyword": "监控",
+        "cover": 32,
+        "freq": 38
+      },
+      {
+        "keyword": "数据库",
+        "cover": 29,
+        "freq": 50
+      },
+      {
+        "keyword": "c++",
+        "cover": 29,
+        "freq": 38
+      },
+      {
+        "keyword": "成本",
+        "cover": 28,
+        "freq": 47
+      },
+      {
+        "keyword": "视频",
+        "cover": 24,
+        "freq": 56
+      },
+      {
+        "keyword": "全栈",
+        "cover": 24,
+        "freq": 51
+      },
+      {
+        "keyword": "arkts",
+        "cover": 22,
+        "freq": 28
+      },
+      {
+        "keyword": "kotlin",
+        "cover": 21,
+        "freq": 32
+      },
+      {
+        "keyword": "typescript",
+        "cover": 20,
+        "freq": 23
+      },
+      {
+        "keyword": "鸿蒙",
+        "cover": 18,
+        "freq": 90
+      },
+      {
+        "keyword": "linux",
+        "cover": 17,
+        "freq": 24
+      },
+      {
+        "keyword": "mcp",
+        "cover": 16,
+        "freq": 25
+      },
+      {
+        "keyword": "flutter",
+        "cover": 15,
+        "freq": 28
+      },
+      {
+        "keyword": "javascript",
+        "cover": 15,
+        "freq": 16
+      },
+      {
+        "keyword": "go",
+        "cover": 14,
+        "freq": 20
+      },
+      {
+        "keyword": "sdk",
+        "cover": 13,
+        "freq": 49
+      },
+      {
+        "keyword": "跨端",
+        "cover": 13,
+        "freq": 23
+      },
+      {
+        "keyword": "c/c++",
+        "cover": 13,
+        "freq": 13
+      },
+      {
+        "keyword": "深度学习",
+        "cover": 12,
+        "freq": 20
+      },
+      {
+        "keyword": "ci/cd",
+        "cover": 12,
+        "freq": 16
+      },
+      {
+        "keyword": "ai coding",
+        "cover": 12,
+        "freq": 14
+      },
+      {
+        "keyword": "金融",
+        "cover": 11,
+        "freq": 54
+      },
+      {
+        "keyword": "兼容性",
+        "cover": 11,
+        "freq": 17
+      },
+      {
+        "keyword": "微服务",
+        "cover": 11,
+        "freq": 15
+      },
+      {
+        "keyword": "跨部门",
+        "cover": 11,
+        "freq": 11
+      },
+      {
+        "keyword": "codex",
+        "cover": 10,
+        "freq": 13
+      },
+      {
+        "keyword": "战略",
+        "cover": 10,
+        "freq": 10
+      },
+      {
+        "keyword": "harmonyos",
+        "cover": 9,
+        "freq": 22
+      },
+      {
+        "keyword": "framework",
+        "cover": 9,
+        "freq": 17
+      },
+      {
+        "keyword": "机器学习",
+        "cover": 9,
+        "freq": 16
+      },
+      {
+        "keyword": "卡顿",
+        "cover": 9,
+        "freq": 12
+      },
+      {
+        "keyword": "服务端",
+        "cover": 9,
+        "freq": 12
+      },
+      {
+        "keyword": "react native",
+        "cover": 9,
+        "freq": 11
+      },
+      {
+        "keyword": "golang",
+        "cover": 9,
+        "freq": 9
+      },
+      {
+        "keyword": "售前",
+        "cover": 8,
+        "freq": 24
+      },
+      {
+        "keyword": "跨平台",
+        "cover": 8,
+        "freq": 18
+      },
+      {
+        "keyword": "crash",
+        "cover": 8,
+        "freq": 13
+      },
+      {
+        "keyword": "设计模式",
+        "cover": 8,
+        "freq": 8
+      },
+      {
+        "keyword": "音视频",
+        "cover": 7,
+        "freq": 14
+      },
+      {
+        "keyword": "tcp",
+        "cover": 7,
+        "freq": 10
+      },
+      {
+        "keyword": "swift",
+        "cover": 7,
+        "freq": 8
+      },
+      {
+        "keyword": "大数据",
+        "cover": 7,
+        "freq": 8
+      },
+      {
+        "keyword": "anr",
+        "cover": 6,
+        "freq": 8
+      },
+      {
+        "keyword": "团队管理",
+        "cover": 6,
+        "freq": 8
+      },
+      {
+        "keyword": "spark",
+        "cover": 6,
+        "freq": 6
+      },
+      {
+        "keyword": "能源",
+        "cover": 5,
+        "freq": 5
+      },
+      {
+        "keyword": "车载",
+        "cover": 4,
+        "freq": 16
+      },
+      {
+        "keyword": "传感器",
+        "cover": 4,
+        "freq": 16
+      },
+      {
+        "keyword": "座舱",
+        "cover": 4,
+        "freq": 14
+      },
+      {
+        "keyword": "音频",
+        "cover": 4,
+        "freq": 7
+      },
+      {
+        "keyword": "嵌入式",
+        "cover": 4,
+        "freq": 7
+      },
+      {
+        "keyword": "websocket",
+        "cover": 4,
+        "freq": 6
+      },
+      {
+        "keyword": "udp",
+        "cover": 4,
+        "freq": 6
+      },
+      {
+        "keyword": "逆向",
+        "cover": 4,
+        "freq": 6
+      },
+      {
+        "keyword": "内存优化",
+        "cover": 4,
+        "freq": 5
+      },
+      {
+        "keyword": "objective-c",
+        "cover": 4,
+        "freq": 5
+      },
+      {
+        "keyword": "jetpack",
+        "cover": 4,
+        "freq": 5
+      },
+      {
+        "keyword": "自动化测试",
+        "cover": 4,
+        "freq": 4
+      },
+      {
+        "keyword": "rust",
+        "cover": 4,
+        "freq": 4
+      },
+      {
+        "keyword": "vibe coding",
+        "cover": 4,
+        "freq": 4
+      },
+      {
+        "keyword": "erp",
+        "cover": 4,
+        "freq": 4
+      },
+      {
+        "keyword": "供应商",
+        "cover": 4,
+        "freq": 4
+      },
+      {
+        "keyword": "binder",
+        "cover": 3,
+        "freq": 5
+      },
+      {
+        "keyword": "供应链",
+        "cover": 3,
+        "freq": 5
+      },
+      {
+        "keyword": "ndk",
+        "cover": 3,
+        "freq": 5
+      },
+      {
+        "keyword": "智能座舱",
+        "cover": 3,
+        "freq": 4
+      },
+      {
+        "keyword": "dart",
+        "cover": 3,
+        "freq": 4
+      },
+      {
+        "keyword": "智能体研发",
+        "cover": 3,
+        "freq": 3
+      },
+      {
+        "keyword": "jvm",
+        "cover": 3,
+        "freq": 3
+      },
+      {
+        "keyword": "hadoop",
+        "cover": 3,
+        "freq": 3
+      },
+      {
+        "keyword": "flink",
+        "cover": 3,
+        "freq": 3
+      },
+      {
+        "keyword": "数据标注",
+        "cover": 3,
+        "freq": 3
+      },
+      {
+        "keyword": "rtc",
+        "cover": 2,
+        "freq": 9
+      },
+      {
+        "keyword": "商务谈判",
+        "cover": 2,
+        "freq": 4
+      },
+      {
+        "keyword": "hal",
+        "cover": 2,
+        "freq": 4
+      },
+      {
+        "keyword": "编解码",
+        "cover": 2,
+        "freq": 4
+      },
+      {
+        "keyword": "launcher",
+        "cover": 2,
+        "freq": 3
+      },
+      {
+        "keyword": "wi-fi",
+        "cover": 2,
+        "freq": 3
+      },
+      {
+        "keyword": "单元测试",
+        "cover": 2,
+        "freq": 2
+      },
+      {
+        "keyword": "物流",
+        "cover": 2,
+        "freq": 2
+      },
+      {
+        "keyword": "采购",
+        "cover": 2,
+        "freq": 2
+      },
+      {
+        "keyword": "集成测试",
+        "cover": 2,
+        "freq": 2
+      },
+      {
+        "keyword": "aosp",
+        "cover": 1,
+        "freq": 7
+      },
+      {
+        "keyword": "webrtc",
+        "cover": 1,
+        "freq": 4
+      },
+      {
+        "keyword": "车控",
+        "cover": 1,
+        "freq": 3
+      },
+      {
+        "keyword": "opus",
+        "cover": 1,
+        "freq": 3
+      },
+      {
+        "keyword": "socket",
+        "cover": 1,
+        "freq": 3
+      },
+      {
+        "keyword": "aidl",
+        "cover": 1,
+        "freq": 2
+      },
+      {
+        "keyword": "systemui",
+        "cover": 1,
+        "freq": 2
+      },
+      {
+        "keyword": "selinux",
+        "cover": 1,
+        "freq": 2
+      },
+      {
+        "keyword": "h.264",
+        "cover": 1,
+        "freq": 2
+      },
+      {
+        "keyword": "h.265",
+        "cover": 1,
+        "freq": 2
+      },
+      {
+        "keyword": "pcm",
+        "cover": 1,
+        "freq": 2
+      },
+      {
+        "keyword": "kcp",
+        "cover": 1,
+        "freq": 2
+      },
+      {
+        "keyword": "ble",
+        "cover": 1,
+        "freq": 2
+      },
+      {
+        "keyword": "wifi",
+        "cover": 1,
+        "freq": 2
+      },
+      {
+        "keyword": "视觉算法",
+        "cover": 1,
+        "freq": 1
+      },
+      {
+        "keyword": "frida",
+        "cover": 1,
+        "freq": 1
+      },
+      {
+        "keyword": "hbase",
+        "cover": 1,
+        "freq": 1
+      },
+      {
+        "keyword": "数仓",
+        "cover": 1,
+        "freq": 1
+      },
+      {
+        "keyword": "蓝牙",
+        "cover": 1,
+        "freq": 1
+      },
+      {
+        "keyword": "mcu",
+        "cover": 1,
+        "freq": 1
+      }
+    ]
+  }
+}

@@ -195,6 +195,7 @@ def main():
               open(REP / "analysis.json", "w", encoding="utf-8"),
               ensure_ascii=False, indent=2)
     md_path = REP / "岗位技能分析报告.md"
+    md = render_markdown(jobs, dictionary, result, growth)
     md_path.write_text(md, encoding="utf-8")
     render_md_html(md_path)
 

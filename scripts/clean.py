@@ -21,14 +21,34 @@ KNOWN_SOURCES = ["recommend", "harmonyos", "android", "ai_agent", "fde"]
 
 NOISE_RE = re.compile(r"BOSS直聘|BOSS|boss|Boss|直聘|kanzhun", re.I)
 
+# 详情页侧栏 HR 卡片被一并抓入正文尾部：HR 昵称行（X先生/X女士独立成行）为最强锚点，
+# 活跃状态行、角色行兜底；其后为 HR 昵称/公司简称/角色，属个人信息须剔除
+HR_NAME_RE = re.compile(r"^[一-龥]{1,3}(女士|先生)$")
+HR_ACTIVE_RE = re.compile(r"^(刚刚活跃|今日活跃|本周活跃|\d+\s*(日|周)内活跃|在线)$")
+HR_ROLE_RE = re.compile(r"^(招聘经理|招聘主管|招聘顾问|招聘总监|招聘者|招聘专员|猎头顾问|人事部?HR?|HRM|HRBP|人力资源|人力)\b")
+
 
 def clean_desc(text):
-    """去除详情页混入的水印/遮挡文本（BOSS直聘/boss/直聘/kanzhun），还原被插断的词。"""
+    """去除详情页混入的水印/遮挡文本与尾部 HR 卡片（昵称/活跃状态/角色）。"""
     if not text:
         return ""
     t = NOISE_RE.sub("", text)
     t = re.sub(r"[ \t]{2,}", " ", t)
-    return t.strip()
+    lines = t.split("\n")
+    cut = None
+    cut_name = False
+    for i, l in enumerate(lines):
+        ls = l.strip()
+        if HR_NAME_RE.match(ls):
+            cut, cut_name = i, True
+            break
+        if HR_ACTIVE_RE.match(ls) or (HR_ROLE_RE.match(ls) and len(ls) <= 12):
+            cut, cut_name = i, False
+            break
+    if cut is not None:
+        end = cut if cut_name else max(0, cut - 1)
+        lines = lines[:end]
+    return "\n".join(lines).strip()
 
 
 FIELDS = ["job_key", "primary_tab", "tabs", "url", "title", "company",

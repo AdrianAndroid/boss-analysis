@@ -1,0 +1,267 @@
+﻿job_key,primary_tab,tabs,url,title,company,salary,location,exp,edu,tags,company_stage,company_size,company_industry,desc,dup_of,group_role,dropped,period_status
+bad3a0b9d86e,android,android/harmonyos,/job_detail/c794232e6cc5c71f0nB83Ni-E1JZ.html,MAC/IOS/安卓/鸿蒙/Windows/终端技术负责人,,90-120K·17薪,,,,,,,,"微信扫码
+分
+安卓
+移动端
+鸿蒙
+工作职责：
+1、负责软件产品跨端框架的开发工作；
+2、负责跨端高性能渲染引擎的设计与优化工作；
+任职要求：
+1、全⽇制本科及以上学历，计算机或相关专业，熟悉主流跨端Flutter、RN、Chromium等⼯作原理和源码优先；
+2、精通⾄少一种移动端主流图形 API（OpenGL ES/Vulkan/Metal/Direct3D/Skia 等）；
+3、精通 C/C++ 编程，熟练掌握移动端 Java、Objective-C/Swift 等平台 Native 语言编程
+4、熟悉html、Javascript和CSS等前端开发技术
+5、有良好的团队沟通、协调能⼒和责任心
+6、具备较强的自驱力和学习能力负责物流零售移动跨端渲染引擎的研发工作，对标行业整合多跨端容器，提升渲染一致性与效率
+认证资质
+人力资源服务许可证
+其它信息
+所属部门：移动端",,,False,
+203c4937f4d1,harmonyos,harmonyos,/job_detail/14f25dd5e768bb730nJ83tW0EVpQ.html,鸿蒙开发工程师,北京软通动力云计...,13-26K,,,,,10000人以上,互联网,查看全部职位,"报
+.大专及以上学历，计算机、软件工程等相关专业优先；
+2.具有1年以上开发经验，具备移动端或前端项目开发经验；
+3.熟悉JavaScript、TypesScript、React 等前端技术，具备良好的编程基础；
+4.具备以下任一经验：
+。熟悉React Native，具备移动端业务功能或公共组件开发经验；
+。具备前端开发经验，同时熟悉Android或iOS 、flutter原⽣开发；
+。具备前端开发经验，同时熟悉 HarmonyOS NEXT、ArkTS、ArkUI等鸿蒙原⽣开发技术；
+5.熟悉组件化开发、状态管理、页⾯路由、网络请求及数据处理；
+6.具备良好的问题分析、调试和独立解决问题的能⼒；
+7.具备良好的沟通能力、学习能力和团队协作意识，能够适应业务快速选代。
+优先条件
+1.具备 React Native鸿蒙适配或鸿蒙原生应用开发经验；
+2.熟悉 React Native与 Android、iOS或鸿蒙原生模块之间的通信及混合开发模式；
+3.同时具备前端与移动端开发经验；
+4.有音乐、音视频或内容社区类 App开发经验；
+5.有已上线鸿蒙应用或大型客户端项目经验",,,False,
+f139e7eb0c57,harmonyos,harmonyos,/job_detail/55ea6dc72bfe336a03F_3t--FVpV.html,鸿蒙开发【鸿蒙1年+】,,20-40K,,,,,,,,"报
+鸿蒙
+harmonyOS
+Job Summary
+There is a digital revolution happening that is changing the future of banking. Increasingly, Banking is Technology. Financial Services firms are becoming ever more defined by their technology and ability to use it to deliver outstanding customer experiences. Standard Chartered is looking for individuals interested in using innovative new products and modern technologies to deliver world class digital experiences for our clients and customers.
+The Wealth, Retail Banking (WRB) is accelerating transformation of agile banking services with DevOps and Agile practices, with an aim towards efficiency, automation, and improved transparency. Delivery Sprint Teams will be at the core of delivering this agenda.
+Delivery Sprint Teams will build and integrate components of the DevOps pipeline to deliver new banking capabilities, as well as refactoring of existing applications. Sprint teams will all be experienced programmers, operations people and product owners who can develop and drive their capability development end-to-end. Breadth across both programming and system operations is required of all candidates and depth must be demonstrated in their specialization; this is a cross-functional team with cross over between development and operations with business.
+Key Responsibilities
+Mobile HarmonyOS Developer
+As an HarmonyOS Engineer you will focus on product development, work with your squad to finalize end to end solution and deliver the product to the Bank’s digital channels. You will be part of the team that constantly analyse and improve the digital channel platform from a technical point of view as well as from user experience view. You will need to keep yourself updated with the latest software technologies and share the knowledge with your team.
+The team is responsible for building user-centric native and web-based digital banking applications for use by both internal Bank’s staff and external Bank’s customers around the world. You will be working with highly skilled engineers on HarmonyOS, Responsive front-end web platforms, and get to work in modern software development environments and practices. As part of the digital channels team, you will have an opportunity to contribute to the evolving technical direction of the team as we adapt to this rapidly changing space.
+Responsibilities:
+The successful candidate is responsible developing a new generation of Digital Banking to promote a better user experience to clients. The individual is going to be part of agile team developing world class leading mobile banking. Expect to be challenged in your adaptability and ability to think out of box and use creative idea to resolve kinds of complex, real world programming challenges.
+• Strong knowledge of HarmonyOS UI design principles, patterns, and best practices, Material Design
+• Optimize mobile applications and user experience on the HarmonyOS platforms
+• Gather requirements, design, develop, deploy and support applications
+• Work closely with Product Owner and Squads to deliver user-centric solutions for internal and external customers
+• Promote adoption and rollout of Agile and modern software engineering practices
+• Promote and practice innovative software engineering practices and architecture design
+• Co-ordinate with development/interfacing teams and create a delivery pipeline across multiple streams
+• Ensure risks, issues and schedules are appropriately managed following agile principles.
+• Collaborate with core DevOps and Testing teams to build and enhance a continuous delivery pipeline
+• Adapt to changes in priorities and requirements
+Skills and Experience
+Mandatory Skills:
+• Proven experience in developing applications for HarmonyOS and similar platforms (e.g., Android, iOS).
+• Familiarity with HarmonyOS architecture, including distributed capabilities and cross-device collaboration.
+• Strong understanding of mobile app development lifecycle and best practices.
+• Knowledge of UI/UX principles and ability to implement responsive designs.
+• Strong experience with mobile hybrid architecture, WebView and JS bridge
+• Experience with RESTful APIs, IoT protocols, and cloud integration.
+• Experience in maintaining applications, crash analytics, remote debugging.
+• Experience in building testable code bases, including API design, unit testing and UI testing techniques, design patten and modularization
+• Strong problem-solving skills and attention to detail.
+• Excellent communication and teamwork skills.
+• Well versed in DevOps, Apple Store delivery process.
+• Good knowledge of mobile runtime security (Pen Test)
+• Experience in Web development with JS/TS (>=ES6), with one of framework ReactJS/Angular/Vue, expert on the HTML5&CSS
+Prior Experience:
+• BS or MS in Computer sciences or Software engineering with 5 years of relevant experiences, preferably within an international technology organization in delivering complex projects
+• Experienced on H5 web responsive application development, system architecture, technical design and delivery and other programming languages (ArkTS, Kotlin/Swift/TS)
+• Full software development lifecycle experience
+• Front end framework (at least of React or AngularJS or Vue)
+• DevOps toolchain experience (ADO, GIT, Jenkins, Artifactory, Vx, Ansible, Shell Scripts, fastlane)
+• TDD, BDD, performance and Security testing for mobile and web
+• Build automation tools (webpack, Vite)
+• Good written and verbal communication skills in English
+Qualifications
+•	ArkTS
+•	HarmonyOS Next Platform
+•	JS / TS / ReactJS/Angular/Vue
+•	Automation Testing / Unit Test tools
+•	CI/CD
+•	Crashlytics
+认证资质
+人力资源服务许可证
+张学凌
+翰德",,,False,
+7372581b0c32,harmonyos,harmonyos,/job_detail/d79763a8adb9d3060n163N20ElNU.html,鸿蒙开发或测试（多个城市都要，可来简历,软通动力,11-20K,,,,,已上市,10000人以上,计算机软件,"举
+报
+鸿蒙开发要求：
+学历要有学信可查的
+经验大于3年
+鸿蒙方向都要：主要是reactnative，c++，flutter，kottlin，安卓，测试，等
+欢迎投递，我来匹配技能和优选城市base。",,,False,
+dcef204b65db,harmonyos,harmonyos,/job_detail/4de4d899a55829ba0nx62925ElVX.html,鸿蒙开发工程师,阳光出行,20-40K·14薪,,,,,不需要融资,100-499人,互联网,"岗位职责：
+1、需求分析与模块设计：
+与产品经理、架构师紧密协作，深入分析产品功能需求与性能需求（如启动速度、触控响应、多任务管理），参与技术方案评审，从实现层面评估需求的可行性与技术难点。在架构师的指导下，参与并负责所负责模块的架构设计，根据整体架构设计所负责功能模块的技术⽅案，包括组件结构、接口定义、数据流等；为具体功能模块选择合适的鸿蒙技术框架、第三⽅库及⼯具，并评估其性能与风险。
+2、核心功能开发及质量把控：
+承担鸿蒙应用核⼼模块的编码实现与性能调优。基于ArkTS/ArkUI进行鸿蒙应用开发，负责自动驾驶乘客端鸿蒙应用的功能模块开发、性能优化与迭代维护；完成鸿蒙系统适配与性能调优；确保应用可用性、安全性与用户交互性能体验
+3、技术创新与持续优化：
+关注鸿蒙生态与车载开发领域的新技术，推动在项目中的落地应用。深入研究HarmonyOS系统特性、ArkUI框架、分布式能力等，探索提升开发效率和用户体验的新方法；引入或优化开发、调试、测试工具链，提升团队研发效能；主动研究并解决项目中的技术难题，形成可复用的解决方案或工具。
+任职要求：
+1、大学本科及以上学历，计算机科学、软件工程等相关专业
+2、5年以上移动端开发经验，2年鸿蒙应用开发适配经验；有完整的项目上线及迭代经验；有车载系统、智能座舱、地图导航等开发经验者优先。
+3、精通ArkTS/JavaScript，深入理解HarmonyOS应用开发框架及ArkUI声明式开发范式；
+4、熟悉鸿蒙系统架构，了解分布式软总线、分布式数据管理、分布式任务调度等核心能力；
+5、熟练掌握性能分析工具，具备应用性能调优能力（如启动速度、内存、功耗）；
+6、具备良好的软件设计能力，熟悉常用设计模式；
+7、有车载HMI系统、智能座舱开发经验者优先；
+8、有鸿蒙Launcher或系统级应用开发经验者优先。",,,False,
+f2dbb28dd054,harmonyos,harmonyos,/job_detail/a4f56d63f7c482c20nx62t-7GVVQ.html,鸿蒙开发工程师（HarmonyOS）,金叹互娱,15-30K,,,,,不需要融资,100-499人,互联网,"岗位职责：
+1、负责鸿蒙原生应用、元服务（原子化服务）的需求拆解、技术方案设计、功能开发与迭代落地，独⽴完成核⼼模块开发⼯作。
+2、精通鸿蒙Stage开发模型，基于ArkTS、ArkUI声明式框架完成页面搭建、交互开发、接口联调，保障产品功能稳定、体验流畅。
+3、负责鸿蒙多端适配开发，适配手机、平板、智慧屏、智能穿戴等鸿蒙终端设备，实现⼀次开发、多端部署的业务需求。
+4、主导项目性能优化，针对应用启动速度、内存占用、功耗、卡顿、崩溃等问题进行专项优化，提升产品整体运行性能与用户体验。
+5、参与代码评审、技术架构迭代，规范开发流程，沉淀通用组件、工具类，提升团队开发效率，保障代码质量与可维护性。
+6、跟进HarmonyOS NEXT系统新版本、新API技术动态，结合业务场景落地新技术、新特性，推动团队鸿蒙技术体系迭代升级。
+7、协同产品、UI、后端、测试团队完成需求对接、开发调试、问题修复、版本上线及AppGallery应用上架全流程工作。
+任职要求：
+1、大专及以上学历，计算机、软件工程、电子信息等相关专业，3年及以上移动端开发经验，有完整鸿蒙商业项目开发上线经验优先。
+2、熟练掌握ArkTS/TypeScript核心语法，精通ArkUI声明式UI开发，熟悉鸿蒙Stage模型、Ability生命周期、路由管理、状态管理等核心机制。
+3、熟悉SDK开发，熟悉鸿蒙API12+开发规范，掌握网络请求、本地存储、权限管理、设备适配、多线程开发等常用技术。
+4、具备独立的问题排查能力，可快速解决开发、测试、线上出现的兼容、适配、崩溃等各类技术问题。
+优先加分项：
+1、有HarmonyOS NEXT原生项目、SDK开发、元服务（原子化服务）开发、上架落地经验者优先。
+2、具备Android开发基础（Java/Kotlin），熟悉移动端跨端开发、多端适配逻辑者优先。
+3、有IoT智能终端、智慧屏、穿戴设备等多端鸿蒙开发经验，熟悉分布式软总线、设备协同技术者优先。
+4、熟悉鸿蒙性能调优、功耗优化、内存优化，有中大型项目性能优化实战经验者优先。
+5、参与过鸿蒙开源项目、技术社区活跃、有自研组件/工具沉淀者优先。",,,False,
+e68fae49913b,harmonyos,harmonyos,/job_detail/85b92d458d15a7cb0nxy2N28GVRQ.html,高级开发工程师（IOS\安卓\鸿蒙）,聘思千,15-20K,,,,,0-20人,大数据,查看全部职位,"功能开发
+安卓
+Objective-C
+鸿蒙
+IOS
+岗位职责：
+1 负责身份认证客户端SDK的研发与维护，覆盖HarmonyOS(鸿蒙）、安卓、IOS三端，统一认证能力；
+2 主导三端认证核心链路开发，涵盖⼈脸/指纹/声纹等⽣物识别认证，多因⼦认证（MFA）、设备认证等场景;
+3负责密码学相关能力在客户端的落地，包括国密算法（SM2/SM3/SM4）、数字签名，密钥存储（Keystore/Keychain/鸿蒙安全组件），安全容器封装;
+4 对接OAuth2/OIDC,FIDO2/WebAuthn等认证协议，负责令牌、会话、凭证在移动端的安全管理;
+5 深入三端系统安全能⼒（Android系统安全\IOS 安全隔离、鸿蒙安全机制），设计防逆向，防篡改，防重放的客户端安全方案;
+6 与后端认证平台\产品\安全团队协作，推动认证能力在多端的统一与持续优化，保障性能与安全性。
+任职要求：
+1 从业经验10年以上软件开发经验，其中至少三年以上身份认证或密码学相关领域研发经验;
+2 三端技术栈，精通HarmonyOS(ArkTS/ArkUI，鸿蒙应用安全机制)、安卓（Kotlin/Java)、IOS（Swift/Objective-C）中至少两端，其余一端可快速上手，具备跨端统一架构设计能力;
+3 认证协议，深入理解OAuth2.0\OIDC\SAML\JWT\TLS,熟悉SSO\MFA\FIDO2\Webauthn体系在移动端的实现;
+4 密码学能力，熟悉国密算法，(SM2/SM3/SM4）、数字证书，签名验签，密钥管理等密码技术，具备客户端密钥安全存储与加密落地经验;
+5 工程能力，具备大型客户端/多端，SDK架构设计与性能调优经验，有高并发，海量用户规模认证体系建设经验者优先;
+6 安全意识，对越权\会话劫持、防重放、客户端逆向等安全风险有深刻理解能独立完成客户端安全方案设计与评审。
+加分项：
+1有金融，支付 政务等高安全等级行业的身份认证，SDK开发经验人
+2 有国密改造、等保/密评合规落地经验
+3 熟悉鸿蒙生态适配与上架规范，或有三端统一认证框架设计经验。",,,False,
+1f28ab1aa5fb,harmonyos,harmonyos,/job_detail/0327b21d976977a503B52tu-GVZS.html,鸿蒙开发-南京异地招聘，公积金全额,拓维云创,10-12K,,,,,已上市,1000-9999人,计算机软件,"此岗位为南京异地招聘，需要在南京办公，周末双休
+任职要求：
+1.有3年及以上鸿蒙开发经验优先，有安卓经验或者会粤语
+2.接受南京办公",,,False,
+8594f9671333,harmonyos,harmonyos,/job_detail/3784082616c491f903N52N6-FFdR.html,鸿蒙开发（全国出差）,法本,15-30K,,,,,已上市,10000人以上,计算机软件,"岗位职责:
+1.负责鸿蒙开发相关工作，确保项目按时完成
+2.参与全国出差，与不同地区的团队合作，保证开发质量
+3.根据项目需求，进行软件开发、测试和维护
+任职要求：
+1.具备良好的编程能力和鸿蒙开发经验
+2.能够适应全国出差的工作模式，保持高效的工作状态
+3.具有良好的团队合作精神，能够与团队成员有效沟通",,,False,
+a1b941d40fc5,harmonyos,harmonyos,/job_detail/be3c8c3b1e0dce940nV93di7FVZZ.html,鸿蒙开发工程师,信华信数字,12-16K,,,,,1000-9999人,计算机软件,查看全部职位,"举
+报
+岗位职责：
+1、参与鸿蒙系统相关项目的开发与实现，完成核心模块的编码与调试；
+2、根据项目需求，编写技术文档及开发规范，确保代码质量与可维护性；
+3、配合团队完成系统功能设计与优化，推动项⽬⾼效交付。
+任职要求：
+1、学信⽹可查学历；
+2、做过鸿蒙大中型项目，熟练掌握arkts和flutter，有React Native开发经验，具备良好的编程能⼒；
+3、具备良好的逻辑思维能力与问题分析能力，能独立解决技术难题；
+4、具备良好的沟通能力与团队协作意识，适应项目协作与多任务并行工作；
+5、需要接受出差。",,,False,
+1e5b0d461995,harmonyos,harmonyos,/job_detail/e7668826fd6a4f2d0nJ43tW-GVNV.html,高级鸿蒙客户端开发工程师（性能优化方向）,,26-50K·17薪,,,,,,,,"微信
+扫
+性能优化
+ArkTS/TypeScript
+性能分析能力
+性能工具与自动化建设
+鸿蒙应用性能体验负责： 主导鸿蒙客户端（HarmonyOS NEXT）的性能优化体系建设，围绕应用启动速度、页面渲染效率（FPS）、内存占用、包体积等核⼼指标，打造极致流畅的⽤户体验。
+稳定性治理（SRE⽅向）： 建立鸿蒙端高可⽤防护体系，负责崩溃（Crash）、卡顿（ANR/丢帧）、内存泄漏（Memory Leak）等线上问题的归因分析与治理，确保App的稳定性SLA达到99.99%+。
+ArkUI深度优化： 深入鸿蒙ArkUI框架底层，优化布局嵌套层级，解决滑动卡顿和复杂页面渲染性能瓶颈，推动团队落地异步渲染、组件复用、LazyForEach等高性能编码规范。
+性能工具与自动化建设： 构建鸿蒙原生性能测试自动化平台，利用SmartPerf、DevEco Profiler等工具进行性能劣化拦截，通过静态扫描（Code Lint）和动态监测手段，前置发现性能问题。
+全场景协同调优： 针对鸿蒙分布式特性，优化多设备流转（跨端迁移、多屏协同）时的时延与带宽占用，确保在不同芯片平台（麒麟、高通等）上的兼容性表现。
+技术驱动与规范输出： 结合鸿蒙系统版本迭代（API 9+），探索并落地极简启动、动态加载、Native层性能优化等黑科技；负责输出性能优化指南，并对研发团队进行技术布道。
+认证资质
+人力资源服务许可证",,,False,
+b4f31033e20b,harmonyos,harmonyos,/job_detail/e82bfcddb73e7c2e0nx82NS6GFRR.html,Android开发工程师/鸿蒙开发工程师,BOSS直聘,23-30K·16薪,,,,,已上市,1000-9999人,人力资源服务,"微
+报
+毕业时间：2027年 招聘截止日期：2027.06.01
+职位名称：Android/鸿蒙开发工程师（校招）
+岗位职责：
+1. 负责公司招聘相关产品的迭代及新产品开发；
+2. 参与App性能与体验优化，以及质量监控体系建设；
+3. 参与客户端基础组件、AI研发工具及效能平台建设，持续提升团队研发效率。
+任职要求：
+1. 2027届计算机、软件工程等相关专业本科及以上学历；
+2. 热爱编程，基础扎实，掌握算法与数据结构相关知识；
+3. 具备好奇心和良好的分析、解决问题能⼒；
+4. ⾄少掌握⼀门编程语言，有C/C++、Java、Kotlin或ArkTS编程经验者优先；
+5. 了解Android或鸿蒙相关技术，有应用开发或安全相关经验者优先；
+6. 具备AI应⽤能力，有使用AI优化研发流程、开发Agent或相关工具经验者优先。",,,False,
+2a9ef1536c13,harmonyos,harmonyos,/job_detail/ce61749d0ec45f850nx-39q-GFdR.html,鸿蒙客户端-性能优化架构师,,30-60K·15薪,,,,,,,,"工作职责
+鸿蒙应用性能体验负责： 主导鸿蒙客户端（HarmonyOS NEXT）的性能优化体系建设，围绕应用启动速度、页面渲染效率（FPS）、内存占⽤、包体积等核⼼指标，打造极致流畅的⽤户体验。
+稳定性治理（SRE方向）： 建立鸿蒙端⾼可用防护体系，负责崩溃（Crash）、卡顿（ANR/丢帧）、内存泄漏（Memory Leak）等线上问题的归因分析与治理，确保App的稳定性SLA达到99.99%+。
+ArkUI深度优化： 深入鸿蒙ArkUI框架底层，优化布局嵌套层级，解决滑动卡顿和复杂页面渲染性能瓶颈，推动团队落地异步渲染、组件复用、LazyForEach等高性能编码规范。
+性能工具与自动化建设： 构建鸿蒙原生性能测试自动化平台，利用SmartPerf、DevEco Profiler等工具进行性能劣化拦截，通过静态扫描（Code Lint）和动态监测手段，前置发现性能问题。
+全场景协同调优： 针对鸿蒙分布式特性，优化多设备流转（跨端迁移、多屏协同）时的时延与带宽占用，确保在不同芯片平台（麒麟、高通等）上的兼容性表现。
+技术驱动与规范输出： 结合鸿蒙系统版本迭代（API 9+），探索并落地极简启动、动态加载、Native层性能优化等黑科技；负责输出性能优化指南，并对研发团队进行技术布道。
+工作要求
+硬性背景： 全日制本科及以上学历，5年以上Android/iOS客户端开发经验，至少2年及以上鸿蒙（HarmonyOS）应用开发经验，有大型C端APP（日活千万级）性能优化实战经验。
+鸿蒙技术栈精通： 精通ArkTS/TypeScript语言，深入理解ArkUI (声明式UI)、Stage模型、Ability生命周期；熟悉鸿蒙系统底层架构（如方舟编译器、多线程模型、图形渲染管线）。
+性能分析能力： 具备极强的数据敏感度，熟练使用DevEco Studio性能分析工具集（CPU Profiler, Memory Profiler, HiTrace等）；能够通过火焰图、Trace日志精准定位性能瓶颈。
+底层原理掌握： 熟悉操作系统原理（Linux/鸿蒙微内核），掌握C/C++（NAPI开发）者优先；熟悉常用的内存管理、IO模型及网络协议优化策略。
+疑难杂症攻坚： 具备解决ANR、Native Crash、内存踩踏等底层疑难问题的能力，有系统级（FrameWork）问题分析经验者优先。
+工程素养： 具备良好的架构设计思维，对代码质量有洁癖；熟悉Git、CI/CD流程。
+加分项：
+有OpenHarmony社区贡献经验或鸿蒙官方认证（HCI/HCIA）证书。
+熟悉小程序引擎（如微信/支付宝）在鸿蒙端的适配优化。
+有游戏引擎（Cocos/Unity）或音视频编解码在鸿蒙端的性能调优经验。
+精通GraphQL/HTTP/3等网络协议在弱网环境下的优化。
+认证资质
+人力资源服务许可证
+王思源
+上海科锐福克斯人...",,,False,
+25fcd04906e0,harmonyos,harmonyos,/job_detail/31051ce1edf2794d0nx83ti5GFVW.html,鸿蒙研发架构师,麒麟信安,30-50K,,,,,已上市,500-999人,计算机软件,"岗位职责：
+1.负责基于 OpenHarmony 的终端操作系统整体技术架构设计，制定平台适配总体方案、技术路线与版本演进规划。
+2.主导操作系统内核、BSP、系统启动流程、设备树、系统服务及基础软件组件的架构设计、关键模块选型与技术难题攻关。
+3.负责新型终端硬件平台的技术评估与适配架构设计，制定适配技术规范、流程标准与质量基线，推动可复用软件组件与平台能力建设。
+4.牵头与硬件厂商（芯⽚平台、外围设备、整机⼚）开展联合技术攻关，主导系统启动、驱动加载、资源管理、性能与稳定性等核⼼问题的根因分析与架构级解决方案。
+5.负责沉淀平台适配规范、设计文档、问题解决⽅案库及可复用架构资产；建立技术评审机制，对重大技术方案与风险进行把关。
+6.作为技术负责人，带领研发团队开展平台适配与系统集成，指导工程师解决底层疑难问题，推动团队技术能力与交付效率提升。
+任职要求：
+1.计算机、软件工程、电子信息、通信工程等相关专业，本科及以上学历；具备突出架构能力者学历可适当放宽。
+2.具备 8 年及以上嵌入式操作系统 / Linux 系统开发经验，其中 3 年及以上操作系统平台架构设计或技术负责人经验。
+3.深入掌握 OpenHarmony 系统架构、子系统与编译构建体系；具有 OpenHarmony 发行版或产品化平台架构设计经验者优先。
+4.精通 C/C++，深入掌握 Linux 内核、启动流程、内存管理、进程调度、设备树、交叉编译及底层调试；具备架构级问题定位能力。
+5.具备 ARM64 等嵌入式硬件平台架构设计与底层问题解决能力，能独立主导系统级疑难攻关。
+6.具有从硬件平台评估、系统移植到整机启动及稳定运行的完整项目架构经验，主导过至少一个完整产品化交付。
+7.具备较强的技术方案规划、架构评审、跨团队技术协调与团队技术领导力。
+优先条件
+1.主导过 OpenHarmony 发行版、芯片平台或整机产品的架构设计与产品化交付。
+2.具有国产处理器、嵌入式终端、工业终端或特种（军工）终端操作系统架构适配经验。
+3.熟悉 Linux 驱动框架、系统安全加固、性能优化、软件包构建与版本发布全流程管控。
+4.具有复杂硬件平台疑难问题根因定位、厂商联合攻关及技术决策经验。
+有技术团队管理或技术路线规划经验者优先。",,,False,
+5d20a82855b7,harmonyos,harmonyos,/job_detail/254e0576b16d503e0nN82Nq9EVJX.html,Android鸿蒙开发工程师,上海思芮,11-18K,,,,,不需要融资,1000-9999人,计算机软件,"报
+1、1 年以上鸿蒙应用开发经验（ArkUI/Stage 模型均可，能独立完成功能开发）。
+2、熟悉鸿蒙常用能力：UI 框架、路由、数据管理、⽹络能⼒、媒体与系统能⼒调用等。
+3、熟悉 Java 或 Android 开发，能够阅读并迁移 Java 业务逻辑。
+4、具备良好的调试能力，能够定位跨端差异问题（Android -HarmonyOS）。
+加分项
+1、熟悉 TypeScript / H5 开发，对 Web 技术栈有⼀定理解。
+2、有实际跨端迁移经验（Android - 鸿蒙，或 H5 -鸿蒙 Stage/FA）。
+3、理解 JS/TS 与鸿蒙 Native 能力的桥接机制（如 ArkTS -C API -Web 接入等）。
+4、有大型 App 迁移、架构改造经验。",,,False,
