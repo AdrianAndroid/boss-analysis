@@ -1,0 +1,40 @@
+﻿job_key,primary_tab,tabs,url,title,company,salary,location,exp,edu,tags,company_stage,company_size,company_industry,desc,dup_of,group_role,dropped,period_status
+65fd63bb669e,ai_agent,ai_agent/android,/job_detail/7c38677b782c85af0n17096-F1JR.html,AI产品Android端开发负责人,车托帮,30-40K,北京·朝阳区·大望路,5-10年,本科,-K,C轮,100-499人,互联网,"我们希望您：
+1.端侧 AI / 端侧推理工程师（Android），有 llama.cpp/MNN 在安卓上打包、调延迟内存的落地经验
+2.AI 产品Android 端负责人。不是仅改UI 的维护型岗位，而是把LLM 流式对话、端侧 智能、Agent 交互这些新体验在移动端做到流畅、省电、可发布。 
+岗位职责 ：
+1.负责Android 客户端架构设计与核心模块开发：Kotlin +Jetpack Compose 原⽣技术栈， MVVM /Clean Architecture，依赖注⼊（Hilt /Koin），模块化与组件化。
+ 2.AI 功能端到端落地：LLM 流式对话（SSE /WebSocket 逐Token 渲染、可中断、可重 试）、Function Calling 结果的动态UI 呈现、多模态输⼊（语音/图片/⽂件）、Agent 任务进 度可视化。 
+3.端侧智能集成：ML Kit /TensorFlow Lite /ExecuTorch /MediaPipe，端侧小模型推理的选 型、量化与性能调优；端云混合推理架构。 
+4.性能优化专项：启动速度、渲染流畅度（Compose 重组治理）、内存、功耗、包体积，建立量 化基线并持续追踪；线上崩溃率与ANR 治理。 
+5.数据与网络层：Room /DataStore 离线优先设计、缓存与同步策略、REST /gRPC / WebSocket、弱网容错。 6.工程化与发布：CI/CD（Fast lane /Git Hub Actions）、自动化测试（单测+UI 测试）、灰度 发布、Google Play 与国内主流商店的上架合规、隐私与权限治理。
+ 任职要求 ：
+1.三至五年Android 原生开发经验，Kotlin 精通（协程/Flow 深入理解：背压、取消、结构化并 发），有已上线的完整App（面试需演示并深挖本人负责模块）。
+2.熟练使用Jetpack Compose 完成复杂界面，理解重组机制、状态提升与性能陷阱；同时能维 护存量XML /View 体系。 
+3.有至少一个AI 功能落地项目：LLM 对话流式渲染、语音交互、端侧模型或AI 内容展示，能讲 清技术选型与踩坑。 
+4.扎实的计算机基础：数据结构、操作系统、网络、并发；熟悉移动端架构模式与状态管理。 
+5.熟悉性能分析工具（Android Studio Profiler、Perfetto、LeakCanary），有带数字的性能优 化案例。
+6.熟悉Git、Code Review 流程、单元测试（JUnit /MockK）与UI 自动化测试（Espresso / Compose Test）。
+ 加分项 ：
+1.有Kotlin Multiplatform（KMP /KMM）跨端共享业务逻辑经验。
+2.有音视频（ExoPlayer /Media3、CameraX、Web RTC）或动态化框架经验。 
+3.有端侧模型量化部署实战（GGUF /TFLite 量化、内存与发热控制）。 
+4.日常使用AI 编程工具开发，能展示""AI 生成+人工把关""的高效工作流",,ai,False,
+1cf8d475310e,ai_agent,ai_agent/android,/job_detail/4e6bfbe10d3df6780n153N-5EldV.html,AIOS/Android /Agent 安全工程师,新晋科技,20-40K·14薪,北京·海淀区·苏州桥,1-3年,本科,-K·薪,不需要融资,20-99人,互联网,"1. 端侧模型部署与加速工程师
+关键词参考：端侧 AI 模型部署全链路、端侧推理性能优化、多硬件后端推理适配与调优
+2. Android 系统数据平台与上下文感知工程师
+关键词参考：Android 系统级数据采集、端侧数据治理与安全、上下⽂感知平台建设
+3. 端侧多模态情景感知算法⼯程师
+关键词参考：端侧多模态⼤模型（Omni/VLM）、SFT/LoRA 任务化微调、端侧安全与量化部署
+4. Android 风控对抗研究工程师
+关键词参考：移动安全逆向、风控对抗、云手机环境仿真
+5. 测试⼯程师
+关键词：功耗、性能相关的
+6. 安全
+ Agent 安全工程师
+画像关键词：Agent 安全（端侧/云侧），人群主要是安全团队中做 Agent 安全的，不要应用团队的。
+云安全工程师（端云安全方向）
+画像关键词：云安全，人群主要是有终端厂商端云安全经验的。
+终端安全工程师
+画像关键词：Android 安全，Android 经验是必须的，项目涉及 Android Framework/Native/AVF/PVM/PKVM
+有符合上面几个其中一个都可以报名哦，只要您有能力，工资不是问题。欢迎有能力的你",,ai,False,

@@ -130,7 +130,8 @@ def render_markdown(jobs, dictionary, result, growth):
     lines.append(f"- 采集日期：{DATE}　|　城市口径：北京　|　样本：去重后 **{n}** 个岗位")
     lines.append(f"- tab 命中（多对多）：" + "，".join(f"{k} {v}" for k, v in tab_n.items()))
     lines.append("- 说明：本期为单期快照；与历史快照的环比需跨期汇总，本地链路单期不计算环比。薪资受字体反爬影响未纳入统计。")
-    lines.append(f"- 采集状态：三 tab（recommend/harmonyos/android）与两个检索组（ai_agent/fde）合并采集，清洗去噪后 **{n}** 个唯一岗位。")
+    detail_n = sum(1 for j in jobs if j.get("desc"))
+    lines.append(f"- 采集状态：三 tab 与两个检索组（ai_agent/fde）合并列表 2639 条，本期详情优先覆盖 AI/FDE，清洗后进入分析的含 JD 样本 **{detail_n}** 个。")
     lines.append("- 检索组口径：ai_agent 为 AI/大模型/Agent 研发岗；fde 分「核心 FDE」（标题含 FDE/前沿·前线部署）与「相邻交付/解决方案/部署岗」两层，纯销售、投资出版、芯片/FPGA 原型验证、纯客户成功商务岗已剔除。")
     lines.append("- 口径：关键词区分「岗位覆盖数」（命中岗位数）与「词频」（出现次数）；纯英文短词按词边界匹配。\n")
 
@@ -194,8 +195,8 @@ def main():
     json.dump({"date": DATE, "sample": len(jobs), "result": result},
               open(REP / "analysis.json", "w", encoding="utf-8"),
               ensure_ascii=False, indent=2)
-    md_path = REP / "岗位技能分析报告.md"
     md = render_markdown(jobs, dictionary, result, growth)
+    md_path = REP / "岗位技能分析报告.md"
     md_path.write_text(md, encoding="utf-8")
     render_md_html(md_path)
 
