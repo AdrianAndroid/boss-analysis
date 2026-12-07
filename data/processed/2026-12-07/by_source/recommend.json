@@ -1,7 +1,7 @@
 {
   "date": "2026-12-07",
   "source": "recommend",
-  "count": 5,
+  "count": 10,
   "records": [
     {
       "job_key": "d58aae80cdcc",
@@ -128,6 +128,132 @@
       "desc": "Agent架构设计能力;精通大模型应用+Memory\n机制+RAG;分布式架构/微服务治理/高并发实战\n经验;有实线管理经验,带过10人及以上的团队。",
       "dup_of": null,
       "group_role": "ai",
+      "dropped": false,
+      "period_status": null
+    },
+    {
+      "job_key": "b15533a346fe",
+      "primary_tab": "fde",
+      "tabs": [
+        "fde",
+        "recommend"
+      ],
+      "url": "/job_detail/ce98789a793a56130n1509-4FFJX.html",
+      "title": "中级系统软件工程师（端侧应用与模型部署）",
+      "company": "米文动力",
+      "salary": "15-30K",
+      "location": "北京·朝阳区·望京",
+      "exp": "3-5年",
+      "edu": "本科",
+      "tags": [
+        "-K"
+      ],
+      "company_stage": "B轮",
+      "company_size": "20-99人",
+      "company_industry": "人工智能",
+      "desc": "【岗位职责】\n负责智能驾驶和具身智能场景下的系统软件开发、模型部署与集成，将行业领先的各类模型、传感器&外设配置与业务应用集成到域控制器设备上，交付可在实机上独立运⾏的软件与⽅案。负责设备端⼯具链软件开发，提高产品在测试、量产 & 客户支持等环节的效率。\n1. 负责⼯具链软件与系统软件开发，交付产测系统、批量烧录部署工具与客户售后支持相关工具软件，实现产品接口测试与故障追溯，支持镜像匹配、克隆、批量刷写和失败恢复。\n2. 负责在目标平台部署最新可用的端侧大模型，结合客户与业内领先开源模型(VLA/WAM)或感知模型开发具身智能、智驾感知 Demo，集成传感器&外设配置与业务应用到域控制器设备上，交付可在实机上独立运行的软件与方案。\n3. 配合售前参与客户的技术方案选型，协助测试与售后复现客户场景与技术问题，协助问题快速定位与解决。\n4. 采用 AI Native 方式完成需求拆解、编码、测试和维护，独立审查生成的代码与依赖，使用实机或真实数据验证关键功能，对交付质量负责。\n【任职要求】\n1. 统招本科及以上学历，计算机、软件工程、电子信息、自动化等相关专业优先。具备 3～5 年 Linux 应用、设备软件或工具开发经验，有独立交付和持续维护软件的经历。\n2. 精通C++/Python语言，熟悉Linux/嵌入式系统下软件开发，熟悉Shell脚本、Qt上位机及网络、UART、I²C、SPI、GPIO 等接口外设编程。能使用 AI 编程工具完成实际项目，并验证交付结果。\n3. 熟悉至少一种推理框架或芯片 SDK，有端侧模型实机部署和应用集成经历。能跟踪端侧模型和推理框架的进展，评估新模型在目标设备上的适用性，验证推理输出并测量端到端时延和内存占用。\n4. 熟悉开发产测和批量烧录工具，兼顾测试准确性、工位效率和操作易用性。能通过日志定位故障，在实际工位验证失败恢复流程并完成交付。\n【加分项】\n1. 在 NVIDIA Jetson 或其他端侧智能设备上部署过开源 VLA 等大模型，有模型转换、量化适配或性能调优经验，能用实测数据说明收益和代价。\n2. 有智驾感知应用的实机部署和行车数据回放评测经验，或使用 ROS 2、机器人 SDK 等完成过传感器接入、模型推理和真机任务联调。\n3. 有产测工装、批量烧录工具开发或生产现场联调经验，能结合本人交付的项目说明如何解决测试误判、异常恢复或批量作业效率问题。",
+      "dup_of": null,
+      "group_role": "fde_adjacent",
+      "dropped": false,
+      "period_status": null
+    },
+    {
+      "job_key": "de375bbaedda",
+      "primary_tab": "ai_agent",
+      "tabs": [
+        "ai_agent",
+        "recommend"
+      ],
+      "url": "/job_detail/ad75e9b9770233490nx83tq5FFtR.html",
+      "title": "LLM推理框架工程师（vLLM/SGLang/PD分离）",
+      "company": "丰润达",
+      "salary": "25-35K·13薪",
+      "location": "北京·海淀区·上地",
+      "exp": "3-5年",
+      "edu": "本科",
+      "tags": [
+        "-K·薪"
+      ],
+      "company_stage": "不需要融资",
+      "company_size": "100-499人",
+      "company_industry": "通信/网络设备",
+      "desc": "岗位职责\n执行PD分离工程落地：Prefill/Decode节点拆分、调度逻辑改造、KV Cache传输流程打通。\n负责Continuous Batching、请求调度、显存管理等推理性能调优。\n与SONIC网络团队联调，完成KV Cache跨节点传输的实验配置、压测执行和问题定位。\n承担压测执⾏、请求级指标⾤集、实验配置管理，保证实验可复现、数据可追溯。\n在Tech Lead定义的探针语义下，完成推理侧数据导出和对齐，包括TTFT、TPOT、排队时间、KV传输时间等。\n参与性能对⽐实验，输出实验记录和归因素材，支撑MVP结论。\n任职要求\n本科及以上，计算机、软件工程、通信等相关专业，3年以上后端/系统/⾼性能计算/推理工程经验。\n熟练掌握C++和Python，具备实际修改vLLM或SGLang源码的经验；简历请注明改过哪些模块、解决什么问题。\n熟悉LLM推理基本流程：Prefill/Decode、KV Cache、Batching、显存管理、请求调度。\n具备扎实的工程落地能力：能独立完成环境搭建、代码改造、压测脚本、指标采集和问题排查。\n对分布式通信和网络有基本认知，理解RDMA/RoCE、延迟、丢包、拥塞对推理性能的影响。\n能与算法、网络、系统团队高效协作，接受快速迭代和实验驱动的工作方式。\n加分项\n有PD分离、KV Cache跨节点传输、分布式推理部署经验。\n熟悉SGLang RadixAttention、vLLM PagedAttention、Mooncake等机制。\n有RoCE/RDMA调优、PFC/ECN观测、INT/gNMI遥测数据对接经验。\n有国产AI芯片推理适配经验。\n有开源贡献、性能优化博客或可展示的压测报告。",
+      "dup_of": null,
+      "group_role": "ai",
+      "dropped": false,
+      "period_status": null
+    },
+    {
+      "job_key": "e659a48887d3",
+      "primary_tab": "ai_agent",
+      "tabs": [
+        "ai_agent",
+        "recommend"
+      ],
+      "url": "/job_detail/7d22cee18c0af6640nJ_3tW-GFNX.html",
+      "title": "产品研发负责人",
+      "company": "爱知之星",
+      "salary": "30-40K",
+      "location": "北京·朝阳区·望京",
+      "exp": "10年以上",
+      "edu": "本科",
+      "tags": [
+        "-K"
+      ],
+      "company_stage": "已上市",
+      "company_size": "100-499人",
+      "company_industry": "计算机软件",
+      "desc": "我们希望你：\n1. 技术架构与决策：主导产品技术选型与架构设计，确保方案满足政企客户的高可用、⾼安全要\n求\n2. 产品从 0 到 1：在资源约束条件下，推动新品从需求分析到上线交付的全流程\n3. 团队建设与管理：招聘、培养和激励研发团队，建⽴可量化的绩效考核机制与⼯程师文化\n4. 客户技术对话：与运营商/政企客户的技术条线直接对话，参与招投标技术方案编写与答辩\n5. 研发效能提升：建⽴ CI/CD、自动化测试、代码评审等工程实践。\n我们需要你：\n硬性条件\n1、 5年以上研发团队管理经验，带领过 20 人以上团队\n2、完整的产品研发全生命周期经验\n3、精通一种以上后端技术栈（Java/Go/Python），熟悉微服务、K8s\n4、统招本科及以上，985/211 硕士优先（非硬性门槛）\n核心能力\n1、云原生 & 政企架构：理解多租户、RBAC、数据隔离、国密算法、信创适配\n2、AI 工程化：熟悉大模型推理部署、RAG 架构、Agent 框架（加分）\n3、技术决策力：有主导重大技术重构或架构升级的经历\n4、产品思维：能从商业价值反推技术方案\n我们特别看重\n1、 运营商集采中标项目的实际交付经验\n2、 运营商体系 ISV/子公司技术骨干背景\n3、 创业经历（技术合伙人），经历过资源紧缺下的 0 → 1\n4、 带过 ToG/ToB 产品研发团队\n5、大厂背景 + 中小公司适应经历\n为什么加入我们：\n角色：从执行者蜕变为决策者和所有者，成为模拟老板拥有属于自己的事业地盘\n话语权：直接对 CEO 汇报，技术决策权充分\n回报：有竞争力的现金薪酬 + 股权/身股激励，按贡献而非资历付酬",
+      "dup_of": null,
+      "group_role": "ai",
+      "dropped": false,
+      "period_status": null
+    },
+    {
+      "job_key": "79036a27cff9",
+      "primary_tab": "harmonyos",
+      "tabs": [
+        "harmonyos",
+        "recommend"
+      ],
+      "url": "/job_detail/c36a4593f2d36d6d0nJ529W5ElFY.html",
+      "title": "高级鸿蒙客户端开发工程师（性能优化方向）",
+      "company": "中电信量子集团",
+      "salary": "25-45K·17薪",
+      "location": "北京·朝阳区·朝外",
+      "exp": "5-10年",
+      "edu": "本科",
+      "tags": [],
+      "company_stage": "不需要融资",
+      "company_size": "500-999人",
+      "company_industry": "通信/网络设备",
+      "desc": "鸿蒙应用性能体验负责： 主导鸿蒙客户端（HarmonyOS NEXT）的性能优化体系建设，围绕应用启动速度、页面渲染效率（FPS）、内存占用、包体积等核⼼指标，打造极致流畅的⽤户体验。\n稳定性治理（SRE⽅向）： 建立鸿蒙端高可⽤防护体系，负责崩溃（Crash）、卡顿（ANR/丢帧）、内存泄漏（Memory Leak）等线上问题的归因分析与治理，确保App的稳定性SLA达到99.99%+。\nArkUI深度优化： 深入鸿蒙ArkUI框架底层，优化布局嵌套层级，解决滑动卡顿和复杂页面渲染性能瓶颈，推动团队落地异步渲染、组件复用、LazyForEach等高性能编码规范。\n性能工具与自动化建设： 构建鸿蒙原生性能测试自动化平台，利用SmartPerf、DevEco Profiler等工具进行性能劣化拦截，通过静态扫描（Code Lint）和动态监测手段，前置发现性能问题。\n全场景协同调优： 针对鸿蒙分布式特性，优化多设备流转（跨端迁移、多屏协同）时的时延与带宽占用，确保在不同芯片平台（麒麟、高通等）上的兼容性表现。\n技术驱动与规范输出： 结合鸿蒙系统版本迭代（API 9+），探索并落地极简启动、动态加载、Native层性能优化等黑科技；负责输出性能优化指南，并对研发团队进行技术布道。\n任职要求：，5年以上Android/iOS客户端开发经验，至少2年及以上鸿蒙（HarmonyOS）应用开发经验，有大型C端APP（日活千万级）性能优化实战经验。\n鸿蒙技术栈精通： 精通ArkTS/TypeScript语言，深入理解ArkUI (声明式UI)、Stage模型、Ability生命周期；熟悉鸿蒙系统底层架构（如方舟编译器、多线程模型、图形渲染管线）。\n性能分析能力： 具备极强的数据敏感度，熟练使用DevEco Studio性能分析工具集（CPU Profiler, Memory Profiler, HiTrace等）；能够通过火焰图、Trace日志精准定位性能瓶颈。\n底层原理掌握： 熟悉操作系统原理（Linux/鸿蒙微内核），掌握C/C++（NAPI开发）者优先；熟悉常用的内存管理、IO模型及网络协议优化策略。\n疑难杂症攻坚： 具备解决ANR、Native Crash、内存踩踏等底层疑难问题的能力，有系统级（FrameWork）问题分析经验者优先。\n工程素养： 具备良好的架构设计思维，对代码质量有洁癖；熟悉Git、CI/CD流程。\n加分项：\n有OpenHarmony社区贡献经验或鸿蒙官方认证（HCI/HCIA）证书。\n熟悉小程序引擎（如微信/支付宝）在鸿蒙端的适配优化。\n有游戏引擎（Cocos/Unity）或音视频编解码在鸿蒙端的性能调优经验。\n精通GraphQL/HTTP/3等网络协议在弱网环境下的优化。",
+      "dup_of": null,
+      "group_role": null,
+      "dropped": false,
+      "period_status": null
+    },
+    {
+      "job_key": "fbc0360b09ea",
+      "primary_tab": "harmonyos",
+      "tabs": [
+        "harmonyos",
+        "recommend"
+      ],
+      "url": "/job_detail/7157ff93246359170n152ty6FFFY.html",
+      "title": "前端开发工程师",
+      "company": "北京京国管科技服务",
+      "salary": "20-40K",
+      "location": "北京·西城区·西直门",
+      "exp": "3-5年",
+      "edu": "本科",
+      "tags": [],
+      "company_stage": "不需要融资",
+      "company_size": "100-499人",
+      "company_industry": "政府/公共事业",
+      "desc": "前端开发工程师（PC Web / React）\n岗位职责\n负责 PC Web 业务页面的开发与维护，使用 JavaScript 或 TypeScript、基于 React 完成界面与交互，保证体验和交付质量。\n同时可参与微信⼩程序开发。⼩程序技术栈为 Taro + React，与现有 Web 技术栈衔接。\n任职资格\n统招本科及以上学历，第⼀学历为统招本科（有背调核实），计算机或相关专业，毕业 2-5 年。\n精通 React，理解组件化、Hooks 和基本原理，有 JavaScript 或 TypeScript 的实际项目经验，能独立完成 PC Web 页⾯和业务逻辑。同时熟悉 Vue 更佳。\n前端基础扎实，熟练掌握 HTML5、CSS3、JavaScript（ES6+），了解浏览器渲染原理和常见兼容问题。\n能独立推进需求，沟通清楚，对代码质量和交付时间有要求。\n加分项\n毕业于 985 / 211 或海外知名院校，或有互联网大厂经历。\n有 Taro + React 的微信小程序项目经验，能直接参与小程序开发。\n有 Flutter 实际项目及上线经验，或有 iOS、Android、鸿蒙原生开发及上线经验。",
+      "dup_of": null,
+      "group_role": null,
       "dropped": false,
       "period_status": null
     }
