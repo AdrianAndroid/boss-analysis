@@ -21,6 +21,7 @@ boss-analysis/
 │   ├── build_report.py       # 技能/关键词统计与 Markdown 报告生成
 │   ├── build_curriculum.py   # 技能→教程映射清单生成
 │   ├── make_charts.py        # 增速对比图与存量结构图生成
+│   ├── make_trend_lines.py   # 跨期岗位数量/占比折线图生成
 │   ├── analyze.py            # 旧版词频统计（兼容保留）
 │   ├── collect.mjs          # Playwright 本地复采骨架（规划项，未启用）
 │   └── lib/                  # Playwright 骨架复用的配置/身份键/存储模块
@@ -55,6 +56,9 @@ python3 scripts/build_curriculum.py
 
 # 5) 生成本地可打开的岗位技能可视化看板（单文件 HTML，数据内联）
 python3 scripts/build_dashboard.py
+
+# 6) 生成跨期趋势折线图（数量走势 + 占比走势）
+python3 scripts/make_trend_lines.py
 ```
 
 > 本期采集走内置浏览器（已登录、免扫码、断点续采）；`collect.mjs` 为后续脱离内置浏览器的周期复采骨架，首次运行需人工扫码，其登录态目录 `auth/` 已被 gitignore。
