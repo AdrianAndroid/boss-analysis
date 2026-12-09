@@ -29,10 +29,13 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
 .doc code{font-family:"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;font-size:13px;background:var(--code-bg);border-radius:5px;padding:1.5px 6px}
 .doc pre{background:var(--code-bg);border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:14px 0}
 .doc pre code{background:transparent;padding:0;font-size:13px;line-height:1.6}
-.doc table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;margin:16px 0;display:block;overflow-x:auto}
-.doc th,.doc td{padding:9px 12px;text-align:left;border-top:1px solid var(--line-soft);vertical-align:middle;white-space:nowrap}
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line-soft);border-radius:10px}
+.doc table{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:auto;margin:0}
+.doc th,.doc td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top;white-space:normal;overflow-wrap:anywhere}
 .doc th{color:var(--ink-2);font-weight:600;font-size:12.5px;background:#FAFBFC;white-space:nowrap}
-.doc td:first-child,.doc th:first-child{white-space:normal}
+.doc td:first-child{white-space:nowrap;color:var(--ink);font-weight:500}
+.doc tbody tr:last-child td{border-bottom:none}
+.doc tbody tr:hover{background:#FAFBFC}
 .doc img{max-width:100%;height:auto;border:1px solid var(--line-soft);border-radius:10px;margin:12px 0}
 .doc hr{border:none;border-top:1px solid var(--line);margin:26px 0}
 .back{display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;color:var(--ink-2);font-size:13px;text-decoration:none}
@@ -52,7 +55,7 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <h1>GraphRAG / Ontology 岗位与技能（公司自有招聘板）</h1>
 <p>抓取时间 2026-12-09T10:21:01+08:00，来源 Greenhouse / Ashby 公开职位接口，<strong>18/18 家公司可用，3162 个在招岗位</strong>，其中 10 个命中核心词（GraphRAG / Ontology / NaiveRAG / LLMWiki）。</p>
 <h2>一、四个核心词的覆盖情况</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>关键词</th>
@@ -87,10 +90,10 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td>特定项目名，市场用语覆盖极低</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>结论：<strong>LLMWiki 与 NaiveRAG 在 3162 个岗位里 0 命中</strong>。这两个词不是招聘用语——LLMWiki 属特定项目名，NaiveRAG 是论文/博客里的对照基线写法，公司只会写 GraphRAG / knowledge graph / RAG。</p>
 <h2>二、上位词（真实检索口径）</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>关键词</th>
@@ -140,9 +143,9 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td>3</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>三、命中岗位明细</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>公司</th>
@@ -224,10 +227,10 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td><a href="https://boards.greenhouse.io/neo4j/jobs/4730834006?gh_jid=4730834006">JD</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>四、技能要求</h2>
 <p><img alt="技能频次" src="chart_ats_skills.png"></p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>技能</th>
@@ -327,9 +330,9 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td>5.5%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3>核心岗位（GraphRAG / Ontology）的技能要求</h3>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>技能</th>
@@ -382,12 +385,12 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td>1</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>五、公司分布</h2>
 <p><img alt="公司分布" src="chart_ats_companies.png"></p>
 <h2>六、职能与地点</h2>
 <p><img alt="职能分布" src="chart_ats_roles.png"></p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>职能</th>
@@ -412,9 +415,9 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td>18</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>地点 TOP：</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>地点</th>
@@ -455,7 +458,7 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td>10</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>七、口径与局限</h2>
 <ul>
 <li>公司池固定为配置里的 18 家 AI/数据/图数据库公司，只代表这些公司的在招结构，不是全市场。</li>

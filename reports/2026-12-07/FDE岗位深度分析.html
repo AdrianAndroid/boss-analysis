@@ -29,10 +29,13 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
 .doc code{font-family:"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;font-size:13px;background:var(--code-bg);border-radius:5px;padding:1.5px 6px}
 .doc pre{background:var(--code-bg);border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:14px 0}
 .doc pre code{background:transparent;padding:0;font-size:13px;line-height:1.6}
-.doc table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;margin:16px 0;display:block;overflow-x:auto}
-.doc th,.doc td{padding:9px 12px;text-align:left;border-top:1px solid var(--line-soft);vertical-align:middle;white-space:nowrap}
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line-soft);border-radius:10px}
+.doc table{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:auto;margin:0}
+.doc th,.doc td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top;white-space:normal;overflow-wrap:anywhere}
 .doc th{color:var(--ink-2);font-weight:600;font-size:12.5px;background:#FAFBFC;white-space:nowrap}
-.doc td:first-child,.doc th:first-child{white-space:normal}
+.doc td:first-child{white-space:nowrap;color:var(--ink);font-weight:500}
+.doc tbody tr:last-child td{border-bottom:none}
+.doc tbody tr:hover{background:#FAFBFC}
 .doc img{max-width:100%;height:auto;border:1px solid var(--line-soft);border-radius:10px;margin:12px 0}
 .doc hr{border:none;border-top:1px solid var(--line);margin:26px 0}
 .back{display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;color:var(--ink-2);font-size:13px;text-decoration:none}
@@ -56,7 +59,7 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <li>局限：仅 BOSS、仅北京；薪资为 JD 区间中值，个别极端值已剔除明显异常</li>
 </ul>
 <h2>一、岗位画像</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>层级</th>
@@ -85,12 +88,12 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td>55K</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>经验分布</strong>：3-5年 99、5-10年 63、1-3年 58、经验不限 45、不限 29、10年以上 7</p>
 <p><strong>学历分布</strong>：本科 252、硕士 25、大专 15、学历不限 6、博士 3</p>
 <p>观察：核心 FDE 反而比“相邻交付/解决方案”岗便宜（26K vs 35K）——高薪被“解决方案/专家”层拿走，纯执行型 FDE 处在 20-30K 主流带；3-5 年经验是主力门槛，本科即可。</p>
 <h2>二、技能需求全景</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>能力域</th>
@@ -155,7 +158,7 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td>制造(29)、能源(21)、金融(20)、医疗(20)、教育(14)、零售(13)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3>读法：FDE 的能力公式</h3>
 <p><strong>FDE = AI 应用开发（82%）× 工程/部署（83%）× 交付与客户沟通（96%）× 全栈兜底（43%）</strong></p>
 <ul>
@@ -172,7 +175,7 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 </li>
 </ul>
 <h2>三、公司侧画像</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>维度</th>
@@ -197,13 +200,13 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td>腾讯(5)、某大型汽车研发/制造公司(5)、联想弘扬(4)、北京软通动力云计...(4)、北京易聊科技有限公司(3)、百度(3)、BOSS直聘(3)、中科创达(2)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li>招 FDE 的主力是<strong>互联网大厂 + AI 公司 + 大型集成/外包（软通、中科创达）+ 行业客户（汽车、医疗）</strong></li>
 <li>已上市 + 大中型公司占多数，说明 FDE 已进入规模化采购阶段，不再是创业公司实验岗</li>
 </ul>
 <h2>四、高薪 FDE TOP 10</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>薪资</th>
@@ -263,7 +266,7 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td>FDE 前沿部署⼯程师（本体⽅向）</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>高薪岗的三种形态：① 大厂/独角兽的 <strong>FDE 专家/负责人</strong>（滴滴 80-110K）；② <strong>端侧/私有化部署</strong>硬核岗（深度核芯 80-110K）；③ <strong>英文/出海交付</strong>岗（慧科讯业 Senior Forward-Deployed AI Engineer）。</p>
 <h2>五、技能清单：想做 FDE 需要会什么</h2>
 <p>按 JD 出现频率排的“必会 → 加分”：</p>

@@ -29,10 +29,13 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
 .doc code{font-family:"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;font-size:13px;background:var(--code-bg);border-radius:5px;padding:1.5px 6px}
 .doc pre{background:var(--code-bg);border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:14px 0}
 .doc pre code{background:transparent;padding:0;font-size:13px;line-height:1.6}
-.doc table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;margin:16px 0;display:block;overflow-x:auto}
-.doc th,.doc td{padding:9px 12px;text-align:left;border-top:1px solid var(--line-soft);vertical-align:middle;white-space:nowrap}
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line-soft);border-radius:10px}
+.doc table{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:auto;margin:0}
+.doc th,.doc td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top;white-space:normal;overflow-wrap:anywhere}
 .doc th{color:var(--ink-2);font-weight:600;font-size:12.5px;background:#FAFBFC;white-space:nowrap}
-.doc td:first-child,.doc th:first-child{white-space:normal}
+.doc td:first-child{white-space:nowrap;color:var(--ink);font-weight:500}
+.doc tbody tr:last-child td{border-bottom:none}
+.doc tbody tr:hover{background:#FAFBFC}
 .doc img{max-width:100%;height:auto;border:1px solid var(--line-soft);border-radius:10px;margin:12px 0}
 .doc hr{border:none;border-top:1px solid var(--line);margin:26px 0}
 .back{display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;color:var(--ink-2);font-size:13px;text-decoration:none}
@@ -52,7 +55,7 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <h1>外部增速对照（Indeed Hiring Lab）</h1>
 <p>数据源：<code>indeed_hiring_lab</code>（https://github.com/hiring-lab/job_postings_tracker），指标为岗位发布指数，基线 2020-02-01 = 100，季节性调整。<strong>数据截止 2026-11-13</strong>，抓取于 2026-12-09T09:54:57+08:00。</p>
 <h2>全局</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>口径</th>
@@ -71,9 +74,9 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td>+2.5%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>与本项目方向对标的板块</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>板块</th>
@@ -132,9 +135,9 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td>58.0–64.4</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>增速最快 / 最慢（同比）</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>增速靠前</th>
@@ -175,7 +178,7 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td>-3.8%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><img alt="重点板块指数走势" src="chart_external_sectors.png"></p>
 <p><img alt="板块同比增速排名" src="chart_external_ranking.png"></p>
 <h2>口径提醒</h2>

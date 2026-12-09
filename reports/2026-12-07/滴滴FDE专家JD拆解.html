@@ -29,10 +29,13 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
 .doc code{font-family:"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;font-size:13px;background:var(--code-bg);border-radius:5px;padding:1.5px 6px}
 .doc pre{background:var(--code-bg);border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:14px 0}
 .doc pre code{background:transparent;padding:0;font-size:13px;line-height:1.6}
-.doc table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;margin:16px 0;display:block;overflow-x:auto}
-.doc th,.doc td{padding:9px 12px;text-align:left;border-top:1px solid var(--line-soft);vertical-align:middle;white-space:nowrap}
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line-soft);border-radius:10px}
+.doc table{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:auto;margin:0}
+.doc th,.doc td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top;white-space:normal;overflow-wrap:anywhere}
 .doc th{color:var(--ink-2);font-weight:600;font-size:12.5px;background:#FAFBFC;white-space:nowrap}
-.doc td:first-child,.doc th:first-child{white-space:normal}
+.doc td:first-child{white-space:nowrap;color:var(--ink);font-weight:500}
+.doc tbody tr:last-child td{border-bottom:none}
+.doc tbody tr:hover{background:#FAFBFC}
 .doc img{max-width:100%;height:auto;border:1px solid var(--line-soft);border-radius:10px;margin:12px 0}
 .doc hr{border:none;border-top:1px solid var(--line);margin:26px 0}
 .back{display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;color:var(--ink-2);font-size:13px;text-decoration:none}
@@ -65,7 +68,7 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <li><strong>不是执行岗</strong>：要求"团队公认技术权威""指导和培养初中级 FDE""建立技术标准和质量体系"。</li>
 </ul>
 <h2>二、薪资位置：本期 FDE 天花板</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>指标</th>
@@ -90,10 +93,10 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td>京东 FDE专家 30-60K·20薪、软通 FDE专家 60-90K、光轮前线部署 60-80K·14薪、慧科 Senior Forward-Deployed 60-80K</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>本期高薪 FDE 的三种形态：① 大厂/独角兽的 FDE 专家/负责人（本条）；② 端侧/私有化部署硬核岗（深度核芯 80-110K）；③ 英文/出海交付岗（慧科讯业）。</p>
 <h2>三、技能要求：五层叠加</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>层级</th>
@@ -128,10 +131,10 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td>职责 3；任职 5、6</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>JD 未点名但落地必需的隐含项：API 服务（FastAPI 类）、数据库/向量库、容器化（Docker/K8s）、Linux、私有化/内网部署、可观测与降本。其中"客户现场""续约"暗示驻场/出差与营收侧指标。</p>
 <h2>四、与本批 301 条 FDE 的市场对照</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>能力域</th>
@@ -202,7 +205,7 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td>未写，但对标 OpenAI/Palantir 大概率需要</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>结论：前四层是 FDE 市场共性，第 ⑤ 层（方法论 + 带人 + Palantir/OpenAI 模式研究）才是它值 80-110K 的原因。</strong></p>
 <h2>五、容易被忽略的坑</h2>
 <ol>

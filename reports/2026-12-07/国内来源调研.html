@@ -29,10 +29,13 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
 .doc code{font-family:"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;font-size:13px;background:var(--code-bg);border-radius:5px;padding:1.5px 6px}
 .doc pre{background:var(--code-bg);border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:14px 0}
 .doc pre code{background:transparent;padding:0;font-size:13px;line-height:1.6}
-.doc table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;margin:16px 0;display:block;overflow-x:auto}
-.doc th,.doc td{padding:9px 12px;text-align:left;border-top:1px solid var(--line-soft);vertical-align:middle;white-space:nowrap}
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line-soft);border-radius:10px}
+.doc table{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:auto;margin:0}
+.doc th,.doc td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top;white-space:normal;overflow-wrap:anywhere}
 .doc th{color:var(--ink-2);font-weight:600;font-size:12.5px;background:#FAFBFC;white-space:nowrap}
-.doc td:first-child,.doc th:first-child{white-space:normal}
+.doc td:first-child{white-space:nowrap;color:var(--ink);font-weight:500}
+.doc tbody tr:last-child td{border-bottom:none}
+.doc tbody tr:hover{background:#FAFBFC}
 .doc img{max-width:100%;height:auto;border:1px solid var(--line-soft);border-radius:10px;margin:12px 0}
 .doc hr{border:none;border-top:1px solid var(--line);margin:26px 0}
 .back{display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;color:var(--ink-2);font-size:13px;text-decoration:none}
@@ -53,7 +56,7 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <p>国内优先：先把国内大厂与招聘站摸清形态，再决定接入顺序。以下是 2026-12-09 的实测结果，探测脚本 <code>scripts/probe_cn_sources.py</code>（每家一次、只读、间隔 1.2s），原始响应片段落 <code>data/external/probe/latest/probe.json</code>。</p>
 <p>规则与接入清单见 <a href="../docs/SOURCES.md">docs/SOURCES.md</a> 第二·补节。</p>
 <h2>一、可直接取 JSON，无需登录（推荐接入）</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>公司/站点</th>
@@ -107,9 +110,9 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td><code>posts[]</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>二、接口存在但被拒（签名 / 登录）</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>站点</th>
@@ -150,12 +153,12 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td>参数/签名不明，暂不接</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>三、纯 SPA，需浏览器渲染</h2>
 <p>小米 <code>hr.xiaomi.com</code> · 月之暗面 <code>moonshot.cn</code> · MiniMax <code>minimaxi.com</code> · 猎聘 · 智联招聘 · 牛客 · 脉脉</p>
 <p>这些站点直连只拿到 HTML 外壳，岗位在客户端渲染。除非确有某家公司的定点需求，否则不进主线采集。</p>
 <h2>四、第三方平台现状</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>站点</th>
@@ -185,7 +188,7 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td>可解析，优先度低于第一组</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>五、结论与接入顺序</h2>
 <ol>
 <li><strong>P0 四家公司官网</strong>：字节跳动（唯一直接给 JD 正文）、网易（量最大 2542）、美团、腾讯。这四家覆盖一线大厂主力技术岗，且都是公开接口、无登录、无需签名。</li>

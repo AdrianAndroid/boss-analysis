@@ -29,10 +29,13 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
 .doc code{font-family:"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;font-size:13px;background:var(--code-bg);border-radius:5px;padding:1.5px 6px}
 .doc pre{background:var(--code-bg);border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:14px 0}
 .doc pre code{background:transparent;padding:0;font-size:13px;line-height:1.6}
-.doc table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;margin:16px 0;display:block;overflow-x:auto}
-.doc th,.doc td{padding:9px 12px;text-align:left;border-top:1px solid var(--line-soft);vertical-align:middle;white-space:nowrap}
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line-soft);border-radius:10px}
+.doc table{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:auto;margin:0}
+.doc th,.doc td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top;white-space:normal;overflow-wrap:anywhere}
 .doc th{color:var(--ink-2);font-weight:600;font-size:12.5px;background:#FAFBFC;white-space:nowrap}
-.doc td:first-child,.doc th:first-child{white-space:normal}
+.doc td:first-child{white-space:nowrap;color:var(--ink);font-weight:500}
+.doc tbody tr:last-child td{border-bottom:none}
+.doc tbody tr:hover{background:#FAFBFC}
 .doc img{max-width:100%;height:auto;border:1px solid var(--line-soft);border-radius:10px;margin:12px 0}
 .doc hr{border:none;border-top:1px solid var(--line);margin:26px 0}
 .back{display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;color:var(--ink-2);font-size:13px;text-decoration:none}
@@ -63,7 +66,7 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 </ul>
 <h2>二、本期 JD 需求证据（AI/Agent 组，n=242）</h2>
 <h3>2.1 核心大模型 / Agent 栈</h3>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>技能项</th>
@@ -134,9 +137,9 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td>图文、语音输入输出；应用岗以认知与接入为主</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3>2.2 工程与后端通用要求</h3>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>技能项</th>
@@ -181,12 +184,12 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td>你的存量优势，在边缘端/高性能推理对接场景仍是加分项</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3>2.3 算法训练类（应用岗非必须）</h3>
 <p>微调 53 岗、深度学习 32、机器学习 27、Transformer 20——出现在部分岗位描述里，但应用开发岗以「会用、懂边界」为主，不要求自己训练模型。优先级排在工程栈之后。</p>
 <h2>三、现状盘点</h2>
 <h3>3.1 已有可直接迁移的底子</h3>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>现有能力</th>
@@ -215,7 +218,7 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td>面向业务方把需求转成技术方案的软技能</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3>3.2 部分具备、需补到岗位水平</h3>
 <ul>
 <li><strong>数据库</strong>：客户端 SQLite / 本地存储基础，需补服务端关系库、索引、缓存（Redis）、会话存储。</li>
@@ -233,7 +236,7 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <blockquote>
 <p>现状：已有 / 部分 / 待补；差距：低 / 中 / 高；阶段对应下文路线。</p>
 </blockquote>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>技能项</th>
@@ -366,7 +369,7 @@ footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
 <td>按目标 JD 再补，不作为主线</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>五、分阶段实操路线</h2>
 <h3>阶段 1：Python + LLM 调用 + Prompt（约 2–3 周）</h3>
 <p><strong>目标</strong>：能用 Python 调通大模型接口，写出可控、可解析的提示词。</p>
