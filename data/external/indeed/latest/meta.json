@@ -1,0 +1,48 @@
+{
+  "source": "indeed_hiring_lab",
+  "label": "Indeed Hiring Lab 岗位发布指数",
+  "repo": "https://github.com/hiring-lab/job_postings_tracker",
+  "branch": "master",
+  "country": "US",
+  "fetched_at": "2026-12-09T09:54:57+08:00",
+  "refresh": "weekly",
+  "baseline": "2020-02-01 = 100（疫情前基线，指数为相对基线的当日岗位量）",
+  "metric": "indeed_job_postings_index",
+  "files": [
+    {
+      "name": "aggregate_job_postings_US.csv",
+      "path": "US/aggregate_job_postings_US.csv",
+      "level": "country",
+      "bytes": 205567,
+      "sha256": "4087dc63e3686d4b2b8a309e76138cd377b59e9a5d7347e18a62d4ec731fb47b",
+      "url": "https://raw.githubusercontent.com/hiring-lab/job_postings_tracker/master/US/aggregate_job_postings_US.csv",
+      "rows": 4956,
+      "data_until": "2026-11-13",
+      "data_since": "2020-02-01",
+      "days": 2478,
+      "non_numeric_index": 0
+    },
+    {
+      "name": "job_postings_by_sector_US.csv",
+      "path": "US/job_postings_by_sector_US.csv",
+      "level": "sector",
+      "bytes": 12275534,
+      "sha256": "aff050a6983bc8d31619f69c3e36f03bc7f3bf7cea56f1a8ae25bee097e001a5",
+      "url": "https://raw.githubusercontent.com/hiring-lab/job_postings_tracker/master/US/job_postings_by_sector_US.csv",
+      "rows": 232932,
+      "data_until": "2026-11-13",
+      "data_since": "2020-02-01",
+      "days": 2478,
+      "non_numeric_index": 0
+    },
+    {
+      "name": "sector-job-title-examples.csv",
+      "path": "sector-job-title-examples.csv",
+      "level": "dict",
+      "bytes": 2515,
+      "sha256": "50124270d2c29b74451fced1180179a26edc5561704c131e8d04455259459558",
+      "url": "https://raw.githubusercontent.com/hiring-lab/job_postings_tracker/master/sector-job-title-examples.csv",
+      "rows": 47
+    }
+  ]
+}

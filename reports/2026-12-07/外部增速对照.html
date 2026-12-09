@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外部增速对照（Indeed Hiring Lab）</title>
+<style>
+:root{
+  --bg:#F5F6F8; --card:#FFFFFF; --line:#E6E8EC; --line-soft:#EEF0F3;
+  --ink:#1A1D23; --ink-2:#5B616B; --ink-3:#8A9099;
+  --accent:#2563A8; --accent-soft:#E8F0F9; --amber-soft:#FBF1E4;
+  --code-bg:#F2F4F7; --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:880px;margin:0 auto;padding:32px 22px 72px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 36px;box-shadow:0 1px 2px rgba(20,24,32,.06),0 4px 14px rgba(20,24,32,.05)}
+.doc h1{font-size:25px;font-weight:700;letter-spacing:.2px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.doc h2{font-size:19px;font-weight:600;margin:30px 0 14px;padding-top:6px}
+.doc h3{font-size:16px;font-weight:600;margin:22px 0 10px;color:var(--ink)}
+.doc p{margin:10px 0;color:var(--ink)}
+.doc ul,.doc ol{margin:10px 0;padding-left:22px}
+.doc li{margin:6px 0}
+.doc strong{font-weight:600}
+.doc a{color:var(--accent);text-decoration:none}
+.doc a:hover{text-decoration:underline}
+.doc blockquote{margin:14px 0;padding:12px 16px;background:var(--amber-soft);border-left:3px solid var(--amber-soft);border-radius:0 10px 10px 0;color:var(--ink-2);font-size:14px}
+.doc blockquote p{margin:4px 0}
+.doc code{font-family:"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;font-size:13px;background:var(--code-bg);border-radius:5px;padding:1.5px 6px}
+.doc pre{background:var(--code-bg);border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:14px 0}
+.doc pre code{background:transparent;padding:0;font-size:13px;line-height:1.6}
+.doc table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;margin:16px 0;display:block;overflow-x:auto}
+.doc th,.doc td{padding:9px 12px;text-align:left;border-top:1px solid var(--line-soft);vertical-align:middle;white-space:nowrap}
+.doc th{color:var(--ink-2);font-weight:600;font-size:12.5px;background:#FAFBFC;white-space:nowrap}
+.doc td:first-child,.doc th:first-child{white-space:normal}
+.doc img{max-width:100%;height:auto;border:1px solid var(--line-soft);border-radius:10px;margin:12px 0}
+.doc hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;color:var(--ink-2);font-size:13px;text-decoration:none}
+.back:hover{color:var(--accent)}
+footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
+@media(max-width:640px){
+  .wrap{padding:18px 14px 48px}
+  .doc{padding:22px 18px}
+  .doc h1{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../index.html">← 返回看板 / 首页</a>
+  <article class="doc">
+<h1>外部增速对照（Indeed Hiring Lab）</h1>
+<p>数据源：<code>indeed_hiring_lab</code>（https://github.com/hiring-lab/job_postings_tracker），指标为岗位发布指数，基线 2020-02-01 = 100，季节性调整。<strong>数据截止 2026-11-13</strong>，抓取于 2026-12-09T09:54:57+08:00。</p>
+<h2>全局</h2>
+<table>
+<thead>
+<tr>
+<th>口径</th>
+<th>指数</th>
+<th>环比(30d)</th>
+<th>近一季(91d)</th>
+<th>同比(365d)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>美国整体</td>
+<td>106.2</td>
+<td>+1.2%</td>
+<td>+2.2%</td>
+<td>+2.5%</td>
+</tr>
+</tbody>
+</table>
+<h2>与本项目方向对标的板块</h2>
+<table>
+<thead>
+<tr>
+<th>板块</th>
+<th>对标本地方向</th>
+<th>指数</th>
+<th>环比(30d)</th>
+<th>近一季(91d)</th>
+<th>同比(365d)</th>
+<th>近一年区间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>科研与研发</td>
+<td>ai_agent / fde</td>
+<td>85.5</td>
+<td>+0.9%</td>
+<td>+3.7%</td>
+<td>+9.5%</td>
+<td>69.4–85.5</td>
+</tr>
+<tr>
+<td>软件开发</td>
+<td>ai_agent / android / harmonyos</td>
+<td>81.7</td>
+<td>+1.9%</td>
+<td>+4.2%</td>
+<td>+9.3%</td>
+<td>66.1–81.8</td>
+</tr>
+<tr>
+<td>IT 系统与解决方案</td>
+<td>fde</td>
+<td>78.1</td>
+<td>+0.4%</td>
+<td>+3.2%</td>
+<td>+5.5%</td>
+<td>67.4–78.1</td>
+</tr>
+<tr>
+<td>IT 基础设施与运维</td>
+<td>fde</td>
+<td>70.4</td>
+<td>+1.2%</td>
+<td>-0.3%</td>
+<td>+3.9%</td>
+<td>63.7–71.8</td>
+</tr>
+<tr>
+<td>数据分析</td>
+<td>ai_agent</td>
+<td>61.8</td>
+<td>-1.3%</td>
+<td>+0.8%</td>
+<td>+1.4%</td>
+<td>58.0–64.4</td>
+</tr>
+</tbody>
+</table>
+<h2>增速最快 / 最慢（同比）</h2>
+<table>
+<thead>
+<tr>
+<th>增速靠前</th>
+<th>同比</th>
+<th>增速靠后</th>
+<th>同比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>机械工程</td>
+<td>+25.1%</td>
+<td>医疗信息</td>
+<td>-2.6%</td>
+</tr>
+<tr>
+<td>工业工程</td>
+<td>+20.5%</td>
+<td>社会科学</td>
+<td>-2.6%</td>
+</tr>
+<tr>
+<td>电气工程</td>
+<td>+19.8%</td>
+<td>托育</td>
+<td>-3.1%</td>
+</tr>
+<tr>
+<td>生产制造</td>
+<td>+9.5%</td>
+<td>教育与培训</td>
+<td>-3.4%</td>
+</tr>
+<tr>
+<td>科研与研发</td>
+<td>+9.5%</td>
+<td>牙科</td>
+<td>-3.8%</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="重点板块指数走势" src="chart_external_sectors.png"></p>
+<p><img alt="板块同比增速排名" src="chart_external_ranking.png"></p>
+<h2>口径提醒</h2>
+<ul>
+<li>index 是相对 2020-02-01 基线的水平值，同比用 <code>(100+index_now)/(100+index_ref)-1</code> 计算，直接相减指数会失真。</li>
+<li>这是美国市场数据，只能给方向与量级参照，不能当作中国岗位量；本项目的本地环比仍需同口径多期快照。</li>
+<li>板块是 Indeed 按职位名归一化后的 47 类职业，不是技术栈；<code>软件开发</code> 同时包含前端/后端/移动端。</li>
+<li>官方为日频数据、仓库周更，因此 <code>数据截止</code> 通常滞后抓取日 1–3 周，属正常。</li>
+</ul>
+<h2>复抓</h2>
+<pre><code class="language-bash">python3 scripts/fetch_indeed_trends.py --force   # 抓取并过质量闸门
+python3 scripts/build_external_trends.py         # 计算增速 + 出图 + 生成本页
+</code></pre>
+  </article>
+  <footer>本页由 scripts/build_md_html.py 从同名 Markdown 渲染；修改原始 .md 后重跑脚本即可刷新。</footer>
+</div>
+</body>
+</html>

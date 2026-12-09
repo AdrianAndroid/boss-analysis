@@ -1,0 +1,179 @@
+{
+  "version": "1.0",
+  "note": "外部增速数据源规则。本地快照无法算增速（覆盖不一致），外部指数用于给方向判断提供可复核锚点。所有口径写在本文件，抓取与计算脚本只读这里。 sector_zh 为 47 个板块的展示名，缺失时回退英文原名。",
+  "sources": {
+    "indeed_hiring_lab": {
+      "label": "Indeed Hiring Lab 岗位发布指数",
+      "repo": "https://github.com/hiring-lab/job_postings_tracker",
+      "branch": "master",
+      "raw_base": "https://raw.githubusercontent.com/hiring-lab/job_postings_tracker/master",
+      "country": "US",
+      "country_code": "US",
+      "refresh": "weekly",
+      "metric": "indeed_job_postings_index",
+      "baseline": "2020-02-01 = 100（疫情前基线，指数为相对基线的当日岗位量）",
+      "methodology": "seasonally adjusted, 7-day trailing average；同比需按水平值比值计算，不可直接相减指数",
+      "expected_lag_days": 12,
+      "files": [
+        {
+          "name": "aggregate_job_postings_US.csv",
+          "path": "US/aggregate_job_postings_US.csv",
+          "level": "country",
+          "index_columns": [
+            "indeed_job_postings_index_SA",
+            "indeed_job_postings_index_NSA"
+          ],
+          "min_bytes": 50000,
+          "min_rows": 3000
+        },
+        {
+          "name": "job_postings_by_sector_US.csv",
+          "path": "US/job_postings_by_sector_US.csv",
+          "level": "sector",
+          "index_columns": [
+            "indeed_job_postings_index"
+          ],
+          "min_bytes": 2000000,
+          "min_rows": 100000
+        },
+        {
+          "name": "sector-job-title-examples.csv",
+          "path": "sector-job-title-examples.csv",
+          "level": "dict",
+          "min_bytes": 1000,
+          "min_rows": 40
+        }
+      ]
+    }
+  },
+  "sector_map": [
+    {
+      "en": "Software Development",
+      "zh": "软件开发",
+      "focus": true,
+      "local_anchor": "ai_agent / android / harmonyos"
+    },
+    {
+      "en": "Data & Analytics",
+      "zh": "数据分析",
+      "focus": true,
+      "local_anchor": "ai_agent"
+    },
+    {
+      "en": "Scientific Research & Development",
+      "zh": "科研与研发",
+      "focus": true,
+      "local_anchor": "ai_agent / fde"
+    },
+    {
+      "en": "IT Systems & Solutions",
+      "zh": "IT 系统与解决方案",
+      "focus": true,
+      "local_anchor": "fde"
+    },
+    {
+      "en": "IT Infrastructure, Operations & Support",
+      "zh": "IT 基础设施与运维",
+      "focus": true,
+      "local_anchor": "fde"
+    },
+    {
+      "en": "Marketing",
+      "zh": "市场营销",
+      "focus": false,
+      "local_anchor": null
+    },
+    {
+      "en": "Sales",
+      "zh": "销售",
+      "focus": false,
+      "local_anchor": null
+    },
+    {
+      "en": "Customer Service",
+      "zh": "客户服务",
+      "focus": false,
+      "local_anchor": null
+    },
+    {
+      "en": "Education & Instruction",
+      "zh": "教育与培训",
+      "focus": false,
+      "local_anchor": null
+    },
+    {
+      "en": "Media & Communications",
+      "zh": "媒体与传播",
+      "focus": false,
+      "local_anchor": null
+    }
+  ],
+  "growth_windows": {
+    "mom_days": 30,
+    "qoq_days": 91,
+    "yoy_days": 365,
+    "tolerance_days": 20
+  },
+  "quality_gates": {
+    "stale_days": 30,
+    "min_history_days": 700,
+    "min_sector_coverage_ratio": 0.8,
+    "reject_non_numeric_index": true
+  },
+  "outputs": {
+    "raw_dir": "data/external/indeed",
+    "latest_dir": "data/external/indeed/latest",
+    "growth_json": "data/external/indeed/latest/sector_growth.json",
+    "chart": "chart_external_sectors.png",
+    "report_md": "外部增速对照.md"
+  },
+  "sector_zh": {
+    "Accounting": "会计",
+    "Administrative Assistance": "行政支持",
+    "Architecture": "建筑设计",
+    "Arts & Entertainment": "艺术与娱乐",
+    "Aviation": "航空",
+    "Banking & Finance": "银行与金融",
+    "Childcare": "托育",
+    "Civil Engineering": "土木工程",
+    "Cleaning & Sanitation": "清洁与环卫",
+    "Community & Social Service": "社区与社会服务",
+    "Construction": "建筑施工",
+    "Customer Service": "客户服务",
+    "Data & Analytics": "数据分析",
+    "Dental": "牙科",
+    "Driving": "驾驶运输",
+    "Education & Instruction": "教育与培训",
+    "Electrical Engineering": "电气工程",
+    "Food Preparation & Service": "餐饮服务",
+    "Hospitality & Tourism": "酒店与旅游",
+    "Human Resources": "人力资源",
+    "IT Infrastructure, Operations & Support": "IT 基础设施与运维",
+    "IT Systems & Solutions": "IT 系统与解决方案",
+    "Industrial Engineering": "工业工程",
+    "Installation & Maintenance": "安装与维护",
+    "Insurance": "保险",
+    "Legal": "法律",
+    "Loading & Stocking": "仓储装卸",
+    "Logistic Support": "物流支持",
+    "Management": "管理",
+    "Marketing": "市场营销",
+    "Mechanical Engineering": "机械工程",
+    "Media & Communications": "媒体与传播",
+    "Medical Information": "医疗信息",
+    "Medical Technician": "医疗技术",
+    "Nursing": "护理",
+    "Personal Care & Home Health": "个人护理与居家健康",
+    "Pharmacy": "药学",
+    "Physicians & Surgeons": "医师与外科",
+    "Production & Manufacturing": "生产制造",
+    "Project Management": "项目管理",
+    "Retail": "零售",
+    "Sales": "销售",
+    "Scientific Research & Development": "科研与研发",
+    "Security & Public Safety": "安保与公共安全",
+    "Social Science": "社会科学",
+    "Software Development": "软件开发",
+    "Therapy": "康复治疗"
+  }
+}

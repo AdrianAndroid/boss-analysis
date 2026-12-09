@@ -14,6 +14,8 @@ boss-analysis/
 ├── config/
 │   ├── tabs.json           # 目标 tab、城市、采集上限、限速参数
 │   ├── search_groups.json  # AI/FDE 关键词检索组与过滤规则
+│   ├── external_trends.json # 外部增速数据源规则（Indeed 指数口径/板块/闸门）
+│   ├── trend_growth.json    # 外部公开增速（报告口径，人工维护）
 │   └── skills_dict.json     # 技能/关键词词典
 ├── scripts/
 │   ├── detail_store.py      # 详情落盘 / 断点队列 / job_key 生成
@@ -22,6 +24,8 @@ boss-analysis/
 │   ├── build_curriculum.py   # 技能→教程映射清单生成
 │   ├── make_charts.py        # 增速对比图与存量结构图生成
 │   ├── make_trend_lines.py   # 跨期岗位数量/占比折线图生成
+│   ├── fetch_indeed_trends.py  # 抓取 Indeed Hiring Lab 岗位指数（外部增速锚点）
+│   ├── build_external_trends.py # 外部指数算同比/环比、出图、生成对照页
 │   ├── analyze.py            # 旧版词频统计（兼容保留）
 │   ├── collect.mjs          # Playwright 本地复采骨架（规划项，未启用）
 │   └── lib/                  # Playwright 骨架复用的配置/身份键/存储模块
@@ -31,6 +35,9 @@ boss-analysis/
 │   │   ├── list_merged.json    # 合并去重索引（详情待采队列）
 │   │   ├── jobs_detail.json   # 全量详情底稿（归属见 tabs/groups）
 │   │   └── companies.json      # 公司主页缓存
+│   ├── external/indeed/        # 外部指数原始 CSV（gitignore，靠 fetch 脚本复抓）
+│   │   ├── <抓取日期>/          # 当次抓取的 CSV + meta.json（sha256/行数/截止日）
+│   │   └── latest/             # 最近一次通过质量闸门的数据 + sector_growth.json
 │   └── processed/<日期>/
 │       ├── jobs_clean.json/.csv       # 全量清洗明细
 │       └── by_source/<来源>.json/.csv  # 按来源导出的视图
@@ -59,7 +66,24 @@ python3 scripts/build_dashboard.py
 
 # 6) 生成跨期趋势折线图（数量走势 + 占比走势）
 python3 scripts/make_trend_lines.py
+
+# 7) 抓取外部增速锚点（Indeed Hiring Lab 岗位指数，含质量闸门）
+python3 scripts/fetch_indeed_trends.py
+
+# 8) 外部指数算同比/环比 + 出图 + 生成对照页
+python3 scripts/build_external_trends.py
 ```
+
+## 外部数据源
+
+| 数据源 | 指标 | 频率 | 规则文件 | 落盘 |
+|---|---|---|---|---|
+| [Indeed Hiring Lab](https://github.com/hiring-lab/job_postings_tracker) | 岗位发布指数（2020-02-01=100，季节性调整） | 日频、仓库周更 | `config/external_trends.json` | `data/external/indeed/latest/` |
+
+- 口径与闸门全部写在 `config/external_trends.json`：数据源 URL/分支、板块映射与中文名、增速窗口（30/91/365 天）、质量闸门（体积/行数/滞后天数/非数字行）。
+- 同比按指数水平值计算：`(100+index_now)/(100+index_ref)-1`，不能直接相减指数。
+- 原始 CSV 体积较大且可从官方仓库复现，已 gitignore；只提交 `meta.json` 与派生 `sector_growth.json`。
+- 该指数是美国市场口径，仅作方向与量级参照，不能替代本地环比（本地仍需同口径多期快照）。
 
 > 本期采集走内置浏览器（已登录、免扫码、断点续采）；`collect.mjs` 为后续脱离内置浏览器的周期复采骨架，首次运行需人工扫码，其登录态目录 `auth/` 已被 gitignore。
 
