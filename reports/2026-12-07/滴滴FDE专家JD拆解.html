@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>滴滴「前向部署（FDE）专家」JD 拆解</title>
+<style>
+:root{
+  --bg:#F5F6F8; --card:#FFFFFF; --line:#E6E8EC; --line-soft:#EEF0F3;
+  --ink:#1A1D23; --ink-2:#5B616B; --ink-3:#8A9099;
+  --accent:#2563A8; --accent-soft:#E8F0F9; --amber-soft:#FBF1E4;
+  --code-bg:#F2F4F7; --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:880px;margin:0 auto;padding:32px 22px 72px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 36px;box-shadow:0 1px 2px rgba(20,24,32,.06),0 4px 14px rgba(20,24,32,.05)}
+.doc h1{font-size:25px;font-weight:700;letter-spacing:.2px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.doc h2{font-size:19px;font-weight:600;margin:30px 0 14px;padding-top:6px}
+.doc h3{font-size:16px;font-weight:600;margin:22px 0 10px;color:var(--ink)}
+.doc p{margin:10px 0;color:var(--ink)}
+.doc ul,.doc ol{margin:10px 0;padding-left:22px}
+.doc li{margin:6px 0}
+.doc strong{font-weight:600}
+.doc a{color:var(--accent);text-decoration:none}
+.doc a:hover{text-decoration:underline}
+.doc blockquote{margin:14px 0;padding:12px 16px;background:var(--amber-soft);border-left:3px solid var(--amber-soft);border-radius:0 10px 10px 0;color:var(--ink-2);font-size:14px}
+.doc blockquote p{margin:4px 0}
+.doc code{font-family:"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;font-size:13px;background:var(--code-bg);border-radius:5px;padding:1.5px 6px}
+.doc pre{background:var(--code-bg);border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:14px 0}
+.doc pre code{background:transparent;padding:0;font-size:13px;line-height:1.6}
+.doc table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;margin:16px 0;display:block;overflow-x:auto}
+.doc th,.doc td{padding:9px 12px;text-align:left;border-top:1px solid var(--line-soft);vertical-align:middle;white-space:nowrap}
+.doc th{color:var(--ink-2);font-weight:600;font-size:12.5px;background:#FAFBFC;white-space:nowrap}
+.doc td:first-child,.doc th:first-child{white-space:normal}
+.doc img{max-width:100%;height:auto;border:1px solid var(--line-soft);border-radius:10px;margin:12px 0}
+.doc hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;color:var(--ink-2);font-size:13px;text-decoration:none}
+.back:hover{color:var(--accent)}
+footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
+@media(max-width:640px){
+  .wrap{padding:18px 14px 48px}
+  .doc{padding:22px 18px}
+  .doc h1{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../index.html">← 返回看板 / 首页</a>
+  <article class="doc">
+<h1>滴滴「前向部署（FDE）专家」JD 拆解</h1>
+<ul>
+<li>样本来源：BOSS 直聘公开岗位页，本项目 <strong>2026-12-07</strong> 快照 <code>fde</code> 检索组（同批 301 条 FDE 岗位），<code>job_key=2f799a92512f</code>，分层 <code>fde_core</code></li>
+<li>薪资：<strong>80-110K·15薪</strong>（月薪带宽中值 95K，年化 120–165 万）</li>
+<li>基本条件：北京·海淀区·上地｜10 年以上｜本科</li>
+<li>口径提醒：薪资为 JD 带宽而非 offer；单期快照，BOSS 上可能已下架或改价；公司卡片字段（融资阶段等）不可作为判断依据</li>
+</ul>
+<h2>一、岗位定位</h2>
+<p>标题叫「专家」，实质是 <strong>FDE 负责人 / 首席交付架构师</strong>：既要把模糊的客户诉求做成生产级 AI 系统，又要把这套打法沉淀成方法论、复制给一队人。对标 Palantir 的 Forward Deployed Architect，而不是普通交付工程师。</p>
+<p>三条分界线：</p>
+<ul>
+<li><strong>不是训练岗</strong>，是"把模型用起来"的岗：RAG、微调、Agent 编排、Evals 都在应用侧；</li>
+<li><strong>不是纯技术岗</strong>：JD 明确要求对"业务价值""客户满意度与续约意愿"负责；</li>
+<li><strong>不是执行岗</strong>：要求"团队公认技术权威""指导和培养初中级 FDE""建立技术标准和质量体系"。</li>
+</ul>
+<h2>二、薪资位置：本期 FDE 天花板</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本条</td>
+<td>80-110K·15薪 → 月薪中值 95K，年化 120–165 万</td>
+</tr>
+<tr>
+<td>FDE 分组（n=279 可解析薪资）</td>
+<td>中位 <strong>30K</strong>、P90 <strong>55K</strong>、最高中值 95K（即本条）</td>
+</tr>
+<tr>
+<td>相对位置</td>
+<td>高于 P90 约 73%，本期 FDE 薪资第一</td>
+</tr>
+<tr>
+<td>同期对照</td>
+<td>京东 FDE专家 30-60K·20薪、软通 FDE专家 60-90K、光轮前线部署 60-80K·14薪、慧科 Senior Forward-Deployed 60-80K</td>
+</tr>
+</tbody>
+</table>
+<p>本期高薪 FDE 的三种形态：① 大厂/独角兽的 FDE 专家/负责人（本条）；② 端侧/私有化部署硬核岗（深度核芯 80-110K）；③ 英文/出海交付岗（慧科讯业）。</p>
+<h2>三、技能要求：五层叠加</h2>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>要求</th>
+<th>JD 依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 经验门槛（卡死）</td>
+<td>10 年+ 软件工程/技术交付；其中 ≥3 年 AI/大模型应用落地；主导过<strong>多个</strong>大型复杂项目 0→1 端到端交付，有公认成果和影响力</td>
+<td>任职 1</td>
+</tr>
+<tr>
+<td>② AI 工程化栈</td>
+<td>大模型应用架构、<strong>RAG</strong>、<strong>微调（fine-tuning）</strong>、<strong>Agent 编排</strong>、<strong>Evals 评估体系</strong>、模型选型与<strong>成本优化</strong></td>
+<td>职责 2、3；任职 2</td>
+</tr>
+<tr>
+<td>③ 全栈工程</td>
+<td><strong>Python / TypeScript / JavaScript</strong>；生产级系统架构设计与核心代码评审；大规模结构化+非结构化数据；高可用企业级应用；LLM 系统<strong>生产环境规模化部署</strong></td>
+<td>任职 3、4</td>
+</tr>
+<tr>
+<td>④ 交付与商业</td>
+<td>模糊需求→技术方案+交付计划；对交付结果和业务价值负责；量化指标度量交付价值；上线推广采纳、<strong>客户满意度与续约意愿</strong>；方案沉淀为可复用资产与方法论；一线洞察回传产品、影响路线图</td>
+<td>职责 1、4、5</td>
+</tr>
+<tr>
+<td>⑤ 影响力与带人</td>
+<td>技术布道、指导培养初中级 FDE、建立技术标准与质量体系、"技术权威与疑难问题最终解决者"；研究 <strong>OpenAI / Palantir</strong> 前向部署模式并制定交付策略</td>
+<td>职责 3；任职 5、6</td>
+</tr>
+</tbody>
+</table>
+<p>JD 未点名但落地必需的隐含项：API 服务（FastAPI 类）、数据库/向量库、容器化（Docker/K8s）、Linux、私有化/内网部署、可观测与降本。其中"客户现场""续约"暗示驻场/出差与营收侧指标。</p>
+<h2>四、与本批 301 条 FDE 的市场对照</h2>
+<table>
+<thead>
+<tr>
+<th>能力域</th>
+<th>市场覆盖率</th>
+<th>高频词（出现次数）</th>
+<th>本条岗的增量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>交付 / 业务 / 客户</td>
+<td><strong>96%</strong>（n=290）</td>
+<td>落地235、交付210、需求209、沟通190、客户180、文档105</td>
+<td>标配；额外要求方法论资产化与续约指标</td>
+</tr>
+<tr>
+<td>工程 / 部署</td>
+<td><strong>83%</strong>（n=249）</td>
+<td>部署240、linux70、docker60、运维57、容器33、k8s24</td>
+<td>标配；强调规模化生产部署</td>
+</tr>
+<tr>
+<td>AI / 大模型</td>
+<td><strong>82%</strong>（n=247）</td>
+<td>大模型169、agent158、rag120、prompt77、智能体70、llm58</td>
+<td>标配；额外要求 Evals、微调、成本优化</td>
+</tr>
+<tr>
+<td>编程语言</td>
+<td><strong>56%</strong>（n=168）</td>
+<td>python158、java52、typescript43、c++41、javascript23、go19</td>
+<td>一致：Python 主、TS/JS 兜前端</td>
+</tr>
+<tr>
+<td>全栈 / 前后端</td>
+<td>43%（n=129）</td>
+<td>api94、后端45、全栈44、前端28、react13、fastapi13</td>
+<td>一致</td>
+</tr>
+<tr>
+<td>云 / 算力</td>
+<td>33%（n=99）</td>
+<td>gpu48、私有化36、算力33、昇腾10、腾讯云9、阿里云8</td>
+<td>隐含要求，未点名</td>
+</tr>
+<tr>
+<td>数据 / 存储</td>
+<td>26%（n=79）</td>
+<td>数据库56、sql36、mysql19、redis14、milvus10、向量数据库9</td>
+<td>隐含要求，未点名</td>
+</tr>
+<tr>
+<td>行业域</td>
+<td>26%（n=79）</td>
+<td>制造29、能源21、金融20、医疗20、教育14、零售13</td>
+<td>要求"行业洞察力"</td>
+</tr>
+<tr>
+<td>框架 / 平台</td>
+<td>仅 14%（n=43）</td>
+<td>langchain26、dify22、llamaindex13、coze9</td>
+<td><strong>本条完全未提</strong>：不考工具熟练度，考架构判断</td>
+</tr>
+<tr>
+<td>英语</td>
+<td>9%（n=26）</td>
+<td>驻场/出差提及 26%（n=79）</td>
+<td>未写，但对标 OpenAI/Palantir 大概率需要</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论：前四层是 FDE 市场共性，第 ⑤ 层（方法论 + 带人 + Palantir/OpenAI 模式研究）才是它值 80-110K 的原因。</strong></p>
+<h2>五、容易被忽略的坑</h2>
+<ol>
+<li><code>company_stage=未融资</code> 是 BOSS 公司卡片错误标注，滴滴早已上市；本项目 <code>clean.py</code> 只做原样记录，不据此判断。</li>
+<li>"客户满意度与续约意愿"意味着强客户界面，大概率驻场/出差并对营收侧负责，与"纯技术专家"是两种生活。</li>
+<li>10 年+、3 年 AI 落地、全栈、方法论、带教同时满足的人极少，这就是它能开到 110K 的原因；3–5 年 FDE 投递基本是陪跑。</li>
+<li>薪资带宽不等于 offer：专家档通常落在下限附近，15 薪中含绩效浮动。</li>
+</ol>
+<h2>六、如果要对标，按这个顺序补</h2>
+<ol>
+<li><strong>RAG 全链路 + Agent 编排</strong>：切分→Embedding→向量库→检索→重排→生成；规划→工具调用→记忆→终止条件。本期 JD 覆盖 120 / 173 条，是入口。</li>
+<li><strong>Evals 评估体系</strong>：自建评测集、指标与回归，这条岗的差异化考点，市场稀缺。</li>
+<li><strong>生产化</strong>：FastAPI 服务化、Docker/K8s、私有化部署、Token 成本与延迟优化。</li>
+<li><strong>交付方法论</strong>：把项目写成"可复用资产 + 交付 SOP + 量化价值（省多少人天 / 提多少转化）"，这层在面试中权重高于代码。</li>
+<li><strong>视野</strong>：读 Palantir AIP、OpenAI forward-deployed 的公开材料，能讲清"FDE 是产品与客户之间的翻译层"。</li>
+</ol>
+<h2>七、一句话结论</h2>
+<p>它要的人：<strong>能从一句模糊的客户需求走到生产上线，并且能把这套打法复制给一队人。</strong> 前四层是"能做"，第 ⑤ 层是"能带队做"——后者才是薪资天花板所在；等价的准备路径见看板「移动端 → AI Agent 差距对照」。</p>
+<blockquote>
+<p>数据出处：<code>data/processed/2026-12-07/jobs_clean.json</code>、<code>reports/2026-12-07/FDE岗位深度分析.md</code>；口径与红线和 <code>docs/SPEC.md</code>、<code>docs/SOURCES.md</code> 一致。</p>
+</blockquote>
+  </article>
+  <footer>本页由 scripts/build_md_html.py 从同名 Markdown 渲染；修改原始 .md 后重跑脚本即可刷新。</footer>
+</div>
+</body>
+</html>

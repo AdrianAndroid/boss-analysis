@@ -23,22 +23,23 @@
   .stat{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px 16px;box-shadow:var(--shadow)}
   .stat .num{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
   .stat .lbl{margin-top:4px;font-size:13px;color:var(--faint)}
-  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-  .card{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
-  .card.latest{border-color:var(--accent);border-width:1px}
-  .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-  .card-head .date{font-size:18px;font-weight:700}
-  .tag{font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:3px 9px}
-  .card .sample{font-size:14px;color:var(--muted)}
-  .card .sample b{color:var(--ink);font-variant-numeric:tabular-nums}
-  .links{display:flex;flex-direction:column;gap:10px;margin-top:auto}
-  .links a{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;transition:border-color .15s,background .15s}
-  .links a:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .periods{display:flex;flex-direction:column;gap:14px}
+  .row{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+  .row.latest{border-color:var(--accent)}
+  .row-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px}
+  .row-head .date{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+  .row-head .tag{font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 8px}
+  .row-head .sample{font-size:13.5px;color:var(--muted)}
+  .row-head .sample b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .links{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px;margin-top:12px}
+  .links li{display:flex}
+  .links a{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:7px 2px;font-size:14px;color:var(--ink);text-decoration:none;border-bottom:1px dashed var(--line);transition:color .15s,border-color .15s}
+  .links a:hover{color:var(--accent);border-bottom-color:var(--accent)}
   .links a .arrow{color:var(--faint)}
   footer{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;display:flex;flex-direction:column;gap:6px}
   @media (max-width:680px){
     .overview{grid-template-columns:repeat(2,1fr)}
-    .cards{grid-template-columns:1fr}
+    .links{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -61,58 +62,59 @@
     <div class="stat"><div class="num">9</div><div class="lbl">技能大类</div></div>
   </section>
 
-  <section class="cards">
-    <article class="card latest">
-      <div class="card-head">
+  <section class="periods" aria-label="按期次报告列表">
+    <article class="row latest">
+      <div class="row-head">
         <span class="date">2026-12-07</span>
         <span class="tag">最新快照</span>
+        <span class="sample">含 JD 岗位 <b>952</b> 个：AI 491 · FDE 278 · 鸿蒙 182（列表合并 2639 条，六城轻量对照）</span>
       </div>
-      <div class="sample">含 JD 岗位 <b>952</b> 个：AI 491 · FDE 278 · 鸿蒙 182（列表合并 2639 条，六城轻量对照）</div>
-      <div class="links">
-        <a href="reports/2026-12-07/岗位技能看板.html">综合分析看板（一页看完）<span class="arrow">→</span></a>
-        <a href="reports/2026-12-07/岗位技能分析报告.html">技能分析报告<span class="arrow">→</span></a>
-        <a href="reports/2026-12-07/跨城市对比.html">六城 AI/FDE 对照<span class="arrow">→</span></a>
-        <a href="reports/2026-12-07/跨期环比.html">跨期环比（11-15 → 12-07）<span class="arrow">→</span></a>
-        <a href="reports/2026-12-07/跨期趋势.html">各岗位趋势折线图<span class="arrow">→</span></a>
-        <a href="reports/2026-12-07/外部增速对照.html">外部增速对照（Indeed 指数）<span class="arrow">→</span></a>
-        <a href="reports/2026-12-07/GraphRAG与Ontology岗位.html">GraphRAG / Ontology 岗位与技能<span class="arrow">→</span></a>
-        <a href="reports/2026-12-07/国内来源调研.html">国内招聘来源调研（可用性实测）<span class="arrow">→</span></a>
-        <a href="reports/2026-12-07/FDE岗位深度分析.html">FDE 岗位深度分析<span class="arrow">→</span></a>
-      </div>
+      <ul class="links">
+        <li><a href="reports/2026-12-07/岗位技能看板.html">综合分析看板（一页看完）<span class="arrow">→</span></a></li>
+        <li><a href="reports/2026-12-07/岗位技能分析报告.html">技能分析报告<span class="arrow">→</span></a></li>
+        <li><a href="reports/2026-12-07/滴滴FDE专家JD拆解.html">滴滴 FDE 专家 JD 拆解（技能要求）<span class="arrow">→</span></a></li>
+        <li><a href="reports/2026-12-07/FDE岗位深度分析.html">FDE 岗位深度分析<span class="arrow">→</span></a></li>
+        <li><a href="reports/2026-12-07/跨城市对比.html">六城 AI/FDE 对照<span class="arrow">→</span></a></li>
+        <li><a href="reports/2026-12-07/跨期环比.html">跨期环比（11-15 → 12-07）<span class="arrow">→</span></a></li>
+        <li><a href="reports/2026-12-07/跨期趋势.html">各岗位趋势折线图<span class="arrow">→</span></a></li>
+        <li><a href="reports/2026-12-07/外部增速对照.html">外部增速对照（Indeed 指数）<span class="arrow">→</span></a></li>
+        <li><a href="reports/2026-12-07/GraphRAG与Ontology岗位.html">GraphRAG / Ontology 岗位与技能<span class="arrow">→</span></a></li>
+        <li><a href="reports/2026-12-07/国内来源调研.html">国内招聘来源调研（可用性实测）<span class="arrow">→</span></a></li>
+      </ul>
     </article>
 
-    <article class="card">
-      <div class="card-head">
+    <article class="row">
+      <div class="row-head">
         <span class="date">2026-11-22</span>
+        <span class="sample">有效岗位 <b>183</b> 个：AI/Agent 100 · FDE 43 · 推荐 15 · 鸿蒙 15 · Android 14</span>
       </div>
-      <div class="sample">有效岗位 <b>183</b> 个：AI/Agent 100 · FDE 43 · 推荐 15 · 鸿蒙 15 · Android 14</div>
-      <div class="links">
-        <a href="reports/2026-11-22/岗位技能看板.html">岗位技能看板（含差距对照）<span class="arrow">→</span></a>
-        <a href="reports/2026-11-22/岗位技能分析报告.html">技能分析报告<span class="arrow">→</span></a>
-        <a href="curriculum/ai_agent_transition_roadmap.html">移动端 → AI Agent 转型路线<span class="arrow">→</span></a>
-      </div>
+      <ul class="links">
+        <li><a href="reports/2026-11-22/岗位技能看板.html">岗位技能看板（含差距对照）<span class="arrow">→</span></a></li>
+        <li><a href="reports/2026-11-22/岗位技能分析报告.html">技能分析报告<span class="arrow">→</span></a></li>
+        <li><a href="curriculum/ai_agent_transition_roadmap.html">移动端 → AI Agent 转型路线<span class="arrow">→</span></a></li>
+      </ul>
     </article>
 
-    <article class="card">
-      <div class="card-head">
+    <article class="row">
+      <div class="row-head">
         <span class="date">2026-11-18</span>
+        <span class="sample">有效岗位 <b>454</b> 个：AI/Agent 242 · FDE 171 · Android 72 · 推荐 31 · 鸿蒙 28</span>
       </div>
-      <div class="sample">有效岗位 <b>454</b> 个：AI/Agent 242 · FDE 171 · Android 72 · 推荐 31 · 鸿蒙 28</div>
-      <div class="links">
-        <a href="reports/2026-11-18/岗位技能看板.html">岗位技能看板（含差距对照）<span class="arrow">→</span></a>
-        <a href="reports/2026-11-18/岗位技能分析报告.html">技能分析报告<span class="arrow">→</span></a>
-      </div>
+      <ul class="links">
+        <li><a href="reports/2026-11-18/岗位技能看板.html">岗位技能看板（含差距对照）<span class="arrow">→</span></a></li>
+        <li><a href="reports/2026-11-18/岗位技能分析报告.html">技能分析报告<span class="arrow">→</span></a></li>
+      </ul>
     </article>
 
-    <article class="card">
-      <div class="card-head">
+    <article class="row">
+      <div class="row-head">
         <span class="date">2026-11-15</span>
+        <span class="sample">有效岗位 <b>1308</b> 个：首期全量基线快照</span>
       </div>
-      <div class="sample">有效岗位 <b>1308</b> 个：首期全量基线快照</div>
-      <div class="links">
-        <a href="reports/2026-11-15/岗位技能看板.html">岗位技能看板<span class="arrow">→</span></a>
-        <a href="reports/2026-11-15/岗位技能分析报告.html">技能分析报告<span class="arrow">→</span></a>
-      </div>
+      <ul class="links">
+        <li><a href="reports/2026-11-15/岗位技能看板.html">岗位技能看板<span class="arrow">→</span></a></li>
+        <li><a href="reports/2026-11-15/岗位技能分析报告.html">技能分析报告<span class="arrow">→</span></a></li>
+      </ul>
     </article>
   </section>
 
