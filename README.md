@@ -34,6 +34,7 @@ boss-analysis/
 │   ├── build_external_trends.py # 外部指数算同比/环比、出图、生成对照页
 │   ├── fetch_ats_jobs.py     # 抓取公司自有招聘板（Greenhouse/Ashby）岗位
 │   ├── build_ats_report.py   # ATS 岗位的技能/公司/职能分析与出图
+│   ├── publish_reports.py    # 一键发布本期报告到 Pages（转 html/提交/推送/校验）
 │   ├── analyze.py            # 旧版词频统计（兼容保留）
 │   ├── collect.mjs          # Playwright 本地复采骨架（规划项，未启用）
 │   └── lib/                  # Playwright 骨架复用的配置/身份键/存储模块
@@ -87,6 +88,9 @@ python3 scripts/fetch_ats_jobs.py
 
 # 10) ATS 岗位按关键词/技能/公司/职能分析并出图
 python3 scripts/build_ats_report.py
+
+# 11) 发布本期全部报告页到 GitHub Pages（转换 html → 提交 → 推送 → 校验）
+python3 scripts/publish_reports.py
 ```
 
 ## 外部数据源
