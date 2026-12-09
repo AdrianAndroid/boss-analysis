@@ -34,8 +34,57 @@ python3 scripts/build_ats_report.py
 | 5 | Ashby | 公司官方招聘板 API | ❌ | `config/external_ats.json` | 同上 | 同上 | 同上 | 实时拉取 |
 | 6 | Lever | 公司官方招聘板 API | ❌ | 未接入（接口形态已验证 200） | — | — | — | — |
 | 7 | 外部公开增速（脉脉/Indeed/LinkedIn/猎聘） | 报告口径，人工摘录 | ❌ | `config/trend_growth.json` | 手工维护 | `make_charts.py` | `reports/<日期>/chart_growth.png` | 按报告发布 |
+| 8 | 腾讯 / 网易 / 美团 / 字节 招聘官网 | 公开 JSON API（国内优先） | ❌ | 待建 `config/cn_company_boards.json` | 待写 `fetch_cn_boards.py` | 待写 | `data/external/cn_boards/latest/` | 实时拉取 |
+| 9 | 实习僧 / V2EX / 电鸭 | SSR HTML + 社区 API | ❌ | 同上 | 同上 | 同上 | 同上 | 按周 |
 
 关联文件：技能词典 `config/skills_dict.json`、教程映射 `curriculum/skill_map.json`。
+
+## 二·补、国内来源候选池（优先级 P0）
+
+国内优先。下表为 2026-12-09 实测（`python3 scripts/probe_cn_sources.py`，每家一次，只读）：
+
+### A. 可直接取 JSON，不需要登录（待接入）
+
+| 公司/站点 | 端点 | 形态 | 实测规模 | 备注 |
+|---|---|---|---|---|
+| 腾讯 | `careers.tencent.com/tencentcareer/api/post/Query?keyword=&pageIndex=1&pageSize=10&language=zh-cn&area=cn` | GET + query | 共 90（keyword=Java） | 返回 `Data.Posts`，含岗位名/城市/类目 |
+| 网易 | `hr.163.com/api/hr163/position/queryPage` | POST `{pageNum,pageSize,keyword}` | 2542 | 覆盖游戏/互联网，`data.list` |
+| 美团 | `zhaopin.meituan.com/api/official/job/getJobList` | POST `{keyword,cityList,pageNo,pageSize}` | 20/页 | `data.list`，字段含 jobUnionId |
+| 字节跳动 | `jobs.bytedance.com/api/v1/search/job/posts` | POST | 10/页 | `data.job_post_list`，**含 JD 正文 description** |
+| V2EX 酷工作 | `v2ex.com/api/topics/latest.json` | GET | 全站最新主题 | 社区小众但含远程/AI 岗 |
+| 电鸭社区 | `svc.eleduck.com/api/v1/posts?page=1` | GET | 25/页 | 远程岗为主 |
+
+### B. 存在接口但被拒（需签名 / 需登录）
+
+| 站点 | 端点 | 实测 | 结论 |
+|---|---|---|---|
+| 百度 | `talent.baidu.com/httservice/getPostListNew` | 200 但 `{"status":"no-auth"}` | 需客户端签名，不接 |
+| 阿里巴巴 | `talent.alibaba.com/position/search` | 403 Forbidden | 风控，不接 |
+| 拼多多 | `careers.pinduoduo.com/api/careers/api/position/list` | 403（error_code 40003） | 需签名，不接 |
+| 京东 | `zhaopin.jd.com/api/job/list` | 404 `{"error":"NotLogin"}` | 需登录，不接 |
+| 快手 | `zhaopin.kuaishou.cn/recruit/e/api/v1/job/list` | 400 `{"code":1,"message":"fail"}` | 参数/签名不明，暂不接 |
+
+### C. 纯 SPA，需浏览器渲染（有登录态才考虑）
+
+小米 `hr.xiaomi.com`、月之暗面 `moonshot.cn`、MiniMax `minimaxi.com`、猎聘、智联招聘、牛客、脉脉。
+
+### D. 第三方平台现状
+
+| 站点 | 实测 | 结论 |
+|---|---|---|
+| 拉勾 | 200 但返回阿里云 WAF 挑战页 | 不可抓 |
+| 前程无忧 | 200 空响应 | 不可抓 |
+| 猎聘 / 智联 / 牛客 / 脉脉 | 200 返回 SPA 外壳 | 无公开 API |
+| 实习僧 | 200 SSR HTML（列表内嵌数据） | 可解析 HTML，优先度低于 A 组 |
+
+### E. 接入顺序建议
+
+1. **P0**：字节跳动（唯一直接给 JD 正文）、网易（量最大 2542）、美团、腾讯 —— 四家覆盖一线大厂主力岗位。
+2. **P1**：实习僧（校招/实习）、V2EX 与电鸭（远程与小团队，AI 方向噪声低）。
+3. **P2**：小米 / 月之暗面 / MiniMax 等 SPA 站，仅在需要特定公司时用浏览器低频补采。
+4. **不接**：B 组与 D 组，签名/风控成本高且违反"不绕过风控"原则。
+
+接入时按第七节清单：config `<源名>.json` → `fetch_<源名>.py` → `build_<源名>.py` → 本表登记。
 
 ## 三、BOSS 直聘（来源 1、2）
 

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>国内招聘来源可用性调研</title>
+<style>
+:root{
+  --bg:#F5F6F8; --card:#FFFFFF; --line:#E6E8EC; --line-soft:#EEF0F3;
+  --ink:#1A1D23; --ink-2:#5B616B; --ink-3:#8A9099;
+  --accent:#2563A8; --accent-soft:#E8F0F9; --amber-soft:#FBF1E4;
+  --code-bg:#F2F4F7; --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:880px;margin:0 auto;padding:32px 22px 72px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 36px;box-shadow:0 1px 2px rgba(20,24,32,.06),0 4px 14px rgba(20,24,32,.05)}
+.doc h1{font-size:25px;font-weight:700;letter-spacing:.2px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.doc h2{font-size:19px;font-weight:600;margin:30px 0 14px;padding-top:6px}
+.doc h3{font-size:16px;font-weight:600;margin:22px 0 10px;color:var(--ink)}
+.doc p{margin:10px 0;color:var(--ink)}
+.doc ul,.doc ol{margin:10px 0;padding-left:22px}
+.doc li{margin:6px 0}
+.doc strong{font-weight:600}
+.doc a{color:var(--accent);text-decoration:none}
+.doc a:hover{text-decoration:underline}
+.doc blockquote{margin:14px 0;padding:12px 16px;background:var(--amber-soft);border-left:3px solid var(--amber-soft);border-radius:0 10px 10px 0;color:var(--ink-2);font-size:14px}
+.doc blockquote p{margin:4px 0}
+.doc code{font-family:"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;font-size:13px;background:var(--code-bg);border-radius:5px;padding:1.5px 6px}
+.doc pre{background:var(--code-bg);border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:14px 0}
+.doc pre code{background:transparent;padding:0;font-size:13px;line-height:1.6}
+.doc table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;margin:16px 0;display:block;overflow-x:auto}
+.doc th,.doc td{padding:9px 12px;text-align:left;border-top:1px solid var(--line-soft);vertical-align:middle;white-space:nowrap}
+.doc th{color:var(--ink-2);font-weight:600;font-size:12.5px;background:#FAFBFC;white-space:nowrap}
+.doc td:first-child,.doc th:first-child{white-space:normal}
+.doc img{max-width:100%;height:auto;border:1px solid var(--line-soft);border-radius:10px;margin:12px 0}
+.doc hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;color:var(--ink-2);font-size:13px;text-decoration:none}
+.back:hover{color:var(--accent)}
+footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
+@media(max-width:640px){
+  .wrap{padding:18px 14px 48px}
+  .doc{padding:22px 18px}
+  .doc h1{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../index.html">← 返回看板 / 首页</a>
+  <article class="doc">
+<h1>国内招聘来源可用性调研</h1>
+<p>国内优先：先把国内大厂与招聘站摸清形态，再决定接入顺序。以下是 2026-12-09 的实测结果，探测脚本 <code>scripts/probe_cn_sources.py</code>（每家一次、只读、间隔 1.2s），原始响应片段落 <code>data/external/probe/latest/probe.json</code>。</p>
+<p>规则与接入清单见 <a href="../docs/SOURCES.md">docs/SOURCES.md</a> 第二·补节。</p>
+<h2>一、可直接取 JSON，无需登录（推荐接入）</h2>
+<table>
+<thead>
+<tr>
+<th>公司/站点</th>
+<th>端点</th>
+<th>形态</th>
+<th>实测规模</th>
+<th>关键字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>腾讯</td>
+<td><code>careers.tencent.com/tencentcareer/api/post/Query</code></td>
+<td>GET + query</td>
+<td>90（keyword=Java）</td>
+<td><code>Data.Posts[]</code></td>
+</tr>
+<tr>
+<td>网易</td>
+<td><code>hr.163.com/api/hr163/position/queryPage</code></td>
+<td>POST <code>{pageNum,pageSize,keyword}</code></td>
+<td><strong>2542</strong></td>
+<td><code>data.list[]</code>、<code>data.pages</code></td>
+</tr>
+<tr>
+<td>美团</td>
+<td><code>zhaopin.meituan.com/api/official/job/getJobList</code></td>
+<td>POST <code>{keyword,cityList,pageNo,pageSize}</code></td>
+<td>20 / 页</td>
+<td><code>data.list[]</code></td>
+</tr>
+<tr>
+<td>字节跳动</td>
+<td><code>jobs.bytedance.com/api/v1/search/job/posts</code></td>
+<td>POST</td>
+<td>10 / 页</td>
+<td><code>data.job_post_list[]</code>，<strong>含 description 正文</strong></td>
+</tr>
+<tr>
+<td>V2EX 酷工作</td>
+<td><code>v2ex.com/api/topics/latest.json</code></td>
+<td>GET</td>
+<td>全站最新主题</td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td>电鸭社区</td>
+<td><code>svc.eleduck.com/api/v1/posts?page=1</code></td>
+<td>GET</td>
+<td>25 / 页</td>
+<td><code>posts[]</code></td>
+</tr>
+</tbody>
+</table>
+<h2>二、接口存在但被拒（签名 / 登录）</h2>
+<table>
+<thead>
+<tr>
+<th>站点</th>
+<th>端点</th>
+<th>实测响应</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>百度</td>
+<td><code>talent.baidu.com/httservice/getPostListNew</code></td>
+<td><code>{"status":"no-auth","message":"illegal-visit"}</code></td>
+<td>客户端签名，不接</td>
+</tr>
+<tr>
+<td>阿里巴巴</td>
+<td><code>talent.alibaba.com/position/search</code></td>
+<td><code>403 Forbidden</code></td>
+<td>风控拦截，不接</td>
+</tr>
+<tr>
+<td>拼多多</td>
+<td><code>careers.pinduoduo.com/api/careers/api/position/list</code></td>
+<td><code>403</code>，<code>error_code: 40003</code></td>
+<td>需签名，不接</td>
+</tr>
+<tr>
+<td>京东</td>
+<td><code>zhaopin.jd.com/api/job/list</code></td>
+<td><code>{"error":"NotLogin"}</code></td>
+<td>需登录，不接</td>
+</tr>
+<tr>
+<td>快手</td>
+<td><code>zhaopin.kuaishou.cn/recruit/e/api/v1/job/list</code></td>
+<td><code>400 {"code":1,"message":"fail"}</code></td>
+<td>参数/签名不明，暂不接</td>
+</tr>
+</tbody>
+</table>
+<h2>三、纯 SPA，需浏览器渲染</h2>
+<p>小米 <code>hr.xiaomi.com</code> · 月之暗面 <code>moonshot.cn</code> · MiniMax <code>minimaxi.com</code> · 猎聘 · 智联招聘 · 牛客 · 脉脉</p>
+<p>这些站点直连只拿到 HTML 外壳，岗位在客户端渲染。除非确有某家公司的定点需求，否则不进主线采集。</p>
+<h2>四、第三方平台现状</h2>
+<table>
+<thead>
+<tr>
+<th>站点</th>
+<th>实测</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拉勾</td>
+<td>200，返回阿里云 WAF 挑战页（<code>aliyun_waf_aa</code>）</td>
+<td>不可抓</td>
+</tr>
+<tr>
+<td>前程无忧</td>
+<td>200，响应体为空</td>
+<td>不可抓</td>
+</tr>
+<tr>
+<td>猎聘 / 智联 / 牛客 / 脉脉</td>
+<td>200，仅 SPA 外壳</td>
+<td>无公开 API</td>
+</tr>
+<tr>
+<td>实习僧</td>
+<td>200，SSR HTML 内嵌列表数据</td>
+<td>可解析，优先度低于第一组</td>
+</tr>
+</tbody>
+</table>
+<h2>五、结论与接入顺序</h2>
+<ol>
+<li><strong>P0 四家公司官网</strong>：字节跳动（唯一直接给 JD 正文）、网易（量最大 2542）、美团、腾讯。这四家覆盖一线大厂主力技术岗，且都是公开接口、无登录、无需签名。</li>
+<li><strong>P1 社区与实习</strong>：实习僧（校招/实习）、V2EX 酷工作、电鸭（远程岗，AI 方向噪声低）。</li>
+<li><strong>P2 SPA 站点</strong>：仅在需要特定公司（如月之暗面、MiniMax）时用浏览器低频补采，不做周期任务。</li>
+<li><strong>不接</strong>：被签名/登录拦截的站点与拉勾/前程无忧这类 WAF 站点——绕过风控违背项目红线。</li>
+</ol>
+<h2>六、复测</h2>
+<pre><code class="language-bash">python3 scripts/probe_cn_sources.py                # 全部候选
+python3 scripts/probe_cn_sources.py --only 腾讯     # 单家
+</code></pre>
+<p>判定口径：<code>ok</code> = 可直接取 JSON；<code>api_rejected</code> = 返回 JSON 但声明无权限；<code>http_4xx</code> = 拒绝；<code>html</code> = SPA 外壳；<code>empty</code> = 空响应。每次探测结果都会覆盖 <code>data/external/probe/latest/probe.json</code>。</p>
+  </article>
+  <footer>本页由 scripts/build_md_html.py 从同名 Markdown 渲染；修改原始 .md 后重跑脚本即可刷新。</footer>
+</div>
+</body>
+</html>
