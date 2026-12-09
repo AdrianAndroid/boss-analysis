@@ -3,7 +3,7 @@
 
 读取 data/raw/<日期>/jobs_detail.json，解析列表文本、回填 job_key，
 输出 data/processed/<日期>/jobs_clean.json 与 jobs_clean.csv，并打印校验指标。
-口径对齐 SPEC.md：身份键规则、单批去重、缺失值标记。
+口径对齐 docs/SPEC.md：身份键规则、单批去重、缺失值标记。
 """
 import csv
 import json

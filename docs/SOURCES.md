@@ -1,0 +1,87 @@
+# 数据来源总表（SOURCES）
+
+所有采集入口、口径、落盘位置与风控规则都在这里。新增来源只改本文件对应的 `config/*.json` + 一个 fetch 脚本，不要散落到别处。
+
+## 一、一键复抓
+
+```bash
+# 1) BOSS 直聘（需登录态，见第四节；有风控，低频）
+#    采集由 agent 驱动浏览器完成，产物落到 data/raw/<日期>/，随后：
+python3 scripts/clean.py              # 清洗结构化 + 单批去重
+python3 scripts/build_report.py       # 技能/关键词统计 -> reports/<日期>/
+python3 scripts/make_charts.py        # 增速对比图 / 存量结构图
+python3 scripts/make_trend_lines.py   # 跨期数量/占比折线图
+python3 scripts/build_dashboard.py    # 单页看板
+python3 scripts/build_md_html.py      # Markdown -> 自包含 HTML
+
+# 2) 外部增速锚点：Indeed Hiring Lab 岗位发布指数（无登录）
+python3 scripts/fetch_indeed_trends.py --force
+python3 scripts/build_external_trends.py
+
+# 3) 公司自有招聘板：Greenhouse / Ashby（无登录）
+python3 scripts/fetch_ats_jobs.py --force
+python3 scripts/build_ats_report.py
+```
+
+## 二、来源总表
+
+| # | 来源 | 类型 | 需登录 | 规则文件 | 抓取脚本 | 分析脚本 | 落盘 | 频率 |
+|---|---|---|---|---|---|---|---|---|
+| 1 | BOSS 直聘 tab | 站内列表（推荐/鸿蒙/Android） | ✅ | `config/tabs.json` | 由 agent 驱动浏览器 | `clean.py` → `build_report.py` | `data/raw/<日期>/lists/` | 周/不定期 |
+| 2 | BOSS 直聘检索组 | 关键词搜索（AI/Agent、FDE） | ✅ | `config/search_groups.json` | 同上 | 同上 | 同上 | 同上 |
+| 3 | Indeed Hiring Lab | 公开指数（2020-02-01=100） | ❌ | `config/external_trends.json` | `fetch_indeed_trends.py` | `build_external_trends.py` | `data/external/indeed/latest/` | 仓库周更，日频数据 |
+| 4 | Greenhouse | 公司官方招聘板 API | ❌ | `config/external_ats.json` | `fetch_ats_jobs.py` | `build_ats_report.py` | `data/external/ats/latest/` | 实时拉取 |
+| 5 | Ashby | 公司官方招聘板 API | ❌ | `config/external_ats.json` | 同上 | 同上 | 同上 | 实时拉取 |
+| 6 | Lever | 公司官方招聘板 API | ❌ | 未接入（接口形态已验证 200） | — | — | — | — |
+| 7 | 外部公开增速（脉脉/Indeed/LinkedIn/猎聘） | 报告口径，人工摘录 | ❌ | `config/trend_growth.json` | 手工维护 | `make_charts.py` | `reports/<日期>/chart_growth.png` | 按报告发布 |
+
+关联文件：技能词典 `config/skills_dict.json`、教程映射 `curriculum/skill_map.json`。
+
+## 三、BOSS 直聘（来源 1、2）
+
+- 入口：`https://www.zhipin.com/web/geek/job?query=<kw>&city=101010100`；列表页 `.../jobs`。
+- 快照日期由环境变量 `BOSS_DATE=YYYY-MM-DD` 指定（缺省当天），所有采集/清洗/报告脚本共用 `scripts/snapshot.py`。
+- 城市：北京 `101010100`（12-07 期另有六城轻量对照，存 `data/raw/<日期>/cities/`）。
+- 目标 tab：`recommend`（推荐流）、`harmonyos`、`android`；限速 `request_interval_ms=1500` + 抖动 800。
+- 检索组：`ai_agent`（AI/大模型/Agent/LLM/智能体/RAG/AIGC/多模态/大模型应用）、`fde`（FDE/前沿部署/前置部署/前线部署/前向部署/Forward Deployed），各自的 keep / drop 规则见 `config/search_groups.json`。
+- 登录态：`data/auth/boss-chrome/`（agent-browser 持久 profile，已 gitignore，禁止入库与导出）。
+- 表单元数据：`data/raw/<日期>/{list_merged.json,jobs_detail.json,companies.json}`；默认城市维度首份为北京。
+
+### 风控红线（2026-12 实测）
+
+| 项 | 做法 |
+|---|---|
+| 会话 | 单 profile、单入口 URL，禁止同一会话连点多个 URL |
+| 间隔 | 页面间 ≥5s，翻页 ≥8s，带抖动 |
+| 单次量 | ≤20 页、≤4 个关键词 |
+| 熔断 | 出现 `_security_check` / 验证码 / 空白页立即停；24h 内 2 次则停 3 天 |
+| 冷却 | 触发后至少 1 小时不访问 |
+| 禁止 | 不使用 Orca 内置浏览器采集；不读取/导出 cookie、token |
+
+## 四、Indeed Hiring Lab（来源 3）
+
+- 仓库：`github.com/hiring-lab/job_postings_tracker`（分支 `master`，日频数据、仓库每周刷新）。
+- 文件：`US/aggregate_job_postings_US.csv`（国家，指数列 `_SA`/`_NSA`）、`US/job_postings_by_sector_US.csv`（47 个职业板块）、`sector-job-title-examples.csv`（板块→职位样例）。
+- 口径：`indeed_job_postings_index`，2020-02-01 = 100；同比必须算 `(100+idx_now)/(100+idx_ref)-1`，直接相减指数会失真。
+- 窗口：30 / 91 / 365 天，容差 20 天。
+- 闸门：体积下限、行数下限、指数列可解析、数据截止滞后 ≤30 天、历史 ≥700 天；任一不过即不刷新 `latest/`。
+- 输出：`data/external/indeed/latest/sector_growth.json` + `reports/<日期>/{chart_external_sectors.png,chart_external_ranking.png,外部增速对照.md}`。
+
+## 五、Greenhouse / Ashby（来源 4、5）
+
+- 端点：`https://boards-api.greenhouse.io/v1/boards/{company}/jobs?content=true`、`https://api.ashbyhq.com/posting-api/job-board/{company}`。
+- 公司池（18 家，改这里即可扩源）：Neo4j、Databricks、Elastic、Scale AI、Vectara、OpenAI、Cohere、LangChain、LlamaIndex、Weaviate、Pinecone、Zilliz/Milvus、Turbopuffer、Dust、Unstructured、Writer、Sierra、Harvey。
+- 检索词（12 个）：GraphRAG、NaiveRAG、LLMWiki、Ontology、Knowledge Graph、RAG、Vector DB、Semantic Layer、Cypher、Neo4j、LangChain、LlamaIndex；核心词与上位词分层展示。
+- 技能正则（26 条）与职能分类规则在 `config/external_ats.json`，避免 `go`/`java`/`agent` 之类宽词误命中。
+- 闸门：可用公司 ≥12 家、岗位总数 ≥1500、每家 ≥1 个岗位。
+- 落盘：`data/external/ats/latest/{jobs_index.json,hits_detail.json,meta.json}`；原始 JSON 体积大已 gitignore，仅 `meta.json` 入库。
+- 输出：`reports/<日期>/{chart_ats_skills.png,chart_ats_companies.png,chart_ats_roles.png,GraphRAG与Ontology岗位.md}`。
+
+## 六、新增来源接入清单
+
+1. 在 `config/` 建 `<源名>.json`：端点/字段路径、关键词与技能正则、质量闸门、输出文件名。
+2. 写 `scripts/fetch_<源名>.py`：串行 + 间隔、逐文件过闸门、`<抓取日>/` 与 `latest/` 双写、`--force`、当日幂等。
+3. 写 `scripts/build_<源名>.py`：算指标 → 出图（matplotlib，字体走 Hiragino Sans GB）→ 渲染 Markdown。
+4. `python3 scripts/build_md_html.py <md>` 转自包含 HTML，并在 `index.html` 加一条入口链接。
+5. 本文件第二节总表加一行；`README.md` 快速开始加对应命令。
+6. 体积大的原始数据加进 `.gitignore`，只提交 `meta.json` 与派生图表。

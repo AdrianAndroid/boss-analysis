@@ -1,5 +1,7 @@
 # BOSS 岗位分析
 
+> 数据来源、复抓命令与风控红线集中在 **[docs/SOURCES.md](docs/SOURCES.md)**。
+
 采集 BOSS 直聘「推荐 / 鸿蒙开发 / Android」等 tab，以及「AI/大模型/Agent」「FDE 前置部署工程师」等关键词检索组下的岗位 JD，拆解技能、统计热门关键词、输出带表格与趋势的分析结论，并为后续"技能 → 学习教程"沉淀映射结构。
 
 ## 目录
@@ -7,9 +9,11 @@
 ```
 boss-analysis/
 ├── README.md               # 本文件
-├── SPEC.md                 # 口径规范（身份键、去重、采集红线、schema）
-├── PLAN.md                 # 工作计划与阶段进度
 ├── docs/
+│   ├── SOURCES.md          # 全部数据来源一张表 + 复抓命令（先看这个）
+│   ├── SPEC.md             # 口径规范（身份键、去重、采集红线、schema）
+│   ├── PLAN.md             # 工作计划与阶段进度
+│   ├── JD分析报告.md        # 首期 JD 分析产出
 │   └── ai_fde_research.md  # AI/FDE 检索采集调研（URL 规则、召回、噪声、接入点）
 ├── config/
 │   ├── tabs.json           # 目标 tab、城市、采集上限、限速参数
@@ -38,6 +42,7 @@ boss-analysis/
 │   │   ├── list_merged.json    # 合并去重索引（详情待采队列）
 │   │   ├── jobs_detail.json   # 全量详情底稿（归属见 tabs/groups）
 │   │   └── companies.json      # 公司主页缓存
+│   ├── auth/                    # 采集登录态（gitignore，禁止入库）
 │   ├── external/indeed/        # 外部指数原始 CSV（gitignore，靠 fetch 脚本复抓）
 │   │   ├── <抓取日期>/          # 当次抓取的 CSV + meta.json（sha256/行数/截止日）
 │   │   └── latest/             # 最近一次通过质量闸门的数据 + sector_growth.json
@@ -98,7 +103,7 @@ python3 scripts/build_ats_report.py
 
 > 本期采集走内置浏览器（已登录、免扫码、断点续采）；`collect.mjs` 为后续脱离内置浏览器的周期复采骨架，首次运行需人工扫码，其登录态目录 `auth/` 已被 gitignore。
 
-## 数据口径（摘要，详见 SPEC.md）
+## 数据口径（摘要，详见 `docs/SPEC.md`）
 
 - **身份键 `job_key`**：优先岗位编号；缺失时用「公司 + 标题 + 地点 + 经验」归一化哈希。
 - **去重**：单批内按 `job_key` 去重；跨期全量保留，不做物理合并；同一岗位不同时间重发不算重复。

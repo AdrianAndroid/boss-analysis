@@ -1,6 +1,6 @@
 # BOSS 岗位分析 v1 工作计划（PLAN）
 
-> 本文件是执行计划与进度总表，与 `SPEC.md`（口径规范）配合使用。SPEC 定"规则"，PLAN 定"做什么、做到哪、怎么续作"。
+> 本文件是执行计划与进度总表，与同目录 `SPEC.md`（口径规范）配合使用。SPEC 定"规则"，PLAN 定"做什么、做到哪、怎么续作"。
 > 版本：v0.1 ｜ 建立日期：2026-11-15 ｜ 状态：待确认决策项后开工
 
 ## 一、目标与范围
@@ -23,15 +23,18 @@
 | 样本数据 | `data/jobs_list.json`、`data/jobs_detail.json` | 29 条去重岗位，旧 schema（按 URL 去重），阶段 3 回填 `job_key` |
 | 分析脚本 | `analyze.py` | 技能词频统计雏形，词典待迁移到 `config/` |
 | 首版报告 | `JD分析报告.md` | 关键词 TOP10 与信号结论 |
-| 规范 | `SPEC.md`（v0.2）、`.gitignore` | 口径、身份键、采集红线、敏感信息排除 |
+| 规范 | `docs/SPEC.md`（v0.2）、`.gitignore` | 口径、身份键、采集红线、敏感信息排除 |
 
 ## 三、目标目录结构
 
 ```
 boss-analysis/
-├── README.md               # 项目说明、快速开始、数据口径（待补）
-├── SPEC.md                 # 规范（已存在）
-├── PLAN.md                 # 本计划 + 进度总表
+├── README.md               # 项目说明、快速开始、数据口径
+├── index.html              # Pages 入口页
+├── docs/
+│   ├── SOURCES.md          # 数据来源总表
+│   ├── SPEC.md             # 规范
+│   └── PLAN.md             # 本计划 + 进度总表
 ├── .gitignore              # 已存在
 ├── config/
 │   ├── tabs.json           # 目标 tab、关键词、城市、每批上限

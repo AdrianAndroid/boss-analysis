@@ -16,9 +16,12 @@
 ```
 boss-analysis/
 ├── README.md              # 项目说明、快速开始
-├── SPEC.md                # 本规范（唯一口径）
-├── PLAN.md                # 工作计划与阶段进度
-├── config/                # tabs.json（采集配置）、skills_dict.json（词典）
+├── index.html             # GitHub Pages 入口页
+├── docs/
+│   ├── SOURCES.md         # 数据来源总表与复抓命令
+│   ├── SPEC.md            # 本规范（唯一口径）
+│   └── PLAN.md            # 工作计划与阶段进度
+├── config/                # tabs.json / search_groups.json / skills_dict.json
 ├── scripts/               # 采集与分析脚本
 ├── data/
 │   ├── raw/<日期>/
