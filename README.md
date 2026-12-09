@@ -15,6 +15,7 @@ boss-analysis/
 │   ├── tabs.json           # 目标 tab、城市、采集上限、限速参数
 │   ├── search_groups.json  # AI/FDE 关键词检索组与过滤规则
 │   ├── external_trends.json # 外部增速数据源规则（Indeed 指数口径/板块/闸门）
+│   ├── external_ats.json    # ATS 数据源规则（公司池/关键词/技能词/职能规则/闸门）
 │   ├── trend_growth.json    # 外部公开增速（报告口径，人工维护）
 │   └── skills_dict.json     # 技能/关键词词典
 ├── scripts/
@@ -26,6 +27,8 @@ boss-analysis/
 │   ├── make_trend_lines.py   # 跨期岗位数量/占比折线图生成
 │   ├── fetch_indeed_trends.py  # 抓取 Indeed Hiring Lab 岗位指数（外部增速锚点）
 │   ├── build_external_trends.py # 外部指数算同比/环比、出图、生成对照页
+│   ├── fetch_ats_jobs.py     # 抓取公司自有招聘板（Greenhouse/Ashby）岗位
+│   ├── build_ats_report.py   # ATS 岗位的技能/公司/职能分析与出图
 │   ├── analyze.py            # 旧版词频统计（兼容保留）
 │   ├── collect.mjs          # Playwright 本地复采骨架（规划项，未启用）
 │   └── lib/                  # Playwright 骨架复用的配置/身份键/存储模块
@@ -72,6 +75,12 @@ python3 scripts/fetch_indeed_trends.py
 
 # 8) 外部指数算同比/环比 + 出图 + 生成对照页
 python3 scripts/build_external_trends.py
+
+# 9) 抓取公司自有招聘板岗位（Greenhouse / Ashby，无需登录）
+python3 scripts/fetch_ats_jobs.py
+
+# 10) ATS 岗位按关键词/技能/公司/职能分析并出图
+python3 scripts/build_ats_report.py
 ```
 
 ## 外部数据源
@@ -79,11 +88,13 @@ python3 scripts/build_external_trends.py
 | 数据源 | 指标 | 频率 | 规则文件 | 落盘 |
 |---|---|---|---|---|
 | [Indeed Hiring Lab](https://github.com/hiring-lab/job_postings_tracker) | 岗位发布指数（2020-02-01=100，季节性调整） | 日频、仓库周更 | `config/external_trends.json` | `data/external/indeed/latest/` |
+| [Greenhouse](https://boards-api.greenhouse.io) / [Ashby](https://api.ashbyhq.com) | 公司自有招聘板岗位与 JD 正文 | 实时拉取 | `config/external_ats.json` | `data/external/ats/latest/` |
 
 - 口径与闸门全部写在 `config/external_trends.json`：数据源 URL/分支、板块映射与中文名、增速窗口（30/91/365 天）、质量闸门（体积/行数/滞后天数/非数字行）。
 - 同比按指数水平值计算：`(100+index_now)/(100+index_ref)-1`，不能直接相减指数。
 - 原始 CSV 体积较大且可从官方仓库复现，已 gitignore；只提交 `meta.json` 与派生 `sector_growth.json`。
 - 该指数是美国市场口径，仅作方向与量级参照，不能替代本地环比（本地仍需同口径多期快照）。
+- ATS 源为公司官方招聘板公开接口（18 家 AI/数据/图数据库公司），无登录与验证码，串行 0.4s、全量约 60s；`jobs_index.json` / `hits_detail.json` 体积大已 gitignore，只需 `meta.json` 与派生图表入库，复抓命令见上。
 
 > 本期采集走内置浏览器（已登录、免扫码、断点续采）；`collect.mjs` 为后续脱离内置浏览器的周期复采骨架，首次运行需人工扫码，其登录态目录 `auth/` 已被 gitignore。
 

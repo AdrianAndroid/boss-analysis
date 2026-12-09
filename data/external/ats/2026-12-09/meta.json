@@ -1,0 +1,215 @@
+{
+  "source": "ats_public_boards",
+  "fetched_at": "2026-12-09T10:21:01+08:00",
+  "endpoints": [
+    "greenhouse",
+    "ashby"
+  ],
+  "companies_ok": 18,
+  "companies_total": 18,
+  "jobs_total": 3162,
+  "jobs_indexed": 3162,
+  "hits_total": 436,
+  "seconds": 67.2,
+  "errors": [],
+  "companies": [
+    {
+      "slug": "neo4j",
+      "name": "Neo4j",
+      "ats": "greenhouse",
+      "focus": "图数据库 / GraphRAG",
+      "status": 200,
+      "jobs": 52,
+      "bytes": 935506,
+      "hits": 52,
+      "seconds": 3.16
+    },
+    {
+      "slug": "databricks",
+      "name": "Databricks",
+      "ats": "greenhouse",
+      "focus": "数据平台 / Ontology",
+      "status": 200,
+      "jobs": 819,
+      "bytes": 8988217,
+      "hits": 43,
+      "seconds": 13.59
+    },
+    {
+      "slug": "elastic",
+      "name": "Elastic",
+      "ats": "greenhouse",
+      "focus": "搜索 / 向量检索",
+      "status": 200,
+      "jobs": 364,
+      "bytes": 7173092,
+      "hits": 75,
+      "seconds": 10.63
+    },
+    {
+      "slug": "scaleai",
+      "name": "Scale AI",
+      "ats": "greenhouse",
+      "focus": "数据与模型评测",
+      "status": 200,
+      "jobs": 160,
+      "bytes": 1940669,
+      "hits": 29,
+      "seconds": 3.42
+    },
+    {
+      "slug": "vectara",
+      "name": "Vectara",
+      "ats": "greenhouse",
+      "focus": "RAG 平台",
+      "status": 200,
+      "jobs": 5,
+      "bytes": 31410,
+      "hits": 1,
+      "seconds": 1.17
+    },
+    {
+      "slug": "openai",
+      "name": "OpenAI",
+      "ats": "ashby",
+      "focus": "基础模型",
+      "status": 200,
+      "jobs": 880,
+      "bytes": 14571108,
+      "hits": 5,
+      "seconds": 13.64
+    },
+    {
+      "slug": "cohere",
+      "name": "Cohere",
+      "ats": "ashby",
+      "focus": "企业 RAG",
+      "status": 200,
+      "jobs": 108,
+      "bytes": 1860990,
+      "hits": 17,
+      "seconds": 1.31
+    },
+    {
+      "slug": "langchain",
+      "name": "LangChain",
+      "ats": "ashby",
+      "focus": "Agent / RAG 框架",
+      "status": 200,
+      "jobs": 104,
+      "bytes": 1354349,
+      "hits": 104,
+      "seconds": 0.99
+    },
+    {
+      "slug": "llamaindex",
+      "name": "LlamaIndex",
+      "ats": "ashby",
+      "focus": "RAG 框架",
+      "status": 200,
+      "jobs": 5,
+      "bytes": 44071,
+      "hits": 5,
+      "seconds": 0.37
+    },
+    {
+      "slug": "weaviate",
+      "name": "Weaviate",
+      "ats": "ashby",
+      "focus": "向量数据库",
+      "status": 200,
+      "jobs": 2,
+      "bytes": 44528,
+      "hits": 2,
+      "seconds": 0.3
+    },
+    {
+      "slug": "pinecone",
+      "name": "Pinecone",
+      "ats": "ashby",
+      "focus": "向量数据库",
+      "status": 200,
+      "jobs": 9,
+      "bytes": 98905,
+      "hits": 7,
+      "seconds": 0.37
+    },
+    {
+      "slug": "zilliz",
+      "name": "Zilliz / Milvus",
+      "ats": "ashby",
+      "focus": "向量数据库",
+      "status": 200,
+      "jobs": 12,
+      "bytes": 246293,
+      "hits": 12,
+      "seconds": 0.67
+    },
+    {
+      "slug": "turbopuffer",
+      "name": "Turbopuffer",
+      "ats": "ashby",
+      "focus": "向量检索引擎",
+      "status": 200,
+      "jobs": 8,
+      "bytes": 42740,
+      "hits": 4,
+      "seconds": 0.27
+    },
+    {
+      "slug": "dust",
+      "name": "Dust",
+      "ats": "ashby",
+      "focus": "企业知识 Agent",
+      "status": 200,
+      "jobs": 33,
+      "bytes": 732549,
+      "hits": 1,
+      "seconds": 0.62
+    },
+    {
+      "slug": "unstructured",
+      "name": "Unstructured",
+      "ats": "ashby",
+      "focus": "文档解析 / RAG 前置",
+      "status": 200,
+      "jobs": 4,
+      "bytes": 60242,
+      "hits": 2,
+      "seconds": 0.55
+    },
+    {
+      "slug": "writer",
+      "name": "Writer",
+      "ats": "ashby",
+      "focus": "企业 LLM / 知识图谱",
+      "status": 200,
+      "jobs": 47,
+      "bytes": 685315,
+      "hits": 7,
+      "seconds": 0.63
+    },
+    {
+      "slug": "sierra",
+      "name": "Sierra",
+      "ats": "ashby",
+      "focus": "客服 Agent",
+      "status": 200,
+      "jobs": 200,
+      "bytes": 3710092,
+      "hits": 65,
+      "seconds": 3.06
+    },
+    {
+      "slug": "harvey",
+      "name": "Harvey",
+      "ats": "ashby",
+      "focus": "法律领域 AI / 本体",
+      "status": 200,
+      "jobs": 350,
+      "bytes": 4862619,
+      "hits": 5,
+      "seconds": 5.14
+    }
+  ]
+}

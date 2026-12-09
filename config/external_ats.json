@@ -1,0 +1,360 @@
+{
+  "version": "1.0",
+  "note": "第二外部数据源：公司自有招聘板（ATS）公开职位接口。无需登录、无验证码，用于 GraphRAG / Ontology / RAG 方向的公司与技能取证。公司池固定在此文件，新增公司只改这里。 skill_keywords 为 [{label, pattern}]，pattern 走正则，避免 go/java/agent 之类的宽词误命中。",
+  "endpoints": {
+    "greenhouse": {
+      "label": "Greenhouse",
+      "url": "https://boards-api.greenhouse.io/v1/boards/{company}/jobs?content=true",
+      "jobs_path": "jobs",
+      "title_key": "title",
+      "location_key": "location.name",
+      "url_key": "absolute_url",
+      "text_keys": [
+        "content"
+      ],
+      "updated_key": "updated_at",
+      "min_bytes": 1000
+    },
+    "ashby": {
+      "label": "Ashby",
+      "url": "https://api.ashbyhq.com/posting-api/job-board/{company}",
+      "jobs_path": "jobs",
+      "title_key": "title",
+      "location_key": "location",
+      "url_key": "jobUrl",
+      "text_keys": [
+        "descriptionPlain",
+        "descriptionHtml",
+        "content"
+      ],
+      "updated_key": "publishedAt",
+      "min_bytes": 1000
+    }
+  },
+  "companies": [
+    {
+      "slug": "neo4j",
+      "name": "Neo4j",
+      "ats": "greenhouse",
+      "focus": "图数据库 / GraphRAG"
+    },
+    {
+      "slug": "databricks",
+      "name": "Databricks",
+      "ats": "greenhouse",
+      "focus": "数据平台 / Ontology"
+    },
+    {
+      "slug": "elastic",
+      "name": "Elastic",
+      "ats": "greenhouse",
+      "focus": "搜索 / 向量检索"
+    },
+    {
+      "slug": "scaleai",
+      "name": "Scale AI",
+      "ats": "greenhouse",
+      "focus": "数据与模型评测"
+    },
+    {
+      "slug": "vectara",
+      "name": "Vectara",
+      "ats": "greenhouse",
+      "focus": "RAG 平台"
+    },
+    {
+      "slug": "openai",
+      "name": "OpenAI",
+      "ats": "ashby",
+      "focus": "基础模型"
+    },
+    {
+      "slug": "cohere",
+      "name": "Cohere",
+      "ats": "ashby",
+      "focus": "企业 RAG"
+    },
+    {
+      "slug": "langchain",
+      "name": "LangChain",
+      "ats": "ashby",
+      "focus": "Agent / RAG 框架"
+    },
+    {
+      "slug": "llamaindex",
+      "name": "LlamaIndex",
+      "ats": "ashby",
+      "focus": "RAG 框架"
+    },
+    {
+      "slug": "weaviate",
+      "name": "Weaviate",
+      "ats": "ashby",
+      "focus": "向量数据库"
+    },
+    {
+      "slug": "pinecone",
+      "name": "Pinecone",
+      "ats": "ashby",
+      "focus": "向量数据库"
+    },
+    {
+      "slug": "zilliz",
+      "name": "Zilliz / Milvus",
+      "ats": "ashby",
+      "focus": "向量数据库"
+    },
+    {
+      "slug": "turbopuffer",
+      "name": "Turbopuffer",
+      "ats": "ashby",
+      "focus": "向量检索引擎"
+    },
+    {
+      "slug": "dust",
+      "name": "Dust",
+      "ats": "ashby",
+      "focus": "企业知识 Agent"
+    },
+    {
+      "slug": "unstructured",
+      "name": "Unstructured",
+      "ats": "ashby",
+      "focus": "文档解析 / RAG 前置"
+    },
+    {
+      "slug": "writer",
+      "name": "Writer",
+      "ats": "ashby",
+      "focus": "企业 LLM / 知识图谱"
+    },
+    {
+      "slug": "sierra",
+      "name": "Sierra",
+      "ats": "ashby",
+      "focus": "客服 Agent"
+    },
+    {
+      "slug": "harvey",
+      "name": "Harvey",
+      "ats": "ashby",
+      "focus": "法律领域 AI / 本体"
+    }
+  ],
+  "keywords": [
+    {
+      "key": "graphrag",
+      "label": "GraphRAG",
+      "pattern": "graph\\s*rag",
+      "note": "图增强检索的商品化写法"
+    },
+    {
+      "key": "naiverag",
+      "label": "NaiveRAG",
+      "pattern": "naive\\s*rag",
+      "note": "论文/博客中的对照基线写法"
+    },
+    {
+      "key": "llmwiki",
+      "label": "LLMWiki",
+      "pattern": "llm\\s*wiki",
+      "note": "特定项目名，市场用语覆盖极低"
+    },
+    {
+      "key": "ontology",
+      "label": "Ontology / 本体",
+      "pattern": "ontolog",
+      "note": "含 ontology/ontological"
+    },
+    {
+      "key": "knowledge_graph",
+      "label": "Knowledge Graph",
+      "pattern": "knowledge\\s*graph",
+      "note": "GraphRAG 的上位技能词"
+    },
+    {
+      "key": "rag",
+      "label": "RAG（宽口径）",
+      "pattern": "\\brag\\b",
+      "note": "含 retrieval-augmented generation"
+    },
+    {
+      "key": "vector_db",
+      "label": "Vector DB",
+      "pattern": "vector\\s*(database|db|store|search|index)",
+      "note": "RAG 基础设施"
+    },
+    {
+      "key": "semantic_layer",
+      "label": "Semantic Layer",
+      "pattern": "semantic\\s*layer",
+      "note": "Databricks/指标语义层"
+    },
+    {
+      "key": "cypher",
+      "label": "Cypher",
+      "pattern": "\\bcypher\\b",
+      "note": "Neo4j 查询语言"
+    },
+    {
+      "key": "neo4j",
+      "label": "Neo4j",
+      "pattern": "neo4j",
+      "note": "图数据库产品词"
+    },
+    {
+      "key": "langchain",
+      "label": "LangChain",
+      "pattern": "langchain",
+      "note": "RAG/Agent 框架"
+    },
+    {
+      "key": "llamaindex",
+      "label": "LlamaIndex",
+      "pattern": "llama\\s*index",
+      "note": "RAG 框架"
+    }
+  ],
+  "skill_keywords": [
+    {
+      "label": "GraphRAG",
+      "pattern": "graph\\s*rag"
+    },
+    {
+      "label": "RAG",
+      "pattern": "\\brag\\b|retrieval[-\\s]augmented"
+    },
+    {
+      "label": "Knowledge Graph",
+      "pattern": "knowledge\\s*graph"
+    },
+    {
+      "label": "Ontology",
+      "pattern": "ontolog"
+    },
+    {
+      "label": "向量库 / Vector DB",
+      "pattern": "vector\\s*(database|db|store|search|index)"
+    },
+    {
+      "label": "Embeddings",
+      "pattern": "embedding"
+    },
+    {
+      "label": "语义检索 / Semantic Search",
+      "pattern": "semantic\\s*search"
+    },
+    {
+      "label": "Cypher",
+      "pattern": "\\bcypher\\b"
+    },
+    {
+      "label": "Neo4j",
+      "pattern": "neo4j"
+    },
+    {
+      "label": "LangChain",
+      "pattern": "langchain"
+    },
+    {
+      "label": "LlamaIndex",
+      "pattern": "llama\\s*index"
+    },
+    {
+      "label": "LLM",
+      "pattern": "\\bllms?\\b|large\\s+language\\s+model"
+    },
+    {
+      "label": "Prompt Engineering",
+      "pattern": "prompt\\s*engineering"
+    },
+    {
+      "label": "Fine-tuning",
+      "pattern": "fine[-\\s]?tun"
+    },
+    {
+      "label": "Python",
+      "pattern": "\\bpython\\b"
+    },
+    {
+      "label": "TypeScript",
+      "pattern": "typescript"
+    },
+    {
+      "label": "Go",
+      "pattern": "\\bgolang\\b"
+    },
+    {
+      "label": "Java",
+      "pattern": "\\bjava\\b(?!script)"
+    },
+    {
+      "label": "Kubernetes",
+      "pattern": "kubernetes|\\bk8s\\b"
+    },
+    {
+      "label": "Spark",
+      "pattern": "\\bspark\\b"
+    },
+    {
+      "label": "SQL",
+      "pattern": "\\bsql\\b"
+    },
+    {
+      "label": "Agent",
+      "pattern": "\\bagents?\\b"
+    },
+    {
+      "label": "MCP",
+      "pattern": "\\bmcp\\b"
+    },
+    {
+      "label": "评测 / Evaluation",
+      "pattern": "\\bevaluat"
+    },
+    {
+      "label": "企业搜索 / Enterprise Search",
+      "pattern": "enterprise\\s*search"
+    },
+    {
+      "label": "GraphAware",
+      "pattern": "graphaware"
+    }
+  ],
+  "role_rules": [
+    {
+      "key": "engineering",
+      "label": "研发/架构",
+      "pattern": "engineer|developer|architect|scientist|tech lead|technical|ml |ai "
+    },
+    {
+      "key": "product",
+      "label": "产品/方案",
+      "pattern": "product manager|product |solution|consultant|specialist"
+    },
+    {
+      "key": "gtm",
+      "label": "销售/客户",
+      "pattern": "sales|account|revenue|customer success|partner|director|manager,"
+    },
+    {
+      "key": "other",
+      "label": "其他",
+      "pattern": ".*"
+    }
+  ],
+  "quality_gates": {
+    "min_companies_ok": 12,
+    "min_total_jobs": 1500,
+    "max_stale_days": 400,
+    "per_company_min_jobs": 1
+  },
+  "outputs": {
+    "raw_dir": "data/external/ats",
+    "latest_dir": "data/external/ats/latest",
+    "report_md": "GraphRAG与Ontology岗位.md",
+    "chart_skills": "chart_ats_skills.png",
+    "chart_companies": "chart_ats_companies.png",
+    "chart_roles": "chart_ats_roles.png"
+  }
+}

@@ -17,6 +17,8 @@ storageState.json
 
 # 外部原始数据（体积大，靠 fetch_indeed_trends.py 复抓；保留 meta.json 与增速产物）
 data/external/**/*.csv
+data/external/ats/**/*.json
+!data/external/ats/**/meta.json
 
 # 临时产物
 tmp/

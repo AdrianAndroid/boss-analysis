@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraphRAG / Ontology 岗位与技能（公司自有招聘板）</title>
+<style>
+:root{
+  --bg:#F5F6F8; --card:#FFFFFF; --line:#E6E8EC; --line-soft:#EEF0F3;
+  --ink:#1A1D23; --ink-2:#5B616B; --ink-3:#8A9099;
+  --accent:#2563A8; --accent-soft:#E8F0F9; --amber-soft:#FBF1E4;
+  --code-bg:#F2F4F7; --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:880px;margin:0 auto;padding:32px 22px 72px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 36px;box-shadow:0 1px 2px rgba(20,24,32,.06),0 4px 14px rgba(20,24,32,.05)}
+.doc h1{font-size:25px;font-weight:700;letter-spacing:.2px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.doc h2{font-size:19px;font-weight:600;margin:30px 0 14px;padding-top:6px}
+.doc h3{font-size:16px;font-weight:600;margin:22px 0 10px;color:var(--ink)}
+.doc p{margin:10px 0;color:var(--ink)}
+.doc ul,.doc ol{margin:10px 0;padding-left:22px}
+.doc li{margin:6px 0}
+.doc strong{font-weight:600}
+.doc a{color:var(--accent);text-decoration:none}
+.doc a:hover{text-decoration:underline}
+.doc blockquote{margin:14px 0;padding:12px 16px;background:var(--amber-soft);border-left:3px solid var(--amber-soft);border-radius:0 10px 10px 0;color:var(--ink-2);font-size:14px}
+.doc blockquote p{margin:4px 0}
+.doc code{font-family:"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;font-size:13px;background:var(--code-bg);border-radius:5px;padding:1.5px 6px}
+.doc pre{background:var(--code-bg);border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:14px 0}
+.doc pre code{background:transparent;padding:0;font-size:13px;line-height:1.6}
+.doc table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;margin:16px 0;display:block;overflow-x:auto}
+.doc th,.doc td{padding:9px 12px;text-align:left;border-top:1px solid var(--line-soft);vertical-align:middle;white-space:nowrap}
+.doc th{color:var(--ink-2);font-weight:600;font-size:12.5px;background:#FAFBFC;white-space:nowrap}
+.doc td:first-child,.doc th:first-child{white-space:normal}
+.doc img{max-width:100%;height:auto;border:1px solid var(--line-soft);border-radius:10px;margin:12px 0}
+.doc hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;color:var(--ink-2);font-size:13px;text-decoration:none}
+.back:hover{color:var(--accent)}
+footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
+@media(max-width:640px){
+  .wrap{padding:18px 14px 48px}
+  .doc{padding:22px 18px}
+  .doc h1{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../index.html">← 返回看板 / 首页</a>
+  <article class="doc">
+<h1>GraphRAG / Ontology 岗位与技能（公司自有招聘板）</h1>
+<p>抓取时间 2026-12-09T10:21:01+08:00，来源 Greenhouse / Ashby 公开职位接口，<strong>18/18 家公司可用，3162 个在招岗位</strong>，其中 10 个命中核心词（GraphRAG / Ontology / NaiveRAG / LLMWiki）。</p>
+<h2>一、四个核心词的覆盖情况</h2>
+<table>
+<thead>
+<tr>
+<th>关键词</th>
+<th>命中岗位</th>
+<th>涉及公司</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GraphRAG</td>
+<td>8</td>
+<td>1</td>
+<td>图增强检索的商品化写法</td>
+</tr>
+<tr>
+<td>Ontology / 本体</td>
+<td>2</td>
+<td>1</td>
+<td>含 ontology/ontological</td>
+</tr>
+<tr>
+<td>NaiveRAG</td>
+<td>0</td>
+<td>0</td>
+<td>论文/博客中的对照基线写法</td>
+</tr>
+<tr>
+<td>LLMWiki</td>
+<td>0</td>
+<td>0</td>
+<td>特定项目名，市场用语覆盖极低</td>
+</tr>
+</tbody>
+</table>
+<p>结论：<strong>LLMWiki 与 NaiveRAG 在 3162 个岗位里 0 命中</strong>。这两个词不是招聘用语——LLMWiki 属特定项目名，NaiveRAG 是论文/博客里的对照基线写法，公司只会写 GraphRAG / knowledge graph / RAG。</p>
+<h2>二、上位词（真实检索口径）</h2>
+<table>
+<thead>
+<tr>
+<th>关键词</th>
+<th>命中岗位</th>
+<th>涉及公司</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAG（宽口径）</td>
+<td>200</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Vector DB</td>
+<td>149</td>
+<td>14</td>
+</tr>
+<tr>
+<td>LangChain</td>
+<td>144</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Knowledge Graph</td>
+<td>65</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>53</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Cypher</td>
+<td>52</td>
+<td>1</td>
+</tr>
+<tr>
+<td>LlamaIndex</td>
+<td>20</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Semantic Layer</td>
+<td>7</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<h2>三、命中岗位明细</h2>
+<table>
+<thead>
+<tr>
+<th>公司</th>
+<th>岗位</th>
+<th>地点</th>
+<th>命中词</th>
+<th>链接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Databricks</td>
+<td>Genie Global Sales Leader</td>
+<td>United States</td>
+<td>Ontology / 本体</td>
+<td><a href="https://databricks.com/company/careers/open-positions/job?gh_jid=8821955002">JD</a></td>
+</tr>
+<tr>
+<td>Databricks</td>
+<td>Solutions Architect - CPG and Manufacturing</td>
+<td>Zürich, Switzerland</td>
+<td>Ontology / 本体、Knowledge Graph</td>
+<td><a href="https://databricks.com/company/careers/open-positions/job?gh_jid=8755662002">JD</a></td>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>Product Manager for Graph Intelligence Platform Security</td>
+<td>London</td>
+<td>GraphRAG、Knowledge Graph</td>
+<td><a href="https://boards.greenhouse.io/neo4j/jobs/4732696006?gh_jid=4732696006">JD</a></td>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>Senior Account Executive, Digital Natives - India (Bangalore)</td>
+<td>Bangalore, India</td>
+<td>GraphRAG、Knowledge Graph</td>
+<td><a href="https://boards.greenhouse.io/neo4j/jobs/4718294006?gh_jid=4718294006">JD</a></td>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>Senior Partner Architect, AWS</td>
+<td>Remote: United States</td>
+<td>GraphRAG、Knowledge Graph</td>
+<td><a href="https://boards.greenhouse.io/neo4j/jobs/4734253006?gh_jid=4734253006">JD</a></td>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>Strategic Account Director, Federal Government</td>
+<td>Canberra, Australia</td>
+<td>GraphRAG、Knowledge Graph</td>
+<td><a href="https://boards.greenhouse.io/neo4j/jobs/4725673006?gh_jid=4725673006">JD</a></td>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>Tech Lead, Backend - GraphAware Hume</td>
+<td>London</td>
+<td>GraphRAG、Knowledge Graph</td>
+<td><a href="https://boards.greenhouse.io/neo4j/jobs/4730836006?gh_jid=4730836006">JD</a></td>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>Tech Lead, Backend - GraphAware Hume</td>
+<td>Malmö</td>
+<td>GraphRAG、Knowledge Graph</td>
+<td><a href="https://boards.greenhouse.io/neo4j/jobs/4708467006?gh_jid=4708467006">JD</a></td>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>Tech Lead, Backend - GraphAware Hume</td>
+<td>Prague, Czechia</td>
+<td>GraphRAG、Knowledge Graph</td>
+<td><a href="https://boards.greenhouse.io/neo4j/jobs/4730835006?gh_jid=4730835006">JD</a></td>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>Tech Lead, Backend - GraphAware Hume</td>
+<td>Lecce, Italy</td>
+<td>GraphRAG、Knowledge Graph</td>
+<td><a href="https://boards.greenhouse.io/neo4j/jobs/4730834006?gh_jid=4730834006">JD</a></td>
+</tr>
+</tbody>
+</table>
+<h2>四、技能要求</h2>
+<p><img alt="技能频次" src="chart_ats_skills.png"></p>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>命中岗位数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent</td>
+<td>271</td>
+<td>62.2%</td>
+</tr>
+<tr>
+<td>评测 / Evaluation</td>
+<td>226</td>
+<td>51.8%</td>
+</tr>
+<tr>
+<td>LLM</td>
+<td>219</td>
+<td>50.2%</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>190</td>
+<td>43.6%</td>
+</tr>
+<tr>
+<td>向量库 / Vector DB</td>
+<td>143</td>
+<td>32.8%</td>
+</tr>
+<tr>
+<td>LangChain</td>
+<td>135</td>
+<td>31.0%</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>120</td>
+<td>27.5%</td>
+</tr>
+<tr>
+<td>TypeScript</td>
+<td>86</td>
+<td>19.7%</td>
+</tr>
+<tr>
+<td>Prompt Engineering</td>
+<td>76</td>
+<td>17.4%</td>
+</tr>
+<tr>
+<td>Java</td>
+<td>76</td>
+<td>17.4%</td>
+</tr>
+<tr>
+<td>Kubernetes</td>
+<td>68</td>
+<td>15.6%</td>
+</tr>
+<tr>
+<td>Knowledge Graph</td>
+<td>62</td>
+<td>14.2%</td>
+</tr>
+<tr>
+<td>Embeddings</td>
+<td>60</td>
+<td>13.8%</td>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>53</td>
+<td>12.2%</td>
+</tr>
+<tr>
+<td>Fine-tuning</td>
+<td>39</td>
+<td>8.9%</td>
+</tr>
+<tr>
+<td>SQL</td>
+<td>29</td>
+<td>6.7%</td>
+</tr>
+<tr>
+<td>语义检索 / Semantic Search</td>
+<td>27</td>
+<td>6.2%</td>
+</tr>
+<tr>
+<td>Spark</td>
+<td>24</td>
+<td>5.5%</td>
+</tr>
+</tbody>
+</table>
+<h3>核心岗位（GraphRAG / Ontology）的技能要求</h3>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>岗位数（分母 10）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Knowledge Graph</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>8</td>
+</tr>
+<tr>
+<td>LLM</td>
+<td>6</td>
+</tr>
+<tr>
+<td>GraphRAG</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Cypher</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Java</td>
+<td>4</td>
+</tr>
+<tr>
+<td>GraphAware</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Ontology</td>
+<td>2</td>
+</tr>
+<tr>
+<td>评测 / Evaluation</td>
+<td>2</td>
+</tr>
+<tr>
+<td>向量库 / Vector DB</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<h2>五、公司分布</h2>
+<p><img alt="公司分布" src="chart_ats_companies.png"></p>
+<h2>六、职能与地点</h2>
+<p><img alt="职能分布" src="chart_ats_roles.png"></p>
+<table>
+<thead>
+<tr>
+<th>职能</th>
+<th>命中岗位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>研发/架构</td>
+<td>296</td>
+</tr>
+<tr>
+<td>销售/客户</td>
+<td>61</td>
+</tr>
+<tr>
+<td>其他</td>
+<td>61</td>
+</tr>
+<tr>
+<td>产品/方案</td>
+<td>18</td>
+</tr>
+</tbody>
+</table>
+<p>地点 TOP：</p>
+<table>
+<thead>
+<tr>
+<th>地点</th>
+<th>命中岗位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>San Francisco, CA</td>
+<td>79</td>
+</tr>
+<tr>
+<td>London</td>
+<td>50</td>
+</tr>
+<tr>
+<td>New York, NY</td>
+<td>20</td>
+</tr>
+<tr>
+<td>United States</td>
+<td>18</td>
+</tr>
+<tr>
+<td>Malmö</td>
+<td>13</td>
+</tr>
+<tr>
+<td>San Francisco</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Canada</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Singapore</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<h2>七、口径与局限</h2>
+<ul>
+<li>公司池固定为配置里的 18 家 AI/数据/图数据库公司，只代表这些公司的在招结构，不是全市场。</li>
+<li>命中为 JD 全文正则匹配，3162 个岗位中 436 个至少命中一个词；宽口径词（RAG、agent、LLM）会命中大量非该方向岗位，已在报告里分核心词/上位词两层展示。</li>
+<li>Greenhouse / Ashby 为公司官方招聘板，正文为英文，因此中文写法（如「本体」「知识图谱」）不在本口径内。</li>
+<li>原始抓取与逐家状态见 <code>data/external/ats/latest/meta.json</code>。</li>
+</ul>
+<h2>复抓</h2>
+<pre><code class="language-bash">python3 scripts/fetch_ats_jobs.py --force   # 抓取 18 家 ATS 岗位
+python3 scripts/build_ats_report.py         # 统计 + 出图 + 生成本页
+</code></pre>
+<p><em>报告生成于 2026-12-09 10:22</em></p>
+  </article>
+  <footer>本页由 scripts/build_md_html.py 从同名 Markdown 渲染；修改原始 .md 后重跑脚本即可刷新。</footer>
+</div>
+</body>
+</html>
