@@ -77,11 +77,40 @@ python3 scripts/build_ats_report.py
 - 落盘：`data/external/ats/latest/{jobs_index.json,hits_detail.json,meta.json}`；原始 JSON 体积大已 gitignore，仅 `meta.json` 入库。
 - 输出：`reports/<日期>/{chart_ats_skills.png,chart_ats_companies.png,chart_ats_roles.png,GraphRAG与Ontology岗位.md}`。
 
-## 六、新增来源接入清单
+## 六、报告发布规则（GitHub Pages）
+
+**硬规则：任何分析报告产出后，只要能发布就必须发布到 Pages，不允许只留在本地。**
+
+-站点：https://adrianandroid.github.io/boss-analysis/（仓库 `main` 分支根目录，push 后约 60s 构建）
+
+每次报告的标准动作：
+
+1. `python3 scripts/build_md_html.py "reports/<日期>/<报告>.md"` —— 转自包含 HTML（图片走同目录相对路径）。
+2. 在根目录 `index.html` 的对应期次卡片里加一条入口链接，文案写清报告主题。
+3. `git add -A && git commit -m "feat(report): <主题>" && git push origin main`。
+4. 发布后校验：报告页与它引用的每个 `.png` 都要 `curl -o /dev/null -w "%{http_code}"` 返回 200。
+
+一键执行（转换 → 检查入口链接 → 提交 → 推送 → 打印地址）：
+
+```bash
+python3 scripts/publish_reports.py                    # 最新一期全部报告
+python3 scripts/publish_reports.py --date 2026-12-07  # 指定期次
+python3 scripts/publish_reports.py --no-push          # 只本地转换 + 提交
+```
+
+细则：
+
+- 报告必须有 `.md` 与 `.html` 两份，只提交 `.md` 视为未发布。
+- `index.html` 未挂入口的报告 = 用户看不到，等同于没发布；脚本会报 `missing entry`。
+- 原始抓取数据（`data/external/**/*.json|*.csv`、`data/auth/`）一律不入库，只提交派生图表与报告。
+- 新报告页命名沿用中文主题名，与同目录既有页面风格一致。
+
+## 七、新增来源接入清单
 
 1. 在 `config/` 建 `<源名>.json`：端点/字段路径、关键词与技能正则、质量闸门、输出文件名。
 2. 写 `scripts/fetch_<源名>.py`：串行 + 间隔、逐文件过闸门、`<抓取日>/` 与 `latest/` 双写、`--force`、当日幂等。
 3. 写 `scripts/build_<源名>.py`：算指标 → 出图（matplotlib，字体走 Hiragino Sans GB）→ 渲染 Markdown。
 4. `python3 scripts/build_md_html.py <md>` 转自包含 HTML，并在 `index.html` 加一条入口链接。
 5. 本文件第二节总表加一行；`README.md` 快速开始加对应命令。
+6. 按第六节发布规则把报告页推到 Pages。
 6. 体积大的原始数据加进 `.gitignore`，只提交 `meta.json` 与派生图表。

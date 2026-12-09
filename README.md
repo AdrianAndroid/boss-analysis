@@ -1,6 +1,7 @@
 # BOSS 岗位分析
 
-> 数据来源、复抓命令与风控红线集中在 **[docs/SOURCES.md](docs/SOURCES.md)**。
+> 数据来源、复抓命令、风控红线与**报告发布规则**集中在 **[docs/SOURCES.md](docs/SOURCES.md)**。
+> 线上看板：**https://adrianandroid.github.io/boss-analysis/**（新增报告一律发布到这里，见 SOURCES.md 第六节）。
 
 采集 BOSS 直聘「推荐 / 鸿蒙开发 / Android」等 tab，以及「AI/大模型/Agent」「FDE 前置部署工程师」等关键词检索组下的岗位 JD，拆解技能、统计热门关键词、输出带表格与趋势的分析结论，并为后续"技能 → 学习教程"沉淀映射结构。
 
