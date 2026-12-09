@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教程 03：微调 Fine-tuning（从判断该不该做，到上线与回滚）</title>
+<style>
+:root{
+  --bg:#F5F6F8; --card:#FFFFFF; --line:#E6E8EC; --line-soft:#EEF0F3;
+  --ink:#1A1D23; --ink-2:#5B616B; --ink-3:#8A9099;
+  --accent:#2563A8; --accent-soft:#E8F0F9; --amber-soft:#FBF1E4;
+  --code-bg:#F2F4F7; --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:880px;margin:0 auto;padding:32px 22px 72px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 36px;box-shadow:0 1px 2px rgba(20,24,32,.06),0 4px 14px rgba(20,24,32,.05)}
+.doc h1{font-size:25px;font-weight:700;letter-spacing:.2px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.doc h2{font-size:19px;font-weight:600;margin:30px 0 14px;padding-top:6px}
+.doc h3{font-size:16px;font-weight:600;margin:22px 0 10px;color:var(--ink)}
+.doc p{margin:10px 0;color:var(--ink)}
+.doc ul,.doc ol{margin:10px 0;padding-left:22px}
+.doc li{margin:6px 0}
+.doc strong{font-weight:600}
+.doc a{color:var(--accent);text-decoration:none}
+.doc a:hover{text-decoration:underline}
+.doc blockquote{margin:14px 0;padding:12px 16px;background:var(--amber-soft);border-left:3px solid var(--amber-soft);border-radius:0 10px 10px 0;color:var(--ink-2);font-size:14px}
+.doc blockquote p{margin:4px 0}
+.doc code{font-family:"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;font-size:13px;background:var(--code-bg);border-radius:5px;padding:1.5px 6px}
+.doc pre{background:var(--code-bg);border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:14px 0}
+.doc pre code{background:transparent;padding:0;font-size:13px;line-height:1.6}
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line-soft);border-radius:10px}
+.doc table{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:auto;margin:0}
+.doc th,.doc td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top;white-space:normal;overflow-wrap:anywhere}
+.doc th{color:var(--ink-2);font-weight:600;font-size:12.5px;background:#FAFBFC;white-space:nowrap}
+.doc td:first-child{white-space:nowrap;color:var(--ink);font-weight:500}
+.doc tbody tr:last-child td{border-bottom:none}
+.doc tbody tr:hover{background:#FAFBFC}
+.doc img{max-width:100%;height:auto;border:1px solid var(--line-soft);border-radius:10px;margin:12px 0}
+.doc hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;color:var(--ink-2);font-size:13px;text-decoration:none}
+.back:hover{color:var(--accent)}
+footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
+@media(max-width:640px){
+  .wrap{padding:18px 14px 48px}
+  .doc{padding:22px 18px}
+  .doc h1{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../index.html">← 返回看板 / 首页</a>
+  <article class="doc">
+<h1>教程 03：微调 Fine-tuning（从判断该不该做，到上线与回滚）</h1>
+<blockquote>
+<p>目标：能独立完成一次 LoRA/QLoRA 微调，并用数据证明它比 prompt/RAG 更划算。
+预计 6–8 小时（训练时间另计）。硬件：≥16GB 显存可玩 7B QLoRA；无卡则用闭源 API 微调跑通全流程。
+验收标准：微调前后在同一评测集上的对比表，且能说清"为什么不用 RAG"。</p>
+</blockquote>
+<h2>0. 先做选择：prompt / RAG / 微调</h2>
+<p><strong>90% 的需求不该微调。</strong> 按顺序排除：</p>
+<pre><code>知识不在模型里？            → RAG
+输出格式不对？              → prompt + few-shot + 结构化输出（先试 20 条）
+风格/语气/术语不一致？       → 微调（数据 500–3000 条起步）
+要更小更便宜的模型达到同等效果 → 蒸馏 + 微调
+要模型学会&quot;拒绝&quot;或&quot;按固定流程输出&quot; → 微调（SFT）
+要复杂推理能力质变          → 等新模型，别微调
+</code></pre>
+<p>微调<strong>不解决</strong>：知识更新（会忘、会编）、长上下文、工具调用可靠性（那是 Agent 层）。</p>
+<p>判断表：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>信号</th>
+<th>倾向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>加 few-shot 后效果从 60→85，但 prompt 已 3000 字</td>
+<td>微调（把 few-shot 蒸馏进权重）</td>
+</tr>
+<tr>
+<td>需要严格 JSON schema 且字段多</td>
+<td>微调 + 结构化输出兜底</td>
+</tr>
+<tr>
+<td>领域术语（医疗/法律/内部代号）识别差</td>
+<td>微调或继续预训练（后者成本高）</td>
+</tr>
+<tr>
+<td>数据 &lt; 200 条</td>
+<td>先 prompt/RAG，不够再扩数据</td>
+</tr>
+<tr>
+<td>需要多轮固定流程（客服 SOP）</td>
+<td>微调 + Agent 状态机</td>
+</tr>
+</tbody>
+</table></div>
+<h2>1. 数据：微调 80% 的工作量在这里</h2>
+<h3>1.1 格式（OpenAI messages JSONL，行业通用）</h3>
+<pre><code class="language-jsonl">{&quot;messages&quot;:[{&quot;role&quot;:&quot;system&quot;,&quot;content&quot;:&quot;你是报销助手，只回答制度问题。&quot;},{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;住宿标准？&quot;},{&quot;role&quot;:&quot;assistant&quot;,&quot;content&quot;:&quot;一线城市每晚 600 元，二线 400 元。[1]&quot;}]}
+</code></pre>
+<p>要求：</p>
+<ul>
+<li><strong>system 固定</strong>（训练与推理必须一致，否则效果断崖）；</li>
+<li>每条一个完整对话，多轮就多条 message；</li>
+<li>不要放"标准答案以外"的解释性前后缀；</li>
+<li>单条长度 ≤ 训练 <code>cutoff_len</code>，超长要截断或拆分。</li>
+</ul>
+<h3>1.2 构造与清洗脚本</h3>
+<pre><code class="language-python"># build_dataset.py
+&quot;&quot;&quot;从业务日志/人工标注生成训练集。用法：python build_dataset.py raw.jsonl out.jsonl&quot;&quot;&quot;
+import json, re, sys, hashlib
+from collections import defaultdict
+
+def norm(s: str) -&gt; str:
+    s = re.sub(r&quot;\s+&quot;, &quot; &quot;, s.strip())
+    return s
+
+def is_bad(q: str, a: str) -&gt; bool:
+    if len(q) &lt; 4 or len(a) &lt; 2:
+        return True
+    if a.strip() in {&quot;不知道&quot;, &quot;无&quot;, &quot;略&quot;}:
+        return True
+    if re.search(r&quot;(作为AI|我是一个语言模型)&quot;, a):
+        return True
+    return False
+
+def main(src, dst):
+    seen = set()
+    keep = []
+    for line in open(src, encoding=&quot;utf-8&quot;):
+        rec = json.loads(line)
+        msgs = rec[&quot;messages&quot;]
+        q = norm(next(m[&quot;content&quot;] for m in msgs if m[&quot;role&quot;] == &quot;user&quot;))
+        a = norm(next(m[&quot;content&quot;] for m in msgs if m[&quot;role&quot;] == &quot;assistant&quot;))
+        if is_bad(q, a):
+            continue
+        h = hashlib.md5((q + &quot;||&quot; + a).encode()).hexdigest()
+        if h in seen:            # 完全重复
+            continue
+        seen.add(h)
+        rec[&quot;messages&quot;] = [m for m in msgs if m[&quot;role&quot;] in {&quot;system&quot;, &quot;user&quot;, &quot;assistant&quot;}]
+        keep.append(rec)
+    with open(dst, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+        for r in keep:
+            f.write(json.dumps(r, ensure_ascii=False) + &quot;\n&quot;)
+    print(f&quot;保留 {len(keep)} 条&quot;)
+
+if __name__ == &quot;__main__&quot;:
+    main(sys.argv[1], sys.argv[2])
+</code></pre>
+<h3>1.3 数据质量清单（逐条打勾再开训）</h3>
+<ul>
+<li>[ ] 训练集与评测集<strong>无重叠</strong>（按问题文本做集合交集，必须为 0）</li>
+<li>[ ] 每条 assistant 内容是你希望模型说的话（不要"人类写的草稿"）</li>
+<li>[ ] 覆盖长尾：短问题、长问题、拒答、边界 case 各 ≥5%</li>
+<li>[ ] 去重后规模：格式类 500–2000；风格类 1000–5000；领域术语 3000+</li>
+<li>[ ] 有 50–100 条<strong>留出集</strong>专门看是否过拟合</li>
+<li>[ ] 脱敏：手机号、身份证、内部密钥已替换</li>
+</ul>
+<blockquote>
+<p>经验值：<strong>数据质量 &gt; 数据数量</strong>。1000 条干净数据通常打败 10000 条噪声。</p>
+</blockquote>
+<h2>2. 开源模型 LoRA 实操（推荐 LLaMA-Factory）</h2>
+<h3>2.1 安装</h3>
+<pre><code class="language-bash">git clone --depth 1 https://github.com/hiyouga/LLaMA-Factory.git
+cd LLaMA-Factory
+pip install -e &quot;.[torch,metrics]&quot;
+llamafactory-cli version
+</code></pre>
+<p>下载基座（示例）：</p>
+<pre><code class="language-bash"># 国内可用 ModelScope
+pip install modelscope
+modelscope download --model Qwen/Qwen2.5-7B-Instruct --local_dir ./models/Qwen2.5-7B-Instruct
+</code></pre>
+<h3>2.2 训练配置 <code>train_lora.yaml</code></h3>
+<pre><code class="language-yaml">stage: sft
+do_train: true
+model_name_or_path: ./models/Qwen2.5-7B-Instruct
+dataset: my_sft
+dataset_dir: data
+template: qwen
+cutoff_len: 4096
+overwrite_cache: true
+preprocessing_num_workers: 8
+
+finetuning_type: lora
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target: all
+
+output_dir: saves/qwen7b-lora-v1
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+learning_rate: 2.0e-4
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+logging_steps: 10
+save_steps: 200
+bf16: true
+gradient_checkpointing: true
+val_size: 0.05
+eval_strategy: steps
+eval_steps: 200
+</code></pre>
+<p>注册数据集（<code>data/dataset_info.json</code>）：</p>
+<pre><code class="language-json">{
+  &quot;my_sft&quot;: {
+    &quot;file_name&quot;: &quot;my_sft.jsonl&quot;,
+    &quot;formatting&quot;: &quot;sharegpt&quot;,
+    &quot;columns&quot;: { &quot;messages&quot;: &quot;messages&quot; }
+  }
+}
+</code></pre>
+<p>把 <code>build_dataset.py</code> 产出的 <code>my_sft.jsonl</code> 放到 <code>data/</code>。</p>
+<h3>2.3 启动</h3>
+<pre><code class="language-bash">llamafactory-cli train train_lora.yaml
+</code></pre>
+<p>显存参考（bf16 + gradient checkpointing，cutoff 4096）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>LoRA r=16</th>
+<th>QLoRA(4bit)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7B</td>
+<td>~20–24 GB</td>
+<td>~10–12 GB</td>
+</tr>
+<tr>
+<td>13B</td>
+<td>~30–36 GB</td>
+<td>~16–18 GB</td>
+</tr>
+<tr>
+<td>70B</td>
+<td>需多卡</td>
+<td>~48–60 GB（A100 80G）</td>
+</tr>
+</tbody>
+</table></div>
+<p>显存不够依次调：<code>cutoff_len</code> 2048 → <code>per_device_train_batch_size</code> 1 → 开 <code>gradient_checkpointing</code> → QLoRA。</p>
+<p>QLoRA 额外开关：</p>
+<pre><code class="language-yaml">quantization_bit: 4
+quantization_method: bnb
+double_quantization: true
+</code></pre>
+<h3>2.4 超参怎么调（别乱搜）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>常用</th>
+<th>症状与调整</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>learning_rate</code></td>
+<td>1e-4 ~ 2e-4（LoRA）</td>
+<td>loss 震荡→降；收敛慢→升</td>
+</tr>
+<tr>
+<td><code>num_train_epochs</code></td>
+<td>2–3</td>
+<td>&gt;3 常过拟合，先看留出集</td>
+</tr>
+<tr>
+<td><code>lora_rank</code></td>
+<td>8–64</td>
+<td>任务复杂/数据多→升；显存紧→降</td>
+</tr>
+<tr>
+<td><code>lora_alpha</code></td>
+<td>通常 2×rank</td>
+<td>效果不稳→试 1×</td>
+</tr>
+<tr>
+<td><code>lora_target</code></td>
+<td><code>all</code> 或 <code>q_proj,k_proj,v_proj,o_proj</code></td>
+<td>效果差→全模块</td>
+</tr>
+<tr>
+<td><code>cutoff_len</code></td>
+<td>4096</td>
+<td>业务长文→8192，显存翻倍</td>
+</tr>
+<tr>
+<td><code>warmup_ratio</code></td>
+<td>0.03–0.1</td>
+<td>loss 前期爆炸→升</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.5 合并与部署</h3>
+<pre><code class="language-bash"># 合并 LoRA 到基座（可选，vLLM 也可直接挂 adapter）
+llamafactory-cli export merge_lora.yaml
+</code></pre>
+<pre><code class="language-bash"># vLLM 起 OpenAI 兼容服务（推荐，直接接教程 01 的架构）
+pip install vllm
+vllm serve ./models/Qwen2.5-7B-Instruct --port 8000 \
+  --enable-lora --lora-modules my-lora=./saves/qwen7b-lora-v1 \
+  --max-model-len 8192
+</code></pre>
+<p>调用时 <code>model="my-lora"</code> 即走微调权重，<code>model="Qwen2.5-7B-Instruct"</code> 走基座——<strong>同一服务可做 A/B</strong>，这一点非常关键。</p>
+<h2>3. 无 GPU 路线：闭源/云平台微调</h2>
+<p>各家界面不同但流程一致，用 REST 伪代码表达（字段以你的平台文档为准）：</p>
+<pre><code class="language-python"># cloud_ft.py（示意：文件上传 → 创建任务 → 轮询 → 部署）
+import os, time, requests
+
+BASE = os.environ[&quot;FT_API_BASE&quot;]      # 平台 OpenAPI 地址
+H = {&quot;Authorization&quot;: f&quot;Bearer {os.environ['FT_API_KEY']}&quot;}
+
+# 1) 上传训练文件（必须是平台要求的 JSONL）
+f = requests.post(f&quot;{BASE}/files&quot;, headers=H,
+                  files={&quot;file&quot;: open(&quot;data/my_sft.jsonl&quot;, &quot;rb&quot;)},
+                  data={&quot;purpose&quot;: &quot;fine-tune&quot;}).json()
+file_id = f[&quot;id&quot;]
+
+# 2) 创建任务
+job = requests.post(f&quot;{BASE}/fine_tuning/jobs&quot;, headers=H, json={
+    &quot;model&quot;: &quot;&lt;base-model&gt;&quot;,
+    &quot;training_file&quot;: file_id,
+    &quot;hyperparameters&quot;: {&quot;n_epochs&quot;: 3, &quot;batch_size&quot;: 8, &quot;learning_rate_multiplier&quot;: 0.6},
+    &quot;suffix&quot;: &quot;v1&quot;,
+}).json()
+job_id = job[&quot;id&quot;]
+
+# 3) 轮询
+while True:
+    s = requests.get(f&quot;{BASE}/fine_tuning/jobs/{job_id}&quot;, headers=H).json()
+    print(s[&quot;status&quot;], s.get(&quot;trained_tokens&quot;))
+    if s[&quot;status&quot;] in {&quot;succeeded&quot;, &quot;failed&quot;, &quot;cancelled&quot;}:
+        break
+    time.sleep(30)
+
+# 4) 部署/拿到模型名后，按教程 01 的方式调用
+</code></pre>
+<p>注意：闭源微调<strong>看不到 loss 曲线细节</strong>，必须靠评测集把关；且数据会离开你的环境，敏感数据禁止上传。</p>
+<h2>4. 训练过程看什么</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>健康</th>
+<th>异常含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>train loss</td>
+<td>平稳下降</td>
+<td>不降→lr 太小/数据格式错；爆 NaN→lr 太大/bf16 不支持</td>
+</tr>
+<tr>
+<td>eval loss（留出集）</td>
+<td>先降后平</td>
+<td>上升=过拟合，早停回滚</td>
+</tr>
+<tr>
+<td>grad_norm</td>
+<td>通常 &lt; 10</td>
+<td>尖峰→梯度爆炸，降 lr</td>
+</tr>
+<tr>
+<td>显存</td>
+<td>稳定</td>
+<td>OOM→降 batch/cutoff</td>
+</tr>
+<tr>
+<td>输出样例（每 200 步）</td>
+<td>格式正确</td>
+<td>复读系统提示=system 不一致</td>
+</tr>
+</tbody>
+</table></div>
+<p>训练中必须<strong>每 200 步手动看一条生成</strong>，不要只看 loss。</p>
+<h2>5. 评测：用同一套题对比四个版本</h2>
+<pre><code class="language-python"># compare.py
+import json, os
+from openai import OpenAI
+c = OpenAI(base_url=os.environ[&quot;OPENAI_BASE_URL&quot;], api_key=os.environ[&quot;OPENAI_API_KEY&quot;])
+MODELS = {&quot;base&quot;: &quot;Qwen2.5-7B-Instruct&quot;, &quot;lora&quot;: &quot;my-lora&quot;}
+cases = [json.loads(l) for l in open(&quot;eval_set.jsonl&quot;, encoding=&quot;utf-8&quot;)]
+
+def run(model, q):
+    r = c.chat.completions.create(model=model, temperature=0,
+        messages=[{&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;你是报销助手，只回答制度问题。&quot;},
+                  {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: q}])
+    return r.choices[0].message.content
+
+def score(ans: str, gold: str) -&gt; int:
+    &quot;&quot;&quot;0/1 简化；真实项目用教程 05 的 LLM-as-judge + 人工校准&quot;&quot;&quot;
+    return int(gold.strip() in ans.strip())
+
+for name, model in MODELS.items():
+    ok = sum(score(run(model, x[&quot;q&quot;]), x[&quot;a&quot;]) for x in cases)
+    print(f&quot;{name}: {ok}/{len(cases)} = {ok/len(cases):.1%}&quot;)
+</code></pre>
+<p>必须同时测：</p>
+<ol>
+<li><strong>目标任务</strong>（格式遵循率、术语准确率、拒答正确率）；</li>
+<li><strong>通用能力回流</strong>（跑 20 条通用问答/数学题，确认没有明显遗忘）；</li>
+<li><strong>成本与延迟</strong>（微调后是否能用更小模型达到原效果）。</li>
+</ol>
+<h2>6. 风险与回滚</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>风险</th>
+<th>表现</th>
+<th>处置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>灾难性遗忘</td>
+<td>通用能力下降</td>
+<td>混入 5–10% 通用数据重训</td>
+</tr>
+<tr>
+<td>过拟合</td>
+<td>留出集 loss 上升、回答复读</td>
+<td>降 epoch、加 dropout、早停</td>
+</tr>
+<tr>
+<td>数据泄漏</td>
+<td>评测题出现在训练集</td>
+<td>训练前做交集检查，CI 卡住</td>
+</tr>
+<tr>
+<td>格式崩坏</td>
+<td>JSON 缺字段</td>
+<td>训练数据里补 schema + 推理侧结构化兜底</td>
+</tr>
+<tr>
+<td>不可回滚</td>
+<td>只存了最终权重</td>
+<td>每个 checkpoint + 配置 + 数据版本一起归档</td>
+</tr>
+<tr>
+<td>tokenizer/chat template 不一致</td>
+<td>输出乱码/带标签</td>
+<td>训练与推理用同一 template（<code>qwen</code>/<code>llama3</code>）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>回滚方案必须在上线前就绪</strong>：保留基座 + 旧 adapter，路由层一个开关切回。</p>
+<h2>7. 成本核算（决定值不值）</h2>
+<pre><code>训练成本 = GPU 小时 × 单价
+推理成本 = 请求数 × token × 单价（自托管按 GPU 折旧算）
+收益     = (效果提升带来的转化/工时节省) - (训练 + 维护成本)
+</code></pre>
+<p>经验：微调带来的收益通常体现在<strong>短 prompt 替代长 prompt</strong>（省钱）与<strong>格式稳定</strong>（少重试），而不是"变聪明"。</p>
+<h2>8. 验收清单</h2>
+<ul>
+<li>[ ] 训练集/评测集零重叠，且有脚本可复现</li>
+<li>[ ] 同一 eval 集上 base vs lora 对比表（含拒答与格式）</li>
+<li>[ ] 留出集 loss 曲线截图或数字，证明未过拟合</li>
+<li>[ ] vLLM 同时挂载 base 与 lora，可随时切换</li>
+<li>[ ] 训练数据、配置、权重版本三者对应可查</li>
+<li>[ ] 敏感数据已脱敏，闭源路线确认合规</li>
+</ul>
+<h2>9. 自测题</h2>
+<ol>
+<li>什么情况下微调会比 RAG 更便宜？举一个具体数字场景。</li>
+<li>为什么 system prompt 训练与推理必须一致？</li>
+<li>LoRA rank 从 16 调到 64，显存和效果分别怎么变？</li>
+<li>留出集 loss 开始上升，但业务指标还在涨，你怎么办？</li>
+<li>微调后模型开始编造制度条款，最可能的原因是什么？</li>
+</ol>
+<blockquote>
+<p>下一篇：<code>04-agent-orchestration.md</code>（让模型自己决定调用什么工具）。</p>
+</blockquote>
+  </article>
+  <footer>本页由 scripts/build_md_html.py 从同名 Markdown 渲染；修改原始 .md 后重跑脚本即可刷新。</footer>
+</div>
+</body>
+</html>

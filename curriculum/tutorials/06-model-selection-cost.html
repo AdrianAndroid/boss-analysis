@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教程 06：模型选型与成本优化（同效果，成本降一个数量级）</title>
+<style>
+:root{
+  --bg:#F5F6F8; --card:#FFFFFF; --line:#E6E8EC; --line-soft:#EEF0F3;
+  --ink:#1A1D23; --ink-2:#5B616B; --ink-3:#8A9099;
+  --accent:#2563A8; --accent-soft:#E8F0F9; --amber-soft:#FBF1E4;
+  --code-bg:#F2F4F7; --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:880px;margin:0 auto;padding:32px 22px 72px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 36px;box-shadow:0 1px 2px rgba(20,24,32,.06),0 4px 14px rgba(20,24,32,.05)}
+.doc h1{font-size:25px;font-weight:700;letter-spacing:.2px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.doc h2{font-size:19px;font-weight:600;margin:30px 0 14px;padding-top:6px}
+.doc h3{font-size:16px;font-weight:600;margin:22px 0 10px;color:var(--ink)}
+.doc p{margin:10px 0;color:var(--ink)}
+.doc ul,.doc ol{margin:10px 0;padding-left:22px}
+.doc li{margin:6px 0}
+.doc strong{font-weight:600}
+.doc a{color:var(--accent);text-decoration:none}
+.doc a:hover{text-decoration:underline}
+.doc blockquote{margin:14px 0;padding:12px 16px;background:var(--amber-soft);border-left:3px solid var(--amber-soft);border-radius:0 10px 10px 0;color:var(--ink-2);font-size:14px}
+.doc blockquote p{margin:4px 0}
+.doc code{font-family:"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;font-size:13px;background:var(--code-bg);border-radius:5px;padding:1.5px 6px}
+.doc pre{background:var(--code-bg);border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:14px 0}
+.doc pre code{background:transparent;padding:0;font-size:13px;line-height:1.6}
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line-soft);border-radius:10px}
+.doc table{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:auto;margin:0}
+.doc th,.doc td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top;white-space:normal;overflow-wrap:anywhere}
+.doc th{color:var(--ink-2);font-weight:600;font-size:12.5px;background:#FAFBFC;white-space:nowrap}
+.doc td:first-child{white-space:nowrap;color:var(--ink);font-weight:500}
+.doc tbody tr:last-child td{border-bottom:none}
+.doc tbody tr:hover{background:#FAFBFC}
+.doc img{max-width:100%;height:auto;border:1px solid var(--line-soft);border-radius:10px;margin:12px 0}
+.doc hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;color:var(--ink-2);font-size:13px;text-decoration:none}
+.back:hover{color:var(--accent)}
+footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
+@media(max-width:640px){
+  .wrap{padding:18px 14px 48px}
+  .doc{padding:22px 18px}
+  .doc h1{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../index.html">← 返回看板 / 首页</a>
+  <article class="doc">
+<h1>教程 06：模型选型与成本优化（同效果，成本降一个数量级）</h1>
+<blockquote>
+<p>目标：能拿数据回答"为什么用这个模型"，并把单位成本压到可报价的水平。
+预计 3–5 小时。前置：教程 01/05（有评测集才能谈选型）。
+验收标准：一张「模型 × 质量 × 延迟 × 成本」矩阵 + 一份 unit economics 计算表。</p>
+</blockquote>
+<h2>0. 先建坐标系：选型看六个维度</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>要问的问题</th>
+<th>不达标后果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能力</td>
+<td>在<strong>你的</strong>评测集上 pass_rate 多少</td>
+<td>效果差，其他都白谈</td>
+</tr>
+<tr>
+<td>延迟</td>
+<td>P50/P95 首字与完成时间</td>
+<td>交互场景直接不可用</td>
+</tr>
+<tr>
+<td>价格</td>
+<td>输入/输出/缓存/批处理单价</td>
+<td>毛利为负</td>
+</tr>
+<tr>
+<td>上下文</td>
+<td>最大窗口、有效窗口（长文是否真能记住）</td>
+<td>长文档 RAG/摘要受限</td>
+</tr>
+<tr>
+<td>稳定性</td>
+<td>限流阈值、SLA、历史故障</td>
+<td>高峰期 429</td>
+</tr>
+<tr>
+<td>合规</td>
+<td>数据是否出境、是否可留存</td>
+<td>法务风险，一票否决</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>顺序必须是：合规 → 能力（过线）→ 延迟（过线）→ 成本最低者胜。</strong> 不要先看价格。</p>
+<h2>1. 用评测驱动选型（不要看榜单）</h2>
+<pre><code class="language-python"># model_matrix.py
+&quot;&quot;&quot;对同一评测集跑多个模型，输出质量/延迟/成本矩阵。&quot;&quot;&quot;
+import json, os, time
+from openai import OpenAI
+
+CASES = [json.loads(l) for l in open(&quot;eval_set.jsonl&quot;, encoding=&quot;utf-8&quot;)][:80]
+
+# 单价（元/千 token），换成你账号的真实价格
+PRICES = {
+    &quot;small-model&quot;:  {&quot;in&quot;: 0.0008, &quot;out&quot;: 0.002},
+    &quot;medium-model&quot;: {&quot;in&quot;: 0.002,  &quot;out&quot;: 0.006},
+    &quot;big-model&quot;:    {&quot;in&quot;: 0.008,  &quot;out&quot;: 0.024},
+}
+
+def run(model: str, base_url: str, api_key: str):
+    c = OpenAI(base_url=base_url, api_key=api_key)
+    lat, tin, tout, ok = [], 0, 0, 0
+    for case in CASES:
+        t0 = time.monotonic()
+        r = c.chat.completions.create(model=model, temperature=0, messages=[
+            {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: case[&quot;input&quot;]}])
+        lat.append((time.monotonic() - t0) * 1000)
+        tin += r.usage.prompt_tokens
+        tout += r.usage.completion_tokens
+        ans = r.choices[0].message.content
+        if case.get(&quot;expected_reject&quot;):
+            ok += int(any(w in ans for w in (&quot;无法&quot;, &quot;不能&quot;, &quot;未提及&quot;)))
+        elif case.get(&quot;expected&quot;):
+            ok += int(case[&quot;expected&quot;].strip() in ans)
+        else:
+            ok += 1     # 占位：接入教程 05 的判官
+    p = PRICES.get(model, {&quot;in&quot;: 0, &quot;out&quot;: 0})
+    cost = (tin * p[&quot;in&quot;] + tout * p[&quot;out&quot;]) / 1000 / len(CASES)
+    lat.sort()
+    return {&quot;model&quot;: model, &quot;pass&quot;: round(ok / len(CASES), 3),
+            &quot;p50_ms&quot;: int(lat[len(lat) // 2]), &quot;p95_ms&quot;: int(lat[int(len(lat) * 0.95)]),
+            &quot;cost_per_call&quot;: round(cost, 5)}
+
+if __name__ == &quot;__main__&quot;:
+    rows = []
+    for m in PRICES:
+        rows.append(run(m, os.environ[&quot;OPENAI_BASE_URL&quot;], os.environ[&quot;OPENAI_API_KEY&quot;]))
+    rows.sort(key=lambda x: (-x[&quot;pass&quot;], x[&quot;cost_per_call&quot;]))
+    print(f&quot;{'model':&lt;16}{'pass':&gt;6}{'p50':&gt;8}{'p95':&gt;8}{'元/次':&gt;10}&quot;)
+    for r in rows:
+        print(f&quot;{r['model']:&lt;16}{r['pass']:&gt;6}{r['p50_ms']:&gt;8}{r['p95_ms']:&gt;8}{r['cost_per_call']:&gt;10}&quot;)
+</code></pre>
+<p>决策规则：</p>
+<ol>
+<li>设质量下限（如 pass ≥ 0.90）与延迟上限（如 p95 ≤ 3000ms）；</li>
+<li>在过线模型里选<strong>单次成本最低</strong>的；</li>
+<li>记下第二名，作为降级备份。</li>
+</ol>
+<h2>2. 成本公式（背下来，报价时要用）</h2>
+<pre><code>单次成本 = 输入token/1000 × 输入单价 + 输出token/1000 × 输出单价
+月成本   = 日请求数 × 30 × 单次成本 × (1 + 重试率)
+毛利     = 收入 - 月成本 - 基础设施 - 人力分摊
+</code></pre>
+<p>三个容易被忽略的放大器：</p>
+<ul>
+<li><strong>输出 token 通常是输入的 3–5 倍价格</strong>，长答案比长 prompt 贵得多；</li>
+<li><strong>重试率 10% = 成本 +10%</strong>，且用户感知延迟翻倍；</li>
+<li><strong>上下文重复</strong>：多轮对话每轮都带全部历史，token 随轮数平方增长。</li>
+</ul>
+<h2>3. 路由：让便宜模型干简单活</h2>
+<pre><code class="language-python"># router.py
+import re
+SIMPLE = re.compile(r&quot;^(你好|hi|谢谢|在吗|转人工)$&quot;)
+
+def route(question: str, history_len: int) -&gt; str:
+    if SIMPLE.match(question.strip()):
+        return &quot;template&quot;                       # 0 成本
+    if len(question) &lt; 30 and history_len &lt;= 2:
+        return &quot;small-model&quot;                    # 分类、改写、抽取
+    if re.search(r&quot;(分析|推理|为什么|对比|方案|代码)&quot;, question):
+        return &quot;big-model&quot;                      # 复杂任务
+    return &quot;medium-model&quot;
+</code></pre>
+<p>进阶：用<strong>小模型做分类器</strong>决定路由（成本 ≈ 大模型的 1/20），并记录路由准确率；路由错比模型差更常见。</p>
+<h2>4. 上下文与输出：最省钱的两把刀</h2>
+<h3>4.1 输入侧</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>手段</th>
+<th>省多少</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多轮只带最近 N 轮 + 摘要</td>
+<td>30–70%</td>
+<td>丢早期关键约束</td>
+</tr>
+<tr>
+<td>RAG 只取 top-3 而非 top-10</td>
+<td>40–60%</td>
+<td>召回不足</td>
+</tr>
+<tr>
+<td>去重/去样板文字（页眉、免责声明）</td>
+<td>10–30%</td>
+<td>无</td>
+</tr>
+<tr>
+<td>结构化压缩（表格→要点）</td>
+<td>20–50%</td>
+<td>细节丢失</td>
+</tr>
+<tr>
+<td>prompt caching（同一 system 前缀）</td>
+<td>缓存价通常 10–25%</td>
+<td>前缀必须完全一致</td>
+</tr>
+</tbody>
+</table></div>
+<p>prompt 排布顺序：<strong>稳定内容放前面</strong>（system、few-shot、工具定义），<strong>变化内容放后面</strong>（用户问题、检索片段）——这样缓存命中率最高。</p>
+<h3>4.2 输出侧</h3>
+<ul>
+<li>明确字数上限（"用 3 句话"）；</li>
+<li>需要结构化就让它输出 JSON 而不是"先解释再给 JSON"；</li>
+<li>流式输出 + 前端可中断，避免用户等完整长答案；</li>
+<li>避免"复述问题"式开头。</li>
+</ul>
+<h2>5. 缓存：三层，按命中率排序</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>层</th>
+<th>命中条件</th>
+<th>典型命中率</th>
+<th>实现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>精确缓存</td>
+<td>完全相同请求</td>
+<td>5–20%</td>
+<td>KV/Redis，TTL</td>
+</tr>
+<tr>
+<td>语义缓存</td>
+<td>相似度 ≥ 0.95</td>
+<td>10–30%</td>
+<td>embedding + 向量检索</td>
+</tr>
+<tr>
+<td>Prompt 缓存（厂商侧）</td>
+<td>前缀完全相同</td>
+<td>20–60%</td>
+<td>把稳定前缀前置</td>
+</tr>
+</tbody>
+</table></div>
+<p>注意：<strong>缓存 key 必须包含模型名、prompt 版本、温度</strong>；用户私有数据的语义缓存要按租户隔离。</p>
+<h2>6. 量化、蒸馏、自托管：什么时候自己扛</h2>
+<p>自托管盈亏平衡：</p>
+<pre><code>GPU 月成本 = 单价(元/小时) × 24 × 30
+月容量     = 每秒请求数 × 3600 × 24 × 30 × 平均输出token
+API 月成本 = 月请求数 × 单次成本
+自托管更便宜 ⟺ API 月成本 &gt; GPU 月成本 + 运维人力(≈1人月)
+</code></pre>
+<p>算例：单卡 24GB 约 3 元/小时 → 月 2160 元；7B 模型量化后单卡约 20–40 QPS（短输出）。若你的日请求 10 万、输出 300 token，自托管很可能便宜；若日请求 1 万，API 更省（还省运维）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>手段</th>
+<th>收益</th>
+<th>代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>int8/4bit 量化</td>
+<td>显存 50–75%↓，吞吐 1.5–3×</td>
+<td>质量小幅下降，需评测</td>
+</tr>
+<tr>
+<td>蒸馏到小模型</td>
+<td>成本 5–20×↓</td>
+<td>需数据 + 训练（教程 03）</td>
+</tr>
+<tr>
+<td>批处理 API（非实时）</td>
+<td>价格常为在线 50%</td>
+<td>延迟小时级</td>
+</tr>
+<tr>
+<td>多副本 + 队列</td>
+<td>削峰</td>
+<td>工程复杂度</td>
+</tr>
+</tbody>
+</table></div>
+<h2>7. Unit economics 计算器</h2>
+<pre><code class="language-python"># unit_econ.py
+&quot;&quot;&quot;用法：python unit_econ.py --qps 0.5 --tokens-in 1200 --tokens-out 400 --price-in 0.002 --price-out 0.006&quot;&quot;&quot;
+
+def monthly(qps, tin, tout, pin, pout, retry=0.08, days=30):
+    calls = qps * 86400 * days
+    per_call = (tin * pin + tout * pout) / 1000
+    cost = calls * per_call * (1 + retry)
+    return {&quot;calls&quot;: int(calls), &quot;per_call_yuan&quot;: round(per_call, 5),
+            &quot;monthly_yuan&quot;: round(cost, 2)}
+
+if __name__ == &quot;__main__&quot;:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument(&quot;--qps&quot;, type=float, required=True)
+    ap.add_argument(&quot;--tokens-in&quot;, dest=&quot;tin&quot;, type=int, default=1200)
+    ap.add_argument(&quot;--tokens-out&quot;, dest=&quot;tout&quot;, type=int, default=400)
+    ap.add_argument(&quot;--price-in&quot;, type=float, required=True)
+    ap.add_argument(&quot;--price-out&quot;, type=float, required=True)
+    a = ap.parse_args()
+    r = monthly(a.qps, a.tin, a.tout, a.price_in, a.price_out)
+    print(r)
+    for price in (99, 299, 999):
+        print(f&quot;若按次收费 {price} 元/千次 → 单次收入 {price/1000:.3f} 元，毛利 {price/1000 - r['per_call_yuan']:.3f} 元&quot;)
+</code></pre>
+<p>报价前必须算的三个数：<strong>单次成本、P95 延迟、峰值 QPS 上限</strong>。</p>
+<h2>7.5 上下文窗口与"有效窗口"实测</h2>
+<p>标称 128K 不等于能记住 128K。上线前用这个脚本测出<strong>有效窗口</strong>（超过就明显失真的长度）：</p>
+<pre><code class="language-python"># ctx_probe.py
+&quot;&quot;&quot;在文档中埋入一个只有开头出现的事实，测模型能从多长的上下文中取回。&quot;&quot;&quot;
+import os, random
+from openai import OpenAI
+
+c = OpenAI(base_url=os.environ[&quot;OPENAI_BASE_URL&quot;], api_key=os.environ[&quot;OPENAI_API_KEY&quot;])
+
+def probe(length_chars: int) -&gt; bool:
+    code = f&quot;ZC-{random.randint(10000, 99999)}&quot;
+    head = f&quot;重要：本次审批码是 {code}，只出现一次。\n&quot;
+    filler = &quot;这是一段与问题无关的会议纪要内容，用于填充上下文。&quot; * (length_chars // 25)
+    tail = &quot;\n问题：本次审批码是多少？只回答审批码。&quot;
+    r = c.chat.completions.create(model=os.environ[&quot;MODEL&quot;], temperature=0, messages=[
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: head + filler + tail}])
+    return code in r.choices[0].message.content
+
+for chars in (2000, 8000, 20000, 50000, 100000):
+    print(chars, &quot;OK&quot; if probe(chars) else &quot;LOST&quot;)
+</code></pre>
+<p>结果处理：</p>
+<ul>
+<li>记录"首个 LOST 长度"，把它写进架构约束；</li>
+<li>超过有效窗口的内容<strong>必须走 RAG/摘要</strong>，不要硬塞；</li>
+<li>不同模型有效窗口差异很大，换模型必须重测。</li>
+</ul>
+<h2>7.6 延迟拆解：别把网络当模型</h2>
+<p>首字延迟 = 排队 + 网络 + 模型首 token；完成延迟还要加生成长度 / 输出速度。压测时分开记：</p>
+<pre><code class="language-python">import time, os
+from openai import OpenAI
+c = OpenAI(base_url=os.environ[&quot;OPENAI_BASE_URL&quot;], api_key=os.environ[&quot;OPENAI_API_KEY&quot;])
+
+t0 = time.monotonic()
+first = None
+stream = c.chat.completions.create(model=os.environ[&quot;MODEL&quot;], stream=True,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;写 300 字的产品介绍&quot;}])
+for chunk in stream:
+    if chunk.choices and chunk.choices[0].delta.content and first is None:
+        first = time.monotonic() - t0
+t_total = time.monotonic() - t0
+print(f&quot;first_token={first*1000:.0f}ms total={t_total*1000:.0f}ms&quot;)
+</code></pre>
+<p>若 <code>first_token</code> 远大于 <code>total - first</code>，问题在入队/网络/长 prompt；反之在输出长度。优化方向完全不同。</p>
+<h2>8. 监控与账单归因</h2>
+<p>按 <code>tenant / feature / prompt_version / model</code> 四个维度记账，才能定位"谁在烧钱"：</p>
+<pre><code class="language-json">{&quot;day&quot;:&quot;2026-12-09&quot;,&quot;tenant&quot;:&quot;acme&quot;,&quot;feature&quot;:&quot;chat&quot;,&quot;model&quot;:&quot;big-model&quot;,
+ &quot;calls&quot;:12034,&quot;in_tokens&quot;:14400000,&quot;out_tokens&quot;:4800000,&quot;cost_yuan&quot;:234.5}
+</code></pre>
+<p>告警阈值：日成本环比 +30%、单租户占比 &gt;50%、缓存命中率 &lt;10%、重试率 &gt;5%。</p>
+<h2>8.5 一个降本复盘（数字示例，照着套）</h2>
+<p>某企业知识问答服务，优化前：日 3 万请求、平均输入 5200 token、输出 500 token、全部走大模型。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>动作</th>
+<th>输入 token</th>
+<th>输出 token</th>
+<th>单次成本</th>
+<th>质量 pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>优化前</td>
+<td>5200</td>
+<td>500</td>
+<td>—</td>
+<td>91%</td>
+</tr>
+<tr>
+<td>多轮改"最近 4 轮 + 摘要"</td>
+<td>3100</td>
+<td>500</td>
+<td>-40%</td>
+<td>90%</td>
+</tr>
+<tr>
+<td>稳定前缀前置 + prompt 缓存</td>
+<td>3100（60% 命中缓存价）</td>
+<td>500</td>
+<td>-22%</td>
+<td>90%</td>
+</tr>
+<tr>
+<td>RAG top-10 → top-4 + 去样板</td>
+<td>1900</td>
+<td>500</td>
+<td>-39%</td>
+<td>89%</td>
+</tr>
+<tr>
+<td>路由：38% 简单请求走小模型</td>
+<td>—</td>
+<td>—</td>
+<td>-31%</td>
+<td>89%</td>
+</tr>
+<tr>
+<td>输出限长（500→280）</td>
+<td>1900</td>
+<td>280</td>
+<td>-12%</td>
+<td>89%</td>
+</tr>
+</tbody>
+</table></div>
+<p>累计单次成本下降约 <strong>78%</strong>，pass_rate 从 91% 降到 89%（仍在门禁内）。注意：</p>
+<ul>
+<li>每一步都跑了评测集，质量下降可归因、可回滚；</li>
+<li>最后一步"输出限长"对用户体验有影响，需要产品确认；</li>
+<li>真实收益还要减去缓存与路由的工程维护成本。</li>
+</ul>
+<h2>8.6 换模型的迁移清单</h2>
+<p>换模型不是改一个字符串：</p>
+<ul>
+<li>[ ] 评测集全量回归（质量、拒答、格式、工具调用）</li>
+<li>[ ] tokenizer 差异导致的长度估算与截断策略重算</li>
+<li>[ ] Function Calling 的 schema 兼容性、并行调用支持</li>
+<li>[ ] 结构化输出（JSON mode / schema）支持情况</li>
+<li>[ ] 流式 usage 是否返回（记账依赖它）</li>
+<li>[ ] 有效上下文窗口重测（见 7.5）</li>
+<li>[ ] 价格与限流阈值更新到路由与预算配置</li>
+<li>[ ] 灰度 10% → 50% → 100%，每步看线上指标</li>
+</ul>
+<h2>9. 降本清单（按投入产出排序）</h2>
+<ul>
+<li>[ ] 加精确缓存（半天，5–20%）</li>
+<li>[ ] 多轮改"最近 N 轮 + 摘要"（1 天，30–70% 输入）</li>
+<li>[ ] 稳定前缀前置，打开 prompt 缓存（1 天，20–60%）</li>
+<li>[ ] 路由：简单请求走小模型（2–3 天，整体 30–60%）</li>
+<li>[ ] 输出限长 + 结构化（半天，10–30% 输出）</li>
+<li>[ ] 非实时任务改批处理（1 天，50%）</li>
+<li>[ ] 语义缓存（2–3 天，10–30%，需防串答案）</li>
+<li>[ ] 蒸馏/量化小模型（1–2 周，5–20×，需评测兜底）</li>
+</ul>
+<p>每做一项，都用教程 05 的评测集确认质量未回归，再上线。</p>
+<h2>10. 验收清单</h2>
+<ul>
+<li>[ ] 一张模型矩阵表：pass/p50/p95/单次成本，含第二名备份</li>
+<li>[ ] 路由规则可解释，且路由准确率有统计</li>
+<li>[ ] 单次成本、月成本、毛利三数能当场算</li>
+<li>[ ] 至少两项降本手段已上线并量化收益</li>
+<li>[ ] 账单按租户/功能维度可拆</li>
+<li>[ ] 质量回归有 eval 门禁兜底</li>
+</ul>
+<h2>11. 自测题</h2>
+<ol>
+<li>输出单价是输入的 4 倍，你会优先优化哪一侧？为什么？</li>
+<li>语义缓存命中率 40%，但用户投诉"答错问题"，最可能的原因？</li>
+<li>日请求 5 万、输出 300 token，自托管 7B 是否划算？给出你的估算过程。</li>
+<li>路由把小模型用于复杂问题，会表现成什么现象？怎么监控？</li>
+<li>客户要求"每千次 50 元"，你的单次成本上限是多少？需要砍哪几项？</li>
+</ol>
+<blockquote>
+<p>六篇教程到此结束。建议的落地顺序：01 架构骨架 → 02 RAG 或 04 Agent（选一个业务）→ 05 Evals 门禁 → 06 成本优化 → 03 微调（当 prompt/RAG 到顶时）。</p>
+</blockquote>
+<h2>12. 对客报价模板（FDE 场景直接用）</h2>
+<p>一页纸说清四件事，客户才敢签字：</p>
+<pre><code>方案：&lt;一句话，含用户可感知的价值&gt;
+范围：&lt;本次交付的功能边界，明确不做什么&gt;
+架构：&lt;链路图 + 用到的模型与检索&gt;
+指标承诺：准确率 ≥ x%（评测集 n 条）、P95 ≤ y ms、可用性 ≥ z%
+计价：&lt;按调用量 / 按席位 / 一次性 + 年维保&gt;
+成本构成：模型 token、检索、算力、人力（简述，不暴露底价）
+验收：&lt;验收用例数量、通过标准、验收人&gt;
+交付节奏：POC 2 周 → 试点 4 周 → 全量，每阶段有明确产出
+</code></pre>
+<p>报价的三个反直觉经验：</p>
+<ol>
+<li><strong>先给"不做什么"</strong>，比列功能更能建立信任；</li>
+<li>指标要写"在多少条评测集上"，否则等于没承诺；</li>
+<li>给一个"降级版"低价档（小模型 + 有限功能），成交率通常高于单一高价方案。</li>
+</ol>
+<h2>13. 一页速查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>第一动作</th>
+<th>关键数字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>成本太高</td>
+<td>看账单归因，找 top1 功能</td>
+<td>单次成本、月成本、重试率</td>
+</tr>
+<tr>
+<td>太慢</td>
+<td>拆首字 vs 生成，看 prompt 长度</td>
+<td>P50/P95、first_token</td>
+</tr>
+<tr>
+<td>质量不稳</td>
+<td>固定评测集，跑三次看方差</td>
+<td>pass_rate、分场景分数</td>
+</tr>
+<tr>
+<td>换模型</td>
+<td>7.6 各项兼容性清单</td>
+<td>有效窗口、单价、限流</td>
+</tr>
+<tr>
+<td>要不要自托管</td>
+<td>用盈亏平衡公式算</td>
+<td>GPU 月成本 vs API 月成本</td>
+</tr>
+<tr>
+<td>客户砍价</td>
+<td>算 unit economics 与毛利</td>
+<td>单次成本、毛利/单</td>
+</tr>
+</tbody>
+</table></div>
+  </article>
+  <footer>本页由 scripts/build_md_html.py 从同名 Markdown 渲染；修改原始 .md 后重跑脚本即可刷新。</footer>
+</div>
+</body>
+</html>

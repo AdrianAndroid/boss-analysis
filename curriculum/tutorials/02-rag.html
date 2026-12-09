@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教程 02：RAG 检索增强生成（可跑通全链路）</title>
+<style>
+:root{
+  --bg:#F5F6F8; --card:#FFFFFF; --line:#E6E8EC; --line-soft:#EEF0F3;
+  --ink:#1A1D23; --ink-2:#5B616B; --ink-3:#8A9099;
+  --accent:#2563A8; --accent-soft:#E8F0F9; --amber-soft:#FBF1E4;
+  --code-bg:#F2F4F7; --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:880px;margin:0 auto;padding:32px 22px 72px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 36px;box-shadow:0 1px 2px rgba(20,24,32,.06),0 4px 14px rgba(20,24,32,.05)}
+.doc h1{font-size:25px;font-weight:700;letter-spacing:.2px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.doc h2{font-size:19px;font-weight:600;margin:30px 0 14px;padding-top:6px}
+.doc h3{font-size:16px;font-weight:600;margin:22px 0 10px;color:var(--ink)}
+.doc p{margin:10px 0;color:var(--ink)}
+.doc ul,.doc ol{margin:10px 0;padding-left:22px}
+.doc li{margin:6px 0}
+.doc strong{font-weight:600}
+.doc a{color:var(--accent);text-decoration:none}
+.doc a:hover{text-decoration:underline}
+.doc blockquote{margin:14px 0;padding:12px 16px;background:var(--amber-soft);border-left:3px solid var(--amber-soft);border-radius:0 10px 10px 0;color:var(--ink-2);font-size:14px}
+.doc blockquote p{margin:4px 0}
+.doc code{font-family:"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;font-size:13px;background:var(--code-bg);border-radius:5px;padding:1.5px 6px}
+.doc pre{background:var(--code-bg);border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:14px 0}
+.doc pre code{background:transparent;padding:0;font-size:13px;line-height:1.6}
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line-soft);border-radius:10px}
+.doc table{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:auto;margin:0}
+.doc th,.doc td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top;white-space:normal;overflow-wrap:anywhere}
+.doc th{color:var(--ink-2);font-weight:600;font-size:12.5px;background:#FAFBFC;white-space:nowrap}
+.doc td:first-child{white-space:nowrap;color:var(--ink);font-weight:500}
+.doc tbody tr:last-child td{border-bottom:none}
+.doc tbody tr:hover{background:#FAFBFC}
+.doc img{max-width:100%;height:auto;border:1px solid var(--line-soft);border-radius:10px;margin:12px 0}
+.doc hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;color:var(--ink-2);font-size:13px;text-decoration:none}
+.back:hover{color:var(--accent)}
+footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
+@media(max-width:640px){
+  .wrap{padding:18px 14px 48px}
+  .doc{padding:22px 18px}
+  .doc h1{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../index.html">← 返回看板 / 首页</a>
+  <article class="doc">
+<h1>教程 02：RAG 检索增强生成（可跑通全链路）</h1>
+<blockquote>
+<p>目标：从零搭出一条"能把私有文档答对、且能证明答对"的 RAG 链路。
+预计 4–6 小时。前置：教程 01 的环境；一个 chat 模型 + 一个 embedding 端点（可用 Ollama <code>nomic-embed-text</code>、火山方舟或任意 OpenAI 兼容 embedding）。
+验收标准：用 20 条自造问题跑出 recall@3 与忠实度，能定位一次"答非所问"到底坏在切分、召回还是生成。</p>
+</blockquote>
+<h2>0. RAG 什么时候不该用</h2>
+<p>先做判断，不然会拿锤子找钉子：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>该用什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>知识在模型训练数据里、且不要求实时</td>
+<td>直接问，别 RAG</td>
+</tr>
+<tr>
+<td>只需要"风格/格式"改变</td>
+<td>prompt 或微调（教程 03）</td>
+</tr>
+<tr>
+<td>需要精确计算、查库、下单</td>
+<td>工具调用 / Agent（教程 04），不是 RAG</td>
+</tr>
+<tr>
+<td>私有文档问答、要求引用、要更新</td>
+<td><strong>RAG</strong></td>
+</tr>
+<tr>
+<td>文档量 &lt; 5 页</td>
+<td>全文塞进上下文，比 RAG 更准</td>
+</tr>
+</tbody>
+</table></div>
+<h2>1. 环境</h2>
+<pre><code class="language-bash">pip install &quot;openai&gt;=1.40&quot; numpy rank-bm25 pypdf
+# 可选：真正的向量库
+pip install chromadb
+</code></pre>
+<pre><code class="language-bash">export OPENAI_BASE_URL=&quot;https://ark.cn-beijing.volces.com/api/v3&quot;
+export OPENAI_API_KEY=&quot;&lt;key&gt;&quot;
+export MODEL=&quot;&lt;chat-model&gt;&quot;
+export EMBED_MODEL=&quot;&lt;embedding-model&gt;&quot;     # 例：本地 ollama 用 nomic-embed-text
+</code></pre>
+<h2>2. 第一步：切分（决定上限的一步）</h2>
+<p>RAG 的天花板由切分和召回决定，生成模型只是最后一公里。先看三种切分策略的取舍：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>策略</th>
+<th>适用</th>
+<th>参数</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>固定长度滑窗</td>
+<td>无结构长文</td>
+<td>chunk 400–800 字，overlap 10–20%</td>
+<td>切断语义</td>
+</tr>
+<tr>
+<td>按标题层级</td>
+<td>手册、制度、API 文档</td>
+<td>保留 <code>h1/h2/h3</code> 路径作为 metadata</td>
+<td>依赖文档结构质量</td>
+</tr>
+<tr>
+<td>按语义/段落</td>
+<td>论文、报告</td>
+<td>句子级 embedding 合并，相似度阈值 0.75</td>
+<td>慢，需 embedding</td>
+</tr>
+</tbody>
+</table></div>
+<p>可运行的切分器（中文友好，保留标题路径）：</p>
+<pre><code class="language-python"># chunk.py
+import re
+from dataclasses import dataclass
+
+@dataclass
+class Chunk:
+    doc_id: str
+    chunk_id: str
+    text: str
+    heading: str
+    meta: dict
+
+SENT_END = re.compile(r&quot;(?&lt;=[。！？；\n])&quot;)
+
+def split_sentences(text: str) -&gt; list[str]:
+    return [s.strip() for s in SENT_END.split(text) if s.strip()]
+
+def chunk_markdown(doc_id: str, md: str, size=500, overlap=80) -&gt; list[Chunk]:
+    &quot;&quot;&quot;按标题切段，段内按句子滑窗。size 以字符计，中文约等于 1 token/字。&quot;&quot;&quot;
+    chunks: list[Chunk] = []
+    heading, buf = &quot;&quot;, []
+    def flush():
+        nonlocal buf, heading
+        text = &quot;&quot;.join(buf).strip()
+        buf = []
+        if not text:
+            return
+        sents = split_sentences(text)
+        cur = &quot;&quot;
+        for s in sents:
+            if len(cur) + len(s) &gt; size and cur:
+                chunks.append(Chunk(doc_id, f&quot;{doc_id}-{len(chunks)}&quot;, cur.strip(), heading, {}))
+                cur = cur[-overlap:] if overlap else &quot;&quot;
+            cur += s
+        if cur.strip():
+            chunks.append(Chunk(doc_id, f&quot;{doc_id}-{len(chunks)}&quot;, cur.strip(), heading, {}))
+    for line in md.splitlines(keepends=True):
+        if line.startswith(&quot;#&quot;):
+            flush()
+            heading = line.strip(&quot;# \n&quot;)
+        else:
+            buf.append(line)
+    flush()
+    return chunks
+
+if __name__ == &quot;__main__&quot;:
+    md = &quot;&quot;&quot;# 报销制度
+## 差旅
+员工出差需提前 3 个工作日在系统提交申请。国内差旅住宿标准为一线城市每晚 600 元。
+## 发票
+发票需在行程结束后 30 天内提交，超期需部门负责人审批。
+&quot;&quot;&quot;
+    for c in chunk_markdown(&quot;policy-001&quot;, md):
+        print(c.chunk_id, &quot;|&quot;, c.heading, &quot;|&quot;, c.text[:40])
+</code></pre>
+<p>验收：输出应为 2–3 个 chunk，每个都带 <code>heading</code>。</p>
+<h2>3. 第二步：最小可跑检索（不依赖向量库）</h2>
+<p>先用 numpy 建立一个"能验证流程"的检索器。<strong>注意</strong>：如果没有 embedding 端点，可以用下面的 <code>hash_embed</code> 兜底，它只能验证流程，效果极差，禁止用于评估。</p>
+<pre><code class="language-python"># store.py
+import hashlib, json, os, numpy as np
+from openai import OpenAI
+
+_client = OpenAI(base_url=os.environ[&quot;OPENAI_BASE_URL&quot;], api_key=os.environ[&quot;OPENAI_API_KEY&quot;])
+DIM = 512
+
+def hash_embed(text: str) -&gt; np.ndarray:
+    &quot;&quot;&quot;零依赖兜底：仅用于流程自测。&quot;&quot;&quot;
+    v = np.zeros(DIM, dtype=&quot;float32&quot;)
+    for i in range(0, len(text), 2):
+        h = int(hashlib.md5(text[i:i+2].encode()).hexdigest()[:8], 16)
+        v[h % DIM] += 1.0
+    return v / (np.linalg.norm(v) + 1e-9)
+
+def embed(texts: list[str]) -&gt; np.ndarray:
+    if os.environ.get(&quot;USE_HASH_EMBED&quot;) == &quot;1&quot;:
+        return np.stack([hash_embed(t) for t in texts])
+    resp = _client.embeddings.create(model=os.environ[&quot;EMBED_MODEL&quot;], input=texts)
+    m = np.asarray([d.embedding for d in resp.data], dtype=&quot;float32&quot;)
+    return m / (np.linalg.norm(m, axis=1, keepdims=True) + 1e-9)
+
+class NumpyStore:
+    def __init__(self):
+        self.vecs: np.ndarray | None = None
+        self.chunks: list[dict] = []
+
+    def upsert(self, chunks: list, batch=32):
+        &quot;&quot;&quot;增量更新：同 chunk_id 先删后插。&quot;&quot;&quot;
+        remove = {c.chunk_id for c in chunks}
+        keep = [(v, c) for v, c in zip(self.vecs, self.chunks) if c[&quot;chunk_id&quot;] not in remove] if self.chunks else []
+        if keep:
+            self.vecs = np.stack([v for v, _ in keep])
+            self.chunks = [c for _, c in keep]
+        for i in range(0, len(chunks), batch):
+            part = chunks[i:i+batch]
+            vecs = embed([c.text for c in part])
+            self.vecs = vecs if self.vecs is None else np.vstack([self.vecs, vecs])
+            self.chunks += [{&quot;chunk_id&quot;: c.chunk_id, &quot;doc_id&quot;: c.doc_id,
+                             &quot;text&quot;: c.text, &quot;heading&quot;: c.heading} for c in part]
+
+    def search(self, query: str, k=8, filters: dict | None = None) -&gt; list[dict]:
+        q = embed([query])[0]
+        scores = self.vecs @ q
+        idx = np.argsort(-scores)
+        out = []
+        for i in idx:
+            c = self.chunks[i]
+            if filters and any(c.get(key) != val for key, val in filters.items()):
+                continue
+            out.append({**c, &quot;score&quot;: float(scores[i])})
+            if len(out) &gt;= k:
+                break
+        return out
+</code></pre>
+<p>跑通：</p>
+<pre><code class="language-python">from chunk import chunk_markdown
+from store import NumpyStore
+
+md = open(&quot;你的文档.md&quot;, encoding=&quot;utf-8&quot;).read()
+store = NumpyStore()
+store.upsert(chunk_markdown(&quot;doc-1&quot;, md))
+for h in store.search(&quot;住宿标准是多少&quot;, k=3):
+    print(round(h[&quot;score&quot;], 3), h[&quot;heading&quot;], h[&quot;text&quot;][:60])
+</code></pre>
+<h2>4. 第三步：混合检索（向量 + BM25 + RRF）</h2>
+<p>纯向量对<strong>专有名词、编号、错误码</strong>经常失灵（<code>ERR_2041</code> 与 <code>ERR_2042</code> 向量几乎一样）。必须加关键词通道。</p>
+<pre><code class="language-python"># hybrid.py
+import re
+from collections import Counter
+
+def tokenize(text: str) -&gt; list[str]:
+    text = text.lower()
+    tokens = re.findall(r&quot;[a-z0-9_]+|[\u4e00-\u9fa5]&quot;, text)   # 英文词 + 单字
+    return tokens
+
+class BM25:
+    def __init__(self, docs: list[str], k1=1.5, b=0.75):
+        self.docs = [tokenize(d) for d in docs]
+        self.k1, self.b = k1, b
+        self.df = Counter(t for d in self.docs for t in set(d))
+        self.avg = sum(len(d) for d in self.docs) / max(1, len(self.docs))
+
+    def score(self, query: str, i: int) -&gt; float:
+        q = tokenize(query)
+        d = self.docs[i]
+        tf = Counter(d)
+        s = 0.0
+        for t in q:
+            if t not in tf:
+                continue
+            idf = __import__(&quot;math&quot;).log(1 + (len(self.docs) - self.df[t] + 0.5) / (self.df[t] + 0.5))
+            denom = tf[t] + self.k1 * (1 - self.b + self.b * len(d) / self.avg)
+            s += idf * tf[t] * (self.k1 + 1) / denom
+        return s
+
+def rrf(rankings: list[list[str]], k=60) -&gt; list[tuple[str, float]]:
+    &quot;&quot;&quot;Reciprocal Rank Fusion：合并多路召回的排名，无需分数归一化。&quot;&quot;&quot;
+    agg: dict[str, float] = {}
+    for ranking in rankings:
+        for rank, cid in enumerate(ranking):
+            agg[cid] = agg.get(cid, 0.0) + 1.0 / (k + rank + 1)
+    return sorted(agg.items(), key=lambda x: -x[1])
+</code></pre>
+<p>组合：<code>vector_top20</code> + <code>bm25_top20</code> → RRF → 取 top 8 → rerank → 取 top 4 进 prompt。</p>
+<h2>5. 第四步：重排（rerank）</h2>
+<p>两选一：</p>
+<ol>
+<li><strong>Cross-encoder</strong>（效果最好，需 GPU/CPU 推理）：<code>sentence-transformers</code> 的 <code>BAAI/bge-reranker-base</code>；</li>
+<li><strong>LLM 打分</strong>（无需额外模型，慢且花钱）：</li>
+</ol>
+<pre><code class="language-python"># rerank.py
+import json, os
+from openai import OpenAI
+_c = OpenAI(base_url=os.environ[&quot;OPENAI_BASE_URL&quot;], api_key=os.environ[&quot;OPENAI_API_KEY&quot;])
+
+RERANK_PROMPT = &quot;&quot;&quot;判断【文档】能否回答【问题】。只输出 JSON：{&quot;score&quot;: 0-5}
+5=直接给出答案，3=部分相关，0=无关。不要解释。&quot;&quot;&quot;
+
+def llm_rerank(query: str, candidates: list[dict], top_n=4) -&gt; list[dict]:
+    scored = []
+    for c in candidates:
+        r = _c.chat.completions.create(
+            model=os.environ[&quot;MODEL&quot;], temperature=0,
+            messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;:
+                       RERANK_PROMPT + f&quot;\n【问题】{query}\n【文档】{c['text'][:1200]}&quot;}],
+            response_format={&quot;type&quot;: &quot;json_object&quot;},
+        )
+        try:
+            score = int(json.loads(r.choices[0].message.content)[&quot;score&quot;])
+        except Exception:
+            score = 0
+        scored.append({**c, &quot;rerank&quot;: score})
+    scored.sort(key=lambda x: -x[&quot;rerank&quot;])
+    return scored[:top_n]
+</code></pre>
+<p>生产里优先 cross-encoder：LLM rerank 的延迟（每候选一次调用）在 20 候选时不可接受。</p>
+<h2>6. 第五步：拼上下文与生成（含引用）</h2>
+<pre><code class="language-python"># answer.py
+import os
+from openai import OpenAI
+_c = OpenAI(base_url=os.environ[&quot;OPENAI_BASE_URL&quot;], api_key=os.environ[&quot;OPENAI_API_KEY&quot;])
+
+SYSTEM = &quot;&quot;&quot;你是企业知识助手。只能用【资料】回答；资料不足就说&quot;资料中未提及&quot;，不要编造。
+回答中用 [1][2] 标注引用，编号对应资料序号。&quot;&quot;&quot;
+
+def build_context(hits: list[dict], max_chars=6000) -&gt; str:
+    parts, used = [], 0
+    for i, h in enumerate(hits, 1):
+        block = f&quot;[{i}] ({h['heading']})\n{h['text']}&quot;
+        if used + len(block) &gt; max_chars:
+            break
+        parts.append(block)
+        used += len(block)
+    return &quot;\n\n&quot;.join(parts)
+
+def answer(query: str, hits: list[dict]) -&gt; tuple[str, list[dict]]:
+    ctx = build_context(hits)
+    r = _c.chat.completions.create(
+        model=os.environ[&quot;MODEL&quot;], temperature=0.1,
+        messages=[{&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: SYSTEM},
+                  {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;【资料】\n{ctx}\n\n【问题】{query}&quot;}],
+    )
+    return r.choices[0].message.content, hits
+</code></pre>
+<p>要点：</p>
+<ul>
+<li><strong>必须允许"资料不足"</strong>，否则模型一定会编；</li>
+<li>引用编号要与资料顺序一致，前端才能跳转原文；</li>
+<li>上下文超长时优先<strong>删低分候选</strong>，不要截断单个 chunk（会切断引用）。</li>
+</ul>
+<h2>7. 第六步：增量更新与权限隔离</h2>
+<pre><code class="language-python"># 更新：整篇文档重切后 upsert（先删同 doc 的所有 chunk）
+def reindex(store, doc_id: str, md: str):
+    store.chunks = [c for c in store.chunks if c[&quot;doc_id&quot;] != doc_id]  # 简化示意
+    store.upsert(chunk_markdown(doc_id, md))
+
+# 权限：把可见范围写进 metadata，检索时强制过滤，不要靠 prompt 约束
+store.chunks[0][&quot;acl&quot;] = [&quot;dept-a&quot;, &quot;dept-b&quot;]
+hits = store.search(q, k=8, filters={&quot;acl&quot;: &quot;dept-a&quot;})   # 示意：真实实现用数组包含判断
+</code></pre>
+<p>铁律：<strong>权限过滤发生在检索层，生成层永远拿不到无权内容</strong>。把权限交给 prompt 等于把门钥匙给了模型。</p>
+<h2>8. 第七步：证明它有效（否则只是感觉良好）</h2>
+<pre><code class="language-python"># eval_rag.py
+import json
+
+def recall_at_k(gold_doc_ids: set[str], hits: list[dict], k: int) -&gt; float:
+    got = {h[&quot;doc_id&quot;] for h in hits[:k]}
+    return len(gold_doc_ids &amp; got) / max(1, len(gold_doc_ids))
+
+def mrr(gold_doc_ids: set[str], hits: list[dict]) -&gt; float:
+    for i, h in enumerate(hits, 1):
+        if h[&quot;doc_id&quot;] in gold_doc_ids:
+            return 1.0 / i
+    return 0.0
+
+# 评测集：至少 20 条，覆盖&quot;能答 / 不能答 / 多跳 / 专有名词&quot;
+cases = [
+    {&quot;q&quot;: &quot;一线城市住宿标准是多少？&quot;, &quot;gold_docs&quot;: {&quot;policy-001&quot;}, &quot;answerable&quot;: True},
+    {&quot;q&quot;: &quot;公司年会在哪办？&quot;, &quot;gold_docs&quot;: set(), &quot;answerable&quot;: False},
+]
+for c in cases:
+    hits = store.search(c[&quot;q&quot;], k=8)
+    print(c[&quot;q&quot;], &quot;recall@3=&quot;, recall_at_k(c[&quot;gold_docs&quot;], hits, 3), &quot;mrr=&quot;, round(mrr(c[&quot;gold_docs&quot;], hits), 2))
+</code></pre>
+<p>进阶：忠实度（faithfulness）用 LLM 判定"答案的每个断言是否被资料支持"，见教程 05。</p>
+<h2>9. 参数调优表（先调这些，别调模型）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>起点</th>
+<th>调整信号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>chunk size</td>
+<td>400–800 字</td>
+<td>答案缺上下文→变大；召回噪声多→变小</td>
+</tr>
+<tr>
+<td>overlap</td>
+<td>10–20%</td>
+<td>跨段问题答不全→增大</td>
+</tr>
+<tr>
+<td>top-k 召回</td>
+<td>20</td>
+<td>够不到 gold→增大，同时加 rerank</td>
+</tr>
+<tr>
+<td>rerank 后 top-n</td>
+<td>4</td>
+<td>上下文超长或成本高→减小</td>
+</tr>
+<tr>
+<td>混合权重</td>
+<td>向量 1.0 / BM25 1.0（RRF 自动）</td>
+<td>编号类查询失真→提高 BM25</td>
+</tr>
+<tr>
+<td>语义阈值</td>
+<td>0.75（作为过滤下限，非缓存）</td>
+<td>噪声多→提高</td>
+</tr>
+</tbody>
+</table></div>
+<h2>10. 故障排查表</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>先查</th>
+<th>常见根因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>召回为空</td>
+<td>embedding 是否成功、维度是否一致、filters 是否过严</td>
+<td>换模型后维度变了；权限过滤写错</td>
+</tr>
+<tr>
+<td>召回相关但答错</td>
+<td>rerank 是否把正确项排掉、prompt 是否限制过度</td>
+<td>top-n 太小；system 太严</td>
+</tr>
+<tr>
+<td>答案编造</td>
+<td>是否允许"资料不足"、temperature</td>
+<td>缺少兜底话术</td>
+</tr>
+<tr>
+<td>引用编号错</td>
+<td>context 拼装顺序与编号是否一致</td>
+<td>拼装时重排了</td>
+</tr>
+<tr>
+<td>延迟 3s+</td>
+<td>rerank 调用次数、embedding 是否同步</td>
+<td>LLM rerank 20 次</td>
+</tr>
+<tr>
+<td>新文档不生效</td>
+<td>chunk_id 冲突、缓存未失效</td>
+<td>未删旧 chunk</td>
+</tr>
+</tbody>
+</table></div>
+<h2>11. 验收清单</h2>
+<ul>
+<li>[ ] 20 条评测集跑出 recall@3、MRR，并写进 README</li>
+<li>[ ] 专有名词查询（错误码/编号）能命中，说明混合检索生效</li>
+<li>[ ] 问一个资料外的问题，回答"资料中未提及"而不是编造</li>
+<li>[ ] 删除一篇文档后，相关查询不再召回</li>
+<li>[ ] 引用编号能对上原文位置</li>
+<li>[ ] 单次查询成本与 P95 有记录</li>
+</ul>
+<h2>12. 自测题</h2>
+<ol>
+<li>chunk 太小和太大分别会在哪个环节出问题？</li>
+<li>为什么 RRF 比"分数加权平均"更常用？</li>
+<li>权限过滤放在生成层会有什么后果？</li>
+<li>用户问"上个月和这个月的政策有什么变化"，单轮 RAG 为什么容易答错？怎么改？</li>
+<li>你的 recall@3 是 0.9，但用户满意度很低，可能是什么原因？</li>
+</ol>
+<blockquote>
+<p>下一篇：<code>03-fine-tuning.md</code>（什么时候该改模型而不是改检索）。</p>
+</blockquote>
+  </article>
+  <footer>本页由 scripts/build_md_html.py 从同名 Markdown 渲染；修改原始 .md 后重跑脚本即可刷新。</footer>
+</div>
+</body>
+</html>

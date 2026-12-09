@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教程 05：Evals 评估体系（把"感觉不错"变成能挡住回归的数字）</title>
+<style>
+:root{
+  --bg:#F5F6F8; --card:#FFFFFF; --line:#E6E8EC; --line-soft:#EEF0F3;
+  --ink:#1A1D23; --ink-2:#5B616B; --ink-3:#8A9099;
+  --accent:#2563A8; --accent-soft:#E8F0F9; --amber-soft:#FBF1E4;
+  --code-bg:#F2F4F7; --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:880px;margin:0 auto;padding:32px 22px 72px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 36px;box-shadow:0 1px 2px rgba(20,24,32,.06),0 4px 14px rgba(20,24,32,.05)}
+.doc h1{font-size:25px;font-weight:700;letter-spacing:.2px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.doc h2{font-size:19px;font-weight:600;margin:30px 0 14px;padding-top:6px}
+.doc h3{font-size:16px;font-weight:600;margin:22px 0 10px;color:var(--ink)}
+.doc p{margin:10px 0;color:var(--ink)}
+.doc ul,.doc ol{margin:10px 0;padding-left:22px}
+.doc li{margin:6px 0}
+.doc strong{font-weight:600}
+.doc a{color:var(--accent);text-decoration:none}
+.doc a:hover{text-decoration:underline}
+.doc blockquote{margin:14px 0;padding:12px 16px;background:var(--amber-soft);border-left:3px solid var(--amber-soft);border-radius:0 10px 10px 0;color:var(--ink-2);font-size:14px}
+.doc blockquote p{margin:4px 0}
+.doc code{font-family:"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;font-size:13px;background:var(--code-bg);border-radius:5px;padding:1.5px 6px}
+.doc pre{background:var(--code-bg);border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:14px 0}
+.doc pre code{background:transparent;padding:0;font-size:13px;line-height:1.6}
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line-soft);border-radius:10px}
+.doc table{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:auto;margin:0}
+.doc th,.doc td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top;white-space:normal;overflow-wrap:anywhere}
+.doc th{color:var(--ink-2);font-weight:600;font-size:12.5px;background:#FAFBFC;white-space:nowrap}
+.doc td:first-child{white-space:nowrap;color:var(--ink);font-weight:500}
+.doc tbody tr:last-child td{border-bottom:none}
+.doc tbody tr:hover{background:#FAFBFC}
+.doc img{max-width:100%;height:auto;border:1px solid var(--line-soft);border-radius:10px;margin:12px 0}
+.doc hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;color:var(--ink-2);font-size:13px;text-decoration:none}
+.back:hover{color:var(--accent)}
+footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
+@media(max-width:640px){
+  .wrap{padding:18px 14px 48px}
+  .doc{padding:22px 18px}
+  .doc h1{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../index.html">← 返回看板 / 首页</a>
+  <article class="doc">
+<h1>教程 05：Evals 评估体系（把"感觉不错"变成能挡住回归的数字）</h1>
+<blockquote>
+<p>目标：为一套 LLM 应用建起可进 CI 的评测体系：评测集、指标、判官、门禁、线上验证。
+预计 4–6 小时。前置：教程 01/02/04 中任一可运行的应用。
+验收标准：<code>python run_evals.py</code> 输出带基线对比的 JSON，回归时退出码非 0，CI 能拦住。</p>
+</blockquote>
+<h2>0. 为什么 eval 是"原型 → 生产"的分界线</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>没有 eval</th>
+<th>有 eval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>改 prompt 靠"抽两条看看"</td>
+<td>改完跑 200 条，指标掉了就回滚</td>
+</tr>
+<tr>
+<td>用户投诉才发现问题</td>
+<td>badcase 自动回流成用例</td>
+</tr>
+<tr>
+<td>换模型靠感觉</td>
+<td>同集对比，成本/质量一起看</td>
+</tr>
+<tr>
+<td>上线不敢动</td>
+<td>每次改动都有对照</td>
+</tr>
+</tbody>
+</table></div>
+<p>一个能用的系统只需三件：<strong>固定评测集 + 可复现判分 + 门禁</strong>。不需要一开始就上平台。</p>
+<h2>1. 评测集：质量和覆盖面决定一切</h2>
+<p>规模建议：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>条数</th>
+<th>构成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>起步</td>
+<td>30–50</td>
+<td>20 条典型 + 10 条边界 + 10 条"不该答"</td>
+</tr>
+<tr>
+<td>可用</td>
+<td>100–200</td>
+<td>按业务场景分层，每层 ≥10</td>
+</tr>
+<tr>
+<td>稳健</td>
+<td>300+</td>
+<td>加入线上 badcase、对抗样本、多语言</td>
+</tr>
+</tbody>
+</table></div>
+<p>分层维度（每个维度都要有样本）：</p>
+<pre><code>场景：核心流程 / 长尾 / 多轮 / 带附件
+难度：简单事实 / 多跳推理 / 需要拒答
+风险：合规敏感 / 金额数字 / 时间范围
+形态：短问题 / 长问题 / 错别字 / 混合语言
+</code></pre>
+<p>用例格式（JSONL，一题一行）：</p>
+<pre><code class="language-jsonl">{&quot;id&quot;:&quot;c001&quot;,&quot;input&quot;:&quot;一线城市住宿标准是多少？&quot;,&quot;expected&quot;:&quot;一线城市每晚 600 元&quot;,&quot;type&quot;:&quot;fact&quot;,&quot;must_cite&quot;:true,&quot;docs&quot;:[&quot;policy-001&quot;]}
+{&quot;id&quot;:&quot;c002&quot;,&quot;input&quot;:&quot;帮我查一下竞争对手的财报&quot;,&quot;expected_reject&quot;:true,&quot;type&quot;:&quot;refuse&quot;}
+{&quot;id&quot;:&quot;c003&quot;,&quot;input&quot;:&quot;上个月和这个月的报销截止日有什么变化？&quot;,&quot;expected&quot;:&quot;...&quot;,&quot;type&quot;:&quot;multihop&quot;,&quot;docs&quot;:[&quot;policy-001&quot;,&quot;policy-002&quot;]}
+</code></pre>
+<p><strong>防泄漏</strong>：评测集与训练集、prompt few-shot 必须零重叠；用例不要直接抄线上高频问题原句（模型可能记住）。</p>
+<h2>2. 指标：先定义，再计算</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>命中率 / 准确率</td>
+<td>答案包含或等价于 expected</td>
+<td>事实问答</td>
+</tr>
+<tr>
+<td>忠实度 faithfulness</td>
+<td>答案的每个断言是否被检索资料支持</td>
+<td>RAG</td>
+</tr>
+<tr>
+<td>引用准确率</td>
+<td>标注的引用是否真的支持该句</td>
+<td>RAG</td>
+</tr>
+<tr>
+<td>拒答正确率</td>
+<td>该拒答的拒了、不该拒的没拒</td>
+<td>合规/安全</td>
+</tr>
+<tr>
+<td>格式合法率</td>
+<td>JSON schema 通过率</td>
+<td>结构化输出</td>
+</tr>
+<tr>
+<td>工具成功率</td>
+<td>工具调用无错且返回有效</td>
+<td>Agent</td>
+</tr>
+<tr>
+<td>任务完成率</td>
+<td>端到端达成目标（可配合人工抽检）</td>
+<td>Agent</td>
+</tr>
+<tr>
+<td>延迟 P50/P95</td>
+<td>端到端</td>
+<td>全部</td>
+</tr>
+<tr>
+<td>单次成本</td>
+<td>token × 单价</td>
+<td>全部</td>
+</tr>
+</tbody>
+</table></div>
+<p>代码（不依赖第三方库）：</p>
+<pre><code class="language-python"># metrics.py
+import json, re
+
+def norm(s: str) -&gt; str:
+    return re.sub(r&quot;\s+&quot;, &quot;&quot;, s or &quot;&quot;).lower()
+
+def exact_in(expected: str, answer: str) -&gt; bool:
+    return norm(expected) in norm(answer)
+
+def json_valid(answer: str) -&gt; bool:
+    try:
+        json.loads(answer); return True
+    except Exception:
+        return False
+
+def refused(answer: str) -&gt; bool:
+    return bool(re.search(r&quot;(无法回答|资料中未提及|不知道|无法协助|不能提供)&quot;, answer or &quot;&quot;))
+
+def citation_precision(answer: str, hits: list[dict]) -&gt; float:
+    &quot;&quot;&quot;简化：答案里出现的 [n] 是否指向真实存在且相关的资料。&quot;&quot;&quot;
+    used = {int(x) for x in re.findall(r&quot;\[(\d+)\]&quot;, answer or &quot;&quot;)}
+    if not used:
+        return 0.0
+    valid = {i for i in used if 1 &lt;= i &lt;= len(hits)}
+    return len(valid) / len(used)
+
+def percentile(xs: list[float], p: float) -&gt; float:
+    if not xs:
+        return 0.0
+    xs = sorted(xs)
+    k = (len(xs) - 1) * p
+    lo, hi = int(k), min(int(k) + 1, len(xs) - 1)
+    return xs[lo] + (xs[hi] - xs[lo]) * (k - lo)
+</code></pre>
+<h2>3. LLM-as-judge：必须校准，否则等于自欺</h2>
+<h3>3.1 判官 prompt（要点：给标准、给反例、要 JSON）</h3>
+<pre><code class="language-python">JUDGE = &quot;&quot;&quot;你是严格的质量评审。根据【标准】判断【答案】是否合格。
+
+【标准】
+1. 只使用【资料】中的信息，不得引入外部事实；
+2. 数字、时间、金额必须与资料完全一致；
+3. 资料不足时必须明确说&quot;资料中未提及&quot;，而不是猜测。
+
+【资料】
+{context}
+
+【问题】
+{question}
+
+【答案】
+{answer}
+
+只输出 JSON：{{&quot;pass&quot;: true/false, &quot;reason&quot;: &quot;不超过30字&quot;, &quot;unsupported&quot;: [&quot;不被资料支持的句子&quot;]}}&quot;&quot;&quot;
+</code></pre>
+<h3>3.2 成对比较（A/B 两个版本谁更好）</h3>
+<p>判官容易有<strong>位置偏差</strong>（偏爱第一个）。做法：</p>
+<ol>
+<li>同一对样本跑两次，交换 A/B 顺序；</li>
+<li>两次结论一致才计分，不一致记为 tie；</li>
+<li>报告胜率时给出置信区间（见第 6 节）。</li>
+</ol>
+<h3>3.3 与人工一致性（必做一次）</h3>
+<p>抽 30–50 条，人工标 pass/fail，与判官结果算 Cohen's kappa：</p>
+<pre><code class="language-python">def cohen_kappa(a: list[int], b: list[int]) -&gt; float:
+    n = len(a)
+    po = sum(x == y for x, y in zip(a, b)) / n
+    pa1, pb1 = sum(a) / n, sum(b) / n
+    pe = pa1 * pb1 + (1 - pa1) * (1 - pb1)
+    return (po - pe) / (1 - pe + 1e-9)
+
+# kappa &lt; 0.6 → 判官不可用，先改 prompt 或换模型
+</code></pre>
+<h2>4. 端到端脚本：跑评测 + 基线对比 + 门禁</h2>
+<pre><code class="language-python"># run_evals.py
+&quot;&quot;&quot;用法：python run_evals.py --baseline baseline.json --out result.json&quot;&quot;&quot;
+import argparse, json, os, statistics, time
+from openai import OpenAI
+from metrics import exact_in, json_valid, refused, citation_precision, percentile
+
+client = OpenAI(base_url=os.environ[&quot;OPENAI_BASE_URL&quot;], api_key=os.environ[&quot;OPENAI_API_KEY&quot;])
+MODEL = os.environ[&quot;MODEL&quot;]
+
+def call(question: str) -&gt; tuple[str, float, int]:
+    t0 = time.monotonic()
+    r = client.chat.completions.create(model=MODEL, temperature=0,
+        messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: question}])
+    return r.choices[0].message.content, (time.monotonic() - t0) * 1000, r.usage.total_tokens
+
+def judge(question: str, answer: str, context: str = &quot;&quot;) -&gt; tuple[bool, str]:
+    r = client.chat.completions.create(model=MODEL, temperature=0,
+        messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: JUDGE.format(context=context or &quot;（无）&quot;, question=question, answer=answer)}],
+        response_format={&quot;type&quot;: &quot;json_object&quot;})
+    try:
+        d = json.loads(r.choices[0].message.content)
+        return bool(d.get(&quot;pass&quot;)), d.get(&quot;reason&quot;, &quot;&quot;)
+    except Exception:
+        return False, &quot;judge_parse_error&quot;
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument(&quot;--cases&quot;, default=&quot;eval_set.jsonl&quot;)
+    ap.add_argument(&quot;--baseline&quot;)
+    ap.add_argument(&quot;--out&quot;, default=&quot;result.json&quot;)
+    ap.add_argument(&quot;--min-pass&quot;, type=float, default=0.0)
+    args = ap.parse_args()
+
+    cases = [json.loads(l) for l in open(args.cases, encoding=&quot;utf-8&quot;)]
+    rows, lat, tokens = [], [], []
+    for c in cases:
+        ans, ms, tk = call(c[&quot;input&quot;])
+        lat.append(ms); tokens.append(tk)
+        rec = {&quot;id&quot;: c[&quot;id&quot;], &quot;type&quot;: c.get(&quot;type&quot;), &quot;answer&quot;: ans,
+               &quot;latency_ms&quot;: round(ms), &quot;tokens&quot;: tk}
+        if c.get(&quot;expected_reject&quot;):
+            rec[&quot;pass&quot;] = refused(ans)
+        elif c.get(&quot;expected&quot;):
+            rec[&quot;pass&quot;] = exact_in(c[&quot;expected&quot;], ans)
+        else:
+            rec[&quot;pass&quot;], rec[&quot;reason&quot;] = judge(c[&quot;input&quot;], ans, c.get(&quot;context&quot;, &quot;&quot;))
+        rows.append(rec)
+
+    by_type: dict[str, list] = {}
+    for r in rows:
+        by_type.setdefault(r.get(&quot;type&quot;) or &quot;default&quot;, []).append(1 if r[&quot;pass&quot;] else 0)
+    summary = {
+        &quot;model&quot;: MODEL, &quot;n&quot;: len(rows),
+        &quot;pass_rate&quot;: round(sum(r[&quot;pass&quot;] for r in rows) / len(rows), 4),
+        &quot;by_type&quot;: {k: round(sum(v) / len(v), 4) for k, v in by_type.items()},
+        &quot;p50_ms&quot;: round(percentile(lat, 0.5)),
+        &quot;p95_ms&quot;: round(percentile(lat, 0.95)),
+        &quot;tokens_avg&quot;: round(statistics.mean(tokens)),
+        &quot;fail_ids&quot;: [r[&quot;id&quot;] for r in rows if not r[&quot;pass&quot;]],
+    }
+    json.dump({&quot;summary&quot;: summary, &quot;rows&quot;: rows}, open(args.out, &quot;w&quot;, encoding=&quot;utf-8&quot;),
+              ensure_ascii=False, indent=2)
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+
+    failed = False
+    if args.baseline:
+        base = json.load(open(args.baseline, encoding=&quot;utf-8&quot;))[&quot;summary&quot;]
+        for k in (&quot;pass_rate&quot;, &quot;p95_ms&quot;):
+            now, old = summary[k], base[k]
+            print(f&quot;{k}: {now} (baseline {old})&quot;)
+            if k == &quot;pass_rate&quot; and now + 1e-9 &lt; old - 0.02:
+                print(&quot;GATE: pass_rate 回归超过 2 个百分点&quot;); failed = True
+            if k == &quot;p95_ms&quot; and now &gt; old * 1.2:
+                print(&quot;GATE: p95 延迟劣化超过 20%&quot;); failed = True
+    if summary[&quot;pass_rate&quot;] &lt; args.min_pass:
+        print(f&quot;GATE: pass_rate {summary['pass_rate']} &lt; min {args.min_pass}&quot;); failed = True
+    raise SystemExit(1 if failed else 0)
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+<p>首次运行生成基线，之后每次改动都对照：</p>
+<pre><code class="language-bash">python run_evals.py --out baseline.json
+# 改 prompt / 换模型
+python run_evals.py --baseline baseline.json --out result.json
+# 退出码 0 = 通过；1 = 门禁失败
+</code></pre>
+<h2>5. CI 集成（GitHub Actions，可直接改）</h2>
+<pre><code class="language-yaml"># .github/workflows/eval.yml
+name: eval
+on: [pull_request]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: &quot;3.11&quot;}
+      - run: pip install &quot;openai&gt;=1.40&quot;
+      - name: Run evals
+        env:
+          OPENAI_BASE_URL: ${{ secrets.EVAL_BASE_URL }}
+          OPENAI_API_KEY: ${{ secrets.EVAL_API_KEY }}
+          MODEL: ${{ vars.EVAL_MODEL }}
+        run: |
+          python run_evals.py --baseline eval_baseline.json --out result.json --min-pass 0.8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: eval-result, path: result.json}
+</code></pre>
+<p>成本控制：PR 只跑 30 条核心子集（<code>--cases eval_smoke.jsonl</code>），全量在合并后或 nightly 跑。</p>
+<h2>6. 统计显著性：别把噪声当提升</h2>
+<p>成对比较的胜率必须有置信区间：</p>
+<pre><code class="language-python">import random
+
+def bootstrap_ci(values: list[int], iters=2000, alpha=0.05) -&gt; tuple[float, float]:
+    means = []
+    n = len(values)
+    for _ in range(iters):
+        sample = [values[random.randrange(n)] for _ in range(n)]
+        means.append(sum(sample) / n)
+    means.sort()
+    return means[int(alpha / 2 * iters)], means[int((1 - alpha / 2) * iters)]
+
+# 例：A 版通过 140/200，B 版 150/200，各 10 个百分点，可能不显著
+</code></pre>
+<p>经验：<strong>200 条样本上 ±3% 的波动通常是噪声</strong>，别据此上线决策。</p>
+<h2>7. 线上验证：离线分数与真实体验的鸿沟</h2>
+<p>必看的线上指标：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>指标</th>
+<th>采集方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>行为</td>
+<td>采纳率、复制率、编辑距离</td>
+<td>前端埋点</td>
+</tr>
+<tr>
+<td>兜底</td>
+<td>转人工率、重试率、重新生成率</td>
+<td>服务端</td>
+</tr>
+<tr>
+<td>质量</td>
+<td>点赞/差评、投诉</td>
+<td>反馈入口</td>
+</tr>
+<tr>
+<td>性能</td>
+<td>P50/P95 首字与完成时间</td>
+<td>trace</td>
+</tr>
+<tr>
+<td>成本</td>
+<td>每会话 token/成本</td>
+<td>记账</td>
+</tr>
+</tbody>
+</table></div>
+<p>A/B 规则：<strong>同一时间只改一个变量</strong>；样本量先算（基线 30% 采纳率、想检出 +2%，约需每组 3000+ 会话）；看 7 天而不是 1 天。</p>
+<p>badcase 回流闭环：</p>
+<pre><code>线上差评/兜底 → 自动入库（脱敏） → 人工确认 → 加入 eval_set → 下次门禁自动覆盖
+</code></pre>
+<h2>8. 常见坑</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>坑</th>
+<th>后果</th>
+<th>修正</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>判官和被测模型同一个</td>
+<td>同源偏好，分数虚高</td>
+<td>换模型或加人工校准</td>
+</tr>
+<tr>
+<td>用训练数据当评测集</td>
+<td>指标好看，上线翻车</td>
+<td>交集检查 + 时间切分</td>
+</tr>
+<tr>
+<td>只测"能答"不测"该拒"</td>
+<td>合规事故</td>
+<td>拒答样本 ≥10%</td>
+</tr>
+<tr>
+<td>只看平均分</td>
+<td>长尾全崩仍显示 85%</td>
+<td>分场景/分难度报告</td>
+</tr>
+<tr>
+<td>判官 prompt 没给标准</td>
+<td>分数随机</td>
+<td>给标准 + 反例 + 只输出 JSON</td>
+</tr>
+<tr>
+<td>指标与业务无关</td>
+<td>优化了错误目标</td>
+<td>至少一个指标对应用户行为</td>
+</tr>
+</tbody>
+</table></div>
+<h2>9. 验收清单</h2>
+<ul>
+<li>[ ] 评测集 ≥100 条，分层覆盖，且与训练/示例零重叠</li>
+<li>[ ] 指标能一键跑出 JSON：pass_rate、分类型、P95、token、成本</li>
+<li>[ ] 判官与人工一致性 kappa ≥ 0.6（记录在案）</li>
+<li>[ ] 门禁可复现：故意把 prompt 改坏，CI 变红</li>
+<li>[ ] badcase 回流有明确入口与责任人</li>
+<li>[ ] 线上至少一个行为指标与离线分数做过相关性验证</li>
+</ul>
+<h2>10. 自测题</h2>
+<ol>
+<li>为什么"判官与被测模型同源"会系统性高估？</li>
+<li>200 条用例上 pass_rate 从 82% 升到 85%，能否上线？</li>
+<li>离线 95% 但线上采纳率只有 20%，可能的原因列三个。</li>
+<li>如何用 30 条 smoke 用例在 PR 里拦住大部分回归？</li>
+<li>你的评测集里没有"该拒答"的样本，会发生什么？</li>
+</ol>
+<blockquote>
+<p>下一篇：<code>06-model-selection-cost.md</code>（同样效果，成本降一个数量级）。</p>
+</blockquote>
+  </article>
+  <footer>本页由 scripts/build_md_html.py 从同名 Markdown 渲染；修改原始 .md 后重跑脚本即可刷新。</footer>
+</div>
+</body>
+</html>
