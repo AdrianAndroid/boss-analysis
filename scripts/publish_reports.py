@@ -15,6 +15,7 @@ import glob
 import os
 import subprocess
 import sys
+import urllib.parse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -61,7 +62,7 @@ def needs_build(md_path):
 def verify(paths):
     results = []
     for rel in paths:
-        url = f"{SITE}/{rel}"
+        url = f"{SITE}/" + urllib.parse.quote(rel)
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "publish-check"})
             with urllib.request.urlopen(req, timeout=25) as resp:
