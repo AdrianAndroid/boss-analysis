@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大模型评测工程师：能力拆解与养成路径</title>
+<style>
+:root{
+  --bg:#F5F6F8; --card:#FFFFFF; --line:#E6E8EC; --line-soft:#EEF0F3;
+  --ink:#1A1D23; --ink-2:#5B616B; --ink-3:#8A9099;
+  --accent:#2563A8; --accent-soft:#E8F0F9; --amber-soft:#FBF1E4;
+  --code-bg:#F2F4F7; --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:880px;margin:0 auto;padding:32px 22px 72px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 36px;box-shadow:0 1px 2px rgba(20,24,32,.06),0 4px 14px rgba(20,24,32,.05)}
+.doc h1{font-size:25px;font-weight:700;letter-spacing:.2px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.doc h2{font-size:19px;font-weight:600;margin:30px 0 14px;padding-top:6px}
+.doc h3{font-size:16px;font-weight:600;margin:22px 0 10px;color:var(--ink)}
+.doc p{margin:10px 0;color:var(--ink)}
+.doc ul,.doc ol{margin:10px 0;padding-left:22px}
+.doc li{margin:6px 0}
+.doc strong{font-weight:600}
+.doc a{color:var(--accent);text-decoration:none}
+.doc a:hover{text-decoration:underline}
+.doc blockquote{margin:14px 0;padding:12px 16px;background:var(--amber-soft);border-left:3px solid var(--amber-soft);border-radius:0 10px 10px 0;color:var(--ink-2);font-size:14px}
+.doc blockquote p{margin:4px 0}
+.doc code{font-family:"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;font-size:13px;background:var(--code-bg);border-radius:5px;padding:1.5px 6px}
+.doc pre{background:var(--code-bg);border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:14px 0}
+.doc pre code{background:transparent;padding:0;font-size:13px;line-height:1.6}
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line-soft);border-radius:10px}
+.doc table{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:auto;margin:0}
+.doc th,.doc td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top;white-space:normal;overflow-wrap:anywhere}
+.doc th{color:var(--ink-2);font-weight:600;font-size:12.5px;background:#FAFBFC;white-space:nowrap}
+.doc td:first-child{white-space:nowrap;color:var(--ink);font-weight:500}
+.doc tbody tr:last-child td{border-bottom:none}
+.doc tbody tr:hover{background:#FAFBFC}
+.doc img{max-width:100%;height:auto;border:1px solid var(--line-soft);border-radius:10px;margin:12px 0}
+.doc hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;color:var(--ink-2);font-size:13px;text-decoration:none}
+.back:hover{color:var(--accent)}
+footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
+@media(max-width:640px){
+  .wrap{padding:18px 14px 48px}
+  .doc{padding:22px 18px}
+  .doc h1{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../index.html">← 返回看板 / 首页</a>
+  <article class="doc">
+<h1>大模型评测工程师：能力拆解与养成路径</h1>
+<p>样本 JD：快手 · 大模型评测工程师 · 北京 · 1-3 年 · 本科 · <strong>30-50K × 16 薪</strong>（BOSS 直聘，杨女士 · 在线）</p>
+<p>本页回答一个问题：<strong>要怎样才能拥有这个技能，并且拿得下这个岗位。</strong></p>
+<hr>
+<h2>一、先看懂这份 JD 在买什么</h2>
+<p>JD 只有 3 条职责、5 条要求，但每一句都对应一组可训练的能力。逐条翻译：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>JD 原文</th>
+<th>真实含义</th>
+<th>能力簇</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>围绕模型能力、服务功能及交付要求，设计评测集、指标与验收标准</td>
+<td>你要能把「好不好用」变成可测量的数字，并和业务方谈定及格线</td>
+<td>评测设计</td>
+</tr>
+<tr>
+<td>结合规则校验、LLM-as-Judge 等方法，建设自动化、可复现的评测流程</td>
+<td>两条腿走路：确定性断言 + 模型判分；且必须可复现（同输入同结论）</td>
+<td>评测工程</td>
+</tr>
+<tr>
+<td>面向模型推理与服务场景，开展不同模型及版本的对比评测，验证接口与功能兼容性、时延与吞吐、服务稳定性及使用成本</td>
+<td>不只是「分高分低」，还要量 TTFT/TPOT、QPS、失败率、每千次调用成本</td>
+<td>性能与成本</td>
+</tr>
+<tr>
+<td>分析模型、推理配置及服务链路对结果的影响，开展能力退化与性能异常的定位及归因</td>
+<td>结果变差了，你要能说出是模型、prompt、上下文长度还是采样参数造成的</td>
+<td>归因与实验设计</td>
+</tr>
+<tr>
+<td>推动改进及回归验证，形成有证据的发布与准入建议</td>
+<td>你输出的是「能不能发」的决策依据，不是一份分数表</td>
+<td>决策与沟通</td>
+</tr>
+<tr>
+<td>熟练使用 Python，独立完成评测开发、数据处理与结果分析</td>
+<td>自己写 harness、自己清洗数据、自己做统计</td>
+<td>工程基础</td>
+</tr>
+<tr>
+<td>理解大模型推理机制，熟悉自回归生成、上下文与注意力、解码采样等原理</td>
+<td>知道 temperature 调高为什么方差变大、上下文变长为什么首 token 变慢</td>
+<td>原理</td>
+</tr>
+<tr>
+<td>能分析提示词、上下文长度及思考强度等推理配置对模型效果、稳定性与成本的影响</td>
+<td>会做消融实验，理解 reasoning effort / thinking budget 的取舍</td>
+<td>原理 + 实验</td>
+</tr>
+<tr>
+<td>理解样本偏差、结果波动与对照实验</td>
+<td>会算置信区间、知道多少次样本才有结论、能用显著性检验</td>
+<td>统计</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一句话总结这个岗位的本质</strong>：它是 AI 团队的<strong>质量与决策中枢</strong>——把「模型行不行」变成「有数字、有归因、有准入结论」。</p>
+<p><strong>为什么值得投入</strong>：本期抓取的 425 个国内大厂岗位里，「模型评测」相关要求出现 <strong>12 个岗位、跨 7 个职业方向</strong>（不只是算法岗，测试开发、DevOps、FDE 也在提），说明它是横切能力而非单一工种；且 30-50K×16 薪的区间高于同经验算法岗的常见带宽。</p>
+<hr>
+<h2>二、技能树：六个能力簇与验收标准</h2>
+<p>给每一簇配一个「能证明你会」的验收动作，学完就打勾。</p>
+<h3>簇 1 · 评测设计（最容易被低估）</h3>
+<ul>
+<li>知识点：任务分解（能力维度 × 场景）、<strong>评测集构造</strong>（golden set / 对抗集 / 长尾集）、指标类型（准确性、忠实度、拒答率、有害率、格式合规率）、验收标准与阈值谈判。</li>
+<li>关键认知：<strong>评测集是资产，不是一次性脚本</strong>。要有版本号、来源标注、难度分层、去重与泄漏检查（训练集混入评测集会虚高）。</li>
+<li>验收：为一个真实场景写出 50 条评测样本，标注「为什么这 50 条能代表这个场景」，并给出 3 个指标 + 及格线。</li>
+</ul>
+<h3>簇 2 · LLM-as-Judge（本岗位最高频的实操）</h3>
+<ul>
+<li>知识点：pointwise / pairwise 两种打分范式；reference-based vs reference-free；rubric 设计（分档描述而不是 1-10 裸分）；CoT 让 judge 先写理由再打分。</li>
+<li><strong>必须知道的三种 judge 偏差</strong>及修正：位置偏差（pairwise 交换顺序取平均）、冗长偏差（长度惩罚/控制变量）、自我偏好（同族模型互评偏高）。</li>
+<li><strong>一致性校验</strong>：judge 打分必须和人工标注对齐，用 Cohen's κ / Spearman ρ 量化；κ &lt; 0.4 的 rubric 直接废弃重写。</li>
+<li>验收：同一批 30 条样本，人工标 + judge 标，算出 κ 并解释偏差来源。</li>
+</ul>
+<h3>簇 3 · 评测工程（可复现是硬指标）</h3>
+<ul>
+<li>知识点：数据集版本化、prompt 版本化、模型/参数快照（model + temperature + top_p + max_tokens + stop）、结果落库（trace：输入/输出/耗时/token 数/成本）、确定性重跑（seed、温度 0、缓存）。</li>
+<li>工具链（选 1-2 个吃透即可）：<code>lm-evaluation-harness</code>（学术基准）、<code>promptfoo</code>（CI 友好）、<code>DeepEval</code> / <code>RAGAS</code>（RAG 与生成质量）、<code>Inspect AI</code>（AISI，实验设计规范）、<code>Langfuse</code> / <code>LangSmith</code>（trace + 线上回归）。</li>
+<li>验收：一条命令跑完「N 个模型 × M 个数据集 × 2 种 judge」，输出可 diff 的报告。</li>
+</ul>
+<h3>簇 4 · 原理（面试必考，决定你能不能解释现象）</h3>
+<ul>
+<li>自回归生成与 tokenizer：为什么同一个 prompt 在不同模型上 token 数差 20%。</li>
+<li>注意力与上下文：<strong>上下文越长，首 token 时延越长</strong>（prefill 是 O(n²) 级），这是 JD 里「上下文长度对成本影响」的原理。</li>
+<li>解码采样：temperature / top-p / top-k / beam / repetition penalty 如何改变方差与多样性；<strong>温度 &gt; 0 时结果波动是数学必然，不是 bug</strong>。</li>
+<li>思考强度（reasoning effort / thinking budget）：推理解 token 与准确率的边际收益递减曲线——你需要能画出「多花 30% token 换来几个点准确率」的曲线。</li>
+<li>KV cache、batching、量化：它们决定吞吐与成本，不是纯理论——<code>vLLM</code> 的 continuous batching 会把吞吐提高数倍，这直接影响单价核算。</li>
+<li>验收：能用一张图解释「为什么白天的高峰时延比夜里差、为什么加了 rerank 之后 TTFT 变长」。</li>
+</ul>
+<h3>簇 5 · 统计与实验设计（区分「工程师」和「评测工程师」）</h3>
+<ul>
+<li>样本量：给定期望检测的最小差异（如 3 个点）和方差，反推需要多少条样本；否则「A 比 B 高 2 分」可能纯噪声。</li>
+<li>波动来源分解：模型 × prompt 版本 × 采样温度 × 数据子集，做<strong>方差分解</strong>，先消掉最大噪声源再比较。</li>
+<li>对照实验与消融：一次只动一个变量；A/B 用配对样本 + McNemar 检验，多组用 bootstrap 置信区间。</li>
+<li>验收：给出「A 模型 71.2 分、B 模型 69.8 分」时，能判断这个差距是否显著，并说明需要多少样本才能定论。</li>
+</ul>
+<h3>簇 6 · 性能与成本（JD 第 2 条要求，很多人忽略）</h3>
+<ul>
+<li>指标：TTFT（首 token）、TPOT（每 token 时间）、端到端 P50/P95/P99、QPS、错误率、重试率。</li>
+<li>压测：<code>locust</code> / <code>k6</code> 打自己的网关，而不是压模型厂商；区分「模型慢」和「你的服务链路慢」。</li>
+<li>成本核算：每千次调用的 token 成本 × 缓存命中率 × 重试放大系数，算到「一个用户会话多少钱」。</li>
+<li>验收：产出「同一任务在 3 种推理配置（不同上下文/批量/量化）下的时延-成本-质量三维表」。</li>
+</ul>
+<hr>
+<h2>三、你的存量优势怎么用（移动端背景）</h2>
+<p>不要从零开始，把它变成差异化：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>已有能力</th>
+<th>迁移到评测岗的价值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>客户端性能分析（启动耗时、卡顿、内存）</td>
+<td>你本来就会做<strong>分位统计与归因</strong>，换成 TTFT/TPOT/P99 是同一套方法论</td>
+</tr>
+<tr>
+<td>真机灰度、A/B 实验、崩溃归因</td>
+<td>JD 第 4 条「能力退化定位」= 线上问题定位，只是对象从崩溃换成质量下降</td>
+</tr>
+<tr>
+<td>Android 测试体系（单测/自动化/灰度门禁）</td>
+<td>「自动化、可复现的评测流程」就是质量门禁的 AI 版，CI gate 你比算法同学熟</td>
+</tr>
+<tr>
+<td>跨端/鸿蒙/Flutter</td>
+<td>接口与功能兼容性验证、多端一致性问题，是 JD 第 2 条的原话</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>最短路径</strong>：不要去做模型训练，去做「<strong>AI 应用的测试开发 + 评测</strong>」这个交叉岗位——市场缺口大、上手快、和你存量经验连续。</p>
+<hr>
+<h2>四、12 周学习路径（每周一个可交付物）</h2>
+<blockquote>
+<p>假设每周投入 10-12 小时。每周末产出一个文件/仓库提交，不要只"看完视频"。</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>周</th>
+<th>主题</th>
+<th>交付物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>评测认知：读 3 篇（HELM / LLM-as-Judge / RAGAS）+ 拆 5 份同类 JD</td>
+<td>一页「我对这个岗位的理解」笔记</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Python 工程：pytest + pandas + requests 异步</td>
+<td>一个能跑通 3 个模型统一接口的脚本</td>
+</tr>
+<tr>
+<td>3</td>
+<td>跑通 <code>lm-evaluation-harness</code>，在本地小模型（Qwen2.5-1.5B 或 API）上跑 MMLU 子集</td>
+<td>一份跑通截图 + 踩坑记录（这一步会劝退 50% 的人，坚持下来就赢一半）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>自建 50 条中文评测集 + 规则断言（格式/关键词/长度/拒答）</td>
+<td><code>eval/</code> 仓库，含数据集版本与 README</td>
+</tr>
+<tr>
+<td>5</td>
+<td>LLM-as-Judge：rubric 设计 + CoT 打分</td>
+<td>30 条样本的 judge 输出 + 人工标注</td>
+</tr>
+<tr>
+<td>6</td>
+<td>一致性校验：算 Cohen's κ，写偏差分析</td>
+<td>一节「judge 可信吗」的报告</td>
+</tr>
+<tr>
+<td>7</td>
+<td>流水线：promptfoo 或 DeepEval 接入 GitHub Actions</td>
+<td>一次 PR 自动出评分的 CI</td>
+</tr>
+<tr>
+<td>8</td>
+<td>对比评测报告：3 个模型 × 同一任务集</td>
+<td>一份带置信区间的对比报告（可直接当作品）</td>
+</tr>
+<tr>
+<td>9</td>
+<td>性能：vLLM / API 压测 TTFT·TPOT·QPS</td>
+<td>时延-成本-质量三维表</td>
+</tr>
+<tr>
+<td>10</td>
+<td>消融实验：prompt 变更 / 上下文长度 / 温度 三组</td>
+<td>能力退化定位 demo（注入变更→回归告警）</td>
+</tr>
+<tr>
+<td>11</td>
+<td>回归与准入：定义「发布准入 5 条」并写进 CI</td>
+<td>一份准入检查清单 + 自动化 gate</td>
+</tr>
+<tr>
+<td>12</td>
+<td>包装：GitHub 开源 + 一篇技术博客</td>
+<td>一个可展示的作品集 + 面试用的 3 段故事</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>五、三个能写进简历的作品</h2>
+<ol>
+<li><strong>开源 eval harness</strong>（<code>eval-harness-lite</code>）：数据集版本化 + 多模型适配 + 规则/LLM 双 judge + CI 报告 diff。重点是 README 里写清「为什么这样设计指标」。</li>
+<li><strong>中文场景对比评测报告</strong>：选 3 个国产可调用模型，在「客服问答 / 文档摘要 / 结构化抽取」三个场景各 30 条，给出 κ、bootstrap CI、时延成本表。<strong>结论要有一句敢下的判断</strong>（例如「在长文档摘要上 B 比 A 便宜 40% 但忠实度低 6 个点，不值得切换」）。</li>
+<li><strong>能力退化定位 demo</strong>：给一个接口，人为改动 prompt / 温度 / 上下文长度，系统自动检测分数下降并归因到具体变量。这条直接对应 JD 第 3、5 条。</li>
+</ol>
+<hr>
+<h2>六、面试会被问什么（附回答框架）</h2>
+<ol>
+<li><strong>「你怎么判断一个模型能不能上线？」</strong> → 答：先定场景与指标及格线 → 固定数据集与参数快照 → 跑基线与候选 → 看差距是否显著（CI）→ 看时延成本 → 给准入结论与该结论的前提条件（样本量/场景范围）。</li>
+<li><strong>「LLM-as-Judge 可信吗？」</strong> → 答：不可直接信；先做人工对齐算 κ，再处理位置/冗长/自我偏好三类偏差，最后明确它只适用于「主观质量」维度，客观维度用规则断言。</li>
+<li><strong>「分数从 80 掉到 72，怎么查？」</strong> → 答：分位与波动分析 → 变量隔离（模型版本 / prompt / 上下文长度 / 温度 / 数据子集 / 服务链路）→ 复现 → 归因 → 回归验证。</li>
+<li><strong>「样本要多少条？」</strong> → 答：反问最小可接受差异与当前方差，给出样本量估算与 CI。</li>
+<li><strong>「你做过的最有价值的一次评测？」</strong> → 用 STAR，重点是<strong>你的结论改变了什么决策</strong>，而不是你跑了多少分。</li>
+</ol>
+<hr>
+<h2>七、资源清单（按优先级，不要贪多）</h2>
+<p><strong>必读（3 篇够）</strong>
+- HELM（Stanford）——评测维度怎么拆
+- Judging LLM-as-a-Judge（Zheng et al., 2023）——judge 偏差与一致性
+- RAGAS 论文或文档——RAG 场景指标（忠实度/答案相关性/上下文精度）</p>
+<p><strong>工具</strong>
+<code>lm-evaluation-harness</code> · <code>promptfoo</code> · <code>DeepEval</code> · <code>RAGAS</code> · <code>Inspect AI</code> · <code>Langfuse</code> · <code>vLLM</code> · <code>locust</code></p>
+<p><strong>统计</strong>
+任何一本 A/B 实验教材的「样本量与显著性」两章就够，不必学完整统计。</p>
+<p><strong>信息源</strong>
+各家模型发布时的 eval 附录（看他们怎么设计评测集）、OpenAI/Anthropic 的 evals 仓库、Arena 类榜单的方法说明。</p>
+<hr>
+<h2>八、上岗自测（能全部答上就算准备好了）</h2>
+<ul>
+<li>[ ] 能说出 pointwise 与 pairwise 各自适用的场景</li>
+<li>[ ] 能解释为什么温度 &gt; 0 时同输入结果不同，以及如何在评测中处理</li>
+<li>[ ] 能写出一个 κ = 0.6 的 judge rubric，并说明剩下 0.4 的偏差来自哪</li>
+<li>[ ] 能算出「A 比 B 高 2.3 分」在多大概率下是噪声</li>
+<li>[ ] 能解释上下文从 4K 加到 32K 后 TTFT 和成本各变化多少、为什么</li>
+<li>[ ] 能给出一个模型上线的 5 条准入标准</li>
+<li>[ ] 有一个自己写的、能被别人一条命令跑起来的评测仓库</li>
+</ul>
+<hr>
+<h2>九、口径说明</h2>
+<ul>
+<li>本页技能拆解基于该 JD 原文（快手 · 大模型评测工程师）与本期抓取的 425 个国内大厂岗位中「模型评测」相关要求（12 个岗位 / 7 个方向）；不构成任何公司内部流程的复述。</li>
+<li>薪资区间为 BOSS 直聘展示值（30-50K × 16 薪），仅代表该岗位挂出带宽。</li>
+<li>学习路径为通用建议，按你已有的移动端/测试背景做了裁剪，具体周期因人而异。</li>
+</ul>
+  </article>
+  <footer>本页由 scripts/build_md_html.py 从同名 Markdown 渲染；修改原始 .md 后重跑脚本即可刷新。</footer>
+</div>
+</body>
+</html>
