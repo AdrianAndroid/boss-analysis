@@ -18,6 +18,8 @@ storageState.json
 data/external/**/*.csv
 data/external/ats/**/*.json
 !data/external/ats/**/meta.json
+data/external/cn_boards/**/jobs.json
+data/external/probe/**/*.json
 
 # 临时产物
 tmp/

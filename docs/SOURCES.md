@@ -34,8 +34,8 @@ python3 scripts/build_ats_report.py
 | 5 | Ashby | 公司官方招聘板 API | ❌ | `config/external_ats.json` | 同上 | 同上 | 同上 | 实时拉取 |
 | 6 | Lever | 公司官方招聘板 API | ❌ | 未接入（接口形态已验证 200） | — | — | — | — |
 | 7 | 外部公开增速（脉脉/Indeed/LinkedIn/猎聘） | 报告口径，人工摘录 | ❌ | `config/trend_growth.json` | 手工维护 | `make_charts.py` | `reports/<日期>/chart_growth.png` | 按报告发布 |
-| 8 | 腾讯 / 网易 / 美团 / 字节 招聘官网 | 公开 JSON API（国内优先） | ❌ | 待建 `config/cn_company_boards.json` | 待写 `fetch_cn_boards.py` | 待写 | `data/external/cn_boards/latest/` | 实时拉取 |
-| 9 | 实习僧 / V2EX / 电鸭 | SSR HTML + 社区 API | ❌ | 同上 | 同上 | 同上 | 同上 | 按周 |
+| 8 | 腾讯 / 网易 / 美团 / 字节 招聘官网 | 公开 JSON API（国内优先） | ❌ | `config/cn_company_boards.json` | `fetch_cn_boards.py` | `build_cn_boards.py` | `data/external/cn_boards/latest/` | 实时拉取（12s 间隔） |
+| 9 | 实习僧 / V2EX / 电鸭 | SSR HTML + 社区 API | ❌ | 待建 | 待写 | 待写 | — | 按周 |
 
 关联文件：技能词典 `config/skills_dict.json`、教程映射 `curriculum/skill_map.json`。
 
@@ -126,7 +126,17 @@ python3 scripts/build_ats_report.py
 - 落盘：`data/external/ats/latest/{jobs_index.json,hits_detail.json,meta.json}`；原始 JSON 体积大已 gitignore，仅 `meta.json` 入库。
 - 输出：`reports/<日期>/{chart_ats_skills.png,chart_ats_companies.png,chart_ats_roles.png,GraphRAG与Ontology岗位.md}`。
 
-## 六、报告发布规则（GitHub Pages）
+## 六、国内大厂官网（来源 8）
+
+- 已接入 4 家：腾讯、网易、美团、字节跳动；端点与字段映射在 `config/cn_company_boards.json` 的 `sources[]`，新增公司只加一条。
+- 关键词 5 个（大模型 / FDE / 鸿蒙 / Android / 推荐算法），每家每词取第 1 页（默认 20 条）。
+- 串行、每次请求间隔 12s；单轮约 20 次请求，耗时约 4 分钟。
+- 闸门：可用来源 ≥3、去重岗位 ≥60、每家 ≥1 条。
+- 重要限制：**四家官网接口都不返回薪资**，薪资仍以 BOSS 快照为准；本文只做岗位量、城市、技能与 JD 长度。
+- 落盘 `data/external/cn_boards/latest/{jobs.json,meta.json}`（jobs.json 已 gitignore）。
+- 产出：`reports/<日期>/{chart_cn_sources.png,chart_cn_skills.png,国内大厂岗位分析.md}`。
+
+## 七、报告发布规则（GitHub Pages）
 
 **硬规则：任何分析报告产出后，只要能发布就必须发布到 Pages，不允许只留在本地。**
 
@@ -154,7 +164,7 @@ python3 scripts/publish_reports.py --no-push          # 只本地转换 + 提交
 - 原始抓取数据（`data/external/**/*.json|*.csv`、`data/auth/`）一律不入库，只提交派生图表与报告。
 - 新报告页命名沿用中文主题名，与同目录既有页面风格一致。
 
-## 七、新增来源接入清单
+## 八、新增来源接入清单
 
 1. 在 `config/` 建 `<源名>.json`：端点/字段路径、关键词与技能正则、质量闸门、输出文件名。
 2. 写 `scripts/fetch_<源名>.py`：串行 + 间隔、逐文件过闸门、`<抓取日>/` 与 `latest/` 双写、`--force`、当日幂等。

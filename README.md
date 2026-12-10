@@ -34,6 +34,9 @@ boss-analysis/
 │   ├── build_external_trends.py # 外部指数算同比/环比、出图、生成对照页
 │   ├── fetch_ats_jobs.py     # 抓取公司自有招聘板（Greenhouse/Ashby）岗位
 │   ├── build_ats_report.py   # ATS 岗位的技能/公司/职能分析与出图
+│   ├── fetch_cn_boards.py    # 抓取国内大厂官网岗位（腾讯/网易/美团/字节）
+│   ├── build_cn_boards.py    # 国内大厂岗位分析（关键词/城市/技能）+ 出图
+│   ├── probe_cn_sources.py   # 国内招聘来源可用性探测（每家一次，只读）
 │   ├── publish_reports.py    # 一键发布本期报告到 Pages（转 html/提交/推送/校验）
 │   ├── analyze.py            # 旧版词频统计（兼容保留）
 │   ├── collect.mjs          # Playwright 本地复采骨架（规划项，未启用）
@@ -89,7 +92,13 @@ python3 scripts/fetch_ats_jobs.py
 # 10) ATS 岗位按关键词/技能/公司/职能分析并出图
 python3 scripts/build_ats_report.py
 
-# 11) 发布本期全部报告页到 GitHub Pages（转换 html → 提交 → 推送 → 校验）
+# 11) 抓取国内大厂官网岗位（腾讯/网易/美团/字节，无需登录）
+python3 scripts/fetch_cn_boards.py
+
+# 12) 国内大厂岗位分析（关键词 × 公司 × 城市 × 技能）
+python3 scripts/build_cn_boards.py
+
+# 13) 发布本期全部报告页到 GitHub Pages（转换 html → 提交 → 推送 → 校验）
 python3 scripts/publish_reports.py
 ```
 
@@ -99,6 +108,7 @@ python3 scripts/publish_reports.py
 |---|---|---|---|---|
 | [Indeed Hiring Lab](https://github.com/hiring-lab/job_postings_tracker) | 岗位发布指数（2020-02-01=100，季节性调整） | 日频、仓库周更 | `config/external_trends.json` | `data/external/indeed/latest/` |
 | [Greenhouse](https://boards-api.greenhouse.io) / [Ashby](https://api.ashbyhq.com) | 公司自有招聘板岗位与 JD 正文 | 实时拉取 | `config/external_ats.json` | `data/external/ats/latest/` |
+| 腾讯 / 网易 / 美团 / 字节 招聘官网 | 国内大厂岗位与 JD 正文（无薪资） | 实时拉取 | `config/cn_company_boards.json` | `data/external/cn_boards/latest/` |
 
 - 口径与闸门全部写在 `config/external_trends.json`：数据源 URL/分支、板块映射与中文名、增速窗口（30/91/365 天）、质量闸门（体积/行数/滞后天数/非数字行）。
 - 同比按指数水平值计算：`(100+index_now)/(100+index_ref)-1`，不能直接相减指数。

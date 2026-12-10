@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>国内大厂岗位分析（腾讯 / 网易 / 美团 / 字节）</title>
+<style>
+:root{
+  --bg:#F5F6F8; --card:#FFFFFF; --line:#E6E8EC; --line-soft:#EEF0F3;
+  --ink:#1A1D23; --ink-2:#5B616B; --ink-3:#8A9099;
+  --accent:#2563A8; --accent-soft:#E8F0F9; --amber-soft:#FBF1E4;
+  --code-bg:#F2F4F7; --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:880px;margin:0 auto;padding:32px 22px 72px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 36px;box-shadow:0 1px 2px rgba(20,24,32,.06),0 4px 14px rgba(20,24,32,.05)}
+.doc h1{font-size:25px;font-weight:700;letter-spacing:.2px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.doc h2{font-size:19px;font-weight:600;margin:30px 0 14px;padding-top:6px}
+.doc h3{font-size:16px;font-weight:600;margin:22px 0 10px;color:var(--ink)}
+.doc p{margin:10px 0;color:var(--ink)}
+.doc ul,.doc ol{margin:10px 0;padding-left:22px}
+.doc li{margin:6px 0}
+.doc strong{font-weight:600}
+.doc a{color:var(--accent);text-decoration:none}
+.doc a:hover{text-decoration:underline}
+.doc blockquote{margin:14px 0;padding:12px 16px;background:var(--amber-soft);border-left:3px solid var(--amber-soft);border-radius:0 10px 10px 0;color:var(--ink-2);font-size:14px}
+.doc blockquote p{margin:4px 0}
+.doc code{font-family:"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;font-size:13px;background:var(--code-bg);border-radius:5px;padding:1.5px 6px}
+.doc pre{background:var(--code-bg);border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:14px 0}
+.doc pre code{background:transparent;padding:0;font-size:13px;line-height:1.6}
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line-soft);border-radius:10px}
+.doc table{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:auto;margin:0}
+.doc th,.doc td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top;white-space:normal;overflow-wrap:anywhere}
+.doc th{color:var(--ink-2);font-weight:600;font-size:12.5px;background:#FAFBFC;white-space:nowrap}
+.doc td:first-child{white-space:nowrap;color:var(--ink);font-weight:500}
+.doc tbody tr:last-child td{border-bottom:none}
+.doc tbody tr:hover{background:#FAFBFC}
+.doc img{max-width:100%;height:auto;border:1px solid var(--line-soft);border-radius:10px;margin:12px 0}
+.doc hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;color:var(--ink-2);font-size:13px;text-decoration:none}
+.back:hover{color:var(--accent)}
+footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
+@media(max-width:640px){
+  .wrap{padding:18px 14px 48px}
+  .doc{padding:22px 18px}
+  .doc h1{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../index.html">← 返回看板 / 首页</a>
+  <article class="doc">
+<h1>国内大厂岗位分析（腾讯 / 网易 / 美团 / 字节）</h1>
+<p>抓取时间 2026-12-10T14:31:24+08:00，来源为四家招聘官网公开接口（无需登录/验证码/签名），关键词：AI / 大模型、FDE 前置部署、鸿蒙开发、Android、推荐算法。
+共 320 条，去重后 <strong>226</strong> 条，JD 正文中位长度 430 字。</p>
+<h2>一、关键词 × 公司</h2>
+<p><img alt="关键词分布" src="chart_cn_sources.png"></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>关键词</th>
+<th>腾讯</th>
+<th>网易</th>
+<th>美团</th>
+<th>字节跳动</th>
+<th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI / 大模型</td>
+<td>20</td>
+<td>20</td>
+<td>20</td>
+<td>20</td>
+<td>80</td>
+</tr>
+<tr>
+<td>FDE 前置部署</td>
+<td>13</td>
+<td>1</td>
+<td>0</td>
+<td>20</td>
+<td>34</td>
+</tr>
+<tr>
+<td>鸿蒙开发</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>20</td>
+<td>22</td>
+</tr>
+<tr>
+<td>Android</td>
+<td>19</td>
+<td>17</td>
+<td>0</td>
+<td>18</td>
+<td>54</td>
+</tr>
+<tr>
+<td>推荐算法</td>
+<td>8</td>
+<td>14</td>
+<td>0</td>
+<td>14</td>
+<td>36</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>公司</th>
+<th>岗位数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>腾讯</td>
+<td>61</td>
+<td>27%</td>
+</tr>
+<tr>
+<td>网易</td>
+<td>53</td>
+<td>23%</td>
+</tr>
+<tr>
+<td>美团</td>
+<td>20</td>
+<td>9%</td>
+</tr>
+<tr>
+<td>字节跳动</td>
+<td>92</td>
+<td>41%</td>
+</tr>
+</tbody>
+</table></div>
+<h2>二、关键词是否生效（数据质量）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>公司</th>
+<th>返回行数</th>
+<th>去重岗位</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>腾讯</td>
+<td>61</td>
+<td>61</td>
+<td>生效</td>
+</tr>
+<tr>
+<td>网易</td>
+<td>53</td>
+<td>53</td>
+<td>生效</td>
+</tr>
+<tr>
+<td>美团</td>
+<td>20</td>
+<td>20</td>
+<td>生效</td>
+</tr>
+<tr>
+<td>字节跳动</td>
+<td>92</td>
+<td>92</td>
+<td>生效</td>
+</tr>
+</tbody>
+</table></div>
+<h2>三、技能要求</h2>
+<p><img alt="技能频次" src="chart_cn_skills.png"></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>技能</th>
+<th>岗位数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent</td>
+<td>42</td>
+<td>19%</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>23</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>LLM</td>
+<td>23</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>20</td>
+<td>9%</td>
+</tr>
+<tr>
+<td>Java</td>
+<td>20</td>
+<td>9%</td>
+</tr>
+<tr>
+<td>Prompt Engineering</td>
+<td>13</td>
+<td>6%</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>12</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>LangChain</td>
+<td>6</td>
+<td>3%</td>
+</tr>
+<tr>
+<td>评测 / Evaluation</td>
+<td>2</td>
+<td>1%</td>
+</tr>
+<tr>
+<td>Ontology</td>
+<td>1</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>Embeddings</td>
+<td>1</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>LlamaIndex</td>
+<td>1</td>
+<td>0%</td>
+</tr>
+</tbody>
+</table></div>
+<h2>四、城市分布</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>城市</th>
+<th>岗位数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>北京</td>
+<td>75</td>
+</tr>
+<tr>
+<td>深圳</td>
+<td>42</td>
+</tr>
+<tr>
+<td>杭州</td>
+<td>40</td>
+</tr>
+<tr>
+<td>上海</td>
+<td>32</td>
+</tr>
+<tr>
+<td>广州</td>
+<td>25</td>
+</tr>
+<tr>
+<td>成都</td>
+<td>4</td>
+</tr>
+<tr>
+<td>武汉</td>
+<td>2</td>
+</tr>
+<tr>
+<td>东京</td>
+<td>2</td>
+</tr>
+<tr>
+<td>南京</td>
+<td>1</td>
+</tr>
+<tr>
+<td>佛山</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<h2>五、口径提醒</h2>
+<ul>
+<li>四家官网接口<strong>不返回薪资</strong>，本文只做岗位量、城市、技能与 JD 长度，薪资仍以 BOSS 快照为准。</li>
+<li>关键词为单轮搜索的首页结果（每家每词分页 1 页），不等于该方向全量；用于横向对比四家结构，不做市场规模结论。</li>
+<li>去重键为「公司 + 岗位名 + 地点」，同岗多关键词命中只保留一条。</li>
+<li>抓取错误 0 条，明细见 <code>data/external/cn_boards/latest/meta.json</code>。</li>
+</ul>
+<h2>六、复抓</h2>
+<pre><code class="language-bash">python3 scripts/fetch_cn_boards.py --force    # 四家 × 5 个关键词
+python3 scripts/build_cn_boards.py            # 统计 + 出图 + 生成本页
+</code></pre>
+<p><em>报告生成于 2026-12-10 14:31</em></p>
+  </article>
+  <footer>本页由 scripts/build_md_html.py 从同名 Markdown 渲染；修改原始 .md 后重跑脚本即可刷新。</footer>
+</div>
+</body>
+</html>

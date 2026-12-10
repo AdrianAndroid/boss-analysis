@@ -1,0 +1,107 @@
+{
+  "version": "1.0",
+  "note": "国内大厂自有招聘官网的公开职位接口（P0 来源）。无需登录、无验证码、无签名。字段映射写在 sources[].fields，解析与采集脚本只读这里；新增公司只加一条 source。",
+  "keywords": [
+    { "key": "ai_agent", "label": "AI / 大模型", "kw": "大模型" },
+    { "key": "fde", "label": "FDE 前置部署", "kw": "FDE" },
+    { "key": "harmonyos", "label": "鸿蒙开发", "kw": "鸿蒙" },
+    { "key": "android", "label": "Android", "kw": "Android" },
+    { "key": "recommend", "label": "推荐算法", "kw": "推荐算法" }
+  ],
+  "sources": [
+    {
+      "key": "tencent",
+      "label": "腾讯",
+      "method": "get",
+      "url": "https://careers.tencent.com/tencentcareer/api/post/Query?timestamp={ts}&countryId=&cityId=&bgIds=&productId=&categoryId=&parentCategoryId=&attrId=&keyword={kw}&pageIndex={page}&pageSize={size}&language=zh-cn&area=cn",
+      "list_path": "Data.Posts",
+      "total_path": "Data.Count",
+      "fields": {
+        "title": "RecruitPostName",
+        "location": "LocationName",
+        "unit": "ComName",
+        "category": "CategoryName",
+        "jd": "Responsibility",
+        "updated": "LastUpdateTime",
+        "years": "RequireWorkYearsName",
+        "url": "PostURL"
+      }
+    },
+    {
+      "key": "netease",
+      "label": "网易",
+      "method": "post",
+      "url": "https://hr.163.com/api/hr163/position/queryPage",
+      "body": { "pageNum": "{page}", "pageSize": "{size}", "keyword": "{kw}" },
+      "list_path": "data.list",
+      "total_path": "data.total",
+      "fields": {
+        "title": "name",
+        "location": "workPlaceNameList",
+        "unit": "firstDepName",
+        "category": "firstPostTypeName",
+        "jd": "description",
+        "jd_extra": "requirement",
+        "updated": "updateTime",
+        "years": "reqWorkYearsName",
+        "id": "id",
+        "url_template": "https://hr.163.com/job-detail.html?id={id}"
+      }
+    },
+    {
+      "key": "meituan",
+      "label": "美团",
+      "method": "post",
+      "url": "https://zhaopin.meituan.com/api/official/job/getJobList",
+      "body": { "keyword": "{kw}", "cityList": [], "pageNo": "{page}", "pageSize": "{size}" },
+      "list_path": "data.list",
+      "fields": {
+        "title": "name",
+        "location": "cityList",
+        "unit": "department",
+        "category": "jobFamily",
+        "jd": "jobDuty",
+        "jd_extra": "jobRequirement",
+        "updated": "refreshTime",
+        "years": "workYear",
+        "id": "jobUnionId",
+        "url_template": "https://zhaopin.meituan.com/web/position/detail?jobUnionId={id}"
+      }
+    },
+    {
+      "key": "bytedance",
+      "label": "字节跳动",
+      "method": "post",
+      "url": "https://jobs.bytedance.com/api/v1/search/job/posts",
+      "body": {
+        "keyword": "{kw}", "limit": "{size}", "offset": "{offset}",
+        "job_category_id_list": [], "tag_id_list": [], "location_code_list": [],
+        "subject_id_list": [], "recruitment_id_list": [], "portal_type": 6,
+        "job_function_id_list": [], "storefront_id_list": []
+      },
+      "list_path": "data.job_post_list",
+      "fields": {
+        "title": "title",
+        "location": "city_info.name",
+        "unit": "job_category.name",
+        "jd": "description",
+        "jd_extra": "requirement",
+        "updated": "publish_time",
+        "id": "id",
+        "url_template": "https://jobs.bytedance.com/experienced/position/{id}/detail"
+      }
+    }
+  ],
+  "quality_gates": {
+    "min_sources_ok": 3,
+    "min_jobs": 60,
+    "per_source_min_jobs": 1
+  },
+  "outputs": {
+    "raw_dir": "data/external/cn_boards",
+    "latest_dir": "data/external/cn_boards/latest",
+    "report_md": "国内大厂岗位分析.md",
+    "chart_sources": "chart_cn_sources.png",
+    "chart_skills": "chart_cn_skills.png"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "source": "cn_company_boards",
+  "fetched_at": "2026-12-10T14:31:24+08:00",
+  "keywords": [
+    "AI / 大模型",
+    "FDE 前置部署",
+    "鸿蒙开发",
+    "Android",
+    "推荐算法"
+  ],
+  "records": 320,
+  "unique": 226,
+  "sources": [
+    {
+      "key": "tencent",
+      "label": "腾讯",
+      "jobs": 63,
+      "declared_total": 300,
+      "seconds": 61.3
+    },
+    {
+      "key": "netease",
+      "label": "网易",
+      "jobs": 57,
+      "declared_total": 112,
+      "seconds": 60.8
+    },
+    {
+      "key": "meituan",
+      "label": "美团",
+      "jobs": 100,
+      "declared_total": null,
+      "seconds": 60.8
+    },
+    {
+      "key": "bytedance",
+      "label": "字节跳动",
+      "jobs": 100,
+      "declared_total": null,
+      "seconds": 64.5
+    }
+  ],
+  "errors": []
+}
