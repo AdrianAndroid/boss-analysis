@@ -129,12 +129,16 @@ python3 scripts/build_ats_report.py
 ## 六、国内大厂官网（来源 8）
 
 - 已接入 4 家：腾讯、网易、美团、字节跳动；端点与字段映射在 `config/cn_company_boards.json` 的 `sources[]`，新增公司只加一条。
-- 关键词 5 个（大模型 / FDE / 鸿蒙 / Android / 推荐算法），每家每词取第 1 页（默认 20 条）。
-- 串行、每次请求间隔 12s；单轮约 20 次请求，耗时约 4 分钟。
+- 关键词 22 个，覆盖 AI 基础 / Agent / RAG / 多模态 / 具身智能 / 移动端 / 跨端 / 前后端 / 数据 / 算法 / 测试 / DevOps / 安全 / FDE。
+- 每家每词取第 1 页（默认 8–10 条）：**广度优先，不追求总量**，单轮约 80 次请求、耗时 6–8 分钟。
+- 串行、间隔 5s（`config/cn_company_boards.json` 的 `fetch.interval_seconds`）。
 - 闸门：可用来源 ≥3、去重岗位 ≥60、每家 ≥1 条。
+- 技能词表：`config/skills_learning.json`（只收可学习项，剔除 JD 套话），分析脚本 `build_learning_map.py`；`build_cn_boards.py` 仍用于「关键词 × 公司」结构视角。
 - 重要限制：**四家官网接口都不返回薪资**，薪资仍以 BOSS 快照为准；本文只做岗位量、城市、技能与 JD 长度。
 - 落盘 `data/external/cn_boards/latest/{jobs.json,meta.json}`（jobs.json 已 gitignore）。
-- 产出：`reports/<日期>/{chart_cn_sources.png,chart_cn_skills.png,国内大厂岗位分析.md}`。
+- 产出：
+  - 结构视角：`reports/<日期>/{chart_cn_sources.png,chart_cn_skills.png,国内大厂岗位分析.md}`
+  - **学习视角**：`reports/<日期>/{chart_learn_heatmap.png,chart_learn_skills.png,chart_learn_cities.png,该学什么.md}`
 
 ## 七、报告发布规则（GitHub Pages）
 

@@ -1,43 +1,60 @@
 {
   "source": "cn_company_boards",
-  "fetched_at": "2026-12-10T14:31:24+08:00",
+  "fetched_at": "2026-12-10T14:45:20+08:00",
   "keywords": [
     "AI / 大模型",
-    "FDE 前置部署",
-    "鸿蒙开发",
+    "Agent / 智能体",
+    "RAG / 检索增强",
+    "多模态",
+    "具身智能 / 机器人",
     "Android",
-    "推荐算法"
+    "iOS",
+    "鸿蒙开发",
+    "Flutter / 跨端",
+    "前端",
+    "全栈",
+    "Java 后端",
+    "Go 后端",
+    "Python",
+    "数据分析",
+    "数据工程",
+    "推荐算法",
+    "搜索算法",
+    "测试开发",
+    "DevOps / SRE",
+    "安全",
+    "FDE 前置部署"
   ],
-  "records": 320,
-  "unique": 226,
+  "records": 901,
+  "unique": 425,
   "sources": [
     {
       "key": "tencent",
       "label": "腾讯",
-      "jobs": 63,
+      "jobs": 149,
       "declared_total": 300,
-      "seconds": 61.3
+      "seconds": 115.6
     },
     {
       "key": "netease",
       "label": "网易",
-      "jobs": 57,
+      "jobs": 136,
       "declared_total": 112,
-      "seconds": 60.8
+      "seconds": 113.7
     },
     {
       "key": "meituan",
       "label": "美团",
-      "jobs": 100,
+      "jobs": 440,
       "declared_total": null,
-      "seconds": 60.8
+      "seconds": 113.0
     },
     {
       "key": "bytedance",
       "label": "字节跳动",
-      "jobs": 100,
+      "jobs": 176,
       "declared_total": null,
-      "seconds": 64.5
+      "seconds": 128.4
     }
   ],
   "errors": []

@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>该学什么</title>
+<style>
+:root{
+  --bg:#F5F6F8; --card:#FFFFFF; --line:#E6E8EC; --line-soft:#EEF0F3;
+  --ink:#1A1D23; --ink-2:#5B616B; --ink-3:#8A9099;
+  --accent:#2563A8; --accent-soft:#E8F0F9; --amber-soft:#FBF1E4;
+  --code-bg:#F2F4F7; --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:880px;margin:0 auto;padding:32px 22px 72px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 36px;box-shadow:0 1px 2px rgba(20,24,32,.06),0 4px 14px rgba(20,24,32,.05)}
+.doc h1{font-size:25px;font-weight:700;letter-spacing:.2px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.doc h2{font-size:19px;font-weight:600;margin:30px 0 14px;padding-top:6px}
+.doc h3{font-size:16px;font-weight:600;margin:22px 0 10px;color:var(--ink)}
+.doc p{margin:10px 0;color:var(--ink)}
+.doc ul,.doc ol{margin:10px 0;padding-left:22px}
+.doc li{margin:6px 0}
+.doc strong{font-weight:600}
+.doc a{color:var(--accent);text-decoration:none}
+.doc a:hover{text-decoration:underline}
+.doc blockquote{margin:14px 0;padding:12px 16px;background:var(--amber-soft);border-left:3px solid var(--amber-soft);border-radius:0 10px 10px 0;color:var(--ink-2);font-size:14px}
+.doc blockquote p{margin:4px 0}
+.doc code{font-family:"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;font-size:13px;background:var(--code-bg);border-radius:5px;padding:1.5px 6px}
+.doc pre{background:var(--code-bg);border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:14px 0}
+.doc pre code{background:transparent;padding:0;font-size:13px;line-height:1.6}
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line-soft);border-radius:10px}
+.doc table{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:auto;margin:0}
+.doc th,.doc td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top;white-space:normal;overflow-wrap:anywhere}
+.doc th{color:var(--ink-2);font-weight:600;font-size:12.5px;background:#FAFBFC;white-space:nowrap}
+.doc td:first-child{white-space:nowrap;color:var(--ink);font-weight:500}
+.doc tbody tr:last-child td{border-bottom:none}
+.doc tbody tr:hover{background:#FAFBFC}
+.doc img{max-width:100%;height:auto;border:1px solid var(--line-soft);border-radius:10px;margin:12px 0}
+.doc hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;color:var(--ink-2);font-size:13px;text-decoration:none}
+.back:hover{color:var(--accent)}
+footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
+@media(max-width:640px){
+  .wrap{padding:18px 14px 48px}
+  .doc{padding:22px 18px}
+  .doc h1{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../index.html">← 返回看板 / 首页</a>
+  <article class="doc">
+<h2>一、结论：分层该学什么</h2>
+<p>样本 425 个岗位（22 个方向 × 4 家公司），其中 AI 类方向 126 个、移动端 57 个。「占该组比例」分母为全部去重岗位，跨方向重复出现是正常的。下表按技能在 JD 中的出现频次排序，「查询词命中」标是最初用于召回的关键词本身，会天然偏高，读的时候看覆盖率而不是绝对数。</p>
+<h3>A. AI 转型核心栈（优先级最高）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>技能</th>
+<th>命中岗位</th>
+<th>占该组比例</th>
+<th>覆盖方向</th>
+<th>查询词命中</th>
+<th>代表岗位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>大模型</strong></td>
+<td>139</td>
+<td>33%</td>
+<td>21</td>
+<td>是</td>
+<td>AI大模型架构师</td>
+</tr>
+<tr>
+<td><strong>多模态</strong></td>
+<td>61</td>
+<td>14%</td>
+<td>11</td>
+<td>是</td>
+<td>ContextX-AI知识底座策略产品经理</td>
+</tr>
+<tr>
+<td><strong>agent</strong></td>
+<td>45</td>
+<td>11%</td>
+<td>12</td>
+<td>是</td>
+<td>Agent Security Expert</td>
+</tr>
+<tr>
+<td><strong>编排</strong></td>
+<td>32</td>
+<td>8%</td>
+<td>12</td>
+<td>否</td>
+<td>轻量云 Agent 高级工程师</td>
+</tr>
+<tr>
+<td><strong>智能体</strong></td>
+<td>28</td>
+<td>7%</td>
+<td>13</td>
+<td>是</td>
+<td>ContextX-AI知识底座策略产品经理</td>
+</tr>
+<tr>
+<td><strong>强化学习</strong></td>
+<td>19</td>
+<td>4%</td>
+<td>7</td>
+<td>否</td>
+<td>金融大模型-算法工程师</td>
+</tr>
+<tr>
+<td><strong>微调</strong></td>
+<td>16</td>
+<td>4%</td>
+<td>7</td>
+<td>否</td>
+<td>微信小程序-搜索算法工程师-Agent方向</td>
+</tr>
+<tr>
+<td><strong>预训练</strong></td>
+<td>13</td>
+<td>3%</td>
+<td>4</td>
+<td>否</td>
+<td>AI大模型架构师</td>
+</tr>
+<tr>
+<td><strong>模型评测</strong></td>
+<td>12</td>
+<td>3%</td>
+<td>7</td>
+<td>否</td>
+<td>混元多模态大模型评测（北京/上海/深圳）</td>
+</tr>
+<tr>
+<td><strong>知识图谱</strong></td>
+<td>9</td>
+<td>2%</td>
+<td>5</td>
+<td>否</td>
+<td>ContextX-AI知识底座策略产品经理</td>
+</tr>
+</tbody>
+</table></div>
+<h3>B. 通用工程底座（跨方向通用，越早补越省事）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>技能</th>
+<th>命中岗位</th>
+<th>占该组比例</th>
+<th>覆盖方向</th>
+<th>查询词命中</th>
+<th>代表岗位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>分布式</strong></td>
+<td>52</td>
+<td>12%</td>
+<td>14</td>
+<td>否</td>
+<td>AI大模型架构师</td>
+</tr>
+<tr>
+<td><strong>可观测</strong></td>
+<td>24</td>
+<td>6%</td>
+<td>12</td>
+<td>否</td>
+<td>Agent Infra SRE工程师(Agent治理方向)(深圳/北京)</td>
+</tr>
+<tr>
+<td><strong>高并发</strong></td>
+<td>23</td>
+<td>5%</td>
+<td>10</td>
+<td>否</td>
+<td>《无畏契约》-前端开发工程师-（AI &amp; 创新互动方向）</td>
+</tr>
+<tr>
+<td><strong>微服务</strong></td>
+<td>23</td>
+<td>5%</td>
+<td>7</td>
+<td>否</td>
+<td>知名IP海外项目服务器开发工程师</td>
+</tr>
+<tr>
+<td><strong>数据开发</strong></td>
+<td>20</td>
+<td>5%</td>
+<td>6</td>
+<td>是</td>
+<td>微信小游戏-数据开发工程师</td>
+</tr>
+<tr>
+<td><strong>自动化测试</strong></td>
+<td>19</td>
+<td>4%</td>
+<td>6</td>
+<td>否</td>
+<td>Web全栈主程（创新游戏平台）</td>
+</tr>
+<tr>
+<td><strong>日志</strong></td>
+<td>18</td>
+<td>4%</td>
+<td>10</td>
+<td>否</td>
+<td>腾讯云DataBuddy-大模型算法专家</td>
+</tr>
+<tr>
+<td><strong>数据安全</strong></td>
+<td>16</td>
+<td>4%</td>
+<td>6</td>
+<td>是</td>
+<td>微信安全-数据安全工程师</td>
+</tr>
+<tr>
+<td><strong>数仓</strong></td>
+<td>15</td>
+<td>4%</td>
+<td>5</td>
+<td>否</td>
+<td>电商-数据仓库开发工程师</td>
+</tr>
+<tr>
+<td><strong>攻防</strong></td>
+<td>11</td>
+<td>3%</td>
+<td>5</td>
+<td>否</td>
+<td>Agent安全研究实习生</td>
+</tr>
+</tbody>
+</table></div>
+<h3>C. 移动端 / 跨端（你的存量优势，用来做差异化而非重新学）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>技能</th>
+<th>命中岗位</th>
+<th>占该组比例</th>
+<th>覆盖方向</th>
+<th>查询词命中</th>
+<th>代表岗位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>跨端</strong></td>
+<td>15</td>
+<td>4%</td>
+<td>5</td>
+<td>是</td>
+<td>掌上无畏契约-Android客户端开发工程师</td>
+</tr>
+<tr>
+<td><strong>android</strong></td>
+<td>13</td>
+<td>3%</td>
+<td>2</td>
+<td>是</td>
+<td>掌上无畏契约-Android客户端开发工程师</td>
+</tr>
+<tr>
+<td><strong>跨平台</strong></td>
+<td>12</td>
+<td>3%</td>
+<td>4</td>
+<td>否</td>
+<td>微信视频号-短视频客户端开发工程师</td>
+</tr>
+<tr>
+<td><strong>鸿蒙</strong></td>
+<td>12</td>
+<td>3%</td>
+<td>2</td>
+<td>是</td>
+<td>微信小游戏-反外挂工程师</td>
+</tr>
+</tbody>
+</table></div>
+<h3>D. 编程语言</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>技能</th>
+<th>命中岗位</th>
+<th>占该组比例</th>
+<th>覆盖方向</th>
+<th>查询词命中</th>
+<th>代表岗位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>java</strong></td>
+<td>11</td>
+<td>3%</td>
+<td>2</td>
+<td>是</td>
+<td>云mall-java后端开发工程师-电商</td>
+</tr>
+</tbody>
+</table></div>
+<h2>二、技能需求全景</h2>
+<p><img alt="Top 技能" src="chart_learn_skills.png"></p>
+<h2>三、各职业方向的技能画像</h2>
+<p><img alt="方向 × 技能大类" src="chart_learn_heatmap.png"></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>职业方向</th>
+<th>该方向最常要求的技能（按命中岗位数）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI / 大模型</td>
+<td>大模型、分布式、日志、多模态、数据安全、编排、模型评测、微服务</td>
+</tr>
+<tr>
+<td>Agent / 智能体</td>
+<td>agent、大模型、智能体、数据安全、向量数据库、分布式、llm、可观测</td>
+</tr>
+<tr>
+<td>RAG / 检索增强</td>
+<td>大模型、多模态、编排、agent、分布式、知识图谱、可观测、rag</td>
+</tr>
+<tr>
+<td>多模态</td>
+<td>多模态、大模型、强化学习、预训练、微调、分布式、编排、蒸馏</td>
+</tr>
+<tr>
+<td>具身智能 / 机器人</td>
+<td>大模型、多模态、强化学习、智能体、微调、预训练、本体、数据开发</td>
+</tr>
+<tr>
+<td>Android</td>
+<td>android、跨平台、鸿蒙、大模型、跨端、编解码、分布式、性能测试</td>
+</tr>
+<tr>
+<td>iOS</td>
+<td>日志、c++、大模型、自动化测试、音视频</td>
+</tr>
+<tr>
+<td>鸿蒙开发</td>
+<td>鸿蒙、跨平台、跨端、大模型、android、包体积、内存优化、音视频</td>
+</tr>
+<tr>
+<td>Flutter / 跨端</td>
+<td>跨端、跨平台、大模型、音视频、编排、编解码、智能体、检索增强</td>
+</tr>
+<tr>
+<td>前端</td>
+<td>编排、跨端、高并发、agent、可观测、音视频</td>
+</tr>
+<tr>
+<td>全栈</td>
+<td>微服务、自动化测试、大模型、分布式、智能体、编排、多模态、单元测试</td>
+</tr>
+<tr>
+<td>Java 后端</td>
+<td>java、高并发、编排、微服务、分布式、日志、数仓、大模型</td>
+</tr>
+<tr>
+<td>Go 后端</td>
+<td>分布式、高并发、微服务、redis、大模型、对象存储、量化推理、音视频</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>大模型、智能体、压测、分布式、检索增强、python、数据开发、编排</td>
+</tr>
+<tr>
+<td>数据分析</td>
+<td>日志、数仓、数据治理、高并发、知识图谱、agent、大模型</td>
+</tr>
+<tr>
+<td>数据工程</td>
+<td>数据开发、数仓、数据治理、大模型、模型评测、分布式、智能体、数据安全</td>
+</tr>
+<tr>
+<td>推荐算法</td>
+<td>大模型、多模态、重排、特征工程、强化学习、hadoop、spark、分布式</td>
+</tr>
+<tr>
+<td>搜索算法</td>
+<td>分布式、大模型、多模态、agent、微调、蒸馏、重排、智能体</td>
+</tr>
+<tr>
+<td>测试开发</td>
+<td>自动化测试、大模型、性能测试、压测、微服务、网关、分布式、幻觉</td>
+</tr>
+<tr>
+<td>DevOps / SRE</td>
+<td>可观测、编排、agent、日志、知识图谱、分布式、大模型、跨平台</td>
+</tr>
+<tr>
+<td>安全</td>
+<td>攻防、数据安全、大模型、智能体、渗透测试、微服务、可观测</td>
+</tr>
+<tr>
+<td>FDE 前置部署</td>
+<td>大模型、可观测、智能体、workflow、prompt、微调、编排、ble</td>
+</tr>
+</tbody>
+</table></div>
+<h2>四、城市差异</h2>
+<p><img alt="城市对比" src="chart_learn_cities.png"></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>城市</th>
+<th>岗位数</th>
+<th>该城市 Top 5 技能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>北京</td>
+<td>133</td>
+<td>大模型、多模态、分布式、agent、数据安全</td>
+</tr>
+<tr>
+<td>杭州</td>
+<td>84</td>
+<td>大模型、分布式、agent、多模态、智能体</td>
+</tr>
+<tr>
+<td>深圳</td>
+<td>80</td>
+<td>大模型、多模态、分布式、agent、智能体</td>
+</tr>
+<tr>
+<td>上海</td>
+<td>54</td>
+<td>大模型、多模态、编排、agent、分布式</td>
+</tr>
+<tr>
+<td>广州</td>
+<td>45</td>
+<td>编排、大模型、可观测、跨平台、agent</td>
+</tr>
+<tr>
+<td>成都</td>
+<td>8</td>
+<td>大模型、日志、高并发、对象存储、可观测</td>
+</tr>
+<tr>
+<td>新加坡</td>
+<td>4</td>
+<td>agent、workflow、function calling、prompt、large language model</td>
+</tr>
+<tr>
+<td>武汉</td>
+<td>3</td>
+<td>java、数仓、微调、智能体</td>
+</tr>
+</tbody>
+</table></div>
+<h2>五、按技能大类汇总</h2>
+<ul>
+<li><strong>AI 基础</strong>：大模型(139)、多模态(61)、强化学习(19)、微调(16)、预训练(13)、知识图谱(9)</li>
+<li><strong>后端 / 云</strong>：分布式(52)、高并发(23)、微服务(23)</li>
+<li><strong>Agent 与编排</strong>：agent(45)、编排(32)、智能体(28)</li>
+<li><strong>质量与安全</strong>：可观测(24)、自动化测试(19)、日志(18)、数据安全(16)、攻防(11)、压测(9)</li>
+<li><strong>数据</strong>：数据开发(20)、数仓(15)、数据治理(11)</li>
+<li><strong>移动端 / 跨端</strong>：跨端(15)、android(13)、跨平台(12)、鸿蒙(12)</li>
+<li><strong>AI 工程栈</strong>：模型评测(12)</li>
+<li><strong>编程语言</strong>：java(11)</li>
+<li><strong>音视频 / 通信</strong>：音视频(9)</li>
+</ul>
+<h2>六、移动端 → AI 的技能缺口</h2>
+<p>以 Android / iOS / 鸿蒙 / Flutter 四个方向为基线，对比 AI / Agent / RAG / 多模态：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>技能</th>
+<th>AI 方向命中</th>
+<th>移动端命中</th>
+<th>缺口倍数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大模型</td>
+<td>71</td>
+<td>9</td>
+<td>8×</td>
+</tr>
+<tr>
+<td>多模态</td>
+<td>34</td>
+<td>4</td>
+<td>8×</td>
+</tr>
+<tr>
+<td>agent</td>
+<td>32</td>
+<td>0</td>
+<td>32×</td>
+</tr>
+<tr>
+<td>分布式</td>
+<td>19</td>
+<td>2</td>
+<td>10×</td>
+</tr>
+<tr>
+<td>强化学习</td>
+<td>12</td>
+<td>0</td>
+<td>12×</td>
+</tr>
+<tr>
+<td>编排</td>
+<td>12</td>
+<td>2</td>
+<td>6×</td>
+</tr>
+<tr>
+<td>微调</td>
+<td>12</td>
+<td>0</td>
+<td>12×</td>
+</tr>
+<tr>
+<td>预训练</td>
+<td>10</td>
+<td>0</td>
+<td>10×</td>
+</tr>
+<tr>
+<td>智能体</td>
+<td>10</td>
+<td>2</td>
+<td>5×</td>
+</tr>
+<tr>
+<td>可观测</td>
+<td>7</td>
+<td>1</td>
+<td>7×</td>
+</tr>
+<tr>
+<td>数据安全</td>
+<td>7</td>
+<td>2</td>
+<td>4×</td>
+</tr>
+<tr>
+<td>模型评测</td>
+<td>6</td>
+<td>0</td>
+<td>6×</td>
+</tr>
+</tbody>
+</table></div>
+<h2>七、转型机会：移动端/前端岗位里已经在要求 AI 能力</h2>
+<p>共 33 个岗位标题是移动端/前端方向、但 JD 已要求 AI 能力——这类岗位是你带着存量经验最直接的机会。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>公司</th>
+<th>岗位</th>
+<th>地点</th>
+<th>JD 长度</th>
+<th>链接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字节跳动</td>
+<td>资深前端全栈专家 - Data AML</td>
+<td>杭州</td>
+<td>1158</td>
+<td><a href="https://jobs.bytedance.com/experienced/position/7515289756390230290/detail">JD</a></td>
+</tr>
+<tr>
+<td>字节跳动</td>
+<td>客户端开发工程师（地理位置中台）-业务中台</td>
+<td>北京</td>
+<td>983</td>
+<td><a href="https://jobs.bytedance.com/experienced/position/7085292469630355719/detail">JD</a></td>
+</tr>
+<tr>
+<td>字节跳动</td>
+<td>大前端开发工程师 - 番茄小说/红果短剧/番茄畅听</td>
+<td>北京</td>
+<td>954</td>
+<td><a href="https://jobs.bytedance.com/experienced/position/7671258649274190085/detail">JD</a></td>
+</tr>
+<tr>
+<td>字节跳动</td>
+<td>客户端安全开发工程师 - 风控</td>
+<td>深圳</td>
+<td>811</td>
+<td><a href="https://jobs.bytedance.com/experienced/position/7701332973880559877/detail">JD</a></td>
+</tr>
+<tr>
+<td>字节跳动</td>
+<td>Android研发工程师-TikTok社交</td>
+<td>北京</td>
+<td>686</td>
+<td><a href="https://jobs.bytedance.com/experienced/position/7622870631886080261/detail">JD</a></td>
+</tr>
+<tr>
+<td>网易</td>
+<td>全栈开发工程师（偏ios）</td>
+<td>广州市</td>
+<td>684</td>
+<td><a href="https://hr.163.com/job-detail.html?id=79627">JD</a></td>
+</tr>
+<tr>
+<td>网易</td>
+<td>全栈开发工程师（偏前端）1</td>
+<td>广州市</td>
+<td>680</td>
+<td><a href="https://hr.163.com/job-detail.html?id=80164">JD</a></td>
+</tr>
+<tr>
+<td>网易</td>
+<td>Agent开发工程师（偏前端）</td>
+<td>广州市</td>
+<td>680</td>
+<td><a href="https://hr.163.com/job-detail.html?id=79628">JD</a></td>
+</tr>
+<tr>
+<td>网易</td>
+<td>Web 前端开发工程师（创作平台）</td>
+<td>上海市</td>
+<td>635</td>
+<td><a href="https://hr.163.com/job-detail.html?id=80354">JD</a></td>
+</tr>
+<tr>
+<td>网易</td>
+<td>资深Android开发工程师（跨端）</td>
+<td>杭州市</td>
+<td>556</td>
+<td><a href="https://hr.163.com/job-detail.html?id=79479">JD</a></td>
+</tr>
+<tr>
+<td>字节跳动</td>
+<td>Android开发工程师 - Seed 产品研发</td>
+<td>杭州</td>
+<td>501</td>
+<td><a href="https://jobs.bytedance.com/experienced/position/7593314020180658437/detail">JD</a></td>
+</tr>
+<tr>
+<td>字节跳动</td>
+<td>Android开发工程师 - Seed 产品研发</td>
+<td>北京</td>
+<td>501</td>
+<td><a href="https://jobs.bytedance.com/experienced/position/7298974377419213094/detail">JD</a></td>
+</tr>
+<tr>
+<td>网易</td>
+<td>客户端测试开发实习生</td>
+<td>北京市</td>
+<td>455</td>
+<td><a href="https://hr.163.com/job-detail.html?id=78115">JD</a></td>
+</tr>
+<tr>
+<td>网易</td>
+<td>易盾-客户端安全工程师</td>
+<td>杭州市</td>
+<td>453</td>
+<td><a href="https://hr.163.com/job-detail.html?id=77713">JD</a></td>
+</tr>
+<tr>
+<td>腾讯</td>
+<td>《无畏契约》-前端开发工程师-（AI &amp; 创新互动方向）</td>
+<td>深圳</td>
+<td>432</td>
+<td><a href="http://careers.tencent.com/jobdesc.html?postId=2088182151676870656">JD</a></td>
+</tr>
+<tr>
+<td>字节跳动</td>
+<td>Android/鸿蒙研发工程师-开发者服务</td>
+<td>广州</td>
+<td>417</td>
+<td><a href="https://jobs.bytedance.com/experienced/position/7451848180621609223/detail">JD</a></td>
+</tr>
+<tr>
+<td>字节跳动</td>
+<td>鸿蒙/安卓/iOS客户端开发工程师（抖音相机） - 抖音研发</td>
+<td>北京</td>
+<td>412</td>
+<td><a href="https://jobs.bytedance.com/experienced/position/7713842026706045189/detail">JD</a></td>
+</tr>
+<tr>
+<td>网易</td>
+<td>资深客户端开发工程师（网络/播放）</td>
+<td>杭州市</td>
+<td>397</td>
+<td><a href="https://hr.163.com/job-detail.html?id=78916">JD</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>八、口径提醒</h2>
+<ul>
+<li>每个方向每家公司只取第 1 页（约 10 条），样本约 425 条，用于看结构而非市场规模。</li>
+<li>技能命中为 JD 正文 + 标题的正则匹配，中文按子串、英文按词边界；短词与宽词（ai、go、优化等）已停用。</li>
+<li>四家官网接口不返回薪资，因此无法做「高薪技能」交叉；薪资口径仍看 BOSS 快照。</li>
+<li>城市来自岗位地点字段，只反映这些岗位的分布，不代表各城市整体市场。</li>
+</ul>
+<h2>九、复抓</h2>
+<pre><code class="language-bash">python3 scripts/fetch_cn_boards.py --force   # 22 个方向 × 4 家公司
+python3 scripts/build_learning_map.py        # 生成本页与三张图
+</code></pre>
+<p><em>生成于 2026-12-10 14:46</em></p>
+  </article>
+  <footer>本页由 scripts/build_md_html.py 从同名 Markdown 渲染；修改原始 .md 后重跑脚本即可刷新。</footer>
+</div>
+</body>
+</html>

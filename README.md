@@ -36,6 +36,7 @@ boss-analysis/
 │   ├── build_ats_report.py   # ATS 岗位的技能/公司/职能分析与出图
 │   ├── fetch_cn_boards.py    # 抓取国内大厂官网岗位（腾讯/网易/美团/字节）
 │   ├── build_cn_boards.py    # 国内大厂岗位分析（关键词/城市/技能）+ 出图
+│   ├── build_learning_map.py # 反推「该学什么」：技能优先级/方向画像/城市差异/转型缺口
 │   ├── probe_cn_sources.py   # 国内招聘来源可用性探测（每家一次，只读）
 │   ├── publish_reports.py    # 一键发布本期报告到 Pages（转 html/提交/推送/校验）
 │   ├── analyze.py            # 旧版词频统计（兼容保留）
@@ -97,6 +98,9 @@ python3 scripts/fetch_cn_boards.py
 
 # 12) 国内大厂岗位分析（关键词 × 公司 × 城市 × 技能）
 python3 scripts/build_cn_boards.py
+
+# 12b) 反推「该学什么」：技能优先级 + 方向画像 + 城市差异 + 移动端→AI 缺口
+python3 scripts/build_learning_map.py
 
 # 13) 发布本期全部报告页到 GitHub Pages（转换 html → 提交 → 推送 → 校验）
 python3 scripts/publish_reports.py

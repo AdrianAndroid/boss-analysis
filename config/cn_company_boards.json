@@ -1,12 +1,117 @@
 {
   "version": "1.0",
-  "note": "国内大厂自有招聘官网的公开职位接口（P0 来源）。无需登录、无验证码、无签名。字段映射写在 sources[].fields，解析与采集脚本只读这里；新增公司只加一条 source。",
+  "note": "国内大厂自有招聘官网的公开职位接口（P0 来源）。无需登录、无验证码、无签名。字段映射写在 sources[].fields，解析与采集脚本只读这里；新增公司只加一条 source。 关键词覆盖 22 个职业方向，用于横向比较「该学什么」，不追求总量。",
   "keywords": [
-    { "key": "ai_agent", "label": "AI / 大模型", "kw": "大模型" },
-    { "key": "fde", "label": "FDE 前置部署", "kw": "FDE" },
-    { "key": "harmonyos", "label": "鸿蒙开发", "kw": "鸿蒙" },
-    { "key": "android", "label": "Android", "kw": "Android" },
-    { "key": "recommend", "label": "推荐算法", "kw": "推荐算法" }
+    {
+      "key": "ai_llm",
+      "label": "AI / 大模型",
+      "kw": "大模型"
+    },
+    {
+      "key": "agent",
+      "label": "Agent / 智能体",
+      "kw": "Agent"
+    },
+    {
+      "key": "rag",
+      "label": "RAG / 检索增强",
+      "kw": "RAG"
+    },
+    {
+      "key": "multimodal",
+      "label": "多模态",
+      "kw": "多模态"
+    },
+    {
+      "key": "embodied",
+      "label": "具身智能 / 机器人",
+      "kw": "具身智能"
+    },
+    {
+      "key": "android",
+      "label": "Android",
+      "kw": "Android"
+    },
+    {
+      "key": "ios",
+      "label": "iOS",
+      "kw": "iOS"
+    },
+    {
+      "key": "harmonyos",
+      "label": "鸿蒙开发",
+      "kw": "鸿蒙"
+    },
+    {
+      "key": "flutter",
+      "label": "Flutter / 跨端",
+      "kw": "Flutter"
+    },
+    {
+      "key": "frontend",
+      "label": "前端",
+      "kw": "前端开发"
+    },
+    {
+      "key": "fullstack",
+      "label": "全栈",
+      "kw": "全栈"
+    },
+    {
+      "key": "java",
+      "label": "Java 后端",
+      "kw": "Java"
+    },
+    {
+      "key": "golang",
+      "label": "Go 后端",
+      "kw": "Golang"
+    },
+    {
+      "key": "python",
+      "label": "Python",
+      "kw": "Python"
+    },
+    {
+      "key": "data_analysis",
+      "label": "数据分析",
+      "kw": "数据分析"
+    },
+    {
+      "key": "data_engineering",
+      "label": "数据工程",
+      "kw": "数据开发"
+    },
+    {
+      "key": "recommend",
+      "label": "推荐算法",
+      "kw": "推荐算法"
+    },
+    {
+      "key": "search",
+      "label": "搜索算法",
+      "kw": "搜索算法"
+    },
+    {
+      "key": "qa",
+      "label": "测试开发",
+      "kw": "测试开发"
+    },
+    {
+      "key": "devops",
+      "label": "DevOps / SRE",
+      "kw": "DevOps"
+    },
+    {
+      "key": "security",
+      "label": "安全",
+      "kw": "安全工程师"
+    },
+    {
+      "key": "fde",
+      "label": "FDE 前置部署",
+      "kw": "FDE"
+    }
   ],
   "sources": [
     {
@@ -32,7 +137,11 @@
       "label": "网易",
       "method": "post",
       "url": "https://hr.163.com/api/hr163/position/queryPage",
-      "body": { "pageNum": "{page}", "pageSize": "{size}", "keyword": "{kw}" },
+      "body": {
+        "pageNum": "{page}",
+        "pageSize": "{size}",
+        "keyword": "{kw}"
+      },
       "list_path": "data.list",
       "total_path": "data.total",
       "fields": {
@@ -53,7 +162,12 @@
       "label": "美团",
       "method": "post",
       "url": "https://zhaopin.meituan.com/api/official/job/getJobList",
-      "body": { "keyword": "{kw}", "cityList": [], "pageNo": "{page}", "pageSize": "{size}" },
+      "body": {
+        "keyword": "{kw}",
+        "cityList": [],
+        "pageNo": "{page}",
+        "pageSize": "{size}"
+      },
       "list_path": "data.list",
       "fields": {
         "title": "name",
@@ -74,10 +188,17 @@
       "method": "post",
       "url": "https://jobs.bytedance.com/api/v1/search/job/posts",
       "body": {
-        "keyword": "{kw}", "limit": "{size}", "offset": "{offset}",
-        "job_category_id_list": [], "tag_id_list": [], "location_code_list": [],
-        "subject_id_list": [], "recruitment_id_list": [], "portal_type": 6,
-        "job_function_id_list": [], "storefront_id_list": []
+        "keyword": "{kw}",
+        "limit": "{size}",
+        "offset": "{offset}",
+        "job_category_id_list": [],
+        "tag_id_list": [],
+        "location_code_list": [],
+        "subject_id_list": [],
+        "recruitment_id_list": [],
+        "portal_type": 6,
+        "job_function_id_list": [],
+        "storefront_id_list": []
       },
       "list_path": "data.job_post_list",
       "fields": {
@@ -103,5 +224,10 @@
     "report_md": "国内大厂岗位分析.md",
     "chart_sources": "chart_cn_sources.png",
     "chart_skills": "chart_cn_skills.png"
+  },
+  "fetch": {
+    "interval_seconds": 5.0,
+    "page_size": 10,
+    "pages": 1
   }
 }

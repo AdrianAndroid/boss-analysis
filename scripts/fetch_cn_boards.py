@@ -23,7 +23,7 @@ CONFIG = os.path.join(ROOT, "config", "cn_company_boards.json")
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
                      "(KHTML, like Gecko) Chrome/139.0 Safari/537.36",
       "Accept": "application/json, text/plain, */*"}
-INTERVAL = 12.0
+INTERVAL = 5.0
 
 
 def load_config():
@@ -111,6 +111,7 @@ def parse_item(spec, item):
 
 
 def collect(cfg, size, pages, out_dir):
+    interval = float(cfg.get("fetch", {}).get("interval_seconds", INTERVAL))
     records, meta_sources, errors = [], [], []
     for spec in cfg["sources"]:
         started = time.time()
@@ -144,7 +145,7 @@ def collect(cfg, size, pages, out_dir):
                     rec["keyword_label"] = kw["label"]
                     records.append(rec)
                     got += 1
-                time.sleep(INTERVAL)
+                time.sleep(interval)
         meta_sources.append({"key": spec["key"], "label": spec["label"], "jobs": got,
                               "declared_total": total, "seconds": round(time.time() - started, 1)})
         print(f"[ok] {spec['label']:6s} jobs={got:4d} declared_total={total}")
@@ -173,7 +174,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--pages", type=int, default=1)
-    ap.add_argument("--size", type=int, default=20)
+    ap.add_argument("--size", type=int, default=None)
     args = ap.parse_args()
 
     cfg = load_config()
@@ -189,7 +190,10 @@ def main():
             print(f"[skip] 今日已抓取：{prev['records']} 条（去重 {prev['unique']}）")
             return 0
 
-    meta = collect(cfg, args.size, args.pages, raw_dir)
+    fetch_cfg = cfg.get("fetch", {})
+    size = args.size or fetch_cfg.get("page_size", 20)
+    pages = args.pages or fetch_cfg.get("pages", 1)
+    meta = collect(cfg, size, pages, raw_dir)
     print(f"\n汇总：{meta['records']} 条，去重 {meta['unique']} 条，错误 {len(meta['errors'])}")
 
     gate = cfg["quality_gates"]
