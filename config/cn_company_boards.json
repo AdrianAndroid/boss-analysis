@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "note": "国内大厂自有招聘官网的公开职位接口（P0 来源）。无需登录、无验证码、无签名。字段映射写在 sources[].fields，解析与采集脚本只读这里；新增公司只加一条 source。 关键词覆盖 22 个职业方向，用于横向比较「该学什么」，不追求总量。",
+  "note": "国内大厂自有招聘官网的公开职位接口（P0 来源）。无需登录、无验证码、无签名。字段映射写在 sources[].fields，解析与采集脚本只读这里；新增公司只加一条 source。 关键词覆盖 22 个职业方向，用于横向比较「该学什么」，不追求总量。 2026-12 扩容：关键词 28 个、每词 2 页，目的是覆盖面而不是精确比例。",
   "keywords": [
     {
       "key": "ai_llm",
@@ -111,6 +111,36 @@
       "key": "fde",
       "label": "FDE 前置部署",
       "kw": "FDE"
+    },
+    {
+      "key": "ops",
+      "label": "运维 / SRE",
+      "kw": "SRE"
+    },
+    {
+      "key": "algorithm",
+      "label": "算法工程师（通用）",
+      "kw": "算法工程师"
+    },
+    {
+      "key": "architect",
+      "label": "架构师",
+      "kw": "架构师"
+    },
+    {
+      "key": "ai_pm",
+      "label": "AI 产品经理",
+      "kw": "AI产品经理"
+    },
+    {
+      "key": "solution",
+      "label": "解决方案架构",
+      "kw": "解决方案架构师"
+    },
+    {
+      "key": "expert",
+      "label": "技术专家",
+      "kw": "技术专家"
     }
   ],
   "sources": [
@@ -226,8 +256,8 @@
     "chart_skills": "chart_cn_skills.png"
   },
   "fetch": {
-    "interval_seconds": 5.0,
-    "page_size": 10,
-    "pages": 1
+    "interval_seconds": 3.5,
+    "page_size": 15,
+    "pages": 2
   }
 }

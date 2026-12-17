@@ -9,7 +9,7 @@
 输出（reports/<日期>/）：
 - chart_brief_salary.png   各方向薪资区间（中位 + P25–P75）
 - chart_brief_dist.png     薪资分布（按月薪中值）
-- chart_brief_dirs.png     大厂 22 个方向在招量
+- chart_brief_dirs.png     大厂各方向在招量
 - 最近岗位速览.md
 
 用法：
@@ -189,7 +189,7 @@ def plot_dist(res, out):
 
 
 def plot_dirs(res, out):
-    items = res["dir_counts"].most_common(22)[::-1]
+    items = res["dir_counts"].most_common(30)[::-1]
     fig, ax = plt.subplots(figsize=(8.8, 7.6))
     labels = [k for k, _ in items]
     vals = [v for _, v in items]
@@ -198,7 +198,7 @@ def plot_dirs(res, out):
         ax.text(b.get_width() + max(vals) * 0.012, b.get_y() + b.get_height() / 2, str(v),
                 va="center", fontsize=8.2, color="#333")
     ax.set_xlabel("在招岗位数（去重）")
-    ax.set_title("国内大厂 22 个职业方向在招量（腾讯/网易/美团/字节）", fontsize=12, fontweight="bold")
+    ax.set_title("国内大厂各职业方向在招量（腾讯/网易/美团/字节）", fontsize=12, fontweight="bold")
     ax.set_xlim(0, max(vals) * 1.14)
     ax.grid(axis="x", linestyle="--", alpha=0.25)
     ax.spines[["top", "right"]].set_visible(False)
@@ -207,16 +207,16 @@ def plot_dirs(res, out):
     plt.close(fig)
 
 
-def render_md(res, boards_meta, md_path, charts, boss_date):
+def render_md(res, boards_meta, md_path, charts, boss_date, cfg):
     o = res["overall"]
     lines = [
         "# 最近岗位信息速览",
         "",
         f"两批数据：**BOSS 直聘 {boss_date} 快照**（北京，{res['total_rows']} 条，其中 {res['n_boss']} 条有薪资）"
-        f"＋ **国内大厂官网 {boards_meta['fetched_at'][:10]}**（腾讯/网易/美团/字节，22 个方向，"
+        f"＋ **国内大厂官网 {boards_meta['fetched_at'][:10]}**（腾讯/网易/美团/字节，{len(cfg['keywords'])} 个方向，"
         f"{boards_meta['unique']} 条去重岗位）。",
         "",
-        "> BOSS 有薪资但只有北京、且方向被 5 个关键词限定；大厂官网覆盖全国与 22 个方向但无薪资。"
+        "> BOSS 有薪资但只有北京、且方向被 5 个关键词限定；大厂官网覆盖全国与全部方向但无薪资。"
         "两边互补，不能相加。",
         "",
         "## 一、薪资：北京市场的中位与区间",
@@ -260,14 +260,14 @@ def render_md(res, boards_meta, md_path, charts, boss_date):
 
     lines += [
         "",
-        "## 四、大厂官网：22 个方向在招量",
+        "## 四、大厂官网：各方向在招量",
         "",
         f"![方向在招量]({charts['dirs']})",
         "",
         "| 方向 | 岗位数 | 方向 | 岗位数 |",
         "|---|---|---|---|",
     ]
-    items = res["dir_counts"].most_common(22)
+    items = res["dir_counts"].most_common(30)
     half = (len(items) + 1) // 2
     for i in range(half):
         left = items[i]
@@ -301,7 +301,7 @@ def render_md(res, boards_meta, md_path, charts, boss_date):
         f"{next((r['high_share'] * 100 for r in res['tab_stats'] if r['label'].startswith('FDE')), 0):.0f}%，"
         "高薪集中在模型应用与交付岗，而不是传统客户端。",
         "2. **经验门槛比想象低**：1-3 年档仍有大量岗位，说明这个市场还没到只认资深的阶段（详见第二节表）。",
-        "3. **大厂官网的广度高于 BOSS 快照**：22 个方向里数据工程、Go、Agent、Android 都在放量，"
+        "3. **大厂官网的广度高于 BOSS 快照**：全部方向里数据工程、Go、Agent、Android 都在放量，"
         "而 BOSS 快照因关键词限定只覆盖 3 个方向，别把 BOSS 的分布当成全市场。",
         "4. **转型窗口在「客户端 + AI」交叉岗**：这类岗位数量在增加，且你的存量经验是加分项而不是包袱。",
         "",
@@ -345,7 +345,7 @@ def main():
 
     with open(os.path.join(ROOT, cfg["outputs"]["latest_dir"], "meta.json"), encoding="utf-8") as f:
         boards_meta = json.load(f)
-    render_md(res, boards_meta, os.path.join(out_dir, "最近岗位速览.md"), charts, args.boss_date)
+    render_md(res, boards_meta, os.path.join(out_dir, "最近岗位速览.md"), charts, args.boss_date, cfg)
 
     print(f"BOSS {res['n_boss']} 条有薪资（总 {res['total_rows']}）｜大厂 {boards_meta['unique']} 条｜中位 {res['overall']['median']:.0f}K")
     print("输出：" + os.path.relpath(out_dir, ROOT) + " / " + " / ".join(list(charts.values()) + ["最近岗位速览.md"]))

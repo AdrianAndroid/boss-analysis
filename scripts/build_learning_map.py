@@ -108,7 +108,7 @@ def analyse(cfg, lexicon, jobs):
     total = len(jobs)
     dirs_covered = {w: len({d for d in skill_by_dir if skill_by_dir[d][w]}) for w in skill_jobs}
 
-    threshold = max(2, int(total * 0.02))
+    threshold = max(3, int(total * 0.008))
     def is_query(w):
         low = w.lower()
         return any(low in q or q in low for q in query_words if q)
@@ -162,8 +162,10 @@ def analyse(cfg, lexicon, jobs):
 
 def plot_heatmap(cfg, lexicon, res, out):
     cats = list(lexicon)
-    dirs = res["dirs"]
-    fig, ax = plt.subplots(figsize=(10.4, 8.2))
+    counts = {k: sum(res["skill_by_dir"][k].values()) for k, _ in res["dirs"]}
+    kept = [d for d in res["dirs"] if counts.get(d[0], 0) >= 5]
+    dirs = kept or res["dirs"]
+    fig, ax = plt.subplots(figsize=(10.4, max(6.0, 0.34 * len(dirs) + 2.4)))
     matrix = []
     for key, _ in dirs:
         row = []
@@ -277,7 +279,7 @@ def render_md(cfg, res, meta, md_path, charts, jobs):
     lines = [
         "## 一、结论：分层该学什么",
         "",
-        f"样本 {total} 个岗位（22 个方向 × 4 家公司），其中 AI 类方向 {ai_total} 个、移动端 {sum(1 for j in jobs if j['keyword'] in MOBILE_DIRECTIONS)} 个。"
+        f"样本 {total} 个岗位（{len(cfg['keywords'])} 个方向 × 4 家公司），其中 AI 类方向 {ai_total} 个、移动端 {sum(1 for j in jobs if j['keyword'] in MOBILE_DIRECTIONS)} 个。"
         "「占该组比例」分母为全部去重岗位，跨方向重复出现是正常的。"
         "下表按技能在 JD 中的出现频次排序，「查询词命中」标是最初用于召回的关键词本身，会天然偏高，读的时候看覆盖率而不是绝对数。",
         "",
@@ -389,7 +391,7 @@ def render_md(cfg, res, meta, md_path, charts, jobs):
         "## 九、复抓",
         "",
         "```bash",
-        "python3 scripts/fetch_cn_boards.py --force   # 22 个方向 × 4 家公司",
+        f"python3 scripts/fetch_cn_boards.py --force   # {len(cfg['keywords'])} 个方向 × 4 家公司",
         "python3 scripts/build_learning_map.py        # 生成本页与三张图",
         "```",
         "",

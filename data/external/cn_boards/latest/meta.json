@@ -1,6 +1,6 @@
 {
   "source": "cn_company_boards",
-  "fetched_at": "2026-12-10T14:45:20+08:00",
+  "fetched_at": "2026-12-17T14:48:26+08:00",
   "keywords": [
     "AI / 大模型",
     "Agent / 智能体",
@@ -23,38 +23,44 @@
     "测试开发",
     "DevOps / SRE",
     "安全",
-    "FDE 前置部署"
+    "FDE 前置部署",
+    "运维 / SRE",
+    "算法工程师（通用）",
+    "架构师",
+    "AI 产品经理",
+    "解决方案架构",
+    "技术专家"
   ],
-  "records": 901,
-  "unique": 425,
+  "records": 1586,
+  "unique": 872,
   "sources": [
     {
       "key": "tencent",
       "label": "腾讯",
-      "jobs": 149,
-      "declared_total": 300,
-      "seconds": 115.6
+      "jobs": 320,
+      "declared_total": 279,
+      "seconds": 106.7
     },
     {
       "key": "netease",
       "label": "网易",
-      "jobs": 136,
-      "declared_total": 112,
-      "seconds": 113.7
+      "jobs": 286,
+      "declared_total": 113,
+      "seconds": 103.6
     },
     {
       "key": "meituan",
       "label": "美团",
-      "jobs": 440,
+      "jobs": 560,
       "declared_total": null,
-      "seconds": 113.0
+      "seconds": 102.0
     },
     {
       "key": "bytedance",
       "label": "字节跳动",
-      "jobs": 176,
+      "jobs": 420,
       "declared_total": null,
-      "seconds": 128.4
+      "seconds": 123.4
     }
   ],
   "errors": []
