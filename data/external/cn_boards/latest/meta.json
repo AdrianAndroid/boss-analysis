@@ -1,6 +1,6 @@
 {
   "source": "cn_company_boards",
-  "fetched_at": "2026-12-17T14:48:26+08:00",
+  "fetched_at": "2026-12-21T10:01:50+08:00",
   "keywords": [
     "AI / 大模型",
     "Agent / 智能体",
@@ -29,38 +29,50 @@
     "架构师",
     "AI 产品经理",
     "解决方案架构",
-    "技术专家"
+    "技术专家",
+    "商业化",
+    "直播电商",
+    "内容运营",
+    "短视频",
+    "私域运营",
+    "广告算法",
+    "增长",
+    "出海",
+    "SaaS",
+    "售前",
+    "技术销售",
+    "MCN / 编导"
   ],
-  "records": 1586,
-  "unique": 872,
+  "records": 2275,
+  "unique": 1261,
   "sources": [
     {
       "key": "tencent",
       "label": "腾讯",
-      "jobs": 320,
-      "declared_total": 279,
-      "seconds": 106.7
+      "jobs": 438,
+      "declared_total": 270,
+      "seconds": 151.5
     },
     {
       "key": "netease",
       "label": "网易",
-      "jobs": 286,
-      "declared_total": 113,
-      "seconds": 103.6
+      "jobs": 444,
+      "declared_total": 111,
+      "seconds": 146.9
     },
     {
       "key": "meituan",
       "label": "美团",
-      "jobs": 560,
+      "jobs": 800,
       "declared_total": null,
-      "seconds": 102.0
+      "seconds": 145.3
     },
     {
       "key": "bytedance",
       "label": "字节跳动",
-      "jobs": 420,
+      "jobs": 593,
       "declared_total": null,
-      "seconds": 123.4
+      "seconds": 175.0
     }
   ],
   "errors": []

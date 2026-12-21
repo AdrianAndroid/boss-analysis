@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "note": "国内大厂自有招聘官网的公开职位接口（P0 来源）。无需登录、无验证码、无签名。字段映射写在 sources[].fields，解析与采集脚本只读这里；新增公司只加一条 source。 关键词覆盖 22 个职业方向，用于横向比较「该学什么」，不追求总量。 2026-12 扩容：关键词 28 个、每词 2 页，目的是覆盖面而不是精确比例。",
+  "note": "国内大厂自有招聘官网的公开职位接口（P0 来源）。无需登录、无验证码、无签名。字段映射写在 sources[].fields，解析与采集脚本只读这里；新增公司只加一条 source。 关键词覆盖 22 个职业方向，用于横向比较「该学什么」，不追求总量。 2026-12 扩容：关键词 28 个、每词 2 页，目的是覆盖面而不是精确比例。 2026-12 二轮：补商业化/内容/直播/私域/售前等变现相关关键词。",
   "keywords": [
     {
       "key": "ai_llm",
@@ -141,6 +141,66 @@
       "key": "expert",
       "label": "技术专家",
       "kw": "技术专家"
+    },
+    {
+      "key": "commercial",
+      "label": "商业化",
+      "kw": "商业化"
+    },
+    {
+      "key": "live_ecom",
+      "label": "直播电商",
+      "kw": "直播电商"
+    },
+    {
+      "key": "content_ops",
+      "label": "内容运营",
+      "kw": "内容运营"
+    },
+    {
+      "key": "short_video",
+      "label": "短视频",
+      "kw": "短视频"
+    },
+    {
+      "key": "private_domain",
+      "label": "私域运营",
+      "kw": "私域"
+    },
+    {
+      "key": "ads",
+      "label": "广告算法",
+      "kw": "广告算法"
+    },
+    {
+      "key": "growth",
+      "label": "增长",
+      "kw": "增长"
+    },
+    {
+      "key": "overseas",
+      "label": "出海",
+      "kw": "出海"
+    },
+    {
+      "key": "saas",
+      "label": "SaaS",
+      "kw": "SaaS"
+    },
+    {
+      "key": "presales",
+      "label": "售前",
+      "kw": "售前"
+    },
+    {
+      "key": "tech_sales",
+      "label": "技术销售",
+      "kw": "技术销售"
+    },
+    {
+      "key": "mcn",
+      "label": "MCN / 编导",
+      "kw": "编导"
     }
   ],
   "sources": [
@@ -258,6 +318,6 @@
   "fetch": {
     "interval_seconds": 3.5,
     "page_size": 15,
-    "pages": 2
+    "pages": 1
   }
 }
