@@ -263,6 +263,7 @@ def build_dashboard(groups, raw_counts, excluded, snapshot, directions, business
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>快手招聘专题 · {escape(snapshot)}</title>
+<meta name="description" content="快手官方招聘 {escape(snapshot)} 快照分析：岗位结构、技能需求、城市与业务分布。">
 <style>{STYLES.read_text(encoding="utf-8")}</style>
 <script defer src="../assets/echarts-6.0.0/echarts.min.js"></script>
 </head>
@@ -270,6 +271,10 @@ def build_dashboard(groups, raw_counts, excluded, snapshot, directions, business
 <main class="page">
 <a class="back" href="../../index.html">← 招聘分析首页</a>
 {header}{findings}{demand}{skills}{profiles(roles, groups)}{geography}{business}{eligibility}{trend}{method}
+<footer class="report-footer">
+  <span>快手招聘专题 · {escape(snapshot)} 快照</span>
+  <span>数据来源：快手官方招聘官网 · 图表由 ECharts 渲染，离线可看</span>
+</footer>
 </main>
 <script>{CHART_SCRIPT.read_text(encoding="utf-8")}</script>
 </body>

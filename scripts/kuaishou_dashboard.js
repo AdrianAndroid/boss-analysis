@@ -1,9 +1,17 @@
 (() => {
-  const ink = '#172224';
-  const muted = '#4e6062';
+  const ink = '#14201d';
+  const inkSoft = '#3a4b47';
+  const muted = '#556662';
   const line = '#e4ede8';
-  const accent = '#157360';
+  const accent = '#0f766e';
   const formatCount = new Intl.NumberFormat('zh-CN').format;
+  const tooltipBase = {
+    backgroundColor: 'rgba(13, 38, 33, .94)',
+    borderWidth: 0,
+    padding: [8, 11],
+    textStyle: { color: '#f2fbf7', fontSize: 12, lineHeight: 18 },
+    extraCssText: 'border-radius:9px;box-shadow:0 10px 26px -14px rgba(0,0,0,.55);'
+  };
 
   function rate(count, base) {
     return base ? 100 * count / base : 0;
@@ -25,38 +33,60 @@
   function horizontal(data, width, paired) {
     const labels = data.rows.map(([label]) => label);
     const labelWidth = Math.min(paired ? 94 : 146, Math.round(width * (paired ? 0.26 : 0.34)));
-    const label = { show: true, position: 'right', color: ink, fontSize: 11 };
-    const style = { borderRadius: [0, 4, 4, 0] };
+    const label = { show: true, position: 'right', color: inkSoft, fontSize: paired ? 10.5 : 11 };
+    const style = { borderRadius: [0, 5, 5, 0] };
     const series = paired ? data.series.map((name, index) => ({
       name,
       type: 'bar',
-      barMaxWidth: 9,
+      barMaxWidth: 8,
       itemStyle: { ...style, color: data.colors[index] },
       label: { ...label, formatter: ({ data }) => data.text },
       data: data.rows.map(([, counts]) => {
         const count = counts[index];
         const value = rate(count, data.bases[index]);
-        return { value, text: formatCount(count) + ' · ' + percent(value) };
+        return {
+          value,
+          text: formatCount(count),
+          count,
+          pct: percent(value)
+        };
       })
     })) : [{
       name: 'JD 数',
       type: 'bar',
-      barMaxWidth: 13,
+      barMaxWidth: 14,
       showBackground: true,
-      backgroundStyle: { color: '#edf4f0', borderRadius: 4 },
-      itemStyle: { ...style, color: accent },
+      backgroundStyle: { color: '#edf4f0', borderRadius: 5 },
+      itemStyle: {
+        ...style,
+        color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+          { offset: 0, color: '#0b6b63' },
+          { offset: 1, color: '#45b59b' }
+        ])
+      },
       label: { ...label, formatter: ({ data }) => data.text },
       data: data.rows.map(([, count]) => ({
         value: count,
-        text: formatCount(count) + ' · ' + percent(rate(count, data.total))
+        text: formatCount(count) + ' · ' + percent(rate(count, data.total)),
+        count,
+        pct: percent(rate(count, data.total))
       }))
     }];
 
     const max = Math.max(1, ...series.flatMap(({ data }) => data.map(point => point.value)));
     return {
-      height: labels.length * (paired ? 36 : 31) + 14,
+      height: labels.length * (paired ? 46 : 31) + (paired ? 18 : 14),
       option: {
-        grid: { top: 6, bottom: 6, left: labelWidth + 5, right: 76 },
+        tooltip: {
+          ...tooltipBase,
+          trigger: 'item',
+          formatter: ({ name, seriesName, data }) => {
+            const value = paired ? `${formatCount(data.count)} 条 · ${data.pct}` : `${data.text}`;
+            const title = seriesName && seriesName !== 'JD 数' ? `${name} · ${seriesName}` : name;
+            return `<b>${title}</b><br/>${paired ? '命中' : 'JD 数'}：${value}`;
+          }
+        },
+        grid: { top: 6, bottom: 6, left: labelWidth + 5, right: paired ? 88 : 76 },
         xAxis: { type: 'value', show: false, max },
         yAxis: {
           ...categoryAxis(labels, { width: labelWidth - 7, overflow: 'break', lineHeight: 12 }),
@@ -70,13 +100,41 @@
   function columns(data, width) {
     const sums = data.rows.map(([, counts]) => counts.reduce((a, b) => a + b, 0));
     const chart = {
-      height: 176,
+      height: 212,
       option: {
-        grid: { top: 20, bottom: 30, left: 26, right: 5 },
-        xAxis: categoryAxis(data.rows.map(([label]) => label.replace('—', '\n')), {
-          fontSize: width < 360 ? 10 : 11,
-          lineHeight: 12
-        }),
+        tooltip: {
+          ...tooltipBase,
+          trigger: 'axis',
+          axisPointer: { type: 'shadow', shadowStyle: { color: 'rgba(15, 118, 110, .07)' } },
+          formatter: params => {
+            const index = params[0].dataIndex;
+            const [label] = data.rows[index];
+            const values = data.rows[index][1];
+            const total = values.reduce((a, b) => a + b, 0);
+            const rows = data.series.map((name, i) => {
+              const dot = `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;background:${data.colors[i]}"></span>`;
+              return `<div>${dot}${name}：${formatCount(values[i])}</div>`;
+            }).join('');
+            return `<b>${label}</b>${rows}<div style="margin-top:4px;padding-top:4px;border-top:1px solid rgba(255,255,255,.18)">合计：${formatCount(total)} 条</div>`;
+          }
+        },
+        grid: { top: 20, bottom: 56, left: 26, right: 5 },
+        xAxis: {
+          type: 'category',
+          data: data.rows.map(([label]) => label.replace('—', '\n')),
+          axisLine: { show: false },
+          axisTick: { show: false },
+          axisLabel: {
+            interval: 0,
+            color: muted,
+            fontSize: width < 360 ? 10 : 11,
+            lineHeight: 12,
+            formatter: (value, index) => value + '\n{total|共 ' + sums[index] + ' 条}',
+            rich: {
+              total: { color: inkSoft, fontSize: 10, fontWeight: 600, lineHeight: 14 }
+            }
+          }
+        },
         yAxis: {
           type: 'value',
           minInterval: 1,
@@ -94,14 +152,6 @@
         }))
       }
     };
-    chart.option.series.push({
-      type: 'line',
-      data: sums,
-      symbolSize: 1,
-      lineStyle: { opacity: 0 },
-      itemStyle: { color: 'transparent' },
-      label: { show: true, position: 'top', color: ink, fontWeight: 600, fontSize: 11, distance: 3 }
-    });
     return chart;
   }
 
@@ -119,13 +169,25 @@
         const opacity = count ? 0.09 + Math.min(0.44, value * 0.0075) : 0;
         return {
           value: [column, row, value],
+          count,
+          pct: percent(value),
+          label: { color: count ? ink : '#9aa9a5' },
           text: formatCount(count) + '\n' + percent(value),
-          itemStyle: { color: 'rgba(39,155,118,' + opacity + ')' }
+          itemStyle: { color: 'rgba(16,122,102,' + opacity + ')' }
         };
       }));
       groups.push({
         height: data.rows.length * 34 + 44,
         option: {
+          tooltip: {
+            ...tooltipBase,
+            trigger: 'item',
+            formatter: ({ data: point }) => {
+              const row = data.rows[point.value[1]][0];
+              const heading = data.headings[point.value[0]];
+              return `<b>${row}</b><br/>${heading}：${formatCount(point.count)} 条 · ${point.pct}`;
+            }
+          },
           grid: { top: 39, bottom: 5, left: labelWidth, right: 5 },
           xAxis: {
             ...categoryAxis(headings, { width: cellWidth - 3, overflow: 'break', lineHeight: 12 }),
@@ -140,7 +202,7 @@
           series: [{
             type: 'heatmap',
             data: points,
-            itemStyle: { borderColor: '#fff', borderWidth: 2, borderRadius: 4 },
+            itemStyle: { borderColor: '#fff', borderWidth: 2, borderRadius: 5 },
             label: { show: true, color: ink, fontSize: 11, lineHeight: 13, formatter: ({ data }) => data.text }
           }]
         }
@@ -174,8 +236,10 @@
           const chart = echarts.init(panel, null, { renderer: 'svg', width, height });
           charts.push(chart);
           chart.setOption({
-            animation: false,
-            textStyle: { fontFamily: 'system-ui, PingFang SC, Microsoft YaHei, sans-serif' },
+            animation: true,
+            animationDuration: 520,
+            animationEasing: 'cubicOut',
+            textStyle: { fontFamily: 'Inter, system-ui, PingFang SC, Microsoft YaHei, sans-serif' },
             ...option
           });
         }

@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from html import escape
 import json
 
-COLORS = ("#2169a8", "#007d74", "#9b4d17", "#7253a1", "#566b7b")
+COLORS = ("#0f766e", "#3178c6", "#d99a2b", "#8a63c9", "#8a9a96")
 ROLE_SERIES = ("工程类", "算法类", "产品类", "运营类", "其他类别")
 
 
