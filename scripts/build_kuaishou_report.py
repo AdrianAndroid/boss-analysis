@@ -11,6 +11,7 @@ import re
 import unicodedata
 
 from build_md_html import render
+from kuaishou_report_charts import PLACEMENT, recent_charts
 
 ROOT = Path(__file__).resolve().parent.parent
 COHORTS = ("国内社招", "27 届应届", "27 届留用实习")
@@ -372,6 +373,9 @@ def main():
     patterns = load_skills()
     analyze([j for members in jobs.values() for j in members], patterns)
     report, payload = markdown_report(jobs, patterns, raw_counts, excluded, args.date)
+    finding, reading, scope, charts = recent_charts(jobs, args.date)
+    trend = "\n\n".join(["## 最近岗位需求怎么看", finding, reading, scope, PLACEMENT])
+    report = report.replace("## 主要发现", trend + "\n\n## 主要发现", 1)
     path = ROOT / "reports" / args.date / "快手招聘专题.md"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(report, encoding="utf-8")
@@ -379,7 +383,7 @@ def main():
     encoded = json.dumps(payload, ensure_ascii=False, sort_keys=True).replace("<", "\\u003c")
     html = html_path.read_text(encoding="utf-8")
     footer = "本页由 scripts/build_md_html.py 从同名 Markdown 渲染；修改原始 .md 后重跑脚本即可刷新。"
-    html = html.replace(footer, "快手官方招聘快照 · 职位类别与技能分析")
+    html = html.replace(footer, "快手官方招聘快照 · 职位类别与技能分析").replace(PLACEMENT, charts, 1)
     html_path.write_text(html.replace("</body>", EXPLORER.replace("__DATA__", encoded) + "</body>"),
                          encoding="utf-8")
     print(f"生成 {html_path.relative_to(ROOT)} · 采集 {sum(raw_counts.values())}，纳入 {sum(map(len, jobs.values()))}")
