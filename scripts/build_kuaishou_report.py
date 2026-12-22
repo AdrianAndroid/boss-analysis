@@ -220,9 +220,16 @@ def markdown_report(groups, patterns, raw_counts, excluded, snapshot):
         table(["二级方向", *COHORTS[1:]], comparisons({k: groups[k] for k in COHORTS[1:]}, speciality,
               [k for k, n in ranked(speciality["全样本"], 12)])),
         "### 城市覆盖",
-        "按 JD 统计提及某城市的覆盖率。多城市 JD 会计入多个城市。",
+        "社招采集官网「国内」列表，校招在应届与留用实习入口均未勾选单个城市。"
+        "按 JD 统计注明某城市的覆盖率，多城市 JD 会计入多个城市。",
+        f"共出现 **{len(city_counts['全样本'])} 个城市**。"
+        f"社招 {len(city_counts[COHORTS[0]])} 个，两个校招入口合计 "
+        f"{len(set(city_counts[COHORTS[1]]) | set(city_counts[COHORTS[2]]))} 个。",
         table(["城市", *symbol], comparisons(cohorts, city_counts,
-              [k for k, n in ranked(city_counts["全样本"], 12)])),
+              [k for k, n in ranked(city_counts["全样本"])]) + [
+                  ("官网未显示地点", *(metric(sum(not j["locations"] for j in rows), len(rows))
+                                    for rows in cohorts.values()))
+              ]),
         "### 社招经验",
         "使用官网工作年限标签。官网只显示数字的年限归为「数字原值」，保留「不限」和「应届毕业生」。",
         table(["工作年限", "岗位数（占社招）"],

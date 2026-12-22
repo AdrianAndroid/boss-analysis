@@ -140,12 +140,21 @@ def recent_charts(groups, snapshot):
         exact_table(["发布日期", "应届", "留用实习", "合计"], [(label, *values, sum(values)) for label, _, values in campus_rows]),
     ))
 
-    city_labels = ("北京", "杭州", "深圳", "上海", "成都", "广州")
+    cities = Counter(city for members in groups.values() for j in members for city in j["locations"])
+    city_rows = [
+        (city, tuple(sum(city in j["locations"] for j in members) for members in groups.values()))
+        for city, _ in sorted(cities.items(), key=lambda entry: (-entry[1], entry[0]))
+    ]
+    city_bases = tuple(map(len, groups.values()))
+    city_series = tuple(groups)
+    main_cities = pairs(city_rows[:6], city_bases, city_series)
+    smaller_cities = pairs(city_rows[6:], city_bases, city_series)
+    city_chart = (main_cities + f'<details><summary>展开其余 {len(city_rows)-6} 个城市</summary>'
+                  f'{smaller_cities}</details>')
     charts.append(figure(
         "三类招聘的城市覆盖",
         "同一条 JD 如果提供多个地点，会同时计入各城市。横条按各入口 JD 总数归一。",
-        pairs([(city, tuple(sum(city in j["locations"] for j in sample) for sample in groups.values()))
-               for city in city_labels], tuple(map(len, groups.values())), tuple(groups)),
+        city_chart,
     ))
 
     counts = [len(members) for _, _, members in weeks]
