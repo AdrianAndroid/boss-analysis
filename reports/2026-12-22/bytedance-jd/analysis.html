@@ -3,65 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>字节跳动社招 · 岗位需求与门槛分析</title>
-<link rel="stylesheet" href="site.css">
-<script defer src="../../assets/echarts-6.0.0/echarts.min.js"></script>
-<script defer src="analysis.js"></script>
+<meta http-equiv="refresh" content="0; url=../字节岗位需求与门槛.html">
+<link rel="canonical" href="../字节岗位需求与门槛.html">
+<title>字节岗位需求与门槛</title>
 </head>
-<body>
-<main class="shell">
-<nav class="nav" aria-label="专题导航"><a href="../../../index.html">招聘分析首页</a><a href="index.html">完整 JD 索引 →</a></nav>
-<header class="hero">
-  <p class="overline">字节跳动社招 · 2026-12-22 快照</p>
-  <h1>哪些岗位需要人，门槛有多高？</h1>
-  <p>从 9,332 条完整 JD 看岗位数量、任职要求和近期发布。点击图上的岗位方向，可查看技能、门槛证据与原文。</p>
-</header>
-<p id="analysis-status" role="status">正在读取分析数据</p>
-<section class="cards" id="insights" aria-label="主要发现"></section>
-<section class="panel section" aria-labelledby="scatter-title">
-  <div class="panel-header">
-    <div><h2 id="scatter-title">岗位量 × JD 门槛信号</h2><p>横轴为职位数，使用对数刻度。纵轴为任职要求里的证据强度。气泡颜色区分官网类别，点击可联动下方明细。</p></div>
-    <label>显示范围<select id="scope"><option value="all">全部官网类别</option><option value="client">客户端与 AI 相关方向</option></select></label>
-  </div>
-  <div id="scatter" class="chart scatter" role="img" aria-label="按岗位数量和门槛信号比较职位方向"></div>
-  <p id="boundary" class="chart-caption"></p>
-</section>
-<section class="duo section">
-  <section class="panel"><h2>岗位量前 10</h2><p>点方向名称可查看岗位明细。</p><ol id="volume-rank" class="rank"></ol></section>
-  <section class="panel"><h2>岗位量高、门槛信号也高</h2><p>使用气泡图两条参考线筛选，样本少于 25 条的方向不纳入。</p><ol id="hard-rank" class="rank"></ol></section>
-</section>
-<section class="panel section" aria-labelledby="recent-title">
-  <div class="panel-header"><div><h2 id="recent-title">最近四周的岗位发布</h2><p id="dated"></p></div><label>查看范围<select id="trend-scope"><option value="total">全部岗位</option><option value="selected">已选方向</option></select></label></div>
-  <div id="trend" class="chart compact" role="img" aria-label="快照内最近四周的职位发布日期分布"></div>
-</section>
-<section class="panel section" id="role-detail" aria-labelledby="role-heading">
-  <div class="panel-header">
-    <div><h2 id="role-heading">所选岗位方向</h2><p id="role-summary"></p></div>
-    <label>选择方向<select id="role-select"></select></label>
-  </div>
-  <div class="duo detail-charts">
-    <section><h3>具体技能</h3><label>统计范围<select id="skill-scope"><option value="required">任职要求</option><option value="bonus">明确加分项</option><option value="body">JD 全文</option></select></label><div id="skills" class="chart" role="img" aria-label="方向常见技能及覆盖率"></div></section>
-    <section><h3>门槛体现在哪里</h3><p>按本方向全部 JD 为分母。</p><div id="signals" class="chart" role="img" aria-label="六类门槛信号的覆盖率"></div></section>
-  </div>
-  <h3>典型 JD 与要求片段</h3>
-  <p>按本专题门槛信号分数选出，用来核对评分依据。</p>
-  <ul id="examples" class="examples"></ul>
-  <a id="more-jds" class="text-link" href="index.html">在完整索引里查看该方向 →</a>
-</section>
-<section class="panel section" aria-labelledby="matrix-title">
-  <div class="panel-header"><div><h2 id="matrix-title">岗位 × 技能热力图</h2><p>选择同一口径，对照主要方向之间的技能差异。格内数值为岗位覆盖率。</p></div>
-  <label>统计范围<select id="matrix-scope"><option value="required">任职要求</option><option value="bonus">明确加分项</option><option value="body">JD 全文</option></select></label></div>
-  <div class="chart-scroll"><div id="matrix" class="chart matrix" role="img" aria-label="不同岗位的技能覆盖率热力图"></div></div>
-  <details><summary>查看热力图条数和样本分母</summary><div id="matrix-table" class="table-scroll"></div></details>
-</section>
-<section class="panel note" aria-labelledby="method-title">
-  <h2 id="method-title">统计方法</h2>
-  <p>每个官网职位 ID 只计一次；按官网类别、细分类别和明确标题关键词归到一个分析方向。无法细分的职位归入该类的综合方向。职位数反映官网挂出的 JD 数量。</p>
-  <p>门槛信号按六类任职要求各计一次，方向分数取该方向全部 JD 的加权平均。缺少文本证据的信号计零，因此请结合年限与学历的字段覆盖率看这个分数。分数用于比较文案中可核对的要求。</p>
-  <ul id="method"></ul>
-  <p>技能按 JD 去重计数，英文词使用边界匹配。明确写成加分段或行内优先的内容单独展示。近四周只对有发布日期的职位计数，采集日所在区间可能尚未结束。</p>
-  <p><a href="../字节跳动社招专题.html">查看字节社招总览</a> · <a href="https://jobs.bytedance.com/experienced/position" target="_blank" rel="noopener">字节跳动社招官网 ↗</a></p>
-</section>
-</main>
-</body>
+<body><p><a href="../字节岗位需求与门槛.html">打开字节岗位需求与门槛分析</a></p></body>
 </html>

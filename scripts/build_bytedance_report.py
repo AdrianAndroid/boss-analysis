@@ -218,6 +218,7 @@ def report(records, coverage, snapshot):
         f"字节跳动官方「所有职位」 · {snapshot} 快照",
         f"官网列表共 **{coverage['expected']:,} 条** · {status} · 完整 JD **{denominator:,} 条** · 覆盖 **{len(city)} 个地点**。",
         f"统计范围为字节跳动官网「所有职位」社招入口，共核对 {coverage['pages']} 个分页。",
+        "[查看完整 JD 索引](bytedance-jd/)" if coverage["complete"] else "",
         "## 最近岗位需求怎么看",
         f"按公开查询发布字段，最近四个 7 日区间分别覆盖 **{' → '.join(map(str, weekly))} 条**。"
         f"最近 14 天有 **{len(current)} 条**，此前 14 天有 **{len(previous)} 条**。变化较大的类别包括 {changes}。",

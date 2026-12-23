@@ -119,13 +119,13 @@
         horizontal("signals", data.metrics.map((x, i) => [x[0], chosen.flags[i]]), chosen.n, "#3874ac");
         el("examples").replaceChildren(...chosen.examples.map(job => {
             const li = document.createElement("li"), link = document.createElement("a"), p = document.createElement("p");
-            link.href = "index.html?id=" + encodeURIComponent(job.id);
+            link.href = "bytedance-jd/?id=" + encodeURIComponent(job.id);
             link.textContent = job.title + (job.locations.length ? " · " + job.locations.join("、") : "");
             p.textContent = job.text + (job.text.length === 230 ? "…" : "");
             li.append(link, p);
             return li;
         }));
-        el("more-jds").href = "index.html?direction=" + encodeURIComponent(chosen.name);
+        el("more-jds").href = "bytedance-jd/?direction=" + encodeURIComponent(chosen.name);
         trend();
     }
 
@@ -191,7 +191,7 @@
         selectRole(chosen);
     }
 
-    fetch("analysis.json").then(response => {
+    fetch("bytedance-analysis.json").then(response => {
         if (!response.ok) throw new Error("分析数据暂时无法读取");
         return response.json();
     }).then(payload => {

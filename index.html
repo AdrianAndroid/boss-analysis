@@ -25,6 +25,11 @@
   .stat .lbl{margin-top:4px;font-size:13px;color:var(--faint)}
   .periods{display:flex;flex-direction:column;gap:14px}
   .row{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+  .featured-reports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+  .report-card{color:var(--ink);text-decoration:none}
+  .report-card:hover{border-color:var(--accent)}
+  .report-card h2{font-size:16px}
+  .report-card p{font-size:13.5px;color:var(--muted);margin-top:6px}
   .row.latest{border-color:var(--accent)}
   .row-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px}
   .row-head .date{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -39,7 +44,7 @@
   footer{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;display:flex;flex-direction:column;gap:6px}
   @media (max-width:680px){
     .overview{grid-template-columns:repeat(2,1fr)}
-    .links{grid-template-columns:1fr}
+    .links,.featured-reports{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -80,28 +85,19 @@
     </article>
   </section>
 
-  <section class="periods" aria-label="招聘专题">
-    <article class="row" style="margin-bottom:14px">
-      <div class="row-head">
-        <span class="date">快手招聘专题</span>
-        <span class="sample">2026-12-22 · 社招、应届与留用实习 · <b>1,194</b> 条分析 JD</span>
-      </div>
-      <ul class="links">
-        <li><a href="reports/2026-12-22/快手招聘专题.html">快手岗位需求与技能全景<span class="arrow">→</span></a></li>
-        <li><a href="reports/2026-12-22/kuaishou-jd/">快手招聘完整 JD 索引<span class="arrow">→</span></a></li>
-      </ul>
-    </article>
-    <article class="row" style="margin-bottom:14px">
-      <div class="row-head">
-        <span class="date">字节跳动社招专题</span>
-        <span class="sample">2026-12-22 · 岗位、城市、技能与近期发布 · <b>9,332</b> 条完整 JD</span>
-      </div>
-      <ul class="links">
-        <li><a href="reports/2026-12-22/字节跳动社招专题.html">字节跳动岗位需求与技能全景<span class="arrow">→</span></a></li>
-        <li><a href="reports/2026-12-22/bytedance-jd/analysis.html">字节岗位需求与门槛 · 交互分析<span class="arrow">→</span></a></li>
-        <li><a href="reports/2026-12-22/bytedance-jd/">字节社招完整 JD 索引<span class="arrow">→</span></a></li>
-      </ul>
-    </article>
+  <section class="featured-reports" aria-label="招聘专题">
+    <a class="row report-card" href="reports/2026-12-22/快手招聘专题.html">
+      <h2>快手岗位需求与技能全景</h2>
+      <p>社招、应届与留用实习 · 1,194 条 JD</p>
+    </a>
+    <a class="row report-card" href="reports/2026-12-22/字节跳动社招专题.html">
+      <h2>字节跳动岗位需求与技能全景</h2>
+      <p>岗位、城市、技能与近期发布 · 9,332 条 JD</p>
+    </a>
+    <a class="row report-card" href="reports/2026-12-22/字节岗位需求与门槛.html">
+      <h2>字节跳动岗位需求与门槛</h2>
+      <p>岗位量、任职要求与技能覆盖率</p>
+    </a>
   </section>
 
   <section class="periods" aria-label="按期次报告列表">

@@ -242,10 +242,12 @@ def output():
     dump(data / "index.json", {"snapshot": SNAPSHOT.isoformat(), "pages": dataset["coverage"]["pages"],
                               "count": len(records), "offline": dataset["coverage"]["unavailable"],
                               "rows": index})
-    dump(directory / "analysis.json", measures)
+    dump(REPORTS / "bytedance-analysis.json", measures)
 
-    for name in ("index.html", "analysis.html", "site.css", "analysis.js", "reader.js"):
-        target = directory / name
+    targets = {name: directory / name for name in ("index.html", "site.css", "reader.js")}
+    targets["analysis.html"] = REPORTS / "字节岗位需求与门槛.html"
+    targets["analysis.js"] = REPORTS / "bytedance-analysis.js"
+    for name, target in targets.items():
         target.write_text((TEMPLATES / name).read_text(encoding="utf-8")
                           .replace("__JD_COUNT__", f"{len(records):,}")
                           .replace("__SNAPSHOT__", html.escape(SNAPSHOT.isoformat())), encoding="utf-8")

@@ -9,6 +9,7 @@
     const shardLoads = new Map();
     let rows = [], idRows = new Map(), searchIndex = [], matches = [], current = null;
     let desired = params.get("id"), page = 0;
+    let dateLabel = "发布日期";
 
     function fillOptions(select, choices) {
         for (const value of [...new Set(choices)].filter(Boolean).sort((a, b) => a.localeCompare(b, "zh"))) {
@@ -83,6 +84,8 @@
 
     async function showDetails(id, focus = false) {
         current = id;
+        const detail = el("detail");
+        detail.scrollTop = 0;
         const status = el("detail-status");
         status.classList.remove("error");
         el("detail-body").hidden = true;
@@ -96,8 +99,8 @@
         const [, title, category, speciality, direction, cities, date, part] = row;
         el("detail-title").textContent = title;
         status.textContent = "正在读取完整 JD";
-        if (focus && matchMedia("(max-width: 775px)").matches) {
-            el("detail").scrollIntoView({block: "start", behavior: "smooth"});
+        if (focus && getComputedStyle(detail).overflowY === "visible") {
+            detail.scrollIntoView({block: "start", behavior: "smooth"});
         }
         try {
             const jobs = await shard(part);
@@ -106,7 +109,8 @@
             if (!record || record.length !== 5) throw new Error("索引与正文记录不一致");
             const [description, requirements, employment, source, official] = record;
             el("detail-meta").textContent = [category, speciality, employment, (cities.length ? cities.join("、") : "地点未显示"), direction].filter(Boolean).join(" · ");
-            el("detail-origin").textContent = `职位 ID ${id} · ${date ? "发布日期 " + date : "发布日期未显示"} · ${source}`;
+            const publicId = row[8] ?? id;
+            el("detail-origin").textContent = `职位 ID ${publicId} · ${date ? dateLabel + " " + date : dateLabel + "未显示"} · ${source}`;
             el("official").href = official;
             el("permalink").href = deepUrl(id);
             el("description").textContent = description;
@@ -125,15 +129,16 @@
         return response.json();
     }).then(data => {
         rows = data.rows;
+        dateLabel = data.dateLabel ?? dateLabel;
         idRows = new Map(rows.map(row => [row[0], row]));
         if (rows.length !== data.count || idRows.size !== data.count) throw new Error("职位索引数量校验失败");
-        searchIndex = rows.map(row => normalize(row.slice(0, 7).flat().join(" ")));
+        searchIndex = rows.map(row => normalize([...row.slice(0, 7).flat(), row[8] ?? ""].join(" ")));
         fillOptions(el("category"), rows.map(row => row[2]));
         fillOptions(el("city"), rows.flatMap(row => row[5]));
         fillOptions(el("direction"), rows.map(row => row[4]));
         const direction = params.get("direction");
         if (direction && [...el("direction").options].some(o => o.value === direction)) el("direction").value = direction;
-        el("scope-note").textContent = `快照日期 ${data.snapshot} · 核对 ${data.pages} 页 · 收录 ${count.format(data.count)} 条完整 JD · ${data.offline.length} 条官网已下线职位未收录。`;
+        el("scope-note").textContent = data.scopeNote ?? `快照日期 ${data.snapshot} · 核对 ${data.pages} 页 · 收录 ${count.format(data.count)} 条完整 JD · ${data.offline.length} 条官网已下线职位未收录。`;
         fields.forEach((field, i) => field.addEventListener(i ? "change" : "input", () => search()));
         el("clear").addEventListener("click", () => {
             fields.forEach(field => field.value = "");
@@ -150,7 +155,8 @@
             search(previousId);
         });
         search(desired);
-        if (desired) showDetails(desired).then(renderResults);
+        const initialId = desired ?? matches[0]?.[0];
+        if (initialId) showDetails(initialId).then(renderResults);
     }).catch(error => {
         el("count").textContent = error.message;
         el("count").classList.add("error");

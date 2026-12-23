@@ -84,6 +84,8 @@
 
     async function showDetails(id, focus = false) {
         current = id;
+        const detail = el("detail");
+        detail.scrollTop = 0;
         const status = el("detail-status");
         status.classList.remove("error");
         el("detail-body").hidden = true;
@@ -97,8 +99,8 @@
         const [, title, category, speciality, direction, cities, date, part] = row;
         el("detail-title").textContent = title;
         status.textContent = "正在读取完整 JD";
-        if (focus && matchMedia("(max-width: 775px)").matches) {
-            el("detail").scrollIntoView({block: "start", behavior: "smooth"});
+        if (focus && getComputedStyle(detail).overflowY === "visible") {
+            detail.scrollIntoView({block: "start", behavior: "smooth"});
         }
         try {
             const jobs = await shard(part);
@@ -153,7 +155,8 @@
             search(previousId);
         });
         search(desired);
-        if (desired) showDetails(desired).then(renderResults);
+        const initialId = desired ?? matches[0]?.[0];
+        if (initialId) showDetails(initialId).then(renderResults);
     }).catch(error => {
         el("count").textContent = error.message;
         el("count").classList.add("error");
