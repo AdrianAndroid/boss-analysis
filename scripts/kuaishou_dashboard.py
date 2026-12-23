@@ -270,6 +270,7 @@ def build_dashboard(groups, raw_counts, excluded, snapshot, directions, business
 <body>
 <main class="page">
 <a class="back" href="../../index.html">← 招聘分析首页</a>
+<a class="back" href="kuaishou-jd/">完整 JD 索引 →</a>
 {header}{findings}{demand}{skills}{profiles(roles, groups)}{geography}{business}{eligibility}{trend}{method}
 <footer class="report-footer">
   <span>快手招聘专题 · {escape(snapshot)} 快照</span>
