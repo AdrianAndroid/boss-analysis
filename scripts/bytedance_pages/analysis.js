@@ -151,7 +151,7 @@
             }},
             xAxis: {type: "category", data: terms, axisLabel: {rotate: 32, interval: 0, color: muted}},
             yAxis: {type: "category", data: roles.map(r => r.name), axisLabel: {width: 128, overflow: "truncate", color: muted}},
-            visualMap: {min: 0, max: 100, calculable: false, orient: "horizontal", left: "center", bottom: 7,
+            visualMap: {dimension: 2, min: 0, max: 100, calculable: false, orient: "horizontal", left: "center", bottom: 7,
                 text: ["100%", "0%"], inRange: {color: ["#f2f7f6","#abd8ce","#008675"]}},
             series: [{type: "heatmap", data: cells.flatMap((row, y) => row.flatMap((n, x) =>
                 n === null ? [] : [[x, y, percent(n, roles[y].n), n]])),
@@ -181,7 +181,7 @@
 
     function updateScope() {
         const filtered = el("scope").value === "client";
-        visible = data.directions.filter(r => filtered ? data.tracks.includes(r.name) : r.n >= 25);
+        visible = filtered ? data.directions.filter(r => data.tracks.includes(r.name)) : data.directions;
         if (!visible.includes(chosen)) chosen = visible[0];
         el("role-select").replaceChildren(...visible.map(r => new Option(`${r.name}（${r.n}）`, r.name)));
         fillRank("volume-rank", visible.slice(0, 10));
