@@ -36,7 +36,7 @@ python3 scripts/build_ats_report.py
 | 7 | 外部公开增速（脉脉/Indeed/LinkedIn/猎聘） | 报告口径，人工摘录 | ❌ | `config/trend_growth.json` | 手工维护 | `make_charts.py` | `reports/<日期>/chart_growth.png` | 按报告发布 |
 | 8 | 腾讯 / 网易 / 美团 / 字节 招聘官网 | 公开 JSON API（国内优先） | ❌ | `config/cn_company_boards.json` | `fetch_cn_boards.py` | `build_cn_boards.py` | `data/external/cn_boards/latest/` | 实时拉取（12s 间隔） |
 | 9 | 实习僧 / V2EX / 电鸭 | SSR HTML + 社区 API | ❌ | 待建 | 待写 | 待写 | — | 按周 |
-| 10 | 快手 / 百度 招聘官网全量 JD | 官网 SPA + 浏览器内同源 JSON/表单接口（复用用户登录会话，不导出凭据） | 浏览器登录 | — | 快手：浏览器断点采集；百度：`fetch_baidu_ego.mjs`（ego-browser） | `build_kuaishou_report.py` / `build_baidu_report.py` + 对应 `build_*_jd.py` | `data/kuaishou-*/`、`data/baidu-*/checkpoint.json` | 专题快照（不定期） |
+| 10 | 快手 / 百度 / 阿里巴巴 招聘官网全量 JD | 官网 SPA + 浏览器内同源 JSON/表单接口（复用用户登录会话，不导出凭据） | 快手：浏览器登录；百度：浏览器登录；阿里：匿名 | — | 快手：浏览器断点采集；百度/阿里：`fetch_*_ego.mjs`（ego-browser） | `build_kuaishou_report.py` / `build_baidu_report.py` / `build_alibaba_report.py` + 对应 `build_*_jd.py` | `data/kuaishou-*/`、`data/baidu-*/`、`data/alibaba-*/checkpoint.json` | 专题快照（不定期） |
 
 关联文件：技能词典 `config/skills_dict.json`、教程映射 `curriculum/skill_map.json`。
 
@@ -60,7 +60,7 @@ python3 scripts/build_ats_report.py
 | 站点 | 端点 | 实测 | 结论 |
 |---|---|---|---|
 | 百度 | `talent.baidu.com/httservice/getPostListNew` | 无会话 `{"status":"no-auth"}`；**ego lite 登录会话内表单 POST 正常**（2026-12-25 验证，详见第六节·补） | 改走 ego lite 浏览器内同源请求，已接入 |
-| 阿里巴巴 | `talent.alibaba.com/position/search` | 403 Forbidden | 风控，不接 |
+| 阿里巴巴 | `talent.alibaba.com/position/search` | 403 Forbidden；**ego lite 真实浏览器匿名即可**（2026-12-25 验证，详见第六节·补） | 改走 ego lite 浏览器内同源 JSON 请求，已接入 |
 | 拼多多 | `careers.pinduoduo.com/api/careers/api/position/list` | 403（error_code 40003） | 需签名，不接 |
 | 京东 | `zhaopin.jd.com/api/job/list` | 404 `{"error":"NotLogin"}` | 需登录，不接 |
 | 快手 | `zhaopin.kuaishou.cn/recruit/e/api/v1/job/list` | 400 `{"code":1,"message":"fail"}` | 官网 SPA 浏览器断点采集已接入（2026-12-22，详见第六节·补） |
@@ -158,6 +158,14 @@ python3 scripts/build_ats_report.py
 - 风控处置：出现 `no-auth`、401/403/412/429、验证码/访问受限等响应时**不重试**，checkpoint 写 `failure.risk=true` 并以退出码 3 停止驱动，交用户在 ego lite 窗口人工确认登录/验证后续采（断点不丢）。不读取、不导出 cookie 或任何凭据。
 - 构建：`python3 scripts/build_baidu_report.py` → `reports/2026-12-25/百度招聘专题.html`；`python3 scripts/build_baidu_jd.py` → `reports/2026-12-25/baidu-jd/`（复用 `scripts/bytedance_pages/` 双栏阅读器模板与快手图表/CSS/JS 原语）。
 - 原始 checkpoint 体积大，已在 `.gitignore` 忽略；发布的 JD 分片在 `reports/2026-12-25/baidu-jd/data/`，随 Pages 仓库提交。
+
+### 阿里巴巴（2026-12-25 快照，ego lite 浏览器）
+
+- 背景：2026-12-09 裸请求实测 403 是风控；ego 真实浏览器（`navigator.webdriver=false`）下**匿名可采**，无需登录、不涉及凭据。
+- 接口：`POST https://<host>/position/search?_csrf=<uuid>`，JSON body `{"channel","language":"zh","batchId","categories":"","deptCodes":[],"circleCodes":[],"key":"","pageIndex":1,"pageSize":50,...}`；**pageSize=50 可用**，返回 `content.totalCount` / `content.datas[]`（每条已含 `description`、`requirement` 全文、`workLocations`、`categories`、`experience`、`degree`、`publishTime`、`positionUrl`）。`_csrf` 不在 cookie/meta，页面加载后出现在 performance 资源 URL（`/user/getUser?_csrf=`）。
+- 渠道：社招 `talent.alibaba.com/off-campus/position-list?lang=zh`（3,928 条，79 页）；校招子域 `campus-talent.alibaba.com/campus/position?lang=zh&batchId=...`，`channel="campus_official_site"`——**必须用校招专用 channel，照抄社招 channel 会返回异常大集合**。批次：应届 `100000760001`（440，阿里星同批次不单列）、日常实习 `100000560002`（380）、研究型实习 `100000560001`（226）。合计 **4,974 条 / 约 101 页**。
+- 采集：`zsh scripts/run_alibaba_collect.sh` 循环 `ego-browser nodejs < scripts/fetch_alibaba_ego.mjs`；每轮 5 页/渠道、3–6s 抖动、逐页原子落盘 `data/alibaba-<channel>/checkpoint.json`、按 id 去重、每渠道开始前重建页面取 csrf；风控/csrf 失效立即停止（状态脚本退出码 2，驱动退出码 3），交人工确认后续采。本地控制 `data/alibaba-collect-config.json`（已 gitignore）。
+- 构建：`python3 scripts/build_alibaba_report.py` → `reports/2026-12-25/阿里巴巴招聘专题.html`；`python3 scripts/build_alibaba_jd.py` → `reports/2026-12-25/alibaba-jd/`（复用双栏阅读器，阿里橙主题 `scripts/alibaba_dashboard.py/.js`）。
 
 ## 七、报告发布规则（GitHub Pages）
 
