@@ -31,3 +31,8 @@ screenshots/
 .vscode/
 .idea/
 .myflicker/
+
+# 公司官网全量快照（快手/百度）：原始 checkpoint 仅本地保留，发布派生 JD 索引
+data/kuaishou-*/
+data/baidu-*/
+data/baidu-collect-config.json
