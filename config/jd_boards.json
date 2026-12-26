@@ -1,0 +1,97 @@
+{
+  "platform": "jd",
+  "label": "京东招聘（zhaopin.jd.com 社招 + campus.jd.com 校招/实习）",
+  "recon_date": "2026-12-26",
+  "mechanism": "两个不同源的接口。社招在 zhaopin.jd.com（form-urlencoded POST），校招/实习/TGT 在 campus.jd.com（JSON POST，body 需 parameter 包裹）。均在 ego lite 真实浏览器页面上下文内同源 fetch，匿名可访问，无需登录、不触碰凭据。12-09 裸请求探测的 /api/job/list 返回 NotLogin 是错误路径，真实接口是 /web/job/job_list。",
+  "boards": [
+    {
+      "key": "jd-social",
+      "dir": "jd-social",
+      "label": "京东社招",
+      "origin": "https://zhaopin.jd.com",
+      "entry_url": "https://zhaopin.jd.com/web/job/job_info_list/3",
+      "api_path": "/web/job/job_list",
+      "method": "POST",
+      "content_type": "application/x-www-form-urlencoded",
+      "body_template": "pageIndex={page}&pageSize=100&workCityJson=%5B%5D&jobTypeJson=%5B%5D&jobSearch=&depTypeJson=%5B%5D",
+      "page_size": 100,
+      "response_shape": "array",
+      "probe_total_2026_12_26": 1079,
+      "detail_url_template": "https://zhaopin.jd.com/web/job/job_info_detail/{positionId}",
+      "note": "响应是纯 JSON 数组（无 total 包裹），每条含 workContent+qualification 完整正文。pageSize 上限 100。越界页返回末页而非空，需按返回条数 < pageSize 判断结束。约 11 页。"
+    },
+    {
+      "key": "jd-campus-present",
+      "dir": "jd-campus-present",
+      "label": "京东校招（应届生）",
+      "origin": "https://campus.jd.com",
+      "entry_url": "https://campus.jd.com/#/jobs",
+      "api_path": "/api/wx/position/page?type=present",
+      "method": "POST",
+      "content_type": "application/json",
+      "body_template": "{\"pageSize\":40,\"pageIndex\":{page},\"parameter\":{\"positionName\":\"\",\"planIdList\":[],\"jobDirectionCodeList\":[],\"workCityCodeList\":[],\"positionDeptList\":[]}}",
+      "page_size": 40,
+      "response_shape": "success_body_items",
+      "probe_total_2026_12_26": 91,
+      "detail_url_template": "https://campus.jd.com/#/jobs/detail/{publishId}",
+      "note": "POST JSON body 必须含 parameter 包裹层，否则 400。pageSize 上限 40（50 截断）。响应 {success, body:{totalNumber, items[]}}，items 含 workContent+qualification 完整正文。"
+    },
+    {
+      "key": "jd-campus-talent",
+      "dir": "jd-campus-talent",
+      "label": "京东校招（TGT 顶尖人才）",
+      "origin": "https://campus.jd.com",
+      "entry_url": "https://campus.jd.com/#/jobs",
+      "api_path": "/api/wx/position/page?type=talent",
+      "method": "POST",
+      "content_type": "application/json",
+      "body_template": "{\"pageSize\":40,\"pageIndex\":{page},\"parameter\":{\"positionName\":\"\",\"planIdList\":[],\"jobDirectionCodeList\":[],\"workCityCodeList\":[],\"positionDeptList\":[]}}",
+      "page_size": 40,
+      "response_shape": "success_body_items",
+      "probe_total_2026_12_26": 117,
+      "detail_url_template": "https://campus.jd.com/#/jobs/detail/{publishId}",
+      "note": "TGT 专项（顶尖青年技术天才计划），与 present/internship 同一 API。"
+    },
+    {
+      "key": "jd-campus-internship",
+      "dir": "jd-campus-internship",
+      "label": "京东实习",
+      "origin": "https://campus.jd.com",
+      "entry_url": "https://campus.jd.com/#/jobs",
+      "api_path": "/api/wx/position/page?type=internship",
+      "method": "POST",
+      "content_type": "application/json",
+      "body_template": "{\"pageSize\":40,\"pageIndex\":{page},\"parameter\":{\"positionName\":\"\",\"planIdList\":[],\"jobDirectionCodeList\":[],\"workCityCodeList\":[],\"positionDeptList\":[]}}",
+      "page_size": 40,
+      "response_shape": "success_body_items",
+      "probe_total_2026_12_26": 102,
+      "detail_url_template": "https://campus.jd.com/#/jobs/detail/{publishId}",
+      "note": "实习生招聘，type=internship（不是 intern）。"
+    }
+  ],
+  "field_map": {
+    "social": {
+      "id": "positionId", "title": "positionName", "code": "reqNumber",
+      "description": "workContent", "requirements": "qualification",
+      "city": "workCity", "category": "jobType", "department": "positionDeptName",
+      "publish_date": "formatPublishTime", "publish_ts": "publishTime",
+      "extra": ["positionNameOpen", "positionCode", "isHot", "lvlName"]
+    },
+    "campus": {
+      "id": "publishId", "title": "positionName", "code": "reqId",
+      "description": "workContent", "requirements": "qualification",
+      "city": "workCity", "category": "jobDirection", "department": "positionDept",
+      "publish_ts": "publishTime",
+      "extra": ["education", "workYears", "planName", "positionTypeName", "isHot", "positionNameOpen"]
+    }
+  },
+  "timing": { "delay_min_seconds": 3, "delay_max_seconds": 6, "max_pages_per_run_default": 4, "page_load_wait_seconds": 8 },
+  "risk": {
+    "signals": ["验证码", "滑块", "人机", "captcha", "forbidden", "访问受限", "access denied", "请求过于频繁", "login required", "NotLogin", "no-auth"],
+    "policy": "命中即写 failure.risk=true、coverage.status=risk_stopped，退出码 3 停止驱动，交用户在 ego 窗口人工确认后续采；不自动重试、不绕过。"
+  },
+  "storage": {
+    "checkpoint": "data/jd-<board>/checkpoint.json（gitignore）",
+    "local_control": "data/jd-collect-config.json（gitignore）：{boards?, maxPagesPerRun?}"
+  }
+}

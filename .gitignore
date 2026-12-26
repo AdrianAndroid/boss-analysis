@@ -50,3 +50,7 @@ data/moka-*/
 data/feishu-*/
 data/moka-collect-config.json
 data/feishu-collect-config.json
+
+# 京东招聘原始 checkpoint 与本地采集控制
+data/jd-*/
+data/jd-collect-config.json

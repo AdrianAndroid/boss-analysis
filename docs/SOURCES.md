@@ -40,6 +40,7 @@ python3 scripts/build_ats_report.py
 | 11 | 小米招聘官网全量 JD | 官网 SPA + MiWAF；ego lite 浏览器内同源 JSON 接口（匿名） | ❌ | `config/xiaomi_boards.json` | `fetch_xiaomi_ego.mjs`（ego-browser） | `build_xiaomi_report.py` / `build_xiaomi_jd.py`（主题 `xiaomi_dashboard.py/.js`） | `data/xiaomi-<channel>/checkpoint.json` | 专题快照（2026-12-26） |
 | 12 | 月之暗面 Moonshot（Kimi）招聘板 | Moka ATS（app.mokahr.com），jobs/v2 响应加密；ego lite 浏览器内 JSON.parse 钩子取解密明文 | ❌ | `config/moka_boards.json` | `fetch_cn_ats_ego.mjs moka`（驱动 `run_cn_ats_collect.sh moka`） | `build_ai_startup_reports.py moonshot` | `data/moka-moonshot/checkpoint.json` | 专题快照（2026-12-26） |
 | 13 | MiniMax 招聘双门户 | 飞书招聘门户（*.jobs.feishu.cn），搜索接口需 `_signature`；ego lite 浏览器内 JSON.parse 钩子取明文，`?current=N` 翻页 | ❌ | `config/feishu_boards.json` | `fetch_cn_ats_ego.mjs feishu`（驱动 `run_cn_ats_collect.sh feishu`） | `build_ai_startup_reports.py minimax` | `data/feishu-minimax-{campus,social}/checkpoint.json` | 专题快照（2026-12-26） |
+| 14 | 京东招聘全量 JD | 两个不同源：社招 zhaopin.jd.com（form-urlencoded）+ 校招/实习/TGT campus.jd.com（JSON，body 需 parameter 包裹）；ego lite 浏览器内同源 fetch，匿名 | ❌ | `config/jd_boards.json` | `fetch_jd_ego.mjs`（驱动 `run_jd_collect.sh`） | `build_jd_report.py`（主题 `ai_startup_dashboard.js`） | `data/jd-{social,campus-*}/checkpoint.json` | 专题快照（2026-12-26） |
 
 关联文件：技能词典 `config/skills_dict.json`、教程映射 `curriculum/skill_map.json`。
 
@@ -190,6 +191,16 @@ python3 scripts/build_ats_report.py
   - `python3 scripts/build_ai_startup_reports.py moonshot` → `reports/2026-12-26/月之暗面招聘专题.html` + `reports/2026-12-26/moonshot-jd/`（**113** 条、2 分片）。
   - `python3 scripts/build_ai_startup_reports.py minimax` → `reports/2026-12-26/MiniMax招聘专题.html` + `reports/2026-12-26/minimax-jd/`（**326** 条、4 分片；1 条社招 Legal 实习缺正文跳过，报告计数仍为 327）。
   - `python3 scripts/build_ai_startup_reports.py all` 一次构建两家；`--allow-partial` 允许未采完时出部分报告。
+
+### 京东（2026-12-26 快照，ego lite 浏览器）
+
+- 背景：12-09 裸请求 `zhaopin.jd.com/api/job/list` 返回 `{"error":"NotLogin"}` 被归类为「需登录，不接」，但那是错误路径；真实接口是 `POST /web/job/job_list`（form-urlencoded），ego lite 浏览器页面上下文内匿名可用，无需登录。
+- **两个不同源接口**（社招与校招/实习不在同一域，采集器需先导航到正确 origin 再同源 fetch）：
+  - 社招 `POST https://zhaopin.jd.com/web/job/job_list`：body `pageIndex=N&pageSize=100&workCityJson=[]&jobTypeJson=[]&jobSearch=&depTypeJson=[]`，响应**纯 JSON 数组**（无 total 包裹），每条含 `workContent`（职责全文）+ `qualification`（要求全文）、`positionName`、`positionDeptName`（京东物流/京东健康等）、`jobType`（运营类/研发类等）、`workCity`（省级）、`reqNumber`（JDZP 编号）、`publishTime`。pageSize 上限 **100**，约 **11 页 / 1,072 条**（探针标称 1,079，实际分页返回 1,072，7 条页间重复已去重）。越界页返回末页而非空，按返回条数 < pageSize 判断结束。
+  - 校招/实习/TGT `POST https://campus.jd.com/api/wx/position/page?type=<present|talent|internship>`：JSON body **必须含 `parameter` 包裹层**（`{pageSize, pageIndex, parameter:{positionName:"",planIdList:[],...}}`），否则 400/415。响应 `{success, body:{totalNumber, items[]}}`，items 含 `workContent`+`qualification` 完整正文、`education`/`workYears` 结构化字段、`jobDirection`、`planName`。pageSize 上限 **40**（50 截断）。**注意：`totalNumber` 与实际分页返回数不一致**（present 标称 91 实际返回 51；talent 标称 117 实际 77；internship 标称 102 实际 62），以分页实际返回为准。
+  - 项目类型来自 `GET /api/wx/position/getProjectList`：`talent`（TGT 顶尖青年技术天才计划）、`present`（应届生：JDS 新星/TET 管理培训生/新锐之星）、`internship`（实习生）。
+- 采集：`zsh scripts/run_jd_collect.sh` 循环 `ego-browser nodejs < scripts/fetch_jd_ego.mjs`；每轮每渠道最多 5 页、页间 3–6s 抖动、逐页原子落盘 `data/jd-<channel>/checkpoint.json`、按 id 去重（社招 positionId 与校招 publishId 命名空间不同，预期零重叠）。进度 `python3 -I scripts/jd_collect_status.py`：全完成 0、风控 2、进行中 1；驱动风控退出 3。本地控制 `data/jd-collect-config.json`（已 gitignore）。
+- 构建：`python3 scripts/build_jd_report.py` → `reports/2026-12-26/京东招聘专题.html` + `reports/2026-12-26/jd-jd/`（**1,262** 条完整 JD、13 个分片；社招 1,072 / 应届生 51 / TGT 77 / 实习 62）。复用双栏阅读器模板，京东红主题在 `ai_startup_dashboard.js`（CSS 变量驱动）。
 
 ## 七、报告发布规则（GitHub Pages）
 
