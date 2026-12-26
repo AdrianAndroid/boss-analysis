@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全景分析 · 2026-12-26</title>
+<meta name="description" content="8 家公司 13,000+ 条 JD 的技能需求全景、AI 转型缺口与学习优先级。">
+<style>:root {
+  color-scheme: light;
+  --ink: #14201d;
+  --muted: #556662;
+  --line: #dfe9e4;
+  --line-soft: #ecf3ef;
+  --canvas: #f3f7f5;
+  --paper: #ffffff;
+  --accent: #0f766e;
+  --accent-strong: #0b5a54;
+  --accent-soft: #e6f4ef;
+  --accent-tint: #cde9e1;
+  --radius: 18px;
+  --shadow-card: 0 1px 2px rgba(13, 43, 37, .05), 0 14px 34px -24px rgba(13, 43, 37, .35);
+  font-family: "Inter", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--canvas);
+  line-height: 1.6;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 460px at 88% -6%, rgba(160, 214, 197, .32), transparent 70%),
+    radial-gradient(760px 380px at 4% 12%, rgba(214, 233, 226, .5), transparent 70%),
+    var(--canvas);
+  background-attachment: fixed;
+}
+.page { width: min(1360px, calc(100% - 64px)); margin: 0 auto; padding: 26px 0 72px; counter-reset: section; }
+a { color: var(--accent); text-underline-offset: .22em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.back {
+  display: inline-flex; align-items: center; gap: 6px; margin-bottom: 16px;
+  padding: 6px 14px 6px 11px; border-radius: 999px; font-size: 13px; font-weight: 500;
+  text-decoration: none; color: var(--accent-strong); background: rgba(255, 255, 255, .75);
+  border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(13, 43, 37, .05);
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.back:hover { background: #fff; border-color: var(--accent-tint); transform: translateX(-2px); }
+
+h1, h2, h3, h4, h5, p, figure { margin: 0; }
+.hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  color: #f4fffb; border-radius: 26px; padding: clamp(26px, 4.4vw, 56px);
+  background: linear-gradient(132deg, #0c2a24 0%, #124036 48%, #1a5a49 100%);
+  box-shadow: 0 26px 60px -34px rgba(8, 38, 32, .85), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+.hero::before, .hero::after {
+  content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none;
+}
+.hero::before {
+  width: 420px; height: 420px; right: -110px; top: -190px;
+  background: radial-gradient(circle, rgba(126, 217, 190, .38), transparent 68%);
+}
+.hero::after {
+  width: 360px; height: 360px; left: -140px; bottom: -220px;
+  background: radial-gradient(circle, rgba(50, 141, 122, .5), transparent 70%);
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 13px; border-radius: 999px; font-size: 13px; letter-spacing: .02em;
+  color: #c6efe0; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16);
+}
+.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #7ee0bd; box-shadow: 0 0 0 4px rgba(126, 224, 189, .18); }
+h1 {
+  margin: 14px 0 6px; font-size: clamp(36px, 5vw, 64px); line-height: 1.1;
+  letter-spacing: -.035em; font-weight: 800;
+  background: linear-gradient(100deg, #ffffff 20%, #c8f0e2 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-subtitle { color: #cde7de; font-size: clamp(15px, 1.8vw, 20px); max-width: 52ch; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-top: 30px; }
+.kpis div {
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 14px; padding: 16px 18px; backdrop-filter: blur(4px);
+}
+.kpis div:first-child {
+  background: linear-gradient(140deg, #c9f2e2 0%, #9fe4cc 100%);
+  border-color: transparent; color: #0d332b;
+  box-shadow: 0 12px 28px -18px rgba(0, 0, 0, .55);
+}
+.kpis strong { display: block; font-size: clamp(27px, 3.8vw, 44px); line-height: 1.05; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.kpis span { display: block; margin-top: 7px; font-size: 13px; opacity: .88; }
+
+.findings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0 0; }
+.findings div {
+  position: relative; overflow: hidden; background: var(--paper); border: 1px solid var(--line);
+  border-radius: 14px; padding: 16px 18px 16px 20px; box-shadow: var(--shadow-card);
+}
+.findings div::before {
+  content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px;
+  border-radius: 4px; background: linear-gradient(180deg, #2fa88c, #0f766e);
+}
+.findings strong { color: var(--accent-strong); font-size: 14px; letter-spacing: .01em; }
+.findings p { font-size: 14px; color: var(--muted); margin-top: 4px; line-height: 1.6; }
+
+.report-section { margin-top: 46px; counter-increment: section; }
+h2 {
+  display: flex; align-items: center; gap: 12px;
+  font-size: clamp(23px, 2.8vw, 31px); line-height: 1.25; letter-spacing: -.02em;
+  padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line);
+}
+h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; padding: 4px 0; border-radius: 999px;
+  font-size: 12px; font-weight: 700; letter-spacing: .08em; font-variant-numeric: tabular-nums;
+  color: var(--accent-strong); background: var(--accent-soft); border: 1px solid var(--accent-tint);
+}
+.section-intro, .section-note { color: var(--muted); font-size: 14px; max-width: 98ch; margin: 0 0 16px; line-height: 1.72; }
+.section-note { margin: 16px 0 0; padding: 12px 16px; background: rgba(230, 244, 239, .55); border-radius: 10px; }
+.section-intro strong { color: var(--ink); }
+
+.chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; }
+.wide { grid-column: 1 / -1; }
+.ks-figure, .profile {
+  min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--paper); box-shadow: var(--shadow-card);
+  transition: box-shadow .22s ease, border-color .22s ease;
+}
+.ks-figure:hover, .profile:hover { border-color: #cfe3db; box-shadow: 0 1px 2px rgba(13, 43, 37, .05), 0 22px 42px -26px rgba(13, 43, 37, .42); }
+.ks-figure h3, .profile h3 { font-size: 17px; line-height: 1.35; letter-spacing: -.01em; }
+.ks-figure h3 { display: flex; align-items: center; gap: 9px; }
+.ks-figure h3::before {
+  content: ""; flex: none; width: 4px; height: 16px; border-radius: 3px;
+  background: linear-gradient(180deg, #34b295, #0f766e);
+}
+.ks-figure > p { font-size: 13px; color: var(--muted); margin: 6px 0 16px; }
+
+.bar-list { display: grid; gap: 9px; }
+.bar-row { display: grid; grid-template-columns: minmax(115px, 1.1fr) minmax(36px, 2fr) minmax(67px, auto); align-items: center; gap: 9px; font-size: 13px; }
+.track, .ks-track { display: block; height: 9px; background: #e9f1ed; border-radius: 4px; }
+.track i, .ks-track i { display: block; height: 100%; width: var(--size); background: var(--color, var(--accent)); border-radius: inherit; }
+.bar-value { text-align: right; white-space: nowrap; }
+.bar-value small { margin-left: 3px; }
+strong, b, .heatmap, .bar-value, .term-list span, .ks-lane { font-variant-numeric: tabular-nums; }
+small, .muted, .term-list span { color: var(--muted); }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line-soft); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { color: var(--muted); font-weight: 600; }
+th, td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+thead th { background: #f2f8f5; vertical-align: bottom; color: #3f524d; }
+tbody tr:nth-child(even) { background: #fafcfa; }
+tbody tr:last-child > * { border-bottom: 0; }
+.heatmap { table-layout: fixed; }
+.heatmap th:first-child { width: 24%; overflow-wrap: anywhere; }
+.heatmap td { text-align: center; padding: 3px 2px; vertical-align: middle; }
+.heatmap thead th:not(:first-child) { text-align: center; overflow-wrap: anywhere; }
+.heatmap td span { display: block; border-radius: 6px; padding: 5px 2px; background: rgba(16, 122, 102, var(--tint)); }
+.heatmap td b, .heatmap td small { display: block; line-height: 1.28; }
+.heatmap td small { font-size: 11px; }
+
+.profile { margin-bottom: 16px; }
+.profile:last-child { margin-bottom: 0; }
+.profile-title { display: flex; gap: 10px; align-items: baseline; }
+.profile-title h3 { font-size: 19px; font-weight: 700; }
+.profile-title .muted, .minor-label, .skill-slice h4 span { font-size: 12px; }
+.minor-label {
+  color: var(--accent-strong); font-weight: 600; letter-spacing: .04em; margin-top: 14px;
+}
+.examples { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; margin: 6px 0 14px; padding: 0; font-size: 13px; }
+.examples li { min-width: 0; overflow-wrap: anywhere; }
+.examples a {
+  display: inline-flex; padding: 4px 11px; border-radius: 999px; text-decoration: none;
+  background: var(--accent-soft); border: 1px solid var(--accent-tint); color: var(--accent-strong);
+  font-size: 12.5px; line-height: 1.4; transition: background .18s ease, border-color .18s ease;
+}
+.examples a:hover { background: #d9efe7; border-color: #a9d8c8; }
+.skill-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.skill-slice {
+  border: 1px solid var(--line); background: linear-gradient(180deg, #fbfdfc 0%, #f4faf7 100%);
+  min-width: 0; border-radius: 12px; padding: 12px; font-size: 12px;
+}
+.skill-slice h4 { font-size: 13px; color: var(--ink); }
+.skill-slice h4 span { color: var(--muted); font-weight: 500; margin-left: 3px; }
+.skill-slice h5 { font-size: 12px; margin-top: 10px; color: #176653; letter-spacing: .02em; }
+.term-list { margin: 4px 0 0; padding: 0; list-style: none; line-height: 1.55; }
+.term-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 6px; padding: 2px 0; border-bottom: 1px solid #e7eeea; }
+.term-list li:last-child { border-bottom: 0; }
+.term-list span { white-space: nowrap; }
+
+.ks-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0; font-size: 12px; color: var(--muted); }
+.ks-legend span { display: flex; align-items: center; gap: 5px; }
+.ks-legend i { display: inline-block; width: 10px; height: 10px; background: var(--color); border-radius: 3px; }
+.ks-columns { display: grid; grid-template-columns: repeat(var(--groups), minmax(0, 1fr)); gap: 6px; text-align: center; margin-bottom: 10px; }
+.ks-column-bars { height: 132px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid #9db7ae; background: repeating-linear-gradient(to top, transparent 0 32px, #e6efeb 32px 33px); }
+.ks-stack { width: min(56%, 46px); height: var(--size); display: flex; flex-direction: column-reverse; position: relative; }
+.ks-stack b { position: absolute; bottom: 100%; width: 100%; font-size: 12px; padding-bottom: 2px; }
+.ks-segment { background: var(--color); height: var(--size); }
+.ks-time { display: block; margin-top: 5px; font-size: 11px; line-height: 1.25; }
+.ks-pair { display: grid; grid-template-columns: minmax(75px, 1fr) minmax(0, 3fr); gap: 8px; margin: 8px 0; align-items: center; font-size: 13px; }
+.ks-lanes { display: grid; gap: 3px; }
+.ks-lane { display: grid; grid-template-columns: minmax(0, 1fr) 80px; align-items: center; gap: 7px; font-size: 11px; }
+
+.method {
+  list-style: none; margin: 0; padding: 20px 24px; font-size: 14px; color: var(--muted);
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-card); display: grid; gap: 10px;
+}
+.method li { position: relative; padding-left: 18px; line-height: 1.72; }
+.method li::before {
+  content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px;
+  border-radius: 50%; background: #7cc7b2;
+}
+.sources { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-size: 14px; }
+.sources a { font-weight: 500; }
+
+.report-footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px;
+  margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 12.5px;
+}
+
+@media (max-width: 1020px) {
+  .page { width: calc(100% - 36px); }
+  .chart-grid { grid-template-columns: minmax(0, 1fr); }
+  .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .page { width: calc(100% - 24px); padding-top: 16px; }
+  .hero { border-radius: 20px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .findings { grid-template-columns: 1fr; gap: 10px; }
+  .findings div, .ks-figure, .profile { padding: 14px; }
+  .skill-grid { gap: 10px; }
+  .bar-row { grid-template-columns: minmax(84px, 1.15fr) minmax(24px, 1.6fr) minmax(66px, auto); gap: 6px; }
+  th, td { font-size: 12px; padding: 6px 5px; }
+  .method { padding: 16px; }
+}
+@media (max-width: 520px) {
+  .skill-grid { grid-template-columns: minmax(0, 1fr); }
+  .heatmap.many-columns thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .heatmap.many-columns tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 3px 0; }
+  .heatmap.many-columns th[scope="row"] { grid-column: 1 / -1; width: auto; color: var(--ink); }
+  .heatmap.many-columns td { border-bottom: 0; }
+  .heatmap td .cell-label { display: block; font-size: 10px; }
+}
+@media (min-width: 521px) {
+  .heatmap td .cell-label { display: none; }
+}
+
+.chart-host { width: 100%; }
+.chart-host > div + div { margin-top: 8px; }
+.chart-ready .chart-fallback {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media print {
+  body { background: #fff; }
+  .hero { box-shadow: none; }
+  .ks-figure, .profile, .findings div { box-shadow: none; break-inside: avoid; }
+}
+</style>
+<style>
+:root{
+  --accent:#1a73e8; --accent-strong:#1557b0; --accent-soft:#e8f0fe; --accent-tint:#c5d8f8;
+  --chart-accent:#1a73e8; --chart-accent-strong:#1557b0; --chart-accent-light:#6b9bff;
+  --chart-accent-soft:#e8f0fe; --chart-accent-rgb:26,115,232;
+  --chart-ink:#141a2e; --chart-ink-soft:#3a4566; --chart-muted:#6b7594; --chart-line:#e4e9f8;
+}
+body{background:
+  radial-gradient(900px 460px at 88% -6%, rgba(26,115,232,.18), transparent 70%),
+  radial-gradient(760px 380px at 4% 12%, rgba(197,216,248,.5), transparent 70%), var(--canvas);}
+.hero{background:linear-gradient(132deg,#0a0e1f 0%,#1557b0 55%,#1a73e8 100%);
+  box-shadow:0 26px 60px -34px rgba(0,40,140,.85), inset 0 1px 0 rgba(255,255,255,.08);}
+.hero::before{background:radial-gradient(circle, rgba(120,160,255,.35), transparent 68%);}
+.hero::after{background:radial-gradient(circle, rgba(60,120,255,.4), transparent 70%);}
+.eyebrow{color:#c5d8f8;background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18);}
+.eyebrow::before{background:#8aadff;box-shadow:0 0 0 4px rgba(80,140,255,.22);}
+h1{background:linear-gradient(100deg,#ffffff 20%,#c5d8f8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero-subtitle{color:#d0dcff;}
+.kpis{grid-template-columns:repeat(5,minmax(0,1fr));}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.kpis div:first-child{background:linear-gradient(140deg,#d0dcff 0%,#8aadff 100%);border-color:transparent;color:#0a1a55;}
+.findings div::before{background:linear-gradient(180deg,#6b9bff,#1a73e8);}
+.ks-figure h3::before,.report-section h2 .num,.minor-label{accent-color:#1a73e8;}
+</style>
+<script defer src="../assets/echarts-6.0.0/echarts.min.js"></script>
+</head>
+<body>
+<main class="page">
+<a class="back" href="../../index.html">← 招聘分析首页</a>
+<header class="hero"><p class="eyebrow">跨公司岗位技能全景 · 2026-12-26 快照</p><h1>全景分析</h1><p class="hero-subtitle">8 家公司 13,000+ 条 JD 的技能需求全景、AI 转型缺口与学习优先级</p><div class="kpis"><div><strong>13,252</strong><span>总 JD 数</span></div><div><strong>8</strong><span>公司数</span></div><div><strong>40,878</strong><span>技能词命中</span></div><div><strong>3.1</strong><span>平均技能/岗</span></div><div><strong>462</strong><span>城市数</span></div></div></header>
+<section class="report-section"><h2>公司 JD 分布</h2><div class="chart-grid"><figure class="ks-figure"><h3>各公司 JD 数量</h3><p>按公司统计在招岗位总数。</p><div class="chart-visual" data-chart="bars"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["小米",3808],["腾讯",1899],["网易",2396],["美团",3413],["京东",1262],["月之暗面",113],["MiniMax",326],["拼多多",35]],"total":13252}</script><div class="chart-fallback"><div class="bar-list"><div class="bar-row"><span>小米</span><span class="track" aria-hidden="true"><i style="--size:100.000%"></i></span><span class="bar-value"><b>3,808</b> <small>28.7%</small></span></div><div class="bar-row"><span>腾讯</span><span class="track" aria-hidden="true"><i style="--size:49.869%"></i></span><span class="bar-value"><b>1,899</b> <small>14.3%</small></span></div><div class="bar-row"><span>网易</span><span class="track" aria-hidden="true"><i style="--size:62.920%"></i></span><span class="bar-value"><b>2,396</b> <small>18.1%</small></span></div><div class="bar-row"><span>美团</span><span class="track" aria-hidden="true"><i style="--size:89.627%"></i></span><span class="bar-value"><b>3,413</b> <small>25.8%</small></span></div><div class="bar-row"><span>京东</span><span class="track" aria-hidden="true"><i style="--size:33.141%"></i></span><span class="bar-value"><b>1,262</b> <small>9.5%</small></span></div><div class="bar-row"><span>月之暗面</span><span class="track" aria-hidden="true"><i style="--size:2.967%"></i></span><span class="bar-value"><b>113</b> <small>0.9%</small></span></div><div class="bar-row"><span>MiniMax</span><span class="track" aria-hidden="true"><i style="--size:8.561%"></i></span><span class="bar-value"><b>326</b> <small>2.5%</small></span></div><div class="bar-row"><span>拼多多</span><span class="track" aria-hidden="true"><i style="--size:0.919%"></i></span><span class="bar-value"><b>35</b> <small>0.3%</small></span></div></div></div></div></figure></div></section>
+<section class="report-section"><h2>技能族全景</h2><div class="chart-grid"><figure class="ks-figure"><h3>技能族跨公司覆盖</h3><p>命中一个技能族的任一词即计入；同一份 JD 可覆盖多个族。</p><div class="chart-visual" data-chart="heatmap"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["数据",[3455,796,212,431,1595,313,25,66,17]],["通用能力",[3054,873,127,677,1074,168,31,88,16]],["AI 基础",[2894,841,397,287,877,200,71,215,6]],["编程语言",[2719,1049,146,431,806,95,56,132,4]],["产品 / 运营",[2303,568,218,394,879,179,17,38,10]],["Agent 与编排",[1754,341,334,195,644,106,42,91,1]],["后端 / 云",[1575,553,216,195,325,92,42,149,3]],["经营 / 职能",[1491,461,71,183,595,119,19,41,2]],["质量与安全",[1472,434,235,191,352,99,33,125,3]],["设计 / 内容",[1417,369,143,524,301,42,12,20,6]],["销售 / 服务",[1409,395,64,128,455,338,15,13,1]],["AI 工程栈",[1095,390,92,104,313,70,29,95,2]],["移动端 / 跨端",[960,374,137,232,128,29,13,45,2]],["游戏",[590,11,85,491,3,0,0,0,0]],["音视频 / 通信",[219,97,34,35,21,17,1,13,1]]],"headings":["全样本","小米","腾讯","网易","美团","京东","月之暗面","MiniMax","拼多多"],"bases":[13252,3808,1899,2396,3413,1262,113,326,35]}</script><div class="chart-fallback"><div class="table-wrap"><table class="heatmap many-columns"><thead><tr><th scope="col">技能族</th><th scope="col">全样本</th><th scope="col">小米</th><th scope="col">腾讯</th><th scope="col">网易</th><th scope="col">美团</th><th scope="col">京东</th><th scope="col">月之暗面</th><th scope="col">MiniMax</th><th scope="col">拼多多</th></tr></thead><tbody><tr><th scope="row">数据</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.286"><b>3,455</b><small>26.1%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.247"><b>796</b><small>20.9%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.174"><b>212</b><small>11.2%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.225"><b>431</b><small>18.0%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.440"><b>1,595</b><small>46.7%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.276"><b>313</b><small>24.8%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.256"><b>25</b><small>22.1%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.242"><b>66</b><small>20.2%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.454"><b>17</b><small>48.6%</small></span></td></tr><tr><th scope="row">通用能力</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.263"><b>3,054</b><small>23.0%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.262"><b>873</b><small>22.9%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.140"><b>127</b><small>6.7%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.302"><b>677</b><small>28.3%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.326"><b>1,074</b><small>31.5%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.190"><b>168</b><small>13.3%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.296"><b>31</b><small>27.4%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.292"><b>88</b><small>27.0%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.433"><b>16</b><small>45.7%</small></span></td></tr><tr><th scope="row">AI 基础</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.254"><b>2,894</b><small>21.8%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.256"><b>841</b><small>22.1%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.247"><b>397</b><small>20.9%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.180"><b>287</b><small>12.0%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.283"><b>877</b><small>25.7%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.209"><b>200</b><small>15.8%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.550"><b>71</b><small>62.8%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.550"><b>215</b><small>66.0%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.219"><b>6</b><small>17.1%</small></span></td></tr><tr><th scope="row">编程语言</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.244"><b>2,719</b><small>20.5%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.297"><b>1,049</b><small>27.5%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.148"><b>146</b><small>7.7%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.225"><b>431</b><small>18.0%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.267"><b>806</b><small>23.6%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.146"><b>95</b><small>7.5%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.462"><b>56</b><small>49.6%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.394"><b>132</b><small>40.5%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.176"><b>4</b><small>11.4%</small></span></td></tr><tr><th scope="row">产品 / 运营</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.220"><b>2,303</b><small>17.4%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.202"><b>568</b><small>14.9%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.176"><b>218</b><small>11.5%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.213"><b>394</b><small>16.4%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.283"><b>879</b><small>25.8%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.196"><b>179</b><small>14.2%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.203"><b>17</b><small>15.0%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.177"><b>38</b><small>11.7%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.304"><b>10</b><small>28.6%</small></span></td></tr><tr><th scope="row">Agent 与编排</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.189"><b>1,754</b><small>13.2%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.157"><b>341</b><small>9.0%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.222"><b>334</b><small>17.6%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.151"><b>195</b><small>8.1%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.232"><b>644</b><small>18.9%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.153"><b>106</b><small>8.4%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.369"><b>42</b><small>37.2%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.299"><b>91</b><small>27.9%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.111"><b>1</b><small>2.9%</small></span></td></tr><tr><th scope="row">后端 / 云</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.179"><b>1,575</b><small>11.9%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.199"><b>553</b><small>14.5%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.175"><b>216</b><small>11.4%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.151"><b>195</b><small>8.1%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.161"><b>325</b><small>9.5%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.145"><b>92</b><small>7.3%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.369"><b>42</b><small>37.2%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.433"><b>149</b><small>45.7%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.154"><b>3</b><small>8.6%</small></span></td></tr><tr><th scope="row">经营 / 职能</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.174"><b>1,491</b><small>11.3%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.181"><b>461</b><small>12.1%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.118"><b>71</b><small>3.7%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.147"><b>183</b><small>7.6%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.221"><b>595</b><small>17.4%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.161"><b>119</b><small>9.4%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.216"><b>19</b><small>16.8%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.184"><b>41</b><small>12.6%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.133"><b>2</b><small>5.7%</small></span></td></tr><tr><th scope="row">质量与安全</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.173"><b>1,472</b><small>11.1%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.175"><b>434</b><small>11.4%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.183"><b>235</b><small>12.4%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.150"><b>191</b><small>8.0%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.167"><b>352</b><small>10.3%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.149"><b>99</b><small>7.8%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.309"><b>33</b><small>29.2%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.378"><b>125</b><small>38.3%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.154"><b>3</b><small>8.6%</small></span></td></tr><tr><th scope="row">设计 / 内容</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.170"><b>1,417</b><small>10.7%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.163"><b>369</b><small>9.7%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.146"><b>143</b><small>7.5%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.254"><b>524</b><small>21.9%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.156"><b>301</b><small>8.8%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.115"><b>42</b><small>3.3%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.170"><b>12</b><small>10.6%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.136"><b>20</b><small>6.1%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.219"><b>6</b><small>17.1%</small></span></td></tr><tr><th scope="row">销售 / 服务</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.170"><b>1,409</b><small>10.6%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.168"><b>395</b><small>10.4%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.115"><b>64</b><small>3.4%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.130"><b>128</b><small>5.3%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.190"><b>455</b><small>13.3%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.291"><b>338</b><small>26.8%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.190"><b>15</b><small>13.3%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.120"><b>13</b><small>4.0%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.111"><b>1</b><small>2.9%</small></span></td></tr><tr><th scope="row">AI 工程栈</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.152"><b>1,095</b><small>8.3%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.167"><b>390</b><small>10.2%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.126"><b>92</b><small>4.8%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.123"><b>104</b><small>4.3%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.159"><b>313</b><small>9.2%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.132"><b>70</b><small>5.5%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.282"><b>29</b><small>25.7%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.309"><b>95</b><small>29.1%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.133"><b>2</b><small>5.7%</small></span></td></tr><tr><th scope="row">移动端 / 跨端</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.144"><b>960</b><small>7.2%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.164"><b>374</b><small>9.8%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.144"><b>137</b><small>7.2%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.163"><b>232</b><small>9.7%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.118"><b>128</b><small>3.8%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.107"><b>29</b><small>2.3%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.176"><b>13</b><small>11.5%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.194"><b>45</b><small>13.8%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.133"><b>2</b><small>5.7%</small></span></td></tr><tr><th scope="row">游戏</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.123"><b>590</b><small>4.5%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.092"><b>11</b><small>0.3%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.124"><b>85</b><small>4.5%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.244"><b>491</b><small>20.5%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.091"><b>3</b><small>0.1%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">音视频 / 通信</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.102"><b>219</b><small>1.7%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.109"><b>97</b><small>2.5%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.103"><b>34</b><small>1.8%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.101"><b>35</b><small>1.5%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.095"><b>21</b><small>0.6%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.100"><b>17</b><small>1.3%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.097"><b>1</b><small>0.9%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.120"><b>13</b><small>4.0%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.111"><b>1</b><small>2.9%</small></span></td></tr></tbody></table></div></div></div></figure><figure class="ks-figure"><h3>高频技能 TOP 24</h3><p>同一技能在同一份 JD 中只计一次；占比以全部 JD 为分母。</p><div class="chart-visual" data-chart="bars"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["数据分析",2719],["大模型",2018],["团队协作",1778],["Agent",1647],["Python",1637],["稳定性",1101],["C++",1073],["逻辑思维",873],["项目管理",856],["用户体验",795],["SQL",726],["Java",635],["多模态",629],["性能优化",596],["深度学习",594],["分布式",583],["机器学习",578],["PyTorch",559],["Linux",499],["模型训练",476],["跨部门协作",472],["商务谈判",461],["C",436],["数据结构",436]],"total":13252}</script><div class="chart-fallback"><div class="bar-list"><div class="bar-row"><span>数据分析</span><span class="track" aria-hidden="true"><i style="--size:100.000%"></i></span><span class="bar-value"><b>2,719</b> <small>20.5%</small></span></div><div class="bar-row"><span>大模型</span><span class="track" aria-hidden="true"><i style="--size:74.218%"></i></span><span class="bar-value"><b>2,018</b> <small>15.2%</small></span></div><div class="bar-row"><span>团队协作</span><span class="track" aria-hidden="true"><i style="--size:65.392%"></i></span><span class="bar-value"><b>1,778</b> <small>13.4%</small></span></div><div class="bar-row"><span>Agent</span><span class="track" aria-hidden="true"><i style="--size:60.574%"></i></span><span class="bar-value"><b>1,647</b> <small>12.4%</small></span></div><div class="bar-row"><span>Python</span><span class="track" aria-hidden="true"><i style="--size:60.206%"></i></span><span class="bar-value"><b>1,637</b> <small>12.4%</small></span></div><div class="bar-row"><span>稳定性</span><span class="track" aria-hidden="true"><i style="--size:40.493%"></i></span><span class="bar-value"><b>1,101</b> <small>8.3%</small></span></div><div class="bar-row"><span>C++</span><span class="track" aria-hidden="true"><i style="--size:39.463%"></i></span><span class="bar-value"><b>1,073</b> <small>8.1%</small></span></div><div class="bar-row"><span>逻辑思维</span><span class="track" aria-hidden="true"><i style="--size:32.107%"></i></span><span class="bar-value"><b>873</b> <small>6.6%</small></span></div><div class="bar-row"><span>项目管理</span><span class="track" aria-hidden="true"><i style="--size:31.482%"></i></span><span class="bar-value"><b>856</b> <small>6.5%</small></span></div><div class="bar-row"><span>用户体验</span><span class="track" aria-hidden="true"><i style="--size:29.239%"></i></span><span class="bar-value"><b>795</b> <small>6.0%</small></span></div><div class="bar-row"><span>SQL</span><span class="track" aria-hidden="true"><i style="--size:26.701%"></i></span><span class="bar-value"><b>726</b> <small>5.5%</small></span></div><div class="bar-row"><span>Java</span><span class="track" aria-hidden="true"><i style="--size:23.354%"></i></span><span class="bar-value"><b>635</b> <small>4.8%</small></span></div><div class="bar-row"><span>多模态</span><span class="track" aria-hidden="true"><i style="--size:23.134%"></i></span><span class="bar-value"><b>629</b> <small>4.7%</small></span></div><div class="bar-row"><span>性能优化</span><span class="track" aria-hidden="true"><i style="--size:21.920%"></i></span><span class="bar-value"><b>596</b> <small>4.5%</small></span></div><div class="bar-row"><span>深度学习</span><span class="track" aria-hidden="true"><i style="--size:21.846%"></i></span><span class="bar-value"><b>594</b> <small>4.5%</small></span></div><div class="bar-row"><span>分布式</span><span class="track" aria-hidden="true"><i style="--size:21.442%"></i></span><span class="bar-value"><b>583</b> <small>4.4%</small></span></div><div class="bar-row"><span>机器学习</span><span class="track" aria-hidden="true"><i style="--size:21.258%"></i></span><span class="bar-value"><b>578</b> <small>4.4%</small></span></div><div class="bar-row"><span>PyTorch</span><span class="track" aria-hidden="true"><i style="--size:20.559%"></i></span><span class="bar-value"><b>559</b> <small>4.2%</small></span></div><div class="bar-row"><span>Linux</span><span class="track" aria-hidden="true"><i style="--size:18.352%"></i></span><span class="bar-value"><b>499</b> <small>3.8%</small></span></div><div class="bar-row"><span>模型训练</span><span class="track" aria-hidden="true"><i style="--size:17.506%"></i></span><span class="bar-value"><b>476</b> <small>3.6%</small></span></div><div class="bar-row"><span>跨部门协作</span><span class="track" aria-hidden="true"><i style="--size:17.359%"></i></span><span class="bar-value"><b>472</b> <small>3.6%</small></span></div><div class="bar-row"><span>商务谈判</span><span class="track" aria-hidden="true"><i style="--size:16.955%"></i></span><span class="bar-value"><b>461</b> <small>3.5%</small></span></div><div class="bar-row"><span>C</span><span class="track" aria-hidden="true"><i style="--size:16.035%"></i></span><span class="bar-value"><b>436</b> <small>3.3%</small></span></div><div class="bar-row"><span>数据结构</span><span class="track" aria-hidden="true"><i style="--size:16.035%"></i></span><span class="bar-value"><b>436</b> <small>3.3%</small></span></div></div></div></div></figure></div></section>
+<section class="report-section"><h2>核心技能跨公司对比</h2><div class="chart-grid"><figure class="ks-figure"><h3>核心技能跨公司对比</h3><p>TOP 18 技能在各公司的覆盖率；同一技能同一 JD 只计一次。</p><div class="chart-visual" data-chart="heatmap"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["数据分析",[2719,575,117,339,1377,249,12,38,12]],["大模型",[2018,523,258,128,716,159,64,168,2]],["团队协作",[1778,530,102,420,535,88,19,78,6]],["Agent",[1647,318,302,177,622,104,41,82,1]],["Python",[1637,657,82,302,387,68,35,104,2]],["稳定性",[1101,276,198,132,289,80,18,105,3]],["C++",[1073,541,32,212,164,42,15,65,2]],["逻辑思维",[873,249,3,188,365,42,6,8,12]],["项目管理",[856,272,30,112,369,55,4,12,2]],["用户体验",[795,238,97,142,264,34,8,8,4]],["SQL",[726,138,35,82,422,26,10,12,1]],["Java",[635,240,14,68,233,38,8,33,1]],["多模态",[629,195,118,30,178,56,6,44,2]],["性能优化",[596,183,95,179,77,18,8,35,1]],["深度学习",[594,262,33,25,191,51,9,22,1]],["分布式",[583,139,58,53,155,47,24,105,2]],["机器学习",[578,210,62,34,170,49,8,43,2]],["PyTorch",[559,264,31,27,149,41,8,37,2]]],"headings":["全样本","小米","腾讯","网易","美团","京东","月之暗面","MiniMax","拼多多"],"bases":[13252,3808,1899,2396,3413,1262,113,326,35]}</script><div class="chart-fallback"><div class="table-wrap"><table class="heatmap many-columns"><thead><tr><th scope="col">技能</th><th scope="col">全样本</th><th scope="col">小米</th><th scope="col">腾讯</th><th scope="col">网易</th><th scope="col">美团</th><th scope="col">京东</th><th scope="col">月之暗面</th><th scope="col">MiniMax</th><th scope="col">拼多多</th></tr></thead><tbody><tr><th scope="row">数据分析</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.244"><b>2,719</b><small>20.5%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.203"><b>575</b><small>15.1%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.136"><b>117</b><small>6.2%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.196"><b>339</b><small>14.1%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.393"><b>1,377</b><small>40.3%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.238"><b>249</b><small>19.7%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.170"><b>12</b><small>10.6%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.177"><b>38</b><small>11.7%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.347"><b>12</b><small>34.3%</small></span></td></tr><tr><th scope="row">大模型</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.204"><b>2,018</b><small>15.2%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.193"><b>523</b><small>13.7%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.192"><b>258</b><small>13.6%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.130"><b>128</b><small>5.3%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.247"><b>716</b><small>21.0%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.184"><b>159</b><small>12.6%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.515"><b>64</b><small>56.6%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.477"><b>168</b><small>51.5%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.133"><b>2</b><small>5.7%</small></span></td></tr><tr><th scope="row">团队协作</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.191"><b>1,778</b><small>13.4%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.194"><b>530</b><small>13.9%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.130"><b>102</b><small>5.4%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.221"><b>420</b><small>17.5%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.208"><b>535</b><small>15.7%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.142"><b>88</b><small>7.0%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.216"><b>19</b><small>16.8%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.269"><b>78</b><small>23.9%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.219"><b>6</b><small>17.1%</small></span></td></tr><tr><th scope="row">Agent</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.183"><b>1,647</b><small>12.4%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.153"><b>318</b><small>8.4%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.209"><b>302</b><small>15.9%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.145"><b>177</b><small>7.4%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.227"><b>622</b><small>18.2%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.152"><b>104</b><small>8.2%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.362"><b>41</b><small>36.3%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.279"><b>82</b><small>25.2%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.111"><b>1</b><small>2.9%</small></span></td></tr><tr><th scope="row">Python</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.183"><b>1,637</b><small>12.4%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.219"><b>657</b><small>17.3%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.122"><b>82</b><small>4.3%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.185"><b>302</b><small>12.6%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.175"><b>387</b><small>11.3%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.130"><b>68</b><small>5.4%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.322"><b>35</b><small>31.0%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.329"><b>104</b><small>31.9%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.133"><b>2</b><small>5.7%</small></span></td></tr><tr><th scope="row">稳定性</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.152"><b>1,101</b><small>8.3%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.144"><b>276</b><small>7.2%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.168"><b>198</b><small>10.4%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.131"><b>132</b><small>5.5%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.154"><b>289</b><small>8.5%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.138"><b>80</b><small>6.3%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.209"><b>18</b><small>15.9%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.332"><b>105</b><small>32.2%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.154"><b>3</b><small>8.6%</small></span></td></tr><tr><th scope="row">C++</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.151"><b>1,073</b><small>8.1%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.197"><b>541</b><small>14.2%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.103"><b>32</b><small>1.7%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.156"><b>212</b><small>8.8%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.126"><b>164</b><small>4.8%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.115"><b>42</b><small>3.3%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.190"><b>15</b><small>13.3%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.240"><b>65</b><small>19.9%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.133"><b>2</b><small>5.7%</small></span></td></tr><tr><th scope="row">逻辑思维</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.139"><b>873</b><small>6.6%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.139"><b>249</b><small>6.5%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.091"><b>3</b><small>0.2%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.149"><b>188</b><small>7.8%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.170"><b>365</b><small>10.7%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.115"><b>42</b><small>3.3%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.130"><b>6</b><small>5.3%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.108"><b>8</b><small>2.5%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.347"><b>12</b><small>34.3%</small></span></td></tr><tr><th scope="row">项目管理</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.138"><b>856</b><small>6.5%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.144"><b>272</b><small>7.1%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.102"><b>30</b><small>1.6%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.125"><b>112</b><small>4.7%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.171"><b>369</b><small>10.8%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.123"><b>55</b><small>4.4%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.117"><b>4</b><small>3.5%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.118"><b>12</b><small>3.7%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.133"><b>2</b><small>5.7%</small></span></td></tr><tr><th scope="row">用户体验</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.135"><b>795</b><small>6.0%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.137"><b>238</b><small>6.2%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.128"><b>97</b><small>5.1%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.134"><b>142</b><small>5.9%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.148"><b>264</b><small>7.7%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.110"><b>34</b><small>2.7%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.143"><b>8</b><small>7.1%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.108"><b>8</b><small>2.5%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.176"><b>4</b><small>11.4%</small></span></td></tr><tr><th scope="row">SQL</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.131"><b>726</b><small>5.5%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.117"><b>138</b><small>3.6%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.104"><b>35</b><small>1.8%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.116"><b>82</b><small>3.4%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.183"><b>422</b><small>12.4%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.105"><b>26</b><small>2.1%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.156"><b>10</b><small>8.8%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.118"><b>12</b><small>3.7%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.111"><b>1</b><small>2.9%</small></span></td></tr><tr><th scope="row">Java</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.126"><b>635</b><small>4.8%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.137"><b>240</b><small>6.3%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.096"><b>14</b><small>0.7%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.111"><b>68</b><small>2.8%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.141"><b>233</b><small>6.8%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.113"><b>38</b><small>3.0%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.143"><b>8</b><small>7.1%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.166"><b>33</b><small>10.1%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.111"><b>1</b><small>2.9%</small></span></td></tr><tr><th scope="row">多模态</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.126"><b>629</b><small>4.7%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.128"><b>195</b><small>5.1%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.137"><b>118</b><small>6.2%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.099"><b>30</b><small>1.3%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.129"><b>178</b><small>5.2%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.123"><b>56</b><small>4.4%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.130"><b>6</b><small>5.3%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.191"><b>44</b><small>13.5%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.133"><b>2</b><small>5.7%</small></span></td></tr><tr><th scope="row">性能优化</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.124"><b>596</b><small>4.5%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.126"><b>183</b><small>4.8%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.128"><b>95</b><small>5.0%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.146"><b>179</b><small>7.5%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.107"><b>77</b><small>2.3%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.101"><b>18</b><small>1.4%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.143"><b>8</b><small>7.1%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.171"><b>35</b><small>10.7%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.111"><b>1</b><small>2.9%</small></span></td></tr><tr><th scope="row">深度学习</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.124"><b>594</b><small>4.5%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.142"><b>262</b><small>6.9%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.103"><b>33</b><small>1.7%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.098"><b>25</b><small>1.0%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.132"><b>191</b><small>5.6%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.120"><b>51</b><small>4.0%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.150"><b>9</b><small>8.0%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.141"><b>22</b><small>6.7%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.111"><b>1</b><small>2.9%</small></span></td></tr><tr><th scope="row">分布式</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.123"><b>583</b><small>4.4%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.117"><b>139</b><small>3.7%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.113"><b>58</b><small>3.1%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.107"><b>53</b><small>2.2%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.124"><b>155</b><small>4.5%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.118"><b>47</b><small>3.7%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.249"><b>24</b><small>21.2%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.332"><b>105</b><small>32.2%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.133"><b>2</b><small>5.7%</small></span></td></tr><tr><th scope="row">机器学习</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.123"><b>578</b><small>4.4%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.131"><b>210</b><small>5.5%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.114"><b>62</b><small>3.3%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.101"><b>34</b><small>1.4%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.127"><b>170</b><small>5.0%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.119"><b>49</b><small>3.9%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.143"><b>8</b><small>7.1%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.189"><b>43</b><small>13.2%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.133"><b>2</b><small>5.7%</small></span></td></tr><tr><th scope="row">PyTorch</th><td><small class="cell-label" aria-hidden="true">全样本</small><span style="--tint:0.122"><b>559</b><small>4.2%</small></span></td><td><small class="cell-label" aria-hidden="true">小米</small><span style="--tint:0.142"><b>264</b><small>6.9%</small></span></td><td><small class="cell-label" aria-hidden="true">腾讯</small><span style="--tint:0.102"><b>31</b><small>1.6%</small></span></td><td><small class="cell-label" aria-hidden="true">网易</small><span style="--tint:0.098"><b>27</b><small>1.1%</small></span></td><td><small class="cell-label" aria-hidden="true">美团</small><span style="--tint:0.123"><b>149</b><small>4.4%</small></span></td><td><small class="cell-label" aria-hidden="true">京东</small><span style="--tint:0.114"><b>41</b><small>3.2%</small></span></td><td><small class="cell-label" aria-hidden="true">月之暗面</small><span style="--tint:0.143"><b>8</b><small>7.1%</small></span></td><td><small class="cell-label" aria-hidden="true">MiniMax</small><span style="--tint:0.175"><b>37</b><small>11.3%</small></span></td><td><small class="cell-label" aria-hidden="true">拼多多</small><span style="--tint:0.133"><b>2</b><small>5.7%</small></span></td></tr></tbody></table></div></div></div></figure></div></section>
+<section class="report-section"><h2>AI/Agent 深度分析</h2><div class="chart-grid"><figure class="ks-figure"><h3>AI/Agent 相关岗位分布</h3><p>标题或正文含 AI 核心技能的岗位共 3,167 条（23.9%）。</p><div class="chart-visual" data-chart="bars"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["美团",971],["小米",739],["腾讯",599],["网易",328],["MiniMax",232],["京东",214],["月之暗面",81],["拼多多",3]],"total":3167}</script><div class="chart-fallback"><div class="bar-list"><div class="bar-row"><span>美团</span><span class="track" aria-hidden="true"><i style="--size:100.000%"></i></span><span class="bar-value"><b>971</b> <small>30.7%</small></span></div><div class="bar-row"><span>小米</span><span class="track" aria-hidden="true"><i style="--size:76.107%"></i></span><span class="bar-value"><b>739</b> <small>23.3%</small></span></div><div class="bar-row"><span>腾讯</span><span class="track" aria-hidden="true"><i style="--size:61.689%"></i></span><span class="bar-value"><b>599</b> <small>18.9%</small></span></div><div class="bar-row"><span>网易</span><span class="track" aria-hidden="true"><i style="--size:33.780%"></i></span><span class="bar-value"><b>328</b> <small>10.4%</small></span></div><div class="bar-row"><span>MiniMax</span><span class="track" aria-hidden="true"><i style="--size:23.893%"></i></span><span class="bar-value"><b>232</b> <small>7.3%</small></span></div><div class="bar-row"><span>京东</span><span class="track" aria-hidden="true"><i style="--size:22.039%"></i></span><span class="bar-value"><b>214</b> <small>6.8%</small></span></div><div class="bar-row"><span>月之暗面</span><span class="track" aria-hidden="true"><i style="--size:8.342%"></i></span><span class="bar-value"><b>81</b> <small>2.6%</small></span></div><div class="bar-row"><span>拼多多</span><span class="track" aria-hidden="true"><i style="--size:0.309%"></i></span><span class="bar-value"><b>3</b> <small>0.1%</small></span></div></div></div></div></figure><figure class="ks-figure"><h3>AI 核心技能覆盖</h3><p>各技能在全部 JD 中的出现岗位数。</p><div class="chart-visual" data-chart="bars"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["大模型",1739],["agent",1619],["llm",754],["多模态",599],["rag",420],["强化学习",415],["智能体",355],["prompt",316],["aigc",241],["预训练",224],["微调",210],["生成式",194],["向量",67],["embedding",35],["检索增强",32]],"total":13252}</script><div class="chart-fallback"><div class="bar-list"><div class="bar-row"><span>大模型</span><span class="track" aria-hidden="true"><i style="--size:100.000%"></i></span><span class="bar-value"><b>1,739</b> <small>13.1%</small></span></div><div class="bar-row"><span>agent</span><span class="track" aria-hidden="true"><i style="--size:93.099%"></i></span><span class="bar-value"><b>1,619</b> <small>12.2%</small></span></div><div class="bar-row"><span>llm</span><span class="track" aria-hidden="true"><i style="--size:43.358%"></i></span><span class="bar-value"><b>754</b> <small>5.7%</small></span></div><div class="bar-row"><span>多模态</span><span class="track" aria-hidden="true"><i style="--size:34.445%"></i></span><span class="bar-value"><b>599</b> <small>4.5%</small></span></div><div class="bar-row"><span>rag</span><span class="track" aria-hidden="true"><i style="--size:24.152%"></i></span><span class="bar-value"><b>420</b> <small>3.2%</small></span></div><div class="bar-row"><span>强化学习</span><span class="track" aria-hidden="true"><i style="--size:23.864%"></i></span><span class="bar-value"><b>415</b> <small>3.1%</small></span></div><div class="bar-row"><span>智能体</span><span class="track" aria-hidden="true"><i style="--size:20.414%"></i></span><span class="bar-value"><b>355</b> <small>2.7%</small></span></div><div class="bar-row"><span>prompt</span><span class="track" aria-hidden="true"><i style="--size:18.171%"></i></span><span class="bar-value"><b>316</b> <small>2.4%</small></span></div><div class="bar-row"><span>aigc</span><span class="track" aria-hidden="true"><i style="--size:13.859%"></i></span><span class="bar-value"><b>241</b> <small>1.8%</small></span></div><div class="bar-row"><span>预训练</span><span class="track" aria-hidden="true"><i style="--size:12.881%"></i></span><span class="bar-value"><b>224</b> <small>1.7%</small></span></div><div class="bar-row"><span>微调</span><span class="track" aria-hidden="true"><i style="--size:12.076%"></i></span><span class="bar-value"><b>210</b> <small>1.6%</small></span></div><div class="bar-row"><span>生成式</span><span class="track" aria-hidden="true"><i style="--size:11.156%"></i></span><span class="bar-value"><b>194</b> <small>1.5%</small></span></div><div class="bar-row"><span>向量</span><span class="track" aria-hidden="true"><i style="--size:3.853%"></i></span><span class="bar-value"><b>67</b> <small>0.5%</small></span></div><div class="bar-row"><span>embedding</span><span class="track" aria-hidden="true"><i style="--size:2.013%"></i></span><span class="bar-value"><b>35</b> <small>0.3%</small></span></div><div class="bar-row"><span>检索增强</span><span class="track" aria-hidden="true"><i style="--size:1.840%"></i></span><span class="bar-value"><b>32</b> <small>0.2%</small></span></div></div></div></div></figure></div></section>
+<section class="report-section"><h2>移动端 → AI 转型缺口</h2><div class="chart-grid"><figure class="ks-figure"><h3>移动端 → AI 转型缺口</h3><p>同时含移动端和 AI 技能的岗位是转型窗口；纯 AI 岗位需要补的核心技能。</p><div class="table-wrap"><table><thead><tr><th>类别</th><th>岗位数</th><th>占比</th></tr></thead><tbody><tr><td>移动端岗位</td><td>1420</td><td>0.10715363718683972</td></tr><tr><td>AI 岗位</td><td>3167</td><td>0.2389827950498038</td></tr><tr><td>移动端 ∩ AI（转型窗口）</td><td>577</td><td>0.0435405976456384</td></tr><tr><td>纯 AI（无移动端）</td><td>2590</td><td>0.1954421974041654</td></tr></tbody></table></div></figure><figure class="ks-figure"><h3>转型需要补的 AI 技能</h3><p>在 AI 岗位中出现率高但在移动端岗位中出现率低的技能——差距越大越需要优先学。</p><div class="table-wrap"><table><thead><tr><th>技能</th><th>移动端覆盖率</th><th>AI 岗位覆盖率</th><th>缺口</th></tr></thead><tbody><tr><td>大模型</td><td>268 (18.9%)</td><td>1,739 (54.9%)</td><td>+36.0%</td></tr><tr><td>llm</td><td>194 (13.7%)</td><td>754 (23.8%)</td><td>+10.1%</td></tr><tr><td>agent</td><td>382 (26.9%)</td><td>1,619 (51.1%)</td><td>+24.2%</td></tr><tr><td>rag</td><td>143 (10.1%)</td><td>420 (13.3%)</td><td>+3.2%</td></tr><tr><td>微调</td><td>43 (3.0%)</td><td>210 (6.6%)</td><td>+3.6%</td></tr><tr><td>prompt</td><td>106 (7.5%)</td><td>316 (10.0%)</td><td>+2.5%</td></tr><tr><td>向量</td><td>24 (1.7%)</td><td>67 (2.1%)</td><td>+0.4%</td></tr><tr><td>embedding</td><td>8 (0.6%)</td><td>35 (1.1%)</td><td>+0.5%</td></tr><tr><td>预训练</td><td>24 (1.7%)</td><td>224 (7.1%)</td><td>+5.4%</td></tr><tr><td>强化学习</td><td>33 (2.3%)</td><td>415 (13.1%)</td><td>+10.8%</td></tr><tr><td>多模态</td><td>80 (5.6%)</td><td>599 (18.9%)</td><td>+13.3%</td></tr></tbody></table></div></figure></div></section>
+<section class="report-section"><h2>城市与门槛</h2><div class="chart-grid"><figure class="ks-figure"><h3>招聘城市 TOP 10</h3><p>多地点 JD 会计入多个城市。</p><div class="chart-visual" data-chart="bars"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["北京市",2861],["北京",2322],["上海",1169],["深圳",1144],["上海市",897],["南京",486],["深圳市",462],["武汉",297],["成都市",245],["广州市",210]],"total":13252}</script><div class="chart-fallback"><div class="bar-list"><div class="bar-row"><span>北京市</span><span class="track" aria-hidden="true"><i style="--size:100.000%"></i></span><span class="bar-value"><b>2,861</b> <small>21.6%</small></span></div><div class="bar-row"><span>北京</span><span class="track" aria-hidden="true"><i style="--size:81.160%"></i></span><span class="bar-value"><b>2,322</b> <small>17.5%</small></span></div><div class="bar-row"><span>上海</span><span class="track" aria-hidden="true"><i style="--size:40.860%"></i></span><span class="bar-value"><b>1,169</b> <small>8.8%</small></span></div><div class="bar-row"><span>深圳</span><span class="track" aria-hidden="true"><i style="--size:39.986%"></i></span><span class="bar-value"><b>1,144</b> <small>8.6%</small></span></div><div class="bar-row"><span>上海市</span><span class="track" aria-hidden="true"><i style="--size:31.353%"></i></span><span class="bar-value"><b>897</b> <small>6.8%</small></span></div><div class="bar-row"><span>南京</span><span class="track" aria-hidden="true"><i style="--size:16.987%"></i></span><span class="bar-value"><b>486</b> <small>3.7%</small></span></div><div class="bar-row"><span>深圳市</span><span class="track" aria-hidden="true"><i style="--size:16.148%"></i></span><span class="bar-value"><b>462</b> <small>3.5%</small></span></div><div class="bar-row"><span>武汉</span><span class="track" aria-hidden="true"><i style="--size:10.381%"></i></span><span class="bar-value"><b>297</b> <small>2.2%</small></span></div><div class="bar-row"><span>成都市</span><span class="track" aria-hidden="true"><i style="--size:8.563%"></i></span><span class="bar-value"><b>245</b> <small>1.8%</small></span></div><div class="bar-row"><span>广州市</span><span class="track" aria-hidden="true"><i style="--size:7.340%"></i></span><span class="bar-value"><b>210</b> <small>1.6%</small></span></div></div></div></div></figure><figure class="ks-figure"><h3>学历要求分布</h3><p>从任职要求文本提取最低学历。</p><div class="chart-visual" data-chart="bars"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["本科",5090],["硕士",716],["大专",664],["博士",267]],"total":13252}</script><div class="chart-fallback"><div class="bar-list"><div class="bar-row"><span>本科</span><span class="track" aria-hidden="true"><i style="--size:100.000%"></i></span><span class="bar-value"><b>5,090</b> <small>38.4%</small></span></div><div class="bar-row"><span>硕士</span><span class="track" aria-hidden="true"><i style="--size:14.067%"></i></span><span class="bar-value"><b>716</b> <small>5.4%</small></span></div><div class="bar-row"><span>大专</span><span class="track" aria-hidden="true"><i style="--size:13.045%"></i></span><span class="bar-value"><b>664</b> <small>5.0%</small></span></div><div class="bar-row"><span>博士</span><span class="track" aria-hidden="true"><i style="--size:5.246%"></i></span><span class="bar-value"><b>267</b> <small>2.0%</small></span></div></div></div></div></figure></div></section>
+<section class="report-section"><h2>学习优先级建议</h2><div class="chart-grid"><figure class="ks-figure"><h3>学习优先级建议</h3><p>基于全样本 AI 技能覆盖率排序；覆盖率 &gt;5% 优先学，1-5% 了解即可。</p><div class="table-wrap"><table><thead><tr><th>技能</th><th>覆盖岗位</th><th>覆盖率</th><th>优先级</th></tr></thead><tbody><tr><td>大模型</td><td>1739</td><td>13.1%</td><td>低频</td></tr><tr><td>agent</td><td>1619</td><td>12.2%</td><td>低频</td></tr><tr><td>llm</td><td>754</td><td>5.7%</td><td>低频</td></tr><tr><td>多模态</td><td>599</td><td>4.5%</td><td>低频</td></tr><tr><td>rag</td><td>420</td><td>3.2%</td><td>低频</td></tr><tr><td>强化学习</td><td>415</td><td>3.1%</td><td>低频</td></tr><tr><td>智能体</td><td>355</td><td>2.7%</td><td>低频</td></tr><tr><td>prompt</td><td>316</td><td>2.4%</td><td>低频</td></tr></tbody></table></div></figure></div></section>
+<section class="report-section"><h2>数据口径与来源</h2>
+        <ul class="method">
+          <li>采集时间 2026-12-26；8 家公司原始记录合计 13,253 条，去重后纳入分析 <strong>13,252</strong> 条
+          （小米 3,808 / 腾讯 1,899 /
+          网易 2,396 / 美团 3,413 /
+          京东 1,262 / 月之暗面 113 /
+          MiniMax 326 / 拼多多 35）。</li>
+          <li>技能按 <code>config/skills_learning.json</code> 词表匹配并合并同义词，覆盖 JD 正文与任职要求；
+          比例衡量词的提及，可能受同义词遗漏、语义歧义与文案详略影响。学历与年限由正文正则提取。</li>
+          <li>各公司数据来自官方招聘网站公开接口，ego lite 浏览器内同源只读采集，匿名可访问。</li>
+        </ul>
+        <p class="sources">
+          <a href="https://adrianandroid.github.io/boss-analysis/">全部专题报告入口</a>
+        </p>
+    </section>
+<footer class="report-footer">
+  <span>全景分析 · 2026-12-26 快照</span>
+  <span>8 家公司 · 13,252 条 JD · 图表由 ECharts 渲染，离线可看</span>
+</footer>
+</main>
+<script>(() => {
+  const cssVar = (name, fallback) => (getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback);
+  const ink = cssVar('--chart-ink', '#1f2430');
+  const inkSoft = cssVar('--chart-ink-soft', '#41485a');
+  const muted = cssVar('--chart-muted', '#6b7280');
+  const line = cssVar('--chart-line', '#e8ebf2');
+  const accent = cssVar('--chart-accent', '#5b5bd6');
+  const accentStrong = cssVar('--chart-accent-strong', '#4444c7');
+  const accentLight = cssVar('--chart-accent-light', '#9a9af2');
+  const accentSoft = cssVar('--chart-accent-soft', '#eef0ff');
+  const accentRgb = cssVar('--chart-accent-rgb', '91,91,214');
+  const formatCount = new Intl.NumberFormat('zh-CN').format;
+  const tooltipBase = {
+    backgroundColor: 'rgba(17, 19, 28, .94)',
+    borderWidth: 0,
+    padding: [8, 11],
+    textStyle: { color: '#f7f8ff', fontSize: 12, lineHeight: 18 },
+    extraCssText: 'border-radius:9px;box-shadow:0 10px 26px -14px rgba(0,0,0,.55);'
+  };
+
+  function rate(count, base) {
+    return base ? 100 * count / base : 0;
+  }
+
+  function percent(value) {
+    return value.toFixed(1) + '%';
+  }
+
+  function categoryAxis(data, axisLabel) {
+    return {
+      type: 'category', data,
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: { interval: 0, color: muted, fontSize: 11, ...axisLabel }
+    };
+  }
+
+  function horizontal(data, width, paired) {
+    const labels = data.rows.map(([label]) => label);
+    const labelWidth = Math.min(paired ? 94 : 146, Math.round(width * (paired ? 0.26 : 0.34)));
+    const label = { show: true, position: 'right', color: inkSoft, fontSize: paired ? 10.5 : 11 };
+    const style = { borderRadius: [0, 5, 5, 0] };
+    const series = paired ? data.series.map((name, index) => ({
+      name,
+      type: 'bar',
+      barMaxWidth: 8,
+      itemStyle: { ...style, color: data.colors[index] },
+      label: { ...label, formatter: ({ data }) => data.text },
+      data: data.rows.map(([, counts]) => {
+        const count = counts[index];
+        const value = rate(count, data.bases[index]);
+        return {
+          value,
+          text: formatCount(count),
+          count,
+          pct: percent(value)
+        };
+      })
+    })) : [{
+      name: 'JD 数',
+      type: 'bar',
+      barMaxWidth: 14,
+      showBackground: true,
+      backgroundStyle: { color: accentSoft, borderRadius: 5 },
+      itemStyle: {
+        ...style,
+        color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+          { offset: 0, color: accentStrong },
+          { offset: 1, color: accentLight }
+        ])
+      },
+      label: { ...label, formatter: ({ data }) => data.text },
+      data: data.rows.map(([, count]) => ({
+        value: count,
+        text: formatCount(count) + ' · ' + percent(rate(count, data.total)),
+        count,
+        pct: percent(rate(count, data.total))
+      }))
+    }];
+
+    const max = Math.max(1, ...series.flatMap(({ data }) => data.map(point => point.value)));
+    return {
+      height: labels.length * (paired ? 46 : 31) + (paired ? 18 : 14),
+      option: {
+        tooltip: {
+          ...tooltipBase,
+          trigger: 'item',
+          formatter: ({ name, seriesName, data }) => {
+            const value = paired ? `${formatCount(data.count)} 条 · ${data.pct}` : `${data.text}`;
+            const title = seriesName && seriesName !== 'JD 数' ? `${name} · ${seriesName}` : name;
+            return `<b>${title}</b><br/>${paired ? '命中' : 'JD 数'}：${value}`;
+          }
+        },
+        grid: { top: 6, bottom: 6, left: labelWidth + 5, right: paired ? 88 : 76 },
+        xAxis: { type: 'value', show: false, max },
+        yAxis: {
+          ...categoryAxis(labels, { width: labelWidth - 7, overflow: 'break', lineHeight: 12 }),
+          inverse: true
+        },
+        series
+      }
+    };
+  }
+
+  function columns(data, width) {
+    const sums = data.rows.map(([, counts]) => counts.reduce((a, b) => a + b, 0));
+    const chart = {
+      height: 212,
+      option: {
+        tooltip: {
+          ...tooltipBase,
+          trigger: 'axis',
+          axisPointer: { type: 'shadow', shadowStyle: { color: `rgba(${accentRgb}, .08)` } },
+          formatter: params => {
+            const index = params[0].dataIndex;
+            const [label] = data.rows[index];
+            const values = data.rows[index][1];
+            const total = values.reduce((a, b) => a + b, 0);
+            const rows = data.series.map((name, i) => {
+              const dot = `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;background:${data.colors[i]}"></span>`;
+              return `<div>${dot}${name}：${formatCount(values[i])}</div>`;
+            }).join('');
+            return `<b>${label}</b>${rows}<div style="margin-top:4px;padding-top:4px;border-top:1px solid rgba(255,255,255,.18)">合计：${formatCount(total)} 条</div>`;
+          }
+        },
+        grid: { top: 20, bottom: 56, left: 26, right: 5 },
+        xAxis: {
+          type: 'category',
+          data: data.rows.map(([label]) => label.replace('—', '\n')),
+          axisLine: { show: false },
+          axisTick: { show: false },
+          axisLabel: {
+            interval: 0,
+            color: muted,
+            fontSize: width < 360 ? 10 : 11,
+            lineHeight: 12,
+            formatter: (value, index) => value + '\n{total|共 ' + sums[index] + ' 条}',
+            rich: {
+              total: { color: inkSoft, fontSize: 10, fontWeight: 600, lineHeight: 14 }
+            }
+          }
+        },
+        yAxis: {
+          type: 'value',
+          minInterval: 1,
+          splitNumber: 3,
+          axisLabel: { color: muted, fontSize: 10 },
+          splitLine: { lineStyle: { color: line } }
+        },
+        series: data.series.map((name, index) => ({
+          name,
+          type: 'bar',
+          stack: 'jd',
+          barMaxWidth: 52,
+          itemStyle: { color: data.colors[index] },
+          data: data.rows.map(([, counts]) => counts[index])
+        }))
+      }
+    };
+    return chart;
+  }
+
+  function heatmaps(data, width) {
+    const labelWidth = Math.min(146, Math.round(width * 0.31));
+    const maxColumns = Math.max(1, Math.floor((width - labelWidth - 8) / 49));
+    const groups = [];
+    for (let start = 0; start < data.headings.length; start += maxColumns) {
+      const headings = data.headings.slice(start, start + maxColumns);
+      const cellWidth = (width - labelWidth - 8) / headings.length;
+      const points = data.rows.flatMap(([, values], row) => headings.map((_, column) => {
+        const index = start + column;
+        const count = values[index];
+        const value = rate(count, data.bases[index]);
+        const opacity = count ? 0.09 + Math.min(0.44, value * 0.0075) : 0;
+        return {
+          value: [column, row, value],
+          count,
+          pct: percent(value),
+          label: { color: count ? ink : '#b6bccb' },
+          text: formatCount(count) + '\n' + percent(value),
+          itemStyle: { color: `rgba(${accentRgb},` + opacity + ')' }
+        };
+      }));
+      groups.push({
+        height: data.rows.length * 34 + 44,
+        option: {
+          tooltip: {
+            ...tooltipBase,
+            trigger: 'item',
+            formatter: ({ data: point }) => {
+              const row = data.rows[point.value[1]][0];
+              const heading = data.headings[point.value[0]];
+              return `<b>${row}</b><br/>${heading}：${formatCount(point.count)} 条 · ${point.pct}`;
+            }
+          },
+          grid: { top: 39, bottom: 5, left: labelWidth, right: 5 },
+          xAxis: {
+            ...categoryAxis(headings, { width: cellWidth - 3, overflow: 'break', lineHeight: 12 }),
+            position: 'top'
+          },
+          yAxis: {
+            ...categoryAxis(data.rows.map(([name]) => name), {
+              width: labelWidth - 8, overflow: 'break', lineHeight: 12
+            }),
+            inverse: true
+          },
+          series: [{
+            type: 'heatmap',
+            data: points,
+            itemStyle: { borderColor: '#fff', borderWidth: 2, borderRadius: 5 },
+            label: { show: true, color: ink, fontSize: 11, lineHeight: 13, formatter: ({ data }) => data.text }
+          }]
+        }
+      });
+    }
+    return groups;
+  }
+
+  function update(visual) {
+    const host = visual.querySelector('.chart-host');
+    const data = JSON.parse(visual.querySelector('script').textContent);
+    let lastWidth;
+    let charts = [];
+
+    const draw = () => {
+      const width = Math.floor(visual.getBoundingClientRect().width);
+      if (!width || width === lastWidth) return;
+      lastWidth = width;
+      charts.forEach(chart => chart.dispose());
+      charts = [];
+      host.replaceChildren();
+      try {
+        const kind = visual.dataset.chart;
+        const layouts = kind === 'heatmap' ? heatmaps(data, width) : [
+          kind === 'columns' ? columns(data, width) : horizontal(data, width, kind === 'paired')
+        ];
+        for (const { height, option } of layouts) {
+          const panel = document.createElement('div');
+          host.append(panel);
+          panel.style.height = height + 'px';
+          const chart = echarts.init(panel, null, { renderer: 'svg', width, height });
+          charts.push(chart);
+          chart.setOption({
+            animation: true,
+            animationDuration: 520,
+            animationEasing: 'cubicOut',
+            textStyle: { fontFamily: 'Inter, system-ui, PingFang SC, Microsoft YaHei, sans-serif' },
+            ...option
+          });
+        }
+        visual.classList.add('chart-ready');
+      } catch (error) {
+        charts.forEach(chart => chart.dispose());
+        charts = [];
+        host.replaceChildren();
+        visual.classList.remove('chart-ready');
+        console.error('招聘图表加载失败', error);
+      }
+    };
+    draw();
+    new ResizeObserver(draw).observe(visual);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    if (!window.echarts) return;
+    document.querySelectorAll('.chart-visual').forEach(update);
+  });
+})();
+</script>
+</body>
+</html>

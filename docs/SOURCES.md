@@ -230,6 +230,12 @@ python3 scripts/build_ats_report.py
 - 采集：`zsh scripts/run_cn_public_collect.sh` 循环 `ego-browser nodejs < scripts/fetch_cn_public_ego.mjs`；每轮每板最多 5 页、页间 3–6s 抖动。进度 `python3 -I scripts/cn_public_collect_status.py`。本地控制 `data/cn-public-collect-config.json`（已 gitignore）。
 - 构建：`python3 scripts/build_cn_public_reports.py all` → 三个专题 + 三个阅读器（腾讯蓝 / 网易红 / 美团黄主题）。
 
+### 跨公司全景分析（2026-12-26）
+
+- 汇总 8 家公司全部 checkpoint（小米/腾讯/网易/美团/京东/月之暗面/MiniMax/拼多多），去重后 **13,252** 条 JD。
+- 分析维度：公司 JD 分布、技能族热力图、核心技能跨公司对比、AI/Agent 深度分析、移动端→AI 转型缺口（含需要补的 AI 技能清单）、城市/学历门槛、学习优先级建议。
+- 构建：`python3 scripts/build_landscape_report.py` → `reports/2026-12-26/全景分析.html`。
+
 ## 七、报告发布规则（GitHub Pages）
 
 **硬规则：任何分析报告产出后，只要能发布就必须发布到 Pages，不允许只留在本地。**
