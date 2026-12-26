@@ -38,6 +38,8 @@ python3 scripts/build_ats_report.py
 | 9 | 实习僧 / V2EX / 电鸭 | SSR HTML + 社区 API | ❌ | 待建 | 待写 | 待写 | — | 按周 |
 | 10 | 快手 / 百度 / 阿里巴巴 招聘官网全量 JD | 官网 SPA + 浏览器内同源 JSON/表单接口（复用用户登录会话，不导出凭据） | 快手：浏览器登录；百度：浏览器登录；阿里：匿名 | — | 快手：浏览器断点采集；百度/阿里：`fetch_*_ego.mjs`（ego-browser） | `build_kuaishou_report.py` / `build_baidu_report.py` / `build_alibaba_report.py` + 对应 `build_*_jd.py` | `data/kuaishou-*/`、`data/baidu-*/`、`data/alibaba-*/checkpoint.json` | 专题快照（不定期） |
 | 11 | 小米招聘官网全量 JD | 官网 SPA + MiWAF；ego lite 浏览器内同源 JSON 接口（匿名） | ❌ | `config/xiaomi_boards.json` | `fetch_xiaomi_ego.mjs`（ego-browser） | `build_xiaomi_report.py` / `build_xiaomi_jd.py`（主题 `xiaomi_dashboard.py/.js`） | `data/xiaomi-<channel>/checkpoint.json` | 专题快照（2026-12-26） |
+| 12 | 月之暗面 Moonshot（Kimi）招聘板 | Moka ATS（app.mokahr.com），jobs/v2 响应加密；ego lite 浏览器内 JSON.parse 钩子取解密明文 | ❌ | `config/moka_boards.json` | `fetch_cn_ats_ego.mjs moka`（驱动 `run_cn_ats_collect.sh moka`） | `build_ai_startup_reports.py moonshot` | `data/moka-moonshot/checkpoint.json` | 专题快照（2026-12-26） |
+| 13 | MiniMax 招聘双门户 | 飞书招聘门户（*.jobs.feishu.cn），搜索接口需 `_signature`；ego lite 浏览器内 JSON.parse 钩子取明文，`?current=N` 翻页 | ❌ | `config/feishu_boards.json` | `fetch_cn_ats_ego.mjs feishu`（驱动 `run_cn_ats_collect.sh feishu`） | `build_ai_startup_reports.py minimax` | `data/feishu-minimax-{campus,social}/checkpoint.json` | 专题快照（2026-12-26） |
 
 关联文件：技能词典 `config/skills_dict.json`、教程映射 `curriculum/skill_map.json`。
 
@@ -176,6 +178,18 @@ python3 scripts/build_ats_report.py
 - 渠道规模（2026-12-26）：社招 **1,995**（20 页）、校招 **1,060**（11 页）、实习 **576**（6 页）、顶尖人才 **177**（2 页）；不带 `type` 的 total=**3,631** = 社招+校招+实习。顶尖人才是跨渠道精选子集（160 条校招 type=2 + 17 条实习 type=3），按官网 `id` 全局去重并统一归组后四组为 社招 1,995 / 校招 900 / 实习 559 / 顶尖人才 177，合计仍为 3,631。
 - 采集：`zsh scripts/run_xiaomi_collect.sh` 循环 `"$HOME/.local/bin/ego-browser" nodejs < scripts/fetch_xiaomi_ego.mjs`；每轮每渠道最多 5 页、页间 3–6s 随机抖动、逐页原子落盘 `data/xiaomi-<channel>/checkpoint.json`、渠道内按 `id` 去重。进度 `python3 -I scripts/xiaomi_collect_status.py`：全完成退出 0、风控停止 2、进行中 1；驱动遇 2 以退出码 3 停止。本地控制文件 `data/xiaomi-collect-config.json`（`{channels?,maxPagesPerChannel?,maxRunMs?}`，已 gitignore）。命中 401/403/412/429、MiWAF 拦截 HTML 或风控文案时写 `failure.risk=true` 立即停止，不自动重试、不绕过，交用户在 ego 窗口人工确认后续采。
 - 构建：`python3 scripts/build_xiaomi_report.py` → `reports/2026-12-26/小米招聘专题.html`（以一级部门为分类轴；学历与工作年限由任职要求正则提取，报告中已标注为文本提取口径）；`python3 scripts/build_xiaomi_jd.py` → `reports/2026-12-26/xiaomi-jd/`（**3,627** 条完整 JD、37 个分片；4 条社招 JD 的 `requirement` 为空被阅读器跳过，报告计数仍保留）。复用双栏阅读器模板，小米橙主题在 `scripts/xiaomi_dashboard.py` / `xiaomi_dashboard.js`。
+
+### 月之暗面 / MiniMax（2026-12-26 快照，Moka 与飞书招聘门户）
+
+两家 AI 初创官网都是 SPA，12-09 探测只拿到外壳；2026-12-26 用 ego lite 侦察确认分别托管在 **Moka** 与**飞书招聘**，且两个平台的列表接口都不能用裸请求直接复用，统一改用「CDP 预置 JSON.parse 钩子 + 分页 URL」采集（`scripts/fetch_cn_ats_ego.mjs`，平台由驱动在源码前注入 `globalThis.ATS_PLATFORM`，因为 ego node 不透传环境变量/脚本参数）。
+
+- **月之暗面 Moonshot（Kimi）→ Moka**：招聘入口 `https://careers.kimi.com/` 的「加入我们」指向 `https://app.mokahr.com/apply/moonshot/148506#/jobs`（页面标题「Kimi社会招聘」，但一板含全职/实习等性质，2026-12-26 在岗 **113** 条全部为全职）。列表接口 `POST /api/outer/ats-apply/website/jobs/v2` 响应体加密（`{data: 密文, necromancer}`，前端解密后 `JSON.parse`）；钩子匹配 `data.jobStats + data.jobs`。分页 `#/jobs?page=<n>`，pageSize=30（4 页）。每条含 `jobDescription`（HTML 全文，职责要求合并）、`zhineng.name`（职能类，如 技术类/Technical、产品类/Product）、`commitment`、`locations[{provinceName,cityName,country}]`、`prior`（急招）、`publishedAt`；详情 URL 为 `#/job/<uuid>`。
+- **MiniMax → 飞书招聘双门户**：`https://www.minimax.cn/careers` 的按钮分别指向校招 storefront `https://vrfi1sk8a0.jobs.feishu.cn/379481/`（2027 校招/2028 实习/日常实习/Top Talent，**119** 条，`recruit_type.parent=校招`，commitment 实习 82/正式 37）与社招门户 `https://vrfi1sk8a0.jobs.feishu.cn/index/`（**208** 条，`parent=社招`，全职 194/实习 8/外包 4/顾问 2）；两门户 id **零重叠**，合计 **327**。列表接口 `GET /api/v1/search/job/posts?...&current=<n>&limit=10&portal_type=6&_signature=<webmssdk 签名>`：裸 fetch（含原样复用签名）会回退成「字节跳动猎头平台」HTML，不逆向签名；钩子匹配 `data.job_post_list`，用 `?current=<n>` 直接翻页（社招 21 页、校招 12 页）。列表项的 `description`/`requirement` 即完整纯文本 JD（已与详情接口 `data.job_post_detail` 比对长度一致）；另有 `city_list`、`recruit_type{name,parent.name}`、`tag_list[{name:紧急/高优}]`、毫秒 `publish_time`；**列表不返回职位类别**（`job_function/job_category/job_subject` 多为 null 或招聘项目本地化对象），报告的职位族由标题规则归纳（`build_ai_startup_reports.py` 的 `FAMILY_RULES`），与官网筛选大类对齐。
+- 采集：`zsh scripts/run_cn_ats_collect.sh moka` 与 `... feishu`（顺序执行即可，各自独立任务空间 `moka-<board>-collect` / `feishu-<board>-collect`；每轮每板最多 4 页、页间 3–6s 抖动、逐页原子落盘 `data/<platform>-<board>/checkpoint.json`、按 id 去重）；进度 `python3 -I scripts/cn_ats_collect_status.py [moka|feishu]`（0 完成 / 1 进行中 / 2 风控；驱动风控退出 3）。本地控制 `data/<platform>-collect-config.json`（已 gitignore）。
+- 构建（两家共用一个构建器 + 通用图表脚本 `scripts/ai_startup_dashboard.js`，主题色走 CSS 变量）：
+  - `python3 scripts/build_ai_startup_reports.py moonshot` → `reports/2026-12-26/月之暗面招聘专题.html` + `reports/2026-12-26/moonshot-jd/`（**113** 条、2 分片）。
+  - `python3 scripts/build_ai_startup_reports.py minimax` → `reports/2026-12-26/MiniMax招聘专题.html` + `reports/2026-12-26/minimax-jd/`（**326** 条、4 分片；1 条社招 Legal 实习缺正文跳过，报告计数仍为 327）。
+  - `python3 scripts/build_ai_startup_reports.py all` 一次构建两家；`--allow-partial` 允许未采完时出部分报告。
 
 ## 七、报告发布规则（GitHub Pages）
 

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniMax 招聘 · 完整 JD 索引</title>
+<link rel="stylesheet" href="site.css">
+<style>:root{--bg:#faf9ff;--ink:#201a33;--muted:#6f6790;--line:#e9e6f8;--accent:#5144e0;--tint:#f0efff;}.hero{border-color:#d3ccff;background:linear-gradient(140deg,#f0efff 0%,#faf9ff 60%,#e6e1ff 100%);}:focus-visible{outline-color:#6a5cff;}.job-card[aria-current="true"],.job-card:hover{color:#5144e0;}</style>
+<script defer src="reader.js"></script>
+</head>
+<body>
+<main class="shell jd-reader">
+<nav class="nav" aria-label="专题导航"><a href="../../../index.html">招聘分析首页</a><a href="../MiniMax招聘专题.html">MiniMax 招聘专题 →</a></nav>
+<header class="hero">
+  <p class="overline">MiniMax 招聘 · 2026-12-26 快照</p>
+  <h1>完整 JD 索引</h1>
+  <p>查看 326 条职位的完整职责与任职要求，按职位 ID 精确定位。</p>
+</header>
+<div class="results-layout">
+  <section class="panel list-panel" aria-labelledby="list-title">
+    <div class="panel-header"><h2 id="list-title">职位列表</h2><p id="count" role="status">正在读取索引</p></div>
+    <div class="control-panel" role="group" aria-label="职位筛选">
+      <label class="wide">搜索职位、职位族或职位 ID<input id="query" type="search" placeholder="例如：大模型、Agent、数据分析、7712674789" autocomplete="off"></label>
+      <label>职位族<select id="category"><option value="">全部类别</option></select></label>
+      <label>工作地点<select id="city"><option value="">全部地点</option></select></label>
+      <label>招聘类型<select id="direction"><option value="">全部</option></select></label>
+      <button id="clear" type="button">清除筛选</button>
+    </div>
+    <ul id="job-list" class="job-list"></ul>
+    <nav class="pagination" aria-label="职位分页"><button id="previous" type="button" disabled>上一页</button><span id="page-label"></span><button id="next" type="button" disabled>下一页</button></nav>
+  </section>
+  <section class="panel detail-panel" id="detail" aria-labelledby="detail-title">
+    <a class="back-to-index" href="#list-title">↑ 返回职位索引</a>
+    <h2 id="detail-title">职位详情</h2>
+    <p id="detail-status" role="status">从列表选择一条职位，或用 ID 搜索。</p>
+    <div id="detail-body" hidden>
+      <p id="detail-meta" class="detail-meta"></p>
+      <p id="detail-origin" class="detail-meta"></p>
+      <p class="detail-links"><a id="official" target="_blank" rel="noopener">打开官网原页 ↗</a> <a id="permalink">此职位的固定链接</a></p>
+      <h3>职位描述</h3><div class="jd-body" id="description"></div>
+      <h3>任职要求</h3><div class="jd-body" id="requirements"></div>
+    </div>
+  </section>
+</div>
+<aside class="panel note"><h2>来源与索引口径</h2><p>来源为 MiniMax 飞书招聘双门户 2026-12-26 快照（校招 storefront 379481 与社招 /index/），经 ego lite 浏览器内 JSON.parse 钩子捕获页面自身签名请求的明文响应，未逆向 _signature、未导出登录态。两个门户的同一职位按 id 去重；招聘类型（社招/校招）与职位性质（全职/实习）沿用飞书字段。JD 正文按原有段落换行显示，岗位招聘状态以官网为准。</p><p id="scope-note"></p></aside>
+</main>
+</body>
+</html>

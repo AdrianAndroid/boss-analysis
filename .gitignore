@@ -44,3 +44,9 @@ data/alibaba-collect-config.json
 # 小米官网全量快照原始 checkpoint 与本地采集控制
 data/xiaomi-*/
 data/xiaomi-collect-config.json
+
+# Moka / 飞书招聘门户（月之暗面、MiniMax 等）原始 checkpoint 与本地采集控制
+data/moka-*/
+data/feishu-*/
+data/moka-collect-config.json
+data/feishu-collect-config.json

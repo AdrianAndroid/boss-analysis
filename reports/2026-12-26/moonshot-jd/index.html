@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>月之暗面招聘 · 完整 JD 索引</title>
+<link rel="stylesheet" href="site.css">
+<style>:root{--bg:#f7f8ff;--ink:#1b2030;--muted:#69738f;--line:#e4e8f8;--accent:#2a44d8;--tint:#eef1ff;}.hero{border-color:#c9d4ff;background:linear-gradient(140deg,#eef1ff 0%,#f8f9ff 60%,#e2e8ff 100%);}:focus-visible{outline-color:#3b5bff;}.job-card[aria-current="true"],.job-card:hover{color:#2a44d8;}</style>
+<script defer src="reader.js"></script>
+</head>
+<body>
+<main class="shell jd-reader">
+<nav class="nav" aria-label="专题导航"><a href="../../../index.html">招聘分析首页</a><a href="../月之暗面招聘专题.html">月之暗面招聘专题 →</a></nav>
+<header class="hero">
+  <p class="overline">月之暗面招聘 · 2026-12-26 快照</p>
+  <h1>完整 JD 索引</h1>
+  <p>查看 113 条职位的完整职责与任职要求，按职位 ID 精确定位。</p>
+</header>
+<div class="results-layout">
+  <section class="panel list-panel" aria-labelledby="list-title">
+    <div class="panel-header"><h2 id="list-title">职位列表</h2><p id="count" role="status">正在读取索引</p></div>
+    <div class="control-panel" role="group" aria-label="职位筛选">
+      <label class="wide">搜索职位、职能分类或职位 ID<input id="query" type="search" placeholder="例如：Agent、强化学习、产品、5a9f34bc" autocomplete="off"></label>
+      <label>职能分类<select id="category"><option value="">全部类别</option></select></label>
+      <label>工作地点<select id="city"><option value="">全部地点</option></select></label>
+      <label>职位性质<select id="direction"><option value="">全部</option></select></label>
+      <button id="clear" type="button">清除筛选</button>
+    </div>
+    <ul id="job-list" class="job-list"></ul>
+    <nav class="pagination" aria-label="职位分页"><button id="previous" type="button" disabled>上一页</button><span id="page-label"></span><button id="next" type="button" disabled>下一页</button></nav>
+  </section>
+  <section class="panel detail-panel" id="detail" aria-labelledby="detail-title">
+    <a class="back-to-index" href="#list-title">↑ 返回职位索引</a>
+    <h2 id="detail-title">职位详情</h2>
+    <p id="detail-status" role="status">从列表选择一条职位，或用 ID 搜索。</p>
+    <div id="detail-body" hidden>
+      <p id="detail-meta" class="detail-meta"></p>
+      <p id="detail-origin" class="detail-meta"></p>
+      <p class="detail-links"><a id="official" target="_blank" rel="noopener">打开官网原页 ↗</a> <a id="permalink">此职位的固定链接</a></p>
+      <h3>职位描述</h3><div class="jd-body" id="description"></div>
+      <h3>任职要求</h3><div class="jd-body" id="requirements"></div>
+    </div>
+  </section>
+</div>
+<aside class="panel note"><h2>来源与索引口径</h2><p>来源为月之暗面 Moka 招聘板（app.mokahr.com/apply/moonshot/148506）2026-12-26 快照，经 ego lite 浏览器内 JSON.parse 钩子捕获前端解密后的列表响应，只读采集、未导出登录态。日期取官网 publishedAt；职位性质（全职/实习）与职能分类沿用 Moka 字段，JD 正文为官网 HTML 转纯文本。JD 正文按原有段落换行显示，岗位招聘状态以官网为准。</p><p id="scope-note"></p></aside>
+</main>
+</body>
+</html>

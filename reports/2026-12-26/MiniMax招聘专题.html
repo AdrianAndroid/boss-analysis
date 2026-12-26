@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MiniMax招聘专题 · 2026-12-26</title>
+<meta name="description" content="MiniMax 2026-12-26 快照：全量在招岗位的结构、技能、城市与任职要求分析。">
+<style>:root {
+  color-scheme: light;
+  --ink: #14201d;
+  --muted: #556662;
+  --line: #dfe9e4;
+  --line-soft: #ecf3ef;
+  --canvas: #f3f7f5;
+  --paper: #ffffff;
+  --accent: #0f766e;
+  --accent-strong: #0b5a54;
+  --accent-soft: #e6f4ef;
+  --accent-tint: #cde9e1;
+  --radius: 18px;
+  --shadow-card: 0 1px 2px rgba(13, 43, 37, .05), 0 14px 34px -24px rgba(13, 43, 37, .35);
+  font-family: "Inter", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--canvas);
+  line-height: 1.6;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 460px at 88% -6%, rgba(160, 214, 197, .32), transparent 70%),
+    radial-gradient(760px 380px at 4% 12%, rgba(214, 233, 226, .5), transparent 70%),
+    var(--canvas);
+  background-attachment: fixed;
+}
+.page { width: min(1360px, calc(100% - 64px)); margin: 0 auto; padding: 26px 0 72px; counter-reset: section; }
+a { color: var(--accent); text-underline-offset: .22em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.back {
+  display: inline-flex; align-items: center; gap: 6px; margin-bottom: 16px;
+  padding: 6px 14px 6px 11px; border-radius: 999px; font-size: 13px; font-weight: 500;
+  text-decoration: none; color: var(--accent-strong); background: rgba(255, 255, 255, .75);
+  border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(13, 43, 37, .05);
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.back:hover { background: #fff; border-color: var(--accent-tint); transform: translateX(-2px); }
+
+h1, h2, h3, h4, h5, p, figure { margin: 0; }
+.hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  color: #f4fffb; border-radius: 26px; padding: clamp(26px, 4.4vw, 56px);
+  background: linear-gradient(132deg, #0c2a24 0%, #124036 48%, #1a5a49 100%);
+  box-shadow: 0 26px 60px -34px rgba(8, 38, 32, .85), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+.hero::before, .hero::after {
+  content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none;
+}
+.hero::before {
+  width: 420px; height: 420px; right: -110px; top: -190px;
+  background: radial-gradient(circle, rgba(126, 217, 190, .38), transparent 68%);
+}
+.hero::after {
+  width: 360px; height: 360px; left: -140px; bottom: -220px;
+  background: radial-gradient(circle, rgba(50, 141, 122, .5), transparent 70%);
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 13px; border-radius: 999px; font-size: 13px; letter-spacing: .02em;
+  color: #c6efe0; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16);
+}
+.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #7ee0bd; box-shadow: 0 0 0 4px rgba(126, 224, 189, .18); }
+h1 {
+  margin: 14px 0 6px; font-size: clamp(36px, 5vw, 64px); line-height: 1.1;
+  letter-spacing: -.035em; font-weight: 800;
+  background: linear-gradient(100deg, #ffffff 20%, #c8f0e2 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-subtitle { color: #cde7de; font-size: clamp(15px, 1.8vw, 20px); max-width: 52ch; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-top: 30px; }
+.kpis div {
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 14px; padding: 16px 18px; backdrop-filter: blur(4px);
+}
+.kpis div:first-child {
+  background: linear-gradient(140deg, #c9f2e2 0%, #9fe4cc 100%);
+  border-color: transparent; color: #0d332b;
+  box-shadow: 0 12px 28px -18px rgba(0, 0, 0, .55);
+}
+.kpis strong { display: block; font-size: clamp(27px, 3.8vw, 44px); line-height: 1.05; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.kpis span { display: block; margin-top: 7px; font-size: 13px; opacity: .88; }
+
+.findings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0 0; }
+.findings div {
+  position: relative; overflow: hidden; background: var(--paper); border: 1px solid var(--line);
+  border-radius: 14px; padding: 16px 18px 16px 20px; box-shadow: var(--shadow-card);
+}
+.findings div::before {
+  content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px;
+  border-radius: 4px; background: linear-gradient(180deg, #2fa88c, #0f766e);
+}
+.findings strong { color: var(--accent-strong); font-size: 14px; letter-spacing: .01em; }
+.findings p { font-size: 14px; color: var(--muted); margin-top: 4px; line-height: 1.6; }
+
+.report-section { margin-top: 46px; counter-increment: section; }
+h2 {
+  display: flex; align-items: center; gap: 12px;
+  font-size: clamp(23px, 2.8vw, 31px); line-height: 1.25; letter-spacing: -.02em;
+  padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line);
+}
+h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; padding: 4px 0; border-radius: 999px;
+  font-size: 12px; font-weight: 700; letter-spacing: .08em; font-variant-numeric: tabular-nums;
+  color: var(--accent-strong); background: var(--accent-soft); border: 1px solid var(--accent-tint);
+}
+.section-intro, .section-note { color: var(--muted); font-size: 14px; max-width: 98ch; margin: 0 0 16px; line-height: 1.72; }
+.section-note { margin: 16px 0 0; padding: 12px 16px; background: rgba(230, 244, 239, .55); border-radius: 10px; }
+.section-intro strong { color: var(--ink); }
+
+.chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; }
+.wide { grid-column: 1 / -1; }
+.ks-figure, .profile {
+  min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--paper); box-shadow: var(--shadow-card);
+  transition: box-shadow .22s ease, border-color .22s ease;
+}
+.ks-figure:hover, .profile:hover { border-color: #cfe3db; box-shadow: 0 1px 2px rgba(13, 43, 37, .05), 0 22px 42px -26px rgba(13, 43, 37, .42); }
+.ks-figure h3, .profile h3 { font-size: 17px; line-height: 1.35; letter-spacing: -.01em; }
+.ks-figure h3 { display: flex; align-items: center; gap: 9px; }
+.ks-figure h3::before {
+  content: ""; flex: none; width: 4px; height: 16px; border-radius: 3px;
+  background: linear-gradient(180deg, #34b295, #0f766e);
+}
+.ks-figure > p { font-size: 13px; color: var(--muted); margin: 6px 0 16px; }
+
+.bar-list { display: grid; gap: 9px; }
+.bar-row { display: grid; grid-template-columns: minmax(115px, 1.1fr) minmax(36px, 2fr) minmax(67px, auto); align-items: center; gap: 9px; font-size: 13px; }
+.track, .ks-track { display: block; height: 9px; background: #e9f1ed; border-radius: 4px; }
+.track i, .ks-track i { display: block; height: 100%; width: var(--size); background: var(--color, var(--accent)); border-radius: inherit; }
+.bar-value { text-align: right; white-space: nowrap; }
+.bar-value small { margin-left: 3px; }
+strong, b, .heatmap, .bar-value, .term-list span, .ks-lane { font-variant-numeric: tabular-nums; }
+small, .muted, .term-list span { color: var(--muted); }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line-soft); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { color: var(--muted); font-weight: 600; }
+th, td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+thead th { background: #f2f8f5; vertical-align: bottom; color: #3f524d; }
+tbody tr:nth-child(even) { background: #fafcfa; }
+tbody tr:last-child > * { border-bottom: 0; }
+.heatmap { table-layout: fixed; }
+.heatmap th:first-child { width: 24%; overflow-wrap: anywhere; }
+.heatmap td { text-align: center; padding: 3px 2px; vertical-align: middle; }
+.heatmap thead th:not(:first-child) { text-align: center; overflow-wrap: anywhere; }
+.heatmap td span { display: block; border-radius: 6px; padding: 5px 2px; background: rgba(16, 122, 102, var(--tint)); }
+.heatmap td b, .heatmap td small { display: block; line-height: 1.28; }
+.heatmap td small { font-size: 11px; }
+
+.profile { margin-bottom: 16px; }
+.profile:last-child { margin-bottom: 0; }
+.profile-title { display: flex; gap: 10px; align-items: baseline; }
+.profile-title h3 { font-size: 19px; font-weight: 700; }
+.profile-title .muted, .minor-label, .skill-slice h4 span { font-size: 12px; }
+.minor-label {
+  color: var(--accent-strong); font-weight: 600; letter-spacing: .04em; margin-top: 14px;
+}
+.examples { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; margin: 6px 0 14px; padding: 0; font-size: 13px; }
+.examples li { min-width: 0; overflow-wrap: anywhere; }
+.examples a {
+  display: inline-flex; padding: 4px 11px; border-radius: 999px; text-decoration: none;
+  background: var(--accent-soft); border: 1px solid var(--accent-tint); color: var(--accent-strong);
+  font-size: 12.5px; line-height: 1.4; transition: background .18s ease, border-color .18s ease;
+}
+.examples a:hover { background: #d9efe7; border-color: #a9d8c8; }
+.skill-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.skill-slice {
+  border: 1px solid var(--line); background: linear-gradient(180deg, #fbfdfc 0%, #f4faf7 100%);
+  min-width: 0; border-radius: 12px; padding: 12px; font-size: 12px;
+}
+.skill-slice h4 { font-size: 13px; color: var(--ink); }
+.skill-slice h4 span { color: var(--muted); font-weight: 500; margin-left: 3px; }
+.skill-slice h5 { font-size: 12px; margin-top: 10px; color: #176653; letter-spacing: .02em; }
+.term-list { margin: 4px 0 0; padding: 0; list-style: none; line-height: 1.55; }
+.term-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 6px; padding: 2px 0; border-bottom: 1px solid #e7eeea; }
+.term-list li:last-child { border-bottom: 0; }
+.term-list span { white-space: nowrap; }
+
+.ks-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0; font-size: 12px; color: var(--muted); }
+.ks-legend span { display: flex; align-items: center; gap: 5px; }
+.ks-legend i { display: inline-block; width: 10px; height: 10px; background: var(--color); border-radius: 3px; }
+.ks-columns { display: grid; grid-template-columns: repeat(var(--groups), minmax(0, 1fr)); gap: 6px; text-align: center; margin-bottom: 10px; }
+.ks-column-bars { height: 132px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid #9db7ae; background: repeating-linear-gradient(to top, transparent 0 32px, #e6efeb 32px 33px); }
+.ks-stack { width: min(56%, 46px); height: var(--size); display: flex; flex-direction: column-reverse; position: relative; }
+.ks-stack b { position: absolute; bottom: 100%; width: 100%; font-size: 12px; padding-bottom: 2px; }
+.ks-segment { background: var(--color); height: var(--size); }
+.ks-time { display: block; margin-top: 5px; font-size: 11px; line-height: 1.25; }
+.ks-pair { display: grid; grid-template-columns: minmax(75px, 1fr) minmax(0, 3fr); gap: 8px; margin: 8px 0; align-items: center; font-size: 13px; }
+.ks-lanes { display: grid; gap: 3px; }
+.ks-lane { display: grid; grid-template-columns: minmax(0, 1fr) 80px; align-items: center; gap: 7px; font-size: 11px; }
+
+.method {
+  list-style: none; margin: 0; padding: 20px 24px; font-size: 14px; color: var(--muted);
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-card); display: grid; gap: 10px;
+}
+.method li { position: relative; padding-left: 18px; line-height: 1.72; }
+.method li::before {
+  content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px;
+  border-radius: 50%; background: #7cc7b2;
+}
+.sources { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-size: 14px; }
+.sources a { font-weight: 500; }
+
+.report-footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px;
+  margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 12.5px;
+}
+
+@media (max-width: 1020px) {
+  .page { width: calc(100% - 36px); }
+  .chart-grid { grid-template-columns: minmax(0, 1fr); }
+  .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .page { width: calc(100% - 24px); padding-top: 16px; }
+  .hero { border-radius: 20px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .findings { grid-template-columns: 1fr; gap: 10px; }
+  .findings div, .ks-figure, .profile { padding: 14px; }
+  .skill-grid { gap: 10px; }
+  .bar-row { grid-template-columns: minmax(84px, 1.15fr) minmax(24px, 1.6fr) minmax(66px, auto); gap: 6px; }
+  th, td { font-size: 12px; padding: 6px 5px; }
+  .method { padding: 16px; }
+}
+@media (max-width: 520px) {
+  .skill-grid { grid-template-columns: minmax(0, 1fr); }
+  .heatmap.many-columns thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .heatmap.many-columns tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 3px 0; }
+  .heatmap.many-columns th[scope="row"] { grid-column: 1 / -1; width: auto; color: var(--ink); }
+  .heatmap.many-columns td { border-bottom: 0; }
+  .heatmap td .cell-label { display: block; font-size: 10px; }
+}
+@media (min-width: 521px) {
+  .heatmap td .cell-label { display: none; }
+}
+
+.chart-host { width: 100%; }
+.chart-host > div + div { margin-top: 8px; }
+.chart-ready .chart-fallback {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media print {
+  body { background: #fff; }
+  .hero { box-shadow: none; }
+  .ks-figure, .profile, .findings div { box-shadow: none; break-inside: avoid; }
+}
+</style>
+<style>
+:root{
+  --accent:#6a5cff; --accent-strong:#5144e0; --accent-soft:#f0efff; --accent-tint:#d3ccff;
+  --chart-accent:#6a5cff; --chart-accent-strong:#5144e0; --chart-accent-light:#a8a1ff;
+  --chart-accent-soft:#f0efff; --chart-accent-rgb:106,92,255;
+  --chart-ink:#201a33; --chart-ink-soft:#453d63; --chart-muted:#6f6790; --chart-line:#ebe8f8;
+}
+body{background:
+  radial-gradient(900px 460px at 88% -6%, rgba(106,92,255,.22), transparent 70%),
+  radial-gradient(760px 380px at 4% 12%, rgba(211,204,255,.5), transparent 70%), var(--canvas);}
+.hero{background:linear-gradient(132deg,#120b2e 0%,#3b2a8f 55%,#6a5cff 100%);
+  box-shadow:0 26px 60px -34px rgba(58,32,160,.85), inset 0 1px 0 rgba(255,255,255,.08);}
+.hero::before{background:radial-gradient(circle, rgba(190,180,255,.35), transparent 68%);}
+.hero::after{background:radial-gradient(circle, rgba(140,120,255,.45), transparent 70%);}
+.eyebrow{color:#e2dcff;background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18);}
+.eyebrow::before{background:#c3b8ff;box-shadow:0 0 0 4px rgba(150,130,255,.22);}
+h1{background:linear-gradient(100deg,#ffffff 20%,#e2dcff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero-subtitle{color:#ece8ff;}
+.kpis{grid-template-columns:repeat(3,minmax(0,1fr));}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.kpis div:first-child{background:linear-gradient(140deg,#e6e1ff 0%,#bdb2ff 100%);border-color:transparent;color:#241a66;}
+.findings div::before{background:linear-gradient(180deg,#9a8cff,#6a5cff);}
+.ks-figure h3::before,.report-section h2 .num,.minor-label{accent-color:#6a5cff;}
+</style>
+<script defer src="../assets/echarts-6.0.0/echarts.min.js"></script>
+</head>
+<body>
+<main class="page">
+<a class="back" href="../../index.html">← 招聘分析首页</a>
+<a class="back" href="minimax-jd/">完整 JD 索引 →</a>
+<header class="hero"><p class="eyebrow">MiniMax · 2026-12-26 快照</p><h1>MiniMax招聘专题</h1><p class="hero-subtitle">招聘官网全量在招岗位：岗位结构、技能需求、城市分布与任职门槛</p><div class="kpis"><div><strong>327</strong><span>MiniMax JD</span></div><div><strong>119</strong><span>校招</span></div><div><strong>208</strong><span>社招</span></div></div></header><div class="findings"><div><strong>最大的职位类别</strong><p>AI / 算法 / 研究 154 条、研发 / 技术 / 数据 69 条、市场 / 销售 / 商务 49 条、职能 / 支持 29 条。</p></div><div><strong>技术方向岗位占比</strong><p>按标题关键词归入任一技术方向的 JD 共 218 条，占全样本 66.7%；其中大模型 / Agent / LLM 方向 110 条。</p></div><div><strong>上海岗位最集中</strong><p>304 条 JD 标注上海，覆盖全部样本的 93.0%；部分岗位同时标注多个城市。</p></div></div><section class="report-section"><h2>现在需要哪些岗位</h2><p class="section-intro">飞书列表接口不返回官网职位类别，职位族由本专题按岗位标题归纳（对齐官网 研发/算法/产品/设计/运营/市场/职能 筛选）；技术方向另按标题关键词归类。</p><div class="chart-grid"><figure class="ks-figure"><h3>各类别岗位有多少</h3><p>条长按 JD 数缩放，比例以全部 JD 为分母。</p><div class="chart-visual" data-chart="bars"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["AI / 算法 / 研究",154],["研发 / 技术 / 数据",69],["市场 / 销售 / 商务",49],["职能 / 支持",29],["运营 / 生态",15],["产品 / 设计",10],["其他",1]],"total":327}</script><div class="chart-fallback"><div class="bar-list"><div class="bar-row"><span>AI / 算法 / 研究</span><span class="track" aria-hidden="true"><i style="--size:100.000%"></i></span><span class="bar-value"><b>154</b> <small>47.1%</small></span></div><div class="bar-row"><span>研发 / 技术 / 数据</span><span class="track" aria-hidden="true"><i style="--size:44.805%"></i></span><span class="bar-value"><b>69</b> <small>21.1%</small></span></div><div class="bar-row"><span>市场 / 销售 / 商务</span><span class="track" aria-hidden="true"><i style="--size:31.818%"></i></span><span class="bar-value"><b>49</b> <small>15.0%</small></span></div><div class="bar-row"><span>职能 / 支持</span><span class="track" aria-hidden="true"><i style="--size:18.831%"></i></span><span class="bar-value"><b>29</b> <small>8.9%</small></span></div><div class="bar-row"><span>运营 / 生态</span><span class="track" aria-hidden="true"><i style="--size:9.740%"></i></span><span class="bar-value"><b>15</b> <small>4.6%</small></span></div><div class="bar-row"><span>产品 / 设计</span><span class="track" aria-hidden="true"><i style="--size:6.494%"></i></span><span class="bar-value"><b>10</b> <small>3.1%</small></span></div><div class="bar-row"><span>其他</span><span class="track" aria-hidden="true"><i style="--size:0.649%"></i></span><span class="bar-value"><b>1</b> <small>0.3%</small></span></div></div></div></div></figure><figure class="ks-figure"><h3>各招聘类型的类别结构</h3><p>颜色按该组内的类别占比加深。</p><div class="chart-visual" data-chart="heatmap"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["AI / 算法 / 研究",[71,83]],["研发 / 技术 / 数据",[24,45]],["市场 / 销售 / 商务",[13,36]],["职能 / 支持",[2,27]],["运营 / 生态",[5,10]],["产品 / 设计",[4,6]],["其他",[0,1]]],"headings":["校招","社招"],"bases":[119,208]}</script><div class="chart-fallback"><div class="table-wrap"><table class="heatmap"><thead><tr><th scope="col">类别</th><th scope="col">校招</th><th scope="col">社招</th></tr></thead><tbody><tr><th scope="row">AI / 算法 / 研究</th><td><span style="--tint:0.537"><b>71</b><small>59.7%</small></span></td><td><span style="--tint:0.389"><b>83</b><small>39.9%</small></span></td></tr><tr><th scope="row">研发 / 技术 / 数据</th><td><span style="--tint:0.241"><b>24</b><small>20.2%</small></span></td><td><span style="--tint:0.252"><b>45</b><small>21.6%</small></span></td></tr><tr><th scope="row">市场 / 销售 / 商务</th><td><span style="--tint:0.172"><b>13</b><small>10.9%</small></span></td><td><span style="--tint:0.220"><b>36</b><small>17.3%</small></span></td></tr><tr><th scope="row">职能 / 支持</th><td><span style="--tint:0.103"><b>2</b><small>1.7%</small></span></td><td><span style="--tint:0.187"><b>27</b><small>13.0%</small></span></td></tr><tr><th scope="row">运营 / 生态</th><td><span style="--tint:0.122"><b>5</b><small>4.2%</small></span></td><td><span style="--tint:0.126"><b>10</b><small>4.8%</small></span></td></tr><tr><th scope="row">产品 / 设计</th><td><span style="--tint:0.115"><b>4</b><small>3.4%</small></span></td><td><span style="--tint:0.112"><b>6</b><small>2.9%</small></span></td></tr><tr><th scope="row">其他</th><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><span style="--tint:0.094"><b>1</b><small>0.5%</small></span></td></tr></tbody></table></div></div></div></figure><figure class="ks-figure"><h3>岗位标题中的技术方向</h3><p>按标题匹配，同一份 JD 可计入多个方向。</p><div class="chart-visual" data-chart="heatmap"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["大模型 / Agent / LLM",[110,48,62]],["产品 / 设计 / 运营 / 商业化 / 职能",[76,19,57]],["后端 / 平台 / 基础设施 / 数据",[49,18,31]],["算法（视觉/语音/搜推广/数据）",[41,25,16]],["硬件 / 芯片 / 机器人 / 具身",[6,0,6]],["前端 / 客户端 / 移动端",[3,1,2]]],"headings":["全样本","校招","社招"],"bases":[327,119,208]}</script><div class="chart-fallback"><div class="table-wrap"><table class="heatmap"><thead><tr><th scope="col">技术方向</th><th scope="col">全样本</th><th scope="col">校招</th><th scope="col">社招</th></tr></thead><tbody><tr><th scope="row">大模型 / Agent / LLM</th><td><span style="--tint:0.342"><b>110</b><small>33.6%</small></span></td><td><span style="--tint:0.393"><b>48</b><small>40.3%</small></span></td><td><span style="--tint:0.314"><b>62</b><small>29.8%</small></span></td></tr><tr><th scope="row">产品 / 设计 / 运营 / 商业化 / 职能</th><td><span style="--tint:0.264"><b>76</b><small>23.2%</small></span></td><td><span style="--tint:0.210"><b>19</b><small>16.0%</small></span></td><td><span style="--tint:0.296"><b>57</b><small>27.4%</small></span></td></tr><tr><th scope="row">后端 / 平台 / 基础设施 / 数据</th><td><span style="--tint:0.202"><b>49</b><small>15.0%</small></span></td><td><span style="--tint:0.203"><b>18</b><small>15.1%</small></span></td><td><span style="--tint:0.202"><b>31</b><small>14.9%</small></span></td></tr><tr><th scope="row">算法（视觉/语音/搜推广/数据）</th><td><span style="--tint:0.184"><b>41</b><small>12.5%</small></span></td><td><span style="--tint:0.248"><b>25</b><small>21.0%</small></span></td><td><span style="--tint:0.148"><b>16</b><small>7.7%</small></span></td></tr><tr><th scope="row">硬件 / 芯片 / 机器人 / 具身</th><td><span style="--tint:0.104"><b>6</b><small>1.8%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><span style="--tint:0.112"><b>6</b><small>2.9%</small></span></td></tr><tr><th scope="row">前端 / 客户端 / 移动端</th><td><span style="--tint:0.097"><b>3</b><small>0.9%</small></span></td><td><span style="--tint:0.096"><b>1</b><small>0.8%</small></span></td><td><span style="--tint:0.097"><b>2</b><small>1.0%</small></span></td></tr></tbody></table></div></div></div></figure></div></section><section class="report-section"><h2>技能需求总览</h2><div class="chart-grid"><div class="wide"><figure class="ks-figure"><h3>主要类别的技能差异</h3><p>取各主要类别任职要求中的前 4 项并集，占比以该类别 JD 为分母。</p><div class="chart-visual" data-chart="heatmap"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["Python",[58,33,1,0,6,2]],["大模型",[52,12,2,6,2,1]],["分布式",[43,25,0,0,0,0]],["Go",[39,39,1,0,2,0]],["C++",[35,29,0,0,1,0]],["数据分析",[7,5,6,1,3,0]],["剪辑",[3,0,4,0,1,0]],["团队协作",[21,6,4,2,4,0]],["逻辑思维",[1,1,4,0,1,0]],["Agent",[27,7,1,4,2,1]],["Excel",[1,1,2,2,1,0]],["Shell",[2,5,0,0,5,0]],["Linux",[24,24,0,0,3,0]],["交互设计",[0,0,1,0,0,5]],["产品设计",[0,1,0,0,0,3]],["SQL",[2,5,0,1,1,2]]],"headings":["AI / 算法 / 研究","研发 / 技术 / 数据","市场 / 销售 / 商务","职能 / 支持","运营 / 生态","产品 / 设计"],"bases":[154,69,49,29,15,10]}</script><div class="chart-fallback"><div class="table-wrap"><table class="heatmap many-columns"><thead><tr><th scope="col">技能</th><th scope="col">AI / 算法 / 研究</th><th scope="col">研发 / 技术 / 数据</th><th scope="col">市场 / 销售 / 商务</th><th scope="col">职能 / 支持</th><th scope="col">运营 / 生态</th><th scope="col">产品 / 设计</th></tr></thead><tbody><tr><th scope="row">Python</th><td><small class="cell-label" aria-hidden="true">AI / 算法 / 研究</small><span style="--tint:0.372"><b>58</b><small>37.7%</small></span></td><td><small class="cell-label" aria-hidden="true">研发 / 技术 / 数据</small><span style="--tint:0.449"><b>33</b><small>47.8%</small></span></td><td><small class="cell-label" aria-hidden="true">市场 / 销售 / 商务</small><span style="--tint:0.105"><b>1</b><small>2.0%</small></span></td><td><small class="cell-label" aria-hidden="true">职能 / 支持</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">运营 / 生态</small><span style="--tint:0.390"><b>6</b><small>40.0%</small></span></td><td><small class="cell-label" aria-hidden="true">产品 / 设计</small><span style="--tint:0.240"><b>2</b><small>20.0%</small></span></td></tr><tr><th scope="row">大模型</th><td><small class="cell-label" aria-hidden="true">AI / 算法 / 研究</small><span style="--tint:0.343"><b>52</b><small>33.8%</small></span></td><td><small class="cell-label" aria-hidden="true">研发 / 技术 / 数据</small><span style="--tint:0.220"><b>12</b><small>17.4%</small></span></td><td><small class="cell-label" aria-hidden="true">市场 / 销售 / 商务</small><span style="--tint:0.121"><b>2</b><small>4.1%</small></span></td><td><small class="cell-label" aria-hidden="true">职能 / 支持</small><span style="--tint:0.245"><b>6</b><small>20.7%</small></span></td><td><small class="cell-label" aria-hidden="true">运营 / 生态</small><span style="--tint:0.190"><b>2</b><small>13.3%</small></span></td><td><small class="cell-label" aria-hidden="true">产品 / 设计</small><span style="--tint:0.165"><b>1</b><small>10.0%</small></span></td></tr><tr><th scope="row">分布式</th><td><small class="cell-label" aria-hidden="true">AI / 算法 / 研究</small><span style="--tint:0.299"><b>43</b><small>27.9%</small></span></td><td><small class="cell-label" aria-hidden="true">研发 / 技术 / 数据</small><span style="--tint:0.362"><b>25</b><small>36.2%</small></span></td><td><small class="cell-label" aria-hidden="true">市场 / 销售 / 商务</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">职能 / 支持</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">运营 / 生态</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">产品 / 设计</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">Go</th><td><small class="cell-label" aria-hidden="true">AI / 算法 / 研究</small><span style="--tint:0.280"><b>39</b><small>25.3%</small></span></td><td><small class="cell-label" aria-hidden="true">研发 / 技术 / 数据</small><span style="--tint:0.514"><b>39</b><small>56.5%</small></span></td><td><small class="cell-label" aria-hidden="true">市场 / 销售 / 商务</small><span style="--tint:0.105"><b>1</b><small>2.0%</small></span></td><td><small class="cell-label" aria-hidden="true">职能 / 支持</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">运营 / 生态</small><span style="--tint:0.190"><b>2</b><small>13.3%</small></span></td><td><small class="cell-label" aria-hidden="true">产品 / 设计</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">C++</th><td><small class="cell-label" aria-hidden="true">AI / 算法 / 研究</small><span style="--tint:0.260"><b>35</b><small>22.7%</small></span></td><td><small class="cell-label" aria-hidden="true">研发 / 技术 / 数据</small><span style="--tint:0.405"><b>29</b><small>42.0%</small></span></td><td><small class="cell-label" aria-hidden="true">市场 / 销售 / 商务</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">职能 / 支持</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">运营 / 生态</small><span style="--tint:0.140"><b>1</b><small>6.7%</small></span></td><td><small class="cell-label" aria-hidden="true">产品 / 设计</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">数据分析</th><td><small class="cell-label" aria-hidden="true">AI / 算法 / 研究</small><span style="--tint:0.124"><b>7</b><small>4.5%</small></span></td><td><small class="cell-label" aria-hidden="true">研发 / 技术 / 数据</small><span style="--tint:0.144"><b>5</b><small>7.2%</small></span></td><td><small class="cell-label" aria-hidden="true">市场 / 销售 / 商务</small><span style="--tint:0.182"><b>6</b><small>12.2%</small></span></td><td><small class="cell-label" aria-hidden="true">职能 / 支持</small><span style="--tint:0.116"><b>1</b><small>3.4%</small></span></td><td><small class="cell-label" aria-hidden="true">运营 / 生态</small><span style="--tint:0.240"><b>3</b><small>20.0%</small></span></td><td><small class="cell-label" aria-hidden="true">产品 / 设计</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">剪辑</th><td><small class="cell-label" aria-hidden="true">AI / 算法 / 研究</small><span style="--tint:0.105"><b>3</b><small>1.9%</small></span></td><td><small class="cell-label" aria-hidden="true">研发 / 技术 / 数据</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">市场 / 销售 / 商务</small><span style="--tint:0.151"><b>4</b><small>8.2%</small></span></td><td><small class="cell-label" aria-hidden="true">职能 / 支持</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">运营 / 生态</small><span style="--tint:0.140"><b>1</b><small>6.7%</small></span></td><td><small class="cell-label" aria-hidden="true">产品 / 设计</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">团队协作</th><td><small class="cell-label" aria-hidden="true">AI / 算法 / 研究</small><span style="--tint:0.192"><b>21</b><small>13.6%</small></span></td><td><small class="cell-label" aria-hidden="true">研发 / 技术 / 数据</small><span style="--tint:0.155"><b>6</b><small>8.7%</small></span></td><td><small class="cell-label" aria-hidden="true">市场 / 销售 / 商务</small><span style="--tint:0.151"><b>4</b><small>8.2%</small></span></td><td><small class="cell-label" aria-hidden="true">职能 / 支持</small><span style="--tint:0.142"><b>2</b><small>6.9%</small></span></td><td><small class="cell-label" aria-hidden="true">运营 / 生态</small><span style="--tint:0.290"><b>4</b><small>26.7%</small></span></td><td><small class="cell-label" aria-hidden="true">产品 / 设计</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">逻辑思维</th><td><small class="cell-label" aria-hidden="true">AI / 算法 / 研究</small><span style="--tint:0.095"><b>1</b><small>0.6%</small></span></td><td><small class="cell-label" aria-hidden="true">研发 / 技术 / 数据</small><span style="--tint:0.101"><b>1</b><small>1.4%</small></span></td><td><small class="cell-label" aria-hidden="true">市场 / 销售 / 商务</small><span style="--tint:0.151"><b>4</b><small>8.2%</small></span></td><td><small class="cell-label" aria-hidden="true">职能 / 支持</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">运营 / 生态</small><span style="--tint:0.140"><b>1</b><small>6.7%</small></span></td><td><small class="cell-label" aria-hidden="true">产品 / 设计</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">Agent</th><td><small class="cell-label" aria-hidden="true">AI / 算法 / 研究</small><span style="--tint:0.221"><b>27</b><small>17.5%</small></span></td><td><small class="cell-label" aria-hidden="true">研发 / 技术 / 数据</small><span style="--tint:0.166"><b>7</b><small>10.1%</small></span></td><td><small class="cell-label" aria-hidden="true">市场 / 销售 / 商务</small><span style="--tint:0.105"><b>1</b><small>2.0%</small></span></td><td><small class="cell-label" aria-hidden="true">职能 / 支持</small><span style="--tint:0.193"><b>4</b><small>13.8%</small></span></td><td><small class="cell-label" aria-hidden="true">运营 / 生态</small><span style="--tint:0.190"><b>2</b><small>13.3%</small></span></td><td><small class="cell-label" aria-hidden="true">产品 / 设计</small><span style="--tint:0.165"><b>1</b><small>10.0%</small></span></td></tr><tr><th scope="row">Excel</th><td><small class="cell-label" aria-hidden="true">AI / 算法 / 研究</small><span style="--tint:0.095"><b>1</b><small>0.6%</small></span></td><td><small class="cell-label" aria-hidden="true">研发 / 技术 / 数据</small><span style="--tint:0.101"><b>1</b><small>1.4%</small></span></td><td><small class="cell-label" aria-hidden="true">市场 / 销售 / 商务</small><span style="--tint:0.121"><b>2</b><small>4.1%</small></span></td><td><small class="cell-label" aria-hidden="true">职能 / 支持</small><span style="--tint:0.142"><b>2</b><small>6.9%</small></span></td><td><small class="cell-label" aria-hidden="true">运营 / 生态</small><span style="--tint:0.140"><b>1</b><small>6.7%</small></span></td><td><small class="cell-label" aria-hidden="true">产品 / 设计</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">Shell</th><td><small class="cell-label" aria-hidden="true">AI / 算法 / 研究</small><span style="--tint:0.100"><b>2</b><small>1.3%</small></span></td><td><small class="cell-label" aria-hidden="true">研发 / 技术 / 数据</small><span style="--tint:0.144"><b>5</b><small>7.2%</small></span></td><td><small class="cell-label" aria-hidden="true">市场 / 销售 / 商务</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">职能 / 支持</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">运营 / 生态</small><span style="--tint:0.340"><b>5</b><small>33.3%</small></span></td><td><small class="cell-label" aria-hidden="true">产品 / 设计</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">Linux</th><td><small class="cell-label" aria-hidden="true">AI / 算法 / 研究</small><span style="--tint:0.207"><b>24</b><small>15.6%</small></span></td><td><small class="cell-label" aria-hidden="true">研发 / 技术 / 数据</small><span style="--tint:0.351"><b>24</b><small>34.8%</small></span></td><td><small class="cell-label" aria-hidden="true">市场 / 销售 / 商务</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">职能 / 支持</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">运营 / 生态</small><span style="--tint:0.240"><b>3</b><small>20.0%</small></span></td><td><small class="cell-label" aria-hidden="true">产品 / 设计</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">交互设计</th><td><small class="cell-label" aria-hidden="true">AI / 算法 / 研究</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">研发 / 技术 / 数据</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">市场 / 销售 / 商务</small><span style="--tint:0.105"><b>1</b><small>2.0%</small></span></td><td><small class="cell-label" aria-hidden="true">职能 / 支持</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">运营 / 生态</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">产品 / 设计</small><span style="--tint:0.465"><b>5</b><small>50.0%</small></span></td></tr><tr><th scope="row">产品设计</th><td><small class="cell-label" aria-hidden="true">AI / 算法 / 研究</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">研发 / 技术 / 数据</small><span style="--tint:0.101"><b>1</b><small>1.4%</small></span></td><td><small class="cell-label" aria-hidden="true">市场 / 销售 / 商务</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">职能 / 支持</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">运营 / 生态</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">产品 / 设计</small><span style="--tint:0.315"><b>3</b><small>30.0%</small></span></td></tr><tr><th scope="row">SQL</th><td><small class="cell-label" aria-hidden="true">AI / 算法 / 研究</small><span style="--tint:0.100"><b>2</b><small>1.3%</small></span></td><td><small class="cell-label" aria-hidden="true">研发 / 技术 / 数据</small><span style="--tint:0.144"><b>5</b><small>7.2%</small></span></td><td><small class="cell-label" aria-hidden="true">市场 / 销售 / 商务</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">职能 / 支持</small><span style="--tint:0.116"><b>1</b><small>3.4%</small></span></td><td><small class="cell-label" aria-hidden="true">运营 / 生态</small><span style="--tint:0.140"><b>1</b><small>6.7%</small></span></td><td><small class="cell-label" aria-hidden="true">产品 / 设计</small><span style="--tint:0.240"><b>2</b><small>20.0%</small></span></td></tr></tbody></table></div></div></div></figure></div><figure class="ks-figure"><h3>主要技术方向的技能</h3><p>从按标题识别的岗位中统计，括号为任职要求命中条数。</p><div class="table-wrap"><table><thead><tr><th>技术方向</th><th>JD 数</th><th>高频任职要求</th></tr></thead><tbody><tr><td>大模型 / Agent / LLM</td><td>110</td><td>大模型（40）、Python（34）、分布式（26）、机器学习（21）、Agent（18）、系统设计（17）</td></tr><tr><td>产品 / 设计 / 运营 / 商业化 / 职能</td><td>76</td><td>大模型（11）、Python（10）、Agent（8）、团队协作（8）、交互设计（6）、数据分析（6）</td></tr><tr><td>后端 / 平台 / 基础设施 / 数据</td><td>49</td><td>Go（29）、Python（29）、分布式（20）、Linux（18）、C++（16）、Java（14）</td></tr><tr><td>算法（视觉/语音/搜推广/数据）</td><td>41</td><td>机器学习（25）、Python（14）、深度学习（13）、大模型（12）、PyTorch（11）、Agent（7）</td></tr><tr><td>硬件 / 芯片 / 机器人 / 具身</td><td>6</td><td>Python（3）、团队协作（3）、PyTorch（2）、大模型（2）、强化学习（2）、模型训练（2）</td></tr><tr><td>前端 / 客户端 / 移动端</td><td>3</td><td>系统设计（3）</td></tr></tbody></table></div></figure><figure class="ks-figure"><h3>高频技能与任职要求覆盖</h3><p>同一技能在同一份 JD 中只计一次。</p><div class="chart-visual" data-chart="heatmap"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["大模型",[168,75]],["分布式",[105,68]],["稳定性",[105,30]],["Python",[104,100]],["Go",[87,81]],["Agent",[82,42]],["模型训练",[80,17]],["团队协作",[78,37]],["C++",[65,65]],["Linux",[53,51]],["kubernetes",[53,29]],["可观测",[49,12]],["多模态",[44,8]],["机器学习",[43,34]],["分布式训练",[39,5]],["数据分析",[38,22]],["PyTorch",[37,19]],["系统设计",[36,29]],["性能优化",[35,14]],["数据结构",[35,35]],["Java",[33,33]],["C",[31,31]],["深度学习",[22,21]],["Megatron",[21,4]]],"headings":["JD 正文","任职要求"],"bases":[327,327]}</script><div class="chart-fallback"><div class="table-wrap"><table class="heatmap"><thead><tr><th scope="col">技能</th><th scope="col">JD 正文</th><th scope="col">任职要求</th></tr></thead><tbody><tr><th scope="row">大模型</th><td><span style="--tint:0.475"><b>168</b><small>51.4%</small></span></td><td><span style="--tint:0.262"><b>75</b><small>22.9%</small></span></td></tr><tr><th scope="row">分布式</th><td><span style="--tint:0.331"><b>105</b><small>32.1%</small></span></td><td><span style="--tint:0.246"><b>68</b><small>20.8%</small></span></td></tr><tr><th scope="row">稳定性</th><td><span style="--tint:0.331"><b>105</b><small>32.1%</small></span></td><td><span style="--tint:0.159"><b>30</b><small>9.2%</small></span></td></tr><tr><th scope="row">Python</th><td><span style="--tint:0.329"><b>104</b><small>31.8%</small></span></td><td><span style="--tint:0.319"><b>100</b><small>30.6%</small></span></td></tr><tr><th scope="row">Go</th><td><span style="--tint:0.290"><b>87</b><small>26.6%</small></span></td><td><span style="--tint:0.276"><b>81</b><small>24.8%</small></span></td></tr><tr><th scope="row">Agent</th><td><span style="--tint:0.278"><b>82</b><small>25.1%</small></span></td><td><span style="--tint:0.186"><b>42</b><small>12.8%</small></span></td></tr><tr><th scope="row">模型训练</th><td><span style="--tint:0.273"><b>80</b><small>24.5%</small></span></td><td><span style="--tint:0.129"><b>17</b><small>5.2%</small></span></td></tr><tr><th scope="row">团队协作</th><td><span style="--tint:0.269"><b>78</b><small>23.9%</small></span></td><td><span style="--tint:0.175"><b>37</b><small>11.3%</small></span></td></tr><tr><th scope="row">C++</th><td><span style="--tint:0.239"><b>65</b><small>19.9%</small></span></td><td><span style="--tint:0.239"><b>65</b><small>19.9%</small></span></td></tr><tr><th scope="row">Linux</th><td><span style="--tint:0.212"><b>53</b><small>16.2%</small></span></td><td><span style="--tint:0.207"><b>51</b><small>15.6%</small></span></td></tr><tr><th scope="row">kubernetes</th><td><span style="--tint:0.212"><b>53</b><small>16.2%</small></span></td><td><span style="--tint:0.157"><b>29</b><small>8.9%</small></span></td></tr><tr><th scope="row">可观测</th><td><span style="--tint:0.202"><b>49</b><small>15.0%</small></span></td><td><span style="--tint:0.118"><b>12</b><small>3.7%</small></span></td></tr><tr><th scope="row">多模态</th><td><span style="--tint:0.191"><b>44</b><small>13.5%</small></span></td><td><span style="--tint:0.108"><b>8</b><small>2.4%</small></span></td></tr><tr><th scope="row">机器学习</th><td><span style="--tint:0.189"><b>43</b><small>13.1%</small></span></td><td><span style="--tint:0.168"><b>34</b><small>10.4%</small></span></td></tr><tr><th scope="row">分布式训练</th><td><span style="--tint:0.179"><b>39</b><small>11.9%</small></span></td><td><span style="--tint:0.101"><b>5</b><small>1.5%</small></span></td></tr><tr><th scope="row">数据分析</th><td><span style="--tint:0.177"><b>38</b><small>11.6%</small></span></td><td><span style="--tint:0.140"><b>22</b><small>6.7%</small></span></td></tr><tr><th scope="row">PyTorch</th><td><span style="--tint:0.175"><b>37</b><small>11.3%</small></span></td><td><span style="--tint:0.134"><b>19</b><small>5.8%</small></span></td></tr><tr><th scope="row">系统设计</th><td><span style="--tint:0.173"><b>36</b><small>11.0%</small></span></td><td><span style="--tint:0.157"><b>29</b><small>8.9%</small></span></td></tr><tr><th scope="row">性能优化</th><td><span style="--tint:0.170"><b>35</b><small>10.7%</small></span></td><td><span style="--tint:0.122"><b>14</b><small>4.3%</small></span></td></tr><tr><th scope="row">数据结构</th><td><span style="--tint:0.170"><b>35</b><small>10.7%</small></span></td><td><span style="--tint:0.170"><b>35</b><small>10.7%</small></span></td></tr><tr><th scope="row">Java</th><td><span style="--tint:0.166"><b>33</b><small>10.1%</small></span></td><td><span style="--tint:0.166"><b>33</b><small>10.1%</small></span></td></tr><tr><th scope="row">C</th><td><span style="--tint:0.161"><b>31</b><small>9.5%</small></span></td><td><span style="--tint:0.161"><b>31</b><small>9.5%</small></span></td></tr><tr><th scope="row">深度学习</th><td><span style="--tint:0.140"><b>22</b><small>6.7%</small></span></td><td><span style="--tint:0.138"><b>21</b><small>6.4%</small></span></td></tr><tr><th scope="row">Megatron</th><td><span style="--tint:0.138"><b>21</b><small>6.4%</small></span></td><td><span style="--tint:0.099"><b>4</b><small>1.2%</small></span></td></tr></tbody></table></div></div></div></figure><figure class="ks-figure"><h3>不同招聘类型的高频技能</h3><p>对比相同技能在各组正文中的覆盖。</p><div class="chart-visual" data-chart="heatmap"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["大模型",[61,107]],["分布式",[50,55]],["稳定性",[42,63]],["Python",[51,53]],["Go",[41,46]],["Agent",[30,52]],["模型训练",[28,52]],["团队协作",[23,55]],["C++",[31,34]],["Linux",[32,21]],["kubernetes",[26,27]],["可观测",[18,31]],["多模态",[22,22]],["机器学习",[25,18]],["分布式训练",[19,20]],["数据分析",[11,27]],["PyTorch",[26,11]],["系统设计",[13,23]],["性能优化",[18,17]],["数据结构",[22,13]],["Java",[17,16]],["C",[15,16]],["深度学习",[16,6]],["Megatron",[13,8]]],"headings":["校招","社招"],"bases":[119,208]}</script><div class="chart-fallback"><div class="table-wrap"><table class="heatmap"><thead><tr><th scope="col">技能</th><th scope="col">校招</th><th scope="col">社招</th></tr></thead><tbody><tr><th scope="row">大模型</th><td><span style="--tint:0.474"><b>61</b><small>51.3%</small></span></td><td><span style="--tint:0.476"><b>107</b><small>51.4%</small></span></td></tr><tr><th scope="row">分布式</th><td><span style="--tint:0.405"><b>50</b><small>42.0%</small></span></td><td><span style="--tint:0.288"><b>55</b><small>26.4%</small></span></td></tr><tr><th scope="row">稳定性</th><td><span style="--tint:0.355"><b>42</b><small>35.3%</small></span></td><td><span style="--tint:0.317"><b>63</b><small>30.3%</small></span></td></tr><tr><th scope="row">Python</th><td><span style="--tint:0.411"><b>51</b><small>42.9%</small></span></td><td><span style="--tint:0.281"><b>53</b><small>25.5%</small></span></td></tr><tr><th scope="row">Go</th><td><span style="--tint:0.348"><b>41</b><small>34.5%</small></span></td><td><span style="--tint:0.256"><b>46</b><small>22.1%</small></span></td></tr><tr><th scope="row">Agent</th><td><span style="--tint:0.279"><b>30</b><small>25.2%</small></span></td><td><span style="--tint:0.277"><b>52</b><small>25.0%</small></span></td></tr><tr><th scope="row">模型训练</th><td><span style="--tint:0.266"><b>28</b><small>23.5%</small></span></td><td><span style="--tint:0.277"><b>52</b><small>25.0%</small></span></td></tr><tr><th scope="row">团队协作</th><td><span style="--tint:0.235"><b>23</b><small>19.3%</small></span></td><td><span style="--tint:0.288"><b>55</b><small>26.4%</small></span></td></tr><tr><th scope="row">C++</th><td><span style="--tint:0.285"><b>31</b><small>26.1%</small></span></td><td><span style="--tint:0.213"><b>34</b><small>16.3%</small></span></td></tr><tr><th scope="row">Linux</th><td><span style="--tint:0.292"><b>32</b><small>26.9%</small></span></td><td><span style="--tint:0.166"><b>21</b><small>10.1%</small></span></td></tr><tr><th scope="row">kubernetes</th><td><span style="--tint:0.254"><b>26</b><small>21.8%</small></span></td><td><span style="--tint:0.187"><b>27</b><small>13.0%</small></span></td></tr><tr><th scope="row">可观测</th><td><span style="--tint:0.203"><b>18</b><small>15.1%</small></span></td><td><span style="--tint:0.202"><b>31</b><small>14.9%</small></span></td></tr><tr><th scope="row">多模态</th><td><span style="--tint:0.229"><b>22</b><small>18.5%</small></span></td><td><span style="--tint:0.169"><b>22</b><small>10.6%</small></span></td></tr><tr><th scope="row">机器学习</th><td><span style="--tint:0.248"><b>25</b><small>21.0%</small></span></td><td><span style="--tint:0.155"><b>18</b><small>8.7%</small></span></td></tr><tr><th scope="row">分布式训练</th><td><span style="--tint:0.210"><b>19</b><small>16.0%</small></span></td><td><span style="--tint:0.162"><b>20</b><small>9.6%</small></span></td></tr><tr><th scope="row">数据分析</th><td><span style="--tint:0.159"><b>11</b><small>9.2%</small></span></td><td><span style="--tint:0.187"><b>27</b><small>13.0%</small></span></td></tr><tr><th scope="row">PyTorch</th><td><span style="--tint:0.254"><b>26</b><small>21.8%</small></span></td><td><span style="--tint:0.130"><b>11</b><small>5.3%</small></span></td></tr><tr><th scope="row">系统设计</th><td><span style="--tint:0.172"><b>13</b><small>10.9%</small></span></td><td><span style="--tint:0.173"><b>23</b><small>11.1%</small></span></td></tr><tr><th scope="row">性能优化</th><td><span style="--tint:0.203"><b>18</b><small>15.1%</small></span></td><td><span style="--tint:0.151"><b>17</b><small>8.2%</small></span></td></tr><tr><th scope="row">数据结构</th><td><span style="--tint:0.229"><b>22</b><small>18.5%</small></span></td><td><span style="--tint:0.137"><b>13</b><small>6.2%</small></span></td></tr><tr><th scope="row">Java</th><td><span style="--tint:0.197"><b>17</b><small>14.3%</small></span></td><td><span style="--tint:0.148"><b>16</b><small>7.7%</small></span></td></tr><tr><th scope="row">C</th><td><span style="--tint:0.185"><b>15</b><small>12.6%</small></span></td><td><span style="--tint:0.148"><b>16</b><small>7.7%</small></span></td></tr><tr><th scope="row">深度学习</th><td><span style="--tint:0.191"><b>16</b><small>13.4%</small></span></td><td><span style="--tint:0.112"><b>6</b><small>2.9%</small></span></td></tr><tr><th scope="row">Megatron</th><td><span style="--tint:0.172"><b>13</b><small>10.9%</small></span></td><td><span style="--tint:0.119"><b>8</b><small>3.8%</small></span></td></tr></tbody></table></div></div></div></figure><figure class="ks-figure"><h3>技能族覆盖</h3><p>命中一个技能族的任一词即计入，同一份 JD 可覆盖多个族。</p><div class="chart-visual" data-chart="heatmap"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["AI 基础",[215,85,130]],["后端 / 云",[149,69,80]],["编程语言",[132,63,69]],["质量与安全",[125,51,74]],["AI 工程栈",[95,43,52]],["Agent 与编排",[91,34,57]],["通用能力",[88,26,62]],["数据",[66,21,45]],["移动端 / 跨端",[45,19,26]],["经营 / 职能",[41,9,32]],["产品 / 运营",[38,11,27]],["设计 / 内容",[20,8,12]],["销售 / 服务",[13,1,12]],["音视频 / 通信",[13,4,9]]],"headings":["全样本","校招","社招"],"bases":[327,119,208]}</script><div class="chart-fallback"><div class="table-wrap"><table class="heatmap"><thead><tr><th scope="col">技能族</th><th scope="col">全样本</th><th scope="col">校招</th><th scope="col">社招</th></tr></thead><tbody><tr><th scope="row">AI 基础</th><td><span style="--tint:0.550"><b>215</b><small>65.7%</small></span></td><td><span style="--tint:0.550"><b>85</b><small>71.4%</small></span></td><td><span style="--tint:0.550"><b>130</b><small>62.5%</small></span></td></tr><tr><th scope="row">后端 / 云</th><td><span style="--tint:0.432"><b>149</b><small>45.6%</small></span></td><td><span style="--tint:0.525"><b>69</b><small>58.0%</small></span></td><td><span style="--tint:0.378"><b>80</b><small>38.5%</small></span></td></tr><tr><th scope="row">编程语言</th><td><span style="--tint:0.393"><b>132</b><small>40.4%</small></span></td><td><span style="--tint:0.487"><b>63</b><small>52.9%</small></span></td><td><span style="--tint:0.339"><b>69</b><small>33.2%</small></span></td></tr><tr><th scope="row">质量与安全</th><td><span style="--tint:0.377"><b>125</b><small>38.2%</small></span></td><td><span style="--tint:0.411"><b>51</b><small>42.9%</small></span></td><td><span style="--tint:0.357"><b>74</b><small>35.6%</small></span></td></tr><tr><th scope="row">AI 工程栈</th><td><span style="--tint:0.308"><b>95</b><small>29.1%</small></span></td><td><span style="--tint:0.361"><b>43</b><small>36.1%</small></span></td><td><span style="--tint:0.277"><b>52</b><small>25.0%</small></span></td></tr><tr><th scope="row">Agent 与编排</th><td><span style="--tint:0.299"><b>91</b><small>27.8%</small></span></td><td><span style="--tint:0.304"><b>34</b><small>28.6%</small></span></td><td><span style="--tint:0.296"><b>57</b><small>27.4%</small></span></td></tr><tr><th scope="row">通用能力</th><td><span style="--tint:0.292"><b>88</b><small>26.9%</small></span></td><td><span style="--tint:0.254"><b>26</b><small>21.8%</small></span></td><td><span style="--tint:0.314"><b>62</b><small>29.8%</small></span></td></tr><tr><th scope="row">数据</th><td><span style="--tint:0.241"><b>66</b><small>20.2%</small></span></td><td><span style="--tint:0.222"><b>21</b><small>17.6%</small></span></td><td><span style="--tint:0.252"><b>45</b><small>21.6%</small></span></td></tr><tr><th scope="row">移动端 / 跨端</th><td><span style="--tint:0.193"><b>45</b><small>13.8%</small></span></td><td><span style="--tint:0.210"><b>19</b><small>16.0%</small></span></td><td><span style="--tint:0.184"><b>26</b><small>12.5%</small></span></td></tr><tr><th scope="row">经营 / 职能</th><td><span style="--tint:0.184"><b>41</b><small>12.5%</small></span></td><td><span style="--tint:0.147"><b>9</b><small>7.6%</small></span></td><td><span style="--tint:0.205"><b>32</b><small>15.4%</small></span></td></tr><tr><th scope="row">产品 / 运营</th><td><span style="--tint:0.177"><b>38</b><small>11.6%</small></span></td><td><span style="--tint:0.159"><b>11</b><small>9.2%</small></span></td><td><span style="--tint:0.187"><b>27</b><small>13.0%</small></span></td></tr><tr><th scope="row">设计 / 内容</th><td><span style="--tint:0.136"><b>20</b><small>6.1%</small></span></td><td><span style="--tint:0.140"><b>8</b><small>6.7%</small></span></td><td><span style="--tint:0.133"><b>12</b><small>5.8%</small></span></td></tr><tr><th scope="row">销售 / 服务</th><td><span style="--tint:0.120"><b>13</b><small>4.0%</small></span></td><td><span style="--tint:0.096"><b>1</b><small>0.8%</small></span></td><td><span style="--tint:0.133"><b>12</b><small>5.8%</small></span></td></tr><tr><th scope="row">音视频 / 通信</th><td><span style="--tint:0.120"><b>13</b><small>4.0%</small></span></td><td><span style="--tint:0.115"><b>4</b><small>3.4%</small></span></td><td><span style="--tint:0.122"><b>9</b><small>4.3%</small></span></td></tr></tbody></table></div></div></div></figure><figure class="ks-figure"><h3>经常一起出现的技能</h3><p>在全样本高频的 18 项技能中计算同一份 JD 内的共现。</p><div class="chart-visual" data-chart="bars"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["分布式 + 稳定性",72],["分布式 + 大模型",68],["Go + Python",67],["大模型 + 稳定性",67],["Agent + 大模型",64],["Python + 大模型",63],["大模型 + 模型训练",63],["Go + 稳定性",58],["Python + 稳定性",58],["C++ + Go",56],["Python + 分布式",56],["Go + 分布式",53]],"total":327}</script><div class="chart-fallback"><div class="bar-list"><div class="bar-row"><span>分布式 + 稳定性</span><span class="track" aria-hidden="true"><i style="--size:100.000%"></i></span><span class="bar-value"><b>72</b> <small>22.0%</small></span></div><div class="bar-row"><span>分布式 + 大模型</span><span class="track" aria-hidden="true"><i style="--size:94.444%"></i></span><span class="bar-value"><b>68</b> <small>20.8%</small></span></div><div class="bar-row"><span>Go + Python</span><span class="track" aria-hidden="true"><i style="--size:93.056%"></i></span><span class="bar-value"><b>67</b> <small>20.5%</small></span></div><div class="bar-row"><span>大模型 + 稳定性</span><span class="track" aria-hidden="true"><i style="--size:93.056%"></i></span><span class="bar-value"><b>67</b> <small>20.5%</small></span></div><div class="bar-row"><span>Agent + 大模型</span><span class="track" aria-hidden="true"><i style="--size:88.889%"></i></span><span class="bar-value"><b>64</b> <small>19.6%</small></span></div><div class="bar-row"><span>Python + 大模型</span><span class="track" aria-hidden="true"><i style="--size:87.500%"></i></span><span class="bar-value"><b>63</b> <small>19.3%</small></span></div><div class="bar-row"><span>大模型 + 模型训练</span><span class="track" aria-hidden="true"><i style="--size:87.500%"></i></span><span class="bar-value"><b>63</b> <small>19.3%</small></span></div><div class="bar-row"><span>Go + 稳定性</span><span class="track" aria-hidden="true"><i style="--size:80.556%"></i></span><span class="bar-value"><b>58</b> <small>17.7%</small></span></div><div class="bar-row"><span>Python + 稳定性</span><span class="track" aria-hidden="true"><i style="--size:80.556%"></i></span><span class="bar-value"><b>58</b> <small>17.7%</small></span></div><div class="bar-row"><span>C++ + Go</span><span class="track" aria-hidden="true"><i style="--size:77.778%"></i></span><span class="bar-value"><b>56</b> <small>17.1%</small></span></div><div class="bar-row"><span>Python + 分布式</span><span class="track" aria-hidden="true"><i style="--size:77.778%"></i></span><span class="bar-value"><b>56</b> <small>17.1%</small></span></div><div class="bar-row"><span>Go + 分布式</span><span class="track" aria-hidden="true"><i style="--size:73.611%"></i></span><span class="bar-value"><b>53</b> <small>16.2%</small></span></div></div></div></div></figure></div></section><section class="report-section"><h2>各岗位分别需要什么技能</h2><p class="section-intro">覆盖全部官网职位类别。每块列出最多 15 项，数字为命中条数与该块 JD 覆盖率。任职要求去除了显式「加分项」之后的内容，行内优先条件仍可能计入。</p><article class="profile"><div class="profile-title"><h3>AI / 算法 / 研究</h3><span class="muted">154 条 JD</span></div><p class="minor-label">官网岗位示例</p><ul class="examples"><li><a href="https://vrfi1sk8a0.jobs.feishu.cn/379481/position/7719810432995395891/detail">AI 模型能力与生态研究实习生</a></li><li><a href="https://vrfi1sk8a0.jobs.feishu.cn/index/position/7719810504260864266/detail">AI 技术生态研究员（模型能力与生态方向）</a></li><li><a href="https://vrfi1sk8a0.jobs.feishu.cn/379481/position/7719809392396962090/detail">AI 前沿技术研究实习生</a></li></ul><div class="skill-grid"><div class="skill-slice"><h4>全部入口 <span>154 条</span></h4><h5>任职要求</h5><ul class="term-list"><li>Python <span>58 · 37.7%</span></li><li>大模型 <span>52 · 33.8%</span></li><li>分布式 <span>43 · 27.9%</span></li><li>Go <span>39 · 25.3%</span></li><li>C++ <span>35 · 22.7%</span></li><li>机器学习 <span>34 · 22.1%</span></li><li>Agent <span>27 · 17.5%</span></li><li>Linux <span>24 · 15.6%</span></li><li>数据结构 <span>23 · 14.9%</span></li><li>Java <span>21 · 13.6%</span></li><li>团队协作 <span>21 · 13.6%</span></li><li>深度学习 <span>19 · 12.3%</span></li><li>稳定性 <span>19 · 12.3%</span></li><li>系统设计 <span>19 · 12.3%</span></li><li>PyTorch <span>18 · 11.7%</span></li></ul><h5>JD 正文</h5><ul class="term-list"><li>大模型 <span>101 · 65.6%</span></li><li>分布式 <span>69 · 44.8%</span></li><li>稳定性 <span>59 · 38.3%</span></li><li>Python <span>58 · 37.7%</span></li><li>Agent <span>49 · 31.8%</span></li><li>模型训练 <span>49 · 31.8%</span></li><li>团队协作 <span>43 · 27.9%</span></li><li>机器学习 <span>41 · 26.6%</span></li><li>Go <span>39 · 25.3%</span></li><li>C++ <span>35 · 22.7%</span></li><li>PyTorch <span>35 · 22.7%</span></li><li>分布式训练 <span>31 · 20.1%</span></li><li>多模态 <span>29 · 18.8%</span></li><li>Linux <span>26 · 16.9%</span></li><li>kubernetes <span>26 · 16.9%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>AI 基础 <span>132 · 85.7%</span></li><li>后端 / 云 <span>85 · 55.2%</span></li><li>AI 工程栈 <span>72 · 46.8%</span></li><li>质量与安全 <span>67 · 43.5%</span></li><li>编程语言 <span>62 · 40.3%</span></li><li>Agent 与编排 <span>54 · 35.1%</span></li><li>通用能力 <span>44 · 28.6%</span></li><li>移动端 / 跨端 <span>30 · 19.5%</span></li><li>数据 <span>29 · 18.8%</span></li><li>经营 / 职能 <span>11 · 7.1%</span></li><li>产品 / 运营 <span>10 · 6.5%</span></li><li>设计 / 内容 <span>8 · 5.2%</span></li><li>销售 / 服务 <span>2 · 1.3%</span></li><li>音视频 / 通信 <span>2 · 1.3%</span></li></ul></div><div class="skill-slice"><h4>校招 <span>71 条</span></h4><h5>任职要求</h5><ul class="term-list"><li>Python <span>32 · 45.1%</span></li><li>大模型 <span>25 · 35.2%</span></li><li>分布式 <span>21 · 29.6%</span></li><li>机器学习 <span>21 · 29.6%</span></li><li>Go <span>20 · 28.2%</span></li><li>C++ <span>18 · 25.4%</span></li><li>Agent <span>16 · 22.5%</span></li><li>Linux <span>16 · 22.5%</span></li><li>深度学习 <span>15 · 21.1%</span></li><li>数据结构 <span>13 · 18.3%</span></li><li>Java <span>12 · 16.9%</span></li><li>PyTorch <span>11 · 15.5%</span></li><li>C <span>9 · 12.7%</span></li><li>团队协作 <span>7 · 9.9%</span></li><li>稳定性 <span>7 · 9.9%</span></li></ul><h5>JD 正文</h5><ul class="term-list"><li>大模型 <span>45 · 63.4%</span></li><li>分布式 <span>37 · 52.1%</span></li><li>Python <span>32 · 45.1%</span></li><li>稳定性 <span>29 · 40.8%</span></li><li>PyTorch <span>25 · 35.2%</span></li><li>机器学习 <span>25 · 35.2%</span></li><li>Agent <span>24 · 33.8%</span></li><li>Go <span>20 · 28.2%</span></li><li>模型训练 <span>19 · 26.8%</span></li><li>C++ <span>18 · 25.4%</span></li><li>Linux <span>18 · 25.4%</span></li><li>分布式训练 <span>18 · 25.4%</span></li><li>多模态 <span>18 · 25.4%</span></li><li>kubernetes <span>16 · 22.5%</span></li><li>团队协作 <span>16 · 22.5%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>AI 基础 <span>62 · 87.3%</span></li><li>后端 / 云 <span>44 · 62.0%</span></li><li>AI 工程栈 <span>41 · 57.7%</span></li><li>编程语言 <span>33 · 46.5%</span></li><li>质量与安全 <span>32 · 45.1%</span></li><li>Agent 与编排 <span>27 · 38.0%</span></li><li>通用能力 <span>17 · 23.9%</span></li><li>移动端 / 跨端 <span>15 · 21.1%</span></li><li>数据 <span>14 · 19.7%</span></li><li>产品 / 运营 <span>5 · 7.0%</span></li><li>经营 / 职能 <span>5 · 7.0%</span></li><li>设计 / 内容 <span>2 · 2.8%</span></li></ul></div><div class="skill-slice"><h4>社招 <span>83 条</span></h4><h5>任职要求</h5><ul class="term-list"><li>大模型 <span>27 · 32.5%</span></li><li>Python <span>26 · 31.3%</span></li><li>分布式 <span>22 · 26.5%</span></li><li>Go <span>19 · 22.9%</span></li><li>C++ <span>17 · 20.5%</span></li><li>团队协作 <span>14 · 16.9%</span></li><li>机器学习 <span>13 · 15.7%</span></li><li>稳定性 <span>12 · 14.5%</span></li><li>系统设计 <span>12 · 14.5%</span></li><li>Agent <span>11 · 13.3%</span></li><li>数据结构 <span>10 · 12.0%</span></li><li>Java <span>9 · 10.8%</span></li><li>kubernetes <span>9 · 10.8%</span></li><li>Linux <span>8 · 9.6%</span></li><li>PyTorch <span>7 · 8.4%</span></li></ul><h5>JD 正文</h5><ul class="term-list"><li>大模型 <span>56 · 67.5%</span></li><li>分布式 <span>32 · 38.6%</span></li><li>模型训练 <span>30 · 36.1%</span></li><li>稳定性 <span>30 · 36.1%</span></li><li>团队协作 <span>27 · 32.5%</span></li><li>Python <span>26 · 31.3%</span></li><li>Agent <span>25 · 30.1%</span></li><li>Go <span>19 · 22.9%</span></li><li>C++ <span>17 · 20.5%</span></li><li>机器学习 <span>16 · 19.3%</span></li><li>可观测 <span>15 · 18.1%</span></li><li>分布式训练 <span>13 · 15.7%</span></li><li>系统设计 <span>13 · 15.7%</span></li><li>多模态 <span>11 · 13.3%</span></li><li>PyTorch <span>10 · 12.0%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>AI 基础 <span>70 · 84.3%</span></li><li>后端 / 云 <span>41 · 49.4%</span></li><li>质量与安全 <span>35 · 42.2%</span></li><li>AI 工程栈 <span>31 · 37.3%</span></li><li>编程语言 <span>29 · 34.9%</span></li><li>Agent 与编排 <span>27 · 32.5%</span></li><li>通用能力 <span>27 · 32.5%</span></li><li>数据 <span>15 · 18.1%</span></li><li>移动端 / 跨端 <span>15 · 18.1%</span></li><li>经营 / 职能 <span>6 · 7.2%</span></li><li>设计 / 内容 <span>6 · 7.2%</span></li><li>产品 / 运营 <span>5 · 6.0%</span></li><li>销售 / 服务 <span>2 · 2.4%</span></li><li>音视频 / 通信 <span>2 · 2.4%</span></li></ul></div></div></article><article class="profile"><div class="profile-title"><h3>研发 / 技术 / 数据</h3><span class="muted">69 条 JD</span></div><p class="minor-label">官网岗位示例</p><ul class="examples"><li><a href="https://vrfi1sk8a0.jobs.feishu.cn/index/position/7721761843656968486/detail">效率工程研发负责人</a></li><li><a href="https://vrfi1sk8a0.jobs.feishu.cn/index/position/7721639910655445284/detail">安全攻防专家 - 下一代安全范式</a></li><li><a href="https://vrfi1sk8a0.jobs.feishu.cn/index/position/7720239150730332435/detail">业务安全工程师（业务风控方向）</a></li></ul><div class="skill-grid"><div class="skill-slice"><h4>全部入口 <span>69 条</span></h4><h5>任职要求</h5><ul class="term-list"><li>Go <span>39 · 56.5%</span></li><li>Python <span>33 · 47.8%</span></li><li>C++ <span>29 · 42.0%</span></li><li>分布式 <span>25 · 36.2%</span></li><li>Linux <span>24 · 34.8%</span></li><li>C <span>17 · 24.6%</span></li><li>kubernetes <span>12 · 17.4%</span></li><li>大模型 <span>12 · 17.4%</span></li><li>Java <span>10 · 14.5%</span></li><li>数据结构 <span>10 · 14.5%</span></li><li>稳定性 <span>10 · 14.5%</span></li><li>系统设计 <span>9 · 13.0%</span></li><li>tcp <span>8 · 11.6%</span></li><li>Agent <span>7 · 10.1%</span></li><li>TCP/IP <span>7 · 10.1%</span></li></ul><h5>JD 正文</h5><ul class="term-list"><li>稳定性 <span>42 · 60.9%</span></li><li>Go <span>39 · 56.5%</span></li><li>大模型 <span>37 · 53.6%</span></li><li>Python <span>34 · 49.3%</span></li><li>分布式 <span>34 · 49.3%</span></li><li>C++ <span>29 · 42.0%</span></li><li>可观测 <span>26 · 37.7%</span></li><li>Linux <span>24 · 34.8%</span></li><li>kubernetes <span>24 · 34.8%</span></li><li>模型训练 <span>24 · 34.8%</span></li><li>C <span>17 · 24.6%</span></li><li>Agent <span>16 · 23.2%</span></li><li>团队协作 <span>15 · 21.7%</span></li><li>高并发 <span>12 · 17.4%</span></li><li>性能优化 <span>11 · 15.9%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>后端 / 云 <span>56 · 81.2%</span></li><li>编程语言 <span>51 · 73.9%</span></li><li>质量与安全 <span>51 · 73.9%</span></li><li>AI 基础 <span>48 · 69.6%</span></li><li>Agent 与编排 <span>17 · 24.6%</span></li><li>通用能力 <span>17 · 24.6%</span></li><li>AI 工程栈 <span>16 · 23.2%</span></li><li>移动端 / 跨端 <span>13 · 18.8%</span></li><li>数据 <span>12 · 17.4%</span></li><li>经营 / 职能 <span>10 · 14.5%</span></li><li>音视频 / 通信 <span>9 · 13.0%</span></li><li>销售 / 服务 <span>5 · 7.2%</span></li><li>产品 / 运营 <span>2 · 2.9%</span></li></ul></div><div class="skill-slice"><h4>校招 <span>24 条</span></h4><h5>任职要求</h5><ul class="term-list"><li>Go <span>17 · 70.8%</span></li><li>Python <span>15 · 62.5%</span></li><li>Linux <span>14 · 58.3%</span></li><li>C++ <span>12 · 50.0%</span></li><li>分布式 <span>10 · 41.7%</span></li><li>数据结构 <span>8 · 33.3%</span></li><li>C <span>6 · 25.0%</span></li><li>网络编程 <span>6 · 25.0%</span></li><li>kubernetes <span>5 · 20.8%</span></li><li>Java <span>4 · 16.7%</span></li><li>Shell <span>4 · 16.7%</span></li><li>TCP/IP <span>4 · 16.7%</span></li><li>tcp <span>4 · 16.7%</span></li><li>mysql <span>3 · 12.5%</span></li><li>redis <span>3 · 12.5%</span></li></ul><h5>JD 正文</h5><ul class="term-list"><li>Go <span>17 · 70.8%</span></li><li>Python <span>15 · 62.5%</span></li><li>Linux <span>14 · 58.3%</span></li><li>分布式 <span>13 · 54.2%</span></li><li>稳定性 <span>13 · 54.2%</span></li><li>C++ <span>12 · 50.0%</span></li><li>可观测 <span>10 · 41.7%</span></li><li>kubernetes <span>9 · 37.5%</span></li><li>大模型 <span>8 · 33.3%</span></li><li>数据结构 <span>8 · 33.3%</span></li><li>Prometheus <span>7 · 29.2%</span></li><li>模型训练 <span>7 · 29.2%</span></li><li>C <span>6 · 25.0%</span></li><li>docker <span>6 · 25.0%</span></li><li>网络编程 <span>6 · 25.0%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>后端 / 云 <span>23 · 95.8%</span></li><li>编程语言 <span>23 · 95.8%</span></li><li>质量与安全 <span>19 · 79.2%</span></li><li>AI 基础 <span>13 · 54.2%</span></li><li>音视频 / 通信 <span>4 · 16.7%</span></li><li>数据 <span>3 · 12.5%</span></li><li>移动端 / 跨端 <span>3 · 12.5%</span></li><li>通用能力 <span>3 · 12.5%</span></li><li>Agent 与编排 <span>2 · 8.3%</span></li><li>AI 工程栈 <span>1 · 4.2%</span></li><li>经营 / 职能 <span>1 · 4.2%</span></li></ul></div><div class="skill-slice"><h4>社招 <span>45 条</span></h4><h5>任职要求</h5><ul class="term-list"><li>Go <span>22 · 48.9%</span></li><li>Python <span>18 · 40.0%</span></li><li>C++ <span>17 · 37.8%</span></li><li>分布式 <span>15 · 33.3%</span></li><li>C <span>11 · 24.4%</span></li><li>Linux <span>10 · 22.2%</span></li><li>大模型 <span>10 · 22.2%</span></li><li>稳定性 <span>9 · 20.0%</span></li><li>系统设计 <span>9 · 20.0%</span></li><li>kubernetes <span>7 · 15.6%</span></li><li>Agent <span>6 · 13.3%</span></li><li>Java <span>6 · 13.3%</span></li><li>可观测 <span>6 · 13.3%</span></li><li>团队协作 <span>5 · 11.1%</span></li><li>高并发 <span>5 · 11.1%</span></li></ul><h5>JD 正文</h5><ul class="term-list"><li>大模型 <span>29 · 64.4%</span></li><li>稳定性 <span>29 · 64.4%</span></li><li>Go <span>22 · 48.9%</span></li><li>分布式 <span>21 · 46.7%</span></li><li>Python <span>19 · 42.2%</span></li><li>C++ <span>17 · 37.8%</span></li><li>模型训练 <span>17 · 37.8%</span></li><li>可观测 <span>16 · 35.6%</span></li><li>kubernetes <span>15 · 33.3%</span></li><li>Agent <span>14 · 31.1%</span></li><li>团队协作 <span>13 · 28.9%</span></li><li>C <span>11 · 24.4%</span></li><li>高并发 <span>11 · 24.4%</span></li><li>Linux <span>10 · 22.2%</span></li><li>系统设计 <span>10 · 22.2%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>AI 基础 <span>35 · 77.8%</span></li><li>后端 / 云 <span>33 · 73.3%</span></li><li>质量与安全 <span>32 · 71.1%</span></li><li>编程语言 <span>28 · 62.2%</span></li><li>AI 工程栈 <span>15 · 33.3%</span></li><li>Agent 与编排 <span>15 · 33.3%</span></li><li>通用能力 <span>14 · 31.1%</span></li><li>移动端 / 跨端 <span>10 · 22.2%</span></li><li>数据 <span>9 · 20.0%</span></li><li>经营 / 职能 <span>9 · 20.0%</span></li><li>销售 / 服务 <span>5 · 11.1%</span></li><li>音视频 / 通信 <span>5 · 11.1%</span></li><li>产品 / 运营 <span>2 · 4.4%</span></li></ul></div></div></article><article class="profile"><div class="profile-title"><h3>市场 / 销售 / 商务</h3><span class="muted">49 条 JD</span></div><p class="minor-label">官网岗位示例</p><ul class="examples"><li><a href="https://vrfi1sk8a0.jobs.feishu.cn/index/position/7722024175484913963/detail">销售运营实习生（大模型 To B 商业化方向）</a></li><li><a href="https://vrfi1sk8a0.jobs.feishu.cn/index/position/7719785571854764330/detail">Global GTM – Strategy &amp; Marketing</a></li><li><a href="https://vrfi1sk8a0.jobs.feishu.cn/index/position/7711582235040221481/detail">海外合作伙伴经理｜Global Partnerships Manager</a></li></ul><div class="skill-grid"><div class="skill-slice"><h4>全部入口 <span>49 条</span></h4><h5>任职要求</h5><ul class="term-list"><li>数据分析 <span>6 · 12.2%</span></li><li>剪辑 <span>4 · 8.2%</span></li><li>团队协作 <span>4 · 8.2%</span></li><li>逻辑思维 <span>4 · 8.2%</span></li><li>广告投放 <span>3 · 6.1%</span></li><li>A/B 测试 <span>2 · 4.1%</span></li><li>Excel <span>2 · 4.1%</span></li><li>claude <span>2 · 4.1%</span></li><li>prompt <span>2 · 4.1%</span></li><li>大模型 <span>2 · 4.1%</span></li><li>Agent <span>1 · 2.0%</span></li><li>Figma <span>1 · 2.0%</span></li><li>Go <span>1 · 2.0%</span></li><li>Java <span>1 · 2.0%</span></li><li>Node.js <span>1 · 2.0%</span></li></ul><h5>JD 正文</h5><ul class="term-list"><li>数据分析 <span>13 · 26.5%</span></li><li>团队协作 <span>10 · 20.4%</span></li><li>大模型 <span>8 · 16.3%</span></li><li>Go <span>7 · 14.3%</span></li><li>广告投放 <span>7 · 14.3%</span></li><li>剪辑 <span>5 · 10.2%</span></li><li>逻辑思维 <span>4 · 8.2%</span></li><li>prompt <span>3 · 6.1%</span></li><li>用户增长 <span>3 · 6.1%</span></li><li>用户研究 <span>3 · 6.1%</span></li><li>A/B 测试 <span>2 · 4.1%</span></li><li>Excel <span>2 · 4.1%</span></li><li>claude <span>2 · 4.1%</span></li><li>市场调研 <span>2 · 4.1%</span></li><li>项目管理 <span>2 · 4.1%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>数据 <span>17 · 34.7%</span></li><li>产品 / 运营 <span>13 · 26.5%</span></li><li>通用能力 <span>12 · 24.5%</span></li><li>AI 基础 <span>9 · 18.4%</span></li><li>编程语言 <span>7 · 14.3%</span></li><li>设计 / 内容 <span>6 · 12.2%</span></li><li>Agent 与编排 <span>4 · 8.2%</span></li><li>经营 / 职能 <span>4 · 8.2%</span></li><li>AI 工程栈 <span>2 · 4.1%</span></li><li>移动端 / 跨端 <span>1 · 2.0%</span></li><li>质量与安全 <span>1 · 2.0%</span></li><li>销售 / 服务 <span>1 · 2.0%</span></li><li>音视频 / 通信 <span>1 · 2.0%</span></li></ul></div><div class="skill-slice"><h4>校招 <span>13 条</span></h4><h5>任职要求</h5><ul class="term-list"><li>剪辑 <span>2 · 15.4%</span></li><li>数据分析 <span>2 · 15.4%</span></li><li>逻辑思维 <span>2 · 15.4%</span></li><li>Excel <span>1 · 7.7%</span></li><li>claude <span>1 · 7.7%</span></li><li>prompt <span>1 · 7.7%</span></li><li>团队协作 <span>1 · 7.7%</span></li></ul><h5>JD 正文</h5><ul class="term-list"><li>Go <span>3 · 23.1%</span></li><li>剪辑 <span>3 · 23.1%</span></li><li>团队协作 <span>3 · 23.1%</span></li><li>数据分析 <span>3 · 23.1%</span></li><li>大模型 <span>2 · 15.4%</span></li><li>逻辑思维 <span>2 · 15.4%</span></li><li>Excel <span>1 · 7.7%</span></li><li>claude <span>1 · 7.7%</span></li><li>prompt <span>1 · 7.7%</span></li><li>市场调研 <span>1 · 7.7%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>通用能力 <span>4 · 30.8%</span></li><li>数据 <span>3 · 23.1%</span></li><li>编程语言 <span>3 · 23.1%</span></li><li>设计 / 内容 <span>3 · 23.1%</span></li><li>AI 基础 <span>2 · 15.4%</span></li><li>AI 工程栈 <span>1 · 7.7%</span></li><li>Agent 与编排 <span>1 · 7.7%</span></li><li>产品 / 运营 <span>1 · 7.7%</span></li></ul></div><div class="skill-slice"><h4>社招 <span>36 条</span></h4><h5>任职要求</h5><ul class="term-list"><li>数据分析 <span>4 · 11.1%</span></li><li>团队协作 <span>3 · 8.3%</span></li><li>广告投放 <span>3 · 8.3%</span></li><li>A/B 测试 <span>2 · 5.6%</span></li><li>剪辑 <span>2 · 5.6%</span></li><li>大模型 <span>2 · 5.6%</span></li><li>逻辑思维 <span>2 · 5.6%</span></li><li>Agent <span>1 · 2.8%</span></li><li>Excel <span>1 · 2.8%</span></li><li>Figma <span>1 · 2.8%</span></li><li>Go <span>1 · 2.8%</span></li><li>Java <span>1 · 2.8%</span></li><li>Node.js <span>1 · 2.8%</span></li><li>Python <span>1 · 2.8%</span></li><li>RAG <span>1 · 2.8%</span></li></ul><h5>JD 正文</h5><ul class="term-list"><li>数据分析 <span>10 · 27.8%</span></li><li>团队协作 <span>7 · 19.4%</span></li><li>广告投放 <span>7 · 19.4%</span></li><li>大模型 <span>6 · 16.7%</span></li><li>Go <span>4 · 11.1%</span></li><li>用户增长 <span>3 · 8.3%</span></li><li>用户研究 <span>3 · 8.3%</span></li><li>A/B 测试 <span>2 · 5.6%</span></li><li>prompt <span>2 · 5.6%</span></li><li>剪辑 <span>2 · 5.6%</span></li><li>逻辑思维 <span>2 · 5.6%</span></li><li>项目管理 <span>2 · 5.6%</span></li><li>Agent <span>1 · 2.8%</span></li><li>Excel <span>1 · 2.8%</span></li><li>Figma <span>1 · 2.8%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>数据 <span>14 · 38.9%</span></li><li>产品 / 运营 <span>12 · 33.3%</span></li><li>通用能力 <span>8 · 22.2%</span></li><li>AI 基础 <span>7 · 19.4%</span></li><li>经营 / 职能 <span>4 · 11.1%</span></li><li>编程语言 <span>4 · 11.1%</span></li><li>Agent 与编排 <span>3 · 8.3%</span></li><li>设计 / 内容 <span>3 · 8.3%</span></li><li>AI 工程栈 <span>1 · 2.8%</span></li><li>移动端 / 跨端 <span>1 · 2.8%</span></li><li>质量与安全 <span>1 · 2.8%</span></li><li>销售 / 服务 <span>1 · 2.8%</span></li><li>音视频 / 通信 <span>1 · 2.8%</span></li></ul></div></div></article><article class="profile"><div class="profile-title"><h3>职能 / 支持</h3><span class="muted">29 条 JD</span></div><p class="minor-label">官网岗位示例</p><ul class="examples"><li><a href="https://vrfi1sk8a0.jobs.feishu.cn/index/position/7712104822539192602/detail">公共事务 - 日常实习</a></li><li><a href="https://vrfi1sk8a0.jobs.feishu.cn/index/position/7708373450566945033/detail">法务 - 综合职能方向</a></li><li><a href="https://vrfi1sk8a0.jobs.feishu.cn/index/position/7702017161061107978/detail">法务 - 诉讼方向</a></li></ul><div class="skill-grid"><div class="skill-slice"><h4>全部入口 <span>29 条</span></h4><h5>任职要求</h5><ul class="term-list"><li>大模型 <span>6 · 20.7%</span></li><li>Agent <span>4 · 13.8%</span></li><li>Excel <span>2 · 6.9%</span></li><li>团队协作 <span>2 · 6.9%</span></li><li>数据安全 <span>2 · 6.9%</span></li><li>SQL <span>1 · 3.4%</span></li><li>rlhf <span>1 · 3.4%</span></li><li>transformer <span>1 · 3.4%</span></li><li>会计准则 <span>1 · 3.4%</span></li><li>公文写作 <span>1 · 3.4%</span></li><li>合规管理 <span>1 · 3.4%</span></li><li>商务谈判 <span>1 · 3.4%</span></li><li>多模态 <span>1 · 3.4%</span></li><li>审计 <span>1 · 3.4%</span></li><li>强化学习 <span>1 · 3.4%</span></li></ul><h5>JD 正文</h5><ul class="term-list"><li>大模型 <span>10 · 34.5%</span></li><li>Agent <span>9 · 31.0%</span></li><li>多模态 <span>5 · 17.2%</span></li><li>团队协作 <span>3 · 10.3%</span></li><li>强化学习 <span>3 · 10.3%</span></li><li>Excel <span>2 · 6.9%</span></li><li>Python <span>2 · 6.9%</span></li><li>openai <span>2 · 6.9%</span></li><li>prompt <span>2 · 6.9%</span></li><li>分布式 <span>2 · 6.9%</span></li><li>分布式训练 <span>2 · 6.9%</span></li><li>合规管理 <span>2 · 6.9%</span></li><li>审计 <span>2 · 6.9%</span></li><li>政策研究 <span>2 · 6.9%</span></li><li>数据分析 <span>2 · 6.9%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>AI 基础 <span>10 · 34.5%</span></li><li>Agent 与编排 <span>9 · 31.0%</span></li><li>经营 / 职能 <span>8 · 27.6%</span></li><li>通用能力 <span>7 · 24.1%</span></li><li>AI 工程栈 <span>4 · 13.8%</span></li><li>产品 / 运营 <span>4 · 13.8%</span></li><li>销售 / 服务 <span>4 · 13.8%</span></li><li>数据 <span>3 · 10.3%</span></li><li>编程语言 <span>3 · 10.3%</span></li><li>后端 / 云 <span>2 · 6.9%</span></li><li>质量与安全 <span>2 · 6.9%</span></li><li>音视频 / 通信 <span>1 · 3.4%</span></li></ul></div><div class="skill-slice"><h4>校招 <span>2 条</span></h4><h5>任职要求</h5><ul class="term-list"><li>Agent <span>1 · 50.0%</span></li><li>多模态 <span>1 · 50.0%</span></li><li>大模型 <span>1 · 50.0%</span></li><li>活动运营 <span>1 · 50.0%</span></li><li>项目管理 <span>1 · 50.0%</span></li></ul><h5>JD 正文</h5><ul class="term-list"><li>Agent <span>2 · 100.0%</span></li><li>多模态 <span>1 · 50.0%</span></li><li>大模型 <span>1 · 50.0%</span></li><li>活动运营 <span>1 · 50.0%</span></li><li>项目管理 <span>1 · 50.0%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>Agent 与编排 <span>2 · 100.0%</span></li><li>AI 基础 <span>1 · 50.0%</span></li><li>产品 / 运营 <span>1 · 50.0%</span></li><li>经营 / 职能 <span>1 · 50.0%</span></li></ul></div><div class="skill-slice"><h4>社招 <span>27 条</span></h4><h5>任职要求</h5><ul class="term-list"><li>大模型 <span>5 · 18.5%</span></li><li>Agent <span>3 · 11.1%</span></li><li>Excel <span>2 · 7.4%</span></li><li>团队协作 <span>2 · 7.4%</span></li><li>数据安全 <span>2 · 7.4%</span></li><li>SQL <span>1 · 3.7%</span></li><li>rlhf <span>1 · 3.7%</span></li><li>transformer <span>1 · 3.7%</span></li><li>会计准则 <span>1 · 3.7%</span></li><li>公文写作 <span>1 · 3.7%</span></li><li>合规管理 <span>1 · 3.7%</span></li><li>商务谈判 <span>1 · 3.7%</span></li><li>审计 <span>1 · 3.7%</span></li><li>强化学习 <span>1 · 3.7%</span></li><li>政策研究 <span>1 · 3.7%</span></li></ul><h5>JD 正文</h5><ul class="term-list"><li>大模型 <span>9 · 33.3%</span></li><li>Agent <span>7 · 25.9%</span></li><li>多模态 <span>4 · 14.8%</span></li><li>团队协作 <span>3 · 11.1%</span></li><li>强化学习 <span>3 · 11.1%</span></li><li>Excel <span>2 · 7.4%</span></li><li>Python <span>2 · 7.4%</span></li><li>openai <span>2 · 7.4%</span></li><li>prompt <span>2 · 7.4%</span></li><li>分布式 <span>2 · 7.4%</span></li><li>分布式训练 <span>2 · 7.4%</span></li><li>合规管理 <span>2 · 7.4%</span></li><li>审计 <span>2 · 7.4%</span></li><li>政策研究 <span>2 · 7.4%</span></li><li>数据分析 <span>2 · 7.4%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>AI 基础 <span>9 · 33.3%</span></li><li>Agent 与编排 <span>7 · 25.9%</span></li><li>经营 / 职能 <span>7 · 25.9%</span></li><li>通用能力 <span>7 · 25.9%</span></li><li>AI 工程栈 <span>4 · 14.8%</span></li><li>销售 / 服务 <span>4 · 14.8%</span></li><li>产品 / 运营 <span>3 · 11.1%</span></li><li>数据 <span>3 · 11.1%</span></li><li>编程语言 <span>3 · 11.1%</span></li><li>后端 / 云 <span>2 · 7.4%</span></li><li>质量与安全 <span>2 · 7.4%</span></li><li>音视频 / 通信 <span>1 · 3.7%</span></li></ul></div></div></article><article class="profile"><div class="profile-title"><h3>运营 / 生态</h3><span class="muted">15 条 JD</span></div><p class="minor-label">官网岗位示例</p><ul class="examples"><li><a href="https://vrfi1sk8a0.jobs.feishu.cn/379481/position/7722338778878429494/detail">专家数据运营实习生</a></li><li><a href="https://vrfi1sk8a0.jobs.feishu.cn/index/position/7720251502250363155/detail">安全运营工程师（反入侵方向）</a></li><li><a href="https://vrfi1sk8a0.jobs.feishu.cn/index/position/7706519571511085353/detail">Data Scaling 专家生态</a></li></ul><div class="skill-grid"><div class="skill-slice"><h4>全部入口 <span>15 条</span></h4><h5>任职要求</h5><ul class="term-list"><li>Python <span>6 · 40.0%</span></li><li>Shell <span>5 · 33.3%</span></li><li>团队协作 <span>4 · 26.7%</span></li><li>Linux <span>3 · 20.0%</span></li><li>数据分析 <span>3 · 20.0%</span></li><li>Agent <span>2 · 13.3%</span></li><li>Go <span>2 · 13.3%</span></li><li>kubernetes <span>2 · 13.3%</span></li><li>大模型 <span>2 · 13.3%</span></li><li>数据可视化 <span>2 · 13.3%</span></li><li>C++ <span>1 · 6.7%</span></li><li>Excel <span>1 · 6.7%</span></li><li>Java <span>1 · 6.7%</span></li><li>SQL <span>1 · 6.7%</span></li><li>clickhouse <span>1 · 6.7%</span></li></ul><h5>JD 正文</h5><ul class="term-list"><li>大模型 <span>8 · 53.3%</span></li><li>Python <span>7 · 46.7%</span></li><li>团队协作 <span>7 · 46.7%</span></li><li>Agent <span>5 · 33.3%</span></li><li>Shell <span>5 · 33.3%</span></li><li>模型训练 <span>5 · 33.3%</span></li><li>Linux <span>3 · 20.0%</span></li><li>kubernetes <span>3 · 20.0%</span></li><li>审计 <span>3 · 20.0%</span></li><li>数据分析 <span>3 · 20.0%</span></li><li>稳定性 <span>3 · 20.0%</span></li><li>项目管理 <span>3 · 20.0%</span></li><li>Go <span>2 · 13.3%</span></li><li>Prometheus <span>2 · 13.3%</span></li><li>SQL <span>2 · 13.3%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>AI 基础 <span>9 · 60.0%</span></li><li>通用能力 <span>8 · 53.3%</span></li><li>经营 / 职能 <span>7 · 46.7%</span></li><li>编程语言 <span>7 · 46.7%</span></li><li>Agent 与编排 <span>5 · 33.3%</span></li><li>后端 / 云 <span>5 · 33.3%</span></li><li>数据 <span>5 · 33.3%</span></li><li>产品 / 运营 <span>4 · 26.7%</span></li><li>质量与安全 <span>4 · 26.7%</span></li><li>AI 工程栈 <span>1 · 6.7%</span></li><li>设计 / 内容 <span>1 · 6.7%</span></li><li>销售 / 服务 <span>1 · 6.7%</span></li></ul></div><div class="skill-slice"><h4>校招 <span>5 条</span></h4><h5>任职要求</h5><ul class="term-list"><li>Python <span>2 · 40.0%</span></li><li>Agent <span>1 · 20.0%</span></li><li>C++ <span>1 · 20.0%</span></li><li>Excel <span>1 · 20.0%</span></li><li>Go <span>1 · 20.0%</span></li><li>Java <span>1 · 20.0%</span></li><li>SQL <span>1 · 20.0%</span></li><li>Shell <span>1 · 20.0%</span></li><li>kubernetes <span>1 · 20.0%</span></li><li>内容审核 <span>1 · 20.0%</span></li><li>团队协作 <span>1 · 20.0%</span></li><li>数据分析 <span>1 · 20.0%</span></li><li>数据可视化 <span>1 · 20.0%</span></li></ul><h5>JD 正文</h5><ul class="term-list"><li>Python <span>3 · 60.0%</span></li><li>大模型 <span>3 · 60.0%</span></li><li>SQL <span>2 · 40.0%</span></li><li>团队协作 <span>2 · 40.0%</span></li><li>模型训练 <span>2 · 40.0%</span></li><li>活动运营 <span>2 · 40.0%</span></li><li>项目管理 <span>2 · 40.0%</span></li><li>Agent <span>1 · 20.0%</span></li><li>C++ <span>1 · 20.0%</span></li><li>Excel <span>1 · 20.0%</span></li><li>Go <span>1 · 20.0%</span></li><li>Java <span>1 · 20.0%</span></li><li>Shell <span>1 · 20.0%</span></li><li>kubernetes <span>1 · 20.0%</span></li><li>内容审核 <span>1 · 20.0%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>AI 基础 <span>3 · 60.0%</span></li><li>编程语言 <span>3 · 60.0%</span></li><li>产品 / 运营 <span>2 · 40.0%</span></li><li>经营 / 职能 <span>2 · 40.0%</span></li><li>通用能力 <span>2 · 40.0%</span></li><li>Agent 与编排 <span>1 · 20.0%</span></li><li>后端 / 云 <span>1 · 20.0%</span></li><li>数据 <span>1 · 20.0%</span></li><li>销售 / 服务 <span>1 · 20.0%</span></li></ul></div><div class="skill-slice"><h4>社招 <span>10 条</span></h4><h5>任职要求</h5><ul class="term-list"><li>Python <span>4 · 40.0%</span></li><li>Shell <span>4 · 40.0%</span></li><li>Linux <span>3 · 30.0%</span></li><li>团队协作 <span>3 · 30.0%</span></li><li>大模型 <span>2 · 20.0%</span></li><li>数据分析 <span>2 · 20.0%</span></li><li>Agent <span>1 · 10.0%</span></li><li>Go <span>1 · 10.0%</span></li><li>clickhouse <span>1 · 10.0%</span></li><li>kubernetes <span>1 · 10.0%</span></li><li>prompt <span>1 · 10.0%</span></li><li>剪辑 <span>1 · 10.0%</span></li><li>审计 <span>1 · 10.0%</span></li><li>数据可视化 <span>1 · 10.0%</span></li><li>模型训练 <span>1 · 10.0%</span></li></ul><h5>JD 正文</h5><ul class="term-list"><li>团队协作 <span>5 · 50.0%</span></li><li>大模型 <span>5 · 50.0%</span></li><li>Agent <span>4 · 40.0%</span></li><li>Python <span>4 · 40.0%</span></li><li>Shell <span>4 · 40.0%</span></li><li>Linux <span>3 · 30.0%</span></li><li>模型训练 <span>3 · 30.0%</span></li><li>稳定性 <span>3 · 30.0%</span></li><li>Prometheus <span>2 · 20.0%</span></li><li>kubernetes <span>2 · 20.0%</span></li><li>供应商管理 <span>2 · 20.0%</span></li><li>审计 <span>2 · 20.0%</span></li><li>数据分析 <span>2 · 20.0%</span></li><li>Go <span>1 · 10.0%</span></li><li>clickhouse <span>1 · 10.0%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>AI 基础 <span>6 · 60.0%</span></li><li>通用能力 <span>6 · 60.0%</span></li><li>经营 / 职能 <span>5 · 50.0%</span></li><li>Agent 与编排 <span>4 · 40.0%</span></li><li>后端 / 云 <span>4 · 40.0%</span></li><li>数据 <span>4 · 40.0%</span></li><li>编程语言 <span>4 · 40.0%</span></li><li>质量与安全 <span>4 · 40.0%</span></li><li>产品 / 运营 <span>2 · 20.0%</span></li><li>AI 工程栈 <span>1 · 10.0%</span></li><li>设计 / 内容 <span>1 · 10.0%</span></li></ul></div></div></article><article class="profile"><div class="profile-title"><h3>产品 / 设计</h3><span class="muted">10 条 JD</span></div><p class="minor-label">官网岗位示例</p><ul class="examples"><li><a href="https://vrfi1sk8a0.jobs.feishu.cn/379481/position/7686409262847822123/detail">Agent前端工程师实习-海螺&amp;minimax design</a></li><li><a href="https://vrfi1sk8a0.jobs.feishu.cn/379481/position/7647466283487332651/detail">智能交互体验设计师（AI产品）</a></li><li><a href="https://vrfi1sk8a0.jobs.feishu.cn/379481/position/7625999641696667914/detail">智能交互体验设计师（AI产品方向）-实习</a></li></ul><div class="skill-grid"><div class="skill-slice"><h4>全部入口 <span>10 条</span></h4><h5>任职要求</h5><ul class="term-list"><li>交互设计 <span>5 · 50.0%</span></li><li>产品设计 <span>3 · 30.0%</span></li><li>Python <span>2 · 20.0%</span></li><li>SQL <span>2 · 20.0%</span></li><li>数据结构 <span>2 · 20.0%</span></li><li>Agent <span>1 · 10.0%</span></li><li>大模型 <span>1 · 10.0%</span></li><li>系统设计 <span>1 · 10.0%</span></li><li>项目推进 <span>1 · 10.0%</span></li><li>项目管理 <span>1 · 10.0%</span></li></ul><h5>JD 正文</h5><ul class="term-list"><li>交互设计 <span>5 · 50.0%</span></li><li>产品设计 <span>4 · 40.0%</span></li><li>大模型 <span>4 · 40.0%</span></li><li>用户体验 <span>4 · 40.0%</span></li><li>多模态 <span>3 · 30.0%</span></li><li>用户研究 <span>3 · 30.0%</span></li><li>Agent <span>2 · 20.0%</span></li><li>Python <span>2 · 20.0%</span></li><li>SQL <span>2 · 20.0%</span></li><li>数据结构 <span>2 · 20.0%</span></li><li>React <span>1 · 10.0%</span></li><li>Vue <span>1 · 10.0%</span></li><li>系统设计 <span>1 · 10.0%</span></li><li>视觉设计 <span>1 · 10.0%</span></li><li>跨平台 <span>1 · 10.0%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>AI 基础 <span>7 · 70.0%</span></li><li>产品 / 运营 <span>5 · 50.0%</span></li><li>设计 / 内容 <span>5 · 50.0%</span></li><li>Agent 与编排 <span>2 · 20.0%</span></li><li>编程语言 <span>2 · 20.0%</span></li><li>后端 / 云 <span>1 · 10.0%</span></li><li>移动端 / 跨端 <span>1 · 10.0%</span></li><li>经营 / 职能 <span>1 · 10.0%</span></li></ul></div><div class="skill-slice"><h4>校招 <span>4 条</span></h4><h5>任职要求</h5><ul class="term-list"><li>交互设计 <span>3 · 75.0%</span></li><li>产品设计 <span>2 · 50.0%</span></li><li>Python <span>1 · 25.0%</span></li><li>SQL <span>1 · 25.0%</span></li><li>数据结构 <span>1 · 25.0%</span></li><li>系统设计 <span>1 · 25.0%</span></li></ul><h5>JD 正文</h5><ul class="term-list"><li>交互设计 <span>3 · 75.0%</span></li><li>用户体验 <span>3 · 75.0%</span></li><li>产品设计 <span>2 · 50.0%</span></li><li>多模态 <span>2 · 50.0%</span></li><li>大模型 <span>2 · 50.0%</span></li><li>用户研究 <span>2 · 50.0%</span></li><li>Agent <span>1 · 25.0%</span></li><li>Python <span>1 · 25.0%</span></li><li>React <span>1 · 25.0%</span></li><li>SQL <span>1 · 25.0%</span></li><li>Vue <span>1 · 25.0%</span></li><li>数据结构 <span>1 · 25.0%</span></li><li>系统设计 <span>1 · 25.0%</span></li><li>视觉设计 <span>1 · 25.0%</span></li><li>跨平台 <span>1 · 25.0%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>AI 基础 <span>4 · 100.0%</span></li><li>设计 / 内容 <span>3 · 75.0%</span></li><li>产品 / 运营 <span>2 · 50.0%</span></li><li>Agent 与编排 <span>1 · 25.0%</span></li><li>后端 / 云 <span>1 · 25.0%</span></li><li>移动端 / 跨端 <span>1 · 25.0%</span></li><li>编程语言 <span>1 · 25.0%</span></li></ul></div><div class="skill-slice"><h4>社招 <span>6 条</span></h4><h5>任职要求</h5><ul class="term-list"><li>交互设计 <span>2 · 33.3%</span></li><li>Agent <span>1 · 16.7%</span></li><li>Python <span>1 · 16.7%</span></li><li>SQL <span>1 · 16.7%</span></li><li>产品设计 <span>1 · 16.7%</span></li><li>大模型 <span>1 · 16.7%</span></li><li>数据结构 <span>1 · 16.7%</span></li><li>项目推进 <span>1 · 16.7%</span></li><li>项目管理 <span>1 · 16.7%</span></li></ul><h5>JD 正文</h5><ul class="term-list"><li>交互设计 <span>2 · 33.3%</span></li><li>产品设计 <span>2 · 33.3%</span></li><li>大模型 <span>2 · 33.3%</span></li><li>Agent <span>1 · 16.7%</span></li><li>Python <span>1 · 16.7%</span></li><li>SQL <span>1 · 16.7%</span></li><li>多模态 <span>1 · 16.7%</span></li><li>数据结构 <span>1 · 16.7%</span></li><li>用户体验 <span>1 · 16.7%</span></li><li>用户研究 <span>1 · 16.7%</span></li><li>项目推进 <span>1 · 16.7%</span></li><li>项目管理 <span>1 · 16.7%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>AI 基础 <span>3 · 50.0%</span></li><li>产品 / 运营 <span>3 · 50.0%</span></li><li>设计 / 内容 <span>2 · 33.3%</span></li><li>Agent 与编排 <span>1 · 16.7%</span></li><li>经营 / 职能 <span>1 · 16.7%</span></li><li>编程语言 <span>1 · 16.7%</span></li></ul></div></div></article><article class="profile"><div class="profile-title"><h3>其他</h3><span class="muted">1 条 JD</span></div><p class="minor-label">官网岗位示例</p><ul class="examples"><li><a href="https://vrfi1sk8a0.jobs.feishu.cn/index/position/7696350107280722202/detail">10x Team Intern (Legal)</a></li></ul><div class="skill-grid"><div class="skill-slice"><h4>全部入口 <span>1 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><p class="muted">词表暂无命中</p><h5>技能族</h5><p class="muted">词表暂无命中</p></div><div class="skill-slice"><h4>校招</h4><p class="muted">0 条 JD</p></div><div class="skill-slice"><h4>社招 <span>1 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><p class="muted">词表暂无命中</p><h5>技能族</h5><p class="muted">词表暂无命中</p></div></div></article></section><section class="report-section"><h2>在哪些城市招聘</h2><p class="section-intro">本期覆盖 18 个城市/地区；工作地点为官网字段，部分 JD 同时标注多个城市。</p><div class="chart-grid"><figure class="ks-figure"><h3>各招聘类型覆盖的城市</h3><p>多地点 JD 会计入多个城市。</p><div class="chart-visual" data-chart="heatmap"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["上海",[304,109,195]],["北京",[233,94,139]],["旧金山",[16,2,14]],["中国香港",[11,1,10]],["深圳",[8,1,7]],["新加坡",[6,1,5]],["伦敦",[5,1,4]],["东京",[4,1,3]],["广州",[3,0,3]],["成都",[3,0,3]],["墨西哥城",[2,0,2]],["杭州",[2,0,2]],["柏林",[2,1,1]],["迪拜",[2,0,2]],["重庆",[2,0,2]],["首尔",[2,0,2]],["法兰西岛",[1,0,1]],["马德里",[1,0,1]],["官网未显示地点",[0,0,0]]],"headings":["全样本","校招","社招"],"bases":[327,119,208]}</script><div class="chart-fallback"><div class="table-wrap"><table class="heatmap"><thead><tr><th scope="col">城市</th><th scope="col">全样本</th><th scope="col">校招</th><th scope="col">社招</th></tr></thead><tbody><tr><th scope="row">上海</th><td><span style="--tint:0.550"><b>304</b><small>93.0%</small></span></td><td><span style="--tint:0.550"><b>109</b><small>91.6%</small></span></td><td><span style="--tint:0.550"><b>195</b><small>93.8%</small></span></td></tr><tr><th scope="row">北京</th><td><span style="--tint:0.550"><b>233</b><small>71.3%</small></span></td><td><span style="--tint:0.550"><b>94</b><small>79.0%</small></span></td><td><span style="--tint:0.550"><b>139</b><small>66.8%</small></span></td></tr><tr><th scope="row">旧金山</th><td><span style="--tint:0.127"><b>16</b><small>4.9%</small></span></td><td><span style="--tint:0.103"><b>2</b><small>1.7%</small></span></td><td><span style="--tint:0.140"><b>14</b><small>6.7%</small></span></td></tr><tr><th scope="row">中国香港</th><td><span style="--tint:0.115"><b>11</b><small>3.4%</small></span></td><td><span style="--tint:0.096"><b>1</b><small>0.8%</small></span></td><td><span style="--tint:0.126"><b>10</b><small>4.8%</small></span></td></tr><tr><th scope="row">深圳</th><td><span style="--tint:0.108"><b>8</b><small>2.4%</small></span></td><td><span style="--tint:0.096"><b>1</b><small>0.8%</small></span></td><td><span style="--tint:0.115"><b>7</b><small>3.4%</small></span></td></tr><tr><th scope="row">新加坡</th><td><span style="--tint:0.104"><b>6</b><small>1.8%</small></span></td><td><span style="--tint:0.096"><b>1</b><small>0.8%</small></span></td><td><span style="--tint:0.108"><b>5</b><small>2.4%</small></span></td></tr><tr><th scope="row">伦敦</th><td><span style="--tint:0.101"><b>5</b><small>1.5%</small></span></td><td><span style="--tint:0.096"><b>1</b><small>0.8%</small></span></td><td><span style="--tint:0.104"><b>4</b><small>1.9%</small></span></td></tr><tr><th scope="row">东京</th><td><span style="--tint:0.099"><b>4</b><small>1.2%</small></span></td><td><span style="--tint:0.096"><b>1</b><small>0.8%</small></span></td><td><span style="--tint:0.101"><b>3</b><small>1.4%</small></span></td></tr><tr><th scope="row">广州</th><td><span style="--tint:0.097"><b>3</b><small>0.9%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><span style="--tint:0.101"><b>3</b><small>1.4%</small></span></td></tr><tr><th scope="row">成都</th><td><span style="--tint:0.097"><b>3</b><small>0.9%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><span style="--tint:0.101"><b>3</b><small>1.4%</small></span></td></tr><tr><th scope="row">墨西哥城</th><td><span style="--tint:0.095"><b>2</b><small>0.6%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><span style="--tint:0.097"><b>2</b><small>1.0%</small></span></td></tr><tr><th scope="row">杭州</th><td><span style="--tint:0.095"><b>2</b><small>0.6%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><span style="--tint:0.097"><b>2</b><small>1.0%</small></span></td></tr><tr><th scope="row">柏林</th><td><span style="--tint:0.095"><b>2</b><small>0.6%</small></span></td><td><span style="--tint:0.096"><b>1</b><small>0.8%</small></span></td><td><span style="--tint:0.094"><b>1</b><small>0.5%</small></span></td></tr><tr><th scope="row">迪拜</th><td><span style="--tint:0.095"><b>2</b><small>0.6%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><span style="--tint:0.097"><b>2</b><small>1.0%</small></span></td></tr><tr><th scope="row">重庆</th><td><span style="--tint:0.095"><b>2</b><small>0.6%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><span style="--tint:0.097"><b>2</b><small>1.0%</small></span></td></tr><tr><th scope="row">首尔</th><td><span style="--tint:0.095"><b>2</b><small>0.6%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><span style="--tint:0.097"><b>2</b><small>1.0%</small></span></td></tr><tr><th scope="row">法兰西岛</th><td><span style="--tint:0.092"><b>1</b><small>0.3%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><span style="--tint:0.094"><b>1</b><small>0.5%</small></span></td></tr><tr><th scope="row">马德里</th><td><span style="--tint:0.092"><b>1</b><small>0.3%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><span style="--tint:0.094"><b>1</b><small>0.5%</small></span></td></tr><tr><th scope="row">官网未显示地点</th><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr></tbody></table></div></div></div></figure><figure class="ks-figure"><h3>主要招聘城市 · 类别结构</h3><p>选取 JD 覆盖最多的六个城市，占比以该城市 JD 为分母。</p><div class="chart-visual" data-chart="heatmap"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["AI / 算法 / 研究",[147,129,6,6,4,2]],["研发 / 技术 / 数据",[66,63,1,1,2,1]],["市场 / 销售 / 商务",[41,16,6,3,2,3]],["职能 / 支持",[25,13,2,1,0,0]],["运营 / 生态",[14,8,1,0,0,0]],["产品 / 设计",[10,4,0,0,0,0]],["其他",[1,0,0,0,0,0]]],"headings":["上海","北京","旧金山","中国香港","深圳","新加坡"],"bases":[304,233,16,11,8,6]}</script><div class="chart-fallback"><div class="table-wrap"><table class="heatmap many-columns"><thead><tr><th scope="col">类别</th><th scope="col">上海</th><th scope="col">北京</th><th scope="col">旧金山</th><th scope="col">中国香港</th><th scope="col">深圳</th><th scope="col">新加坡</th></tr></thead><tbody><tr><th scope="row">AI / 算法 / 研究</th><td><small class="cell-label" aria-hidden="true">上海</small><span style="--tint:0.453"><b>147</b><small>48.4%</small></span></td><td><small class="cell-label" aria-hidden="true">北京</small><span style="--tint:0.505"><b>129</b><small>55.4%</small></span></td><td><small class="cell-label" aria-hidden="true">旧金山</small><span style="--tint:0.371"><b>6</b><small>37.5%</small></span></td><td><small class="cell-label" aria-hidden="true">中国香港</small><span style="--tint:0.499"><b>6</b><small>54.5%</small></span></td><td><small class="cell-label" aria-hidden="true">深圳</small><span style="--tint:0.465"><b>4</b><small>50.0%</small></span></td><td><small class="cell-label" aria-hidden="true">新加坡</small><span style="--tint:0.340"><b>2</b><small>33.3%</small></span></td></tr><tr><th scope="row">研发 / 技术 / 数据</th><td><small class="cell-label" aria-hidden="true">上海</small><span style="--tint:0.253"><b>66</b><small>21.7%</small></span></td><td><small class="cell-label" aria-hidden="true">北京</small><span style="--tint:0.293"><b>63</b><small>27.0%</small></span></td><td><small class="cell-label" aria-hidden="true">旧金山</small><span style="--tint:0.137"><b>1</b><small>6.2%</small></span></td><td><small class="cell-label" aria-hidden="true">中国香港</small><span style="--tint:0.158"><b>1</b><small>9.1%</small></span></td><td><small class="cell-label" aria-hidden="true">深圳</small><span style="--tint:0.277"><b>2</b><small>25.0%</small></span></td><td><small class="cell-label" aria-hidden="true">新加坡</small><span style="--tint:0.215"><b>1</b><small>16.7%</small></span></td></tr><tr><th scope="row">市场 / 销售 / 商务</th><td><small class="cell-label" aria-hidden="true">上海</small><span style="--tint:0.191"><b>41</b><small>13.5%</small></span></td><td><small class="cell-label" aria-hidden="true">北京</small><span style="--tint:0.142"><b>16</b><small>6.9%</small></span></td><td><small class="cell-label" aria-hidden="true">旧金山</small><span style="--tint:0.371"><b>6</b><small>37.5%</small></span></td><td><small class="cell-label" aria-hidden="true">中国香港</small><span style="--tint:0.295"><b>3</b><small>27.3%</small></span></td><td><small class="cell-label" aria-hidden="true">深圳</small><span style="--tint:0.277"><b>2</b><small>25.0%</small></span></td><td><small class="cell-label" aria-hidden="true">新加坡</small><span style="--tint:0.465"><b>3</b><small>50.0%</small></span></td></tr><tr><th scope="row">职能 / 支持</th><td><small class="cell-label" aria-hidden="true">上海</small><span style="--tint:0.152"><b>25</b><small>8.2%</small></span></td><td><small class="cell-label" aria-hidden="true">北京</small><span style="--tint:0.132"><b>13</b><small>5.6%</small></span></td><td><small class="cell-label" aria-hidden="true">旧金山</small><span style="--tint:0.184"><b>2</b><small>12.5%</small></span></td><td><small class="cell-label" aria-hidden="true">中国香港</small><span style="--tint:0.158"><b>1</b><small>9.1%</small></span></td><td><small class="cell-label" aria-hidden="true">深圳</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">新加坡</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">运营 / 生态</th><td><small class="cell-label" aria-hidden="true">上海</small><span style="--tint:0.125"><b>14</b><small>4.6%</small></span></td><td><small class="cell-label" aria-hidden="true">北京</small><span style="--tint:0.116"><b>8</b><small>3.4%</small></span></td><td><small class="cell-label" aria-hidden="true">旧金山</small><span style="--tint:0.137"><b>1</b><small>6.2%</small></span></td><td><small class="cell-label" aria-hidden="true">中国香港</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">深圳</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">新加坡</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">产品 / 设计</th><td><small class="cell-label" aria-hidden="true">上海</small><span style="--tint:0.115"><b>10</b><small>3.3%</small></span></td><td><small class="cell-label" aria-hidden="true">北京</small><span style="--tint:0.103"><b>4</b><small>1.7%</small></span></td><td><small class="cell-label" aria-hidden="true">旧金山</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">中国香港</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">深圳</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">新加坡</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">其他</th><td><small class="cell-label" aria-hidden="true">上海</small><span style="--tint:0.092"><b>1</b><small>0.3%</small></span></td><td><small class="cell-label" aria-hidden="true">北京</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">旧金山</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">中国香港</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">深圳</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><small class="cell-label" aria-hidden="true">新加坡</small><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr></tbody></table></div></div></div></figure></div></section><section class="report-section"><h2>学历与工作经验要求</h2><div class="chart-grid"><figure class="ks-figure"><h3>学历要求分布（文本提取）</h3><p>从任职要求文本提取最低学历；为空表示未检出明确学历。</p><div class="chart-visual" data-chart="bars"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["本科",118],["硕士",14],["博士",6],["大专",2]],"total":327}</script><div class="chart-fallback"><div class="bar-list"><div class="bar-row"><span>本科</span><span class="track" aria-hidden="true"><i style="--size:100.000%"></i></span><span class="bar-value"><b>118</b> <small>36.1%</small></span></div><div class="bar-row"><span>硕士</span><span class="track" aria-hidden="true"><i style="--size:11.864%"></i></span><span class="bar-value"><b>14</b> <small>4.3%</small></span></div><div class="bar-row"><span>博士</span><span class="track" aria-hidden="true"><i style="--size:5.085%"></i></span><span class="bar-value"><b>6</b> <small>1.8%</small></span></div><div class="bar-row"><span>大专</span><span class="track" aria-hidden="true"><i style="--size:1.695%"></i></span><span class="bar-value"><b>2</b> <small>0.6%</small></span></div></div></div></div></figure><figure class="ks-figure"><h3>工作年限分布（文本提取）</h3><p>从任职要求文本提取；「未标注」包含未写明年限的 JD。</p><div class="chart-visual" data-chart="bars"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["3年以上",41],["5年以上",25],["2年以上",8],["3-5年",4],["应届",4],["1-3年",3],["10年以上",2],["1年以上",2],["8年以上",2],["2-5年",1],["3-7年",1],["8-10年",1]],"total":119}</script><div class="chart-fallback"><div class="bar-list"><div class="bar-row"><span>3年以上</span><span class="track" aria-hidden="true"><i style="--size:100.000%"></i></span><span class="bar-value"><b>41</b> <small>34.5%</small></span></div><div class="bar-row"><span>5年以上</span><span class="track" aria-hidden="true"><i style="--size:60.976%"></i></span><span class="bar-value"><b>25</b> <small>21.0%</small></span></div><div class="bar-row"><span>2年以上</span><span class="track" aria-hidden="true"><i style="--size:19.512%"></i></span><span class="bar-value"><b>8</b> <small>6.7%</small></span></div><div class="bar-row"><span>3-5年</span><span class="track" aria-hidden="true"><i style="--size:9.756%"></i></span><span class="bar-value"><b>4</b> <small>3.4%</small></span></div><div class="bar-row"><span>应届</span><span class="track" aria-hidden="true"><i style="--size:9.756%"></i></span><span class="bar-value"><b>4</b> <small>3.4%</small></span></div><div class="bar-row"><span>1-3年</span><span class="track" aria-hidden="true"><i style="--size:7.317%"></i></span><span class="bar-value"><b>3</b> <small>2.5%</small></span></div><div class="bar-row"><span>10年以上</span><span class="track" aria-hidden="true"><i style="--size:4.878%"></i></span><span class="bar-value"><b>2</b> <small>1.7%</small></span></div><div class="bar-row"><span>1年以上</span><span class="track" aria-hidden="true"><i style="--size:4.878%"></i></span><span class="bar-value"><b>2</b> <small>1.7%</small></span></div><div class="bar-row"><span>8年以上</span><span class="track" aria-hidden="true"><i style="--size:4.878%"></i></span><span class="bar-value"><b>2</b> <small>1.7%</small></span></div><div class="bar-row"><span>2-5年</span><span class="track" aria-hidden="true"><i style="--size:2.439%"></i></span><span class="bar-value"><b>1</b> <small>0.8%</small></span></div><div class="bar-row"><span>3-7年</span><span class="track" aria-hidden="true"><i style="--size:2.439%"></i></span><span class="bar-value"><b>1</b> <small>0.8%</small></span></div><div class="bar-row"><span>8-10年</span><span class="track" aria-hidden="true"><i style="--size:2.439%"></i></span><span class="bar-value"><b>1</b> <small>0.8%</small></span></div></div></div></div></figure></div></section><section class="report-section"><h2>近 30 天发布的岗位</h2><p class="section-intro">发布日期由招聘平台返回；窗口包含采集当天，当天可能尚未结束。</p><figure class="ks-figure"><h3>各组近 30 天仍在列的岗位</h3><p>日期窗口 2026-11-27 至 2026-12-26，按官网发布日期统计。</p><div class="table-wrap"><table><thead><tr><th>分组</th><th>日期字段</th><th>窗口内 JD</th><th>组内总量</th></tr></thead><tbody><tr><td>校招</td><td>官网发布日期</td><td>7 · 5.9%</td><td>119</td></tr><tr><td>社招</td><td>官网发布日期</td><td>11 · 5.3%</td><td>208</td></tr></tbody></table></div></figure></section><section class="report-section"><h2>数据口径与来源</h2>
+        <ul class="method">
+          <li>采集时间 2026-12-26；MiniMax各入口原始记录合计 327 条（校招门户 119、社招门户 208），
+          跨入口按职位 id 去重 0 条，纳入分析 <strong>327</strong> 条；
+          正文不完整 9 条（报告保留计数，JD 阅读器跳过缺正文条目）。</li>
+          <li>来源为 MiniMax 飞书招聘双门户 2026-12-26 快照（校招 storefront 379481 与社招 /index/），经 ego lite 浏览器内 JSON.parse 钩子捕获页面自身签名请求的明文响应，未逆向 _signature、未导出登录态。两个门户的同一职位按 id 去重；招聘类型（社招/校招）与职位性质（全职/实习）沿用飞书字段。</li>
+          <li>技能按 <code>config/skills_learning.json</code> 词表匹配并合并同义词，覆盖 JD 正文与任职要求；
+          比例衡量词的提及，可能受同义词遗漏、语义歧义与文案详略影响。学历与年限由正文正则提取，可能漏标或误判。
+          职位上架、下架与刷新会改变快照，招聘状态以官网为准。</li>
+        </ul>
+        <p class="sources">
+          <a href="https://www.minimax.cn/careers">MiniMax 招聘官网</a>
+          <a href="minimax-jd/">完整 JD 索引（本专题）</a>
+        </p>
+    </section>
+<footer class="report-footer">
+  <span>MiniMax招聘专题 · 2026-12-26 快照</span>
+  <span>数据来源：飞书招聘门户 · MiniMax · 图表由 ECharts 渲染，离线可看</span>
+</footer>
+</main>
+<script>(() => {
+  const cssVar = (name, fallback) => (getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback);
+  const ink = cssVar('--chart-ink', '#1f2430');
+  const inkSoft = cssVar('--chart-ink-soft', '#41485a');
+  const muted = cssVar('--chart-muted', '#6b7280');
+  const line = cssVar('--chart-line', '#e8ebf2');
+  const accent = cssVar('--chart-accent', '#5b5bd6');
+  const accentStrong = cssVar('--chart-accent-strong', '#4444c7');
+  const accentLight = cssVar('--chart-accent-light', '#9a9af2');
+  const accentSoft = cssVar('--chart-accent-soft', '#eef0ff');
+  const accentRgb = cssVar('--chart-accent-rgb', '91,91,214');
+  const formatCount = new Intl.NumberFormat('zh-CN').format;
+  const tooltipBase = {
+    backgroundColor: 'rgba(17, 19, 28, .94)',
+    borderWidth: 0,
+    padding: [8, 11],
+    textStyle: { color: '#f7f8ff', fontSize: 12, lineHeight: 18 },
+    extraCssText: 'border-radius:9px;box-shadow:0 10px 26px -14px rgba(0,0,0,.55);'
+  };
+
+  function rate(count, base) {
+    return base ? 100 * count / base : 0;
+  }
+
+  function percent(value) {
+    return value.toFixed(1) + '%';
+  }
+
+  function categoryAxis(data, axisLabel) {
+    return {
+      type: 'category', data,
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: { interval: 0, color: muted, fontSize: 11, ...axisLabel }
+    };
+  }
+
+  function horizontal(data, width, paired) {
+    const labels = data.rows.map(([label]) => label);
+    const labelWidth = Math.min(paired ? 94 : 146, Math.round(width * (paired ? 0.26 : 0.34)));
+    const label = { show: true, position: 'right', color: inkSoft, fontSize: paired ? 10.5 : 11 };
+    const style = { borderRadius: [0, 5, 5, 0] };
+    const series = paired ? data.series.map((name, index) => ({
+      name,
+      type: 'bar',
+      barMaxWidth: 8,
+      itemStyle: { ...style, color: data.colors[index] },
+      label: { ...label, formatter: ({ data }) => data.text },
+      data: data.rows.map(([, counts]) => {
+        const count = counts[index];
+        const value = rate(count, data.bases[index]);
+        return {
+          value,
+          text: formatCount(count),
+          count,
+          pct: percent(value)
+        };
+      })
+    })) : [{
+      name: 'JD 数',
+      type: 'bar',
+      barMaxWidth: 14,
+      showBackground: true,
+      backgroundStyle: { color: accentSoft, borderRadius: 5 },
+      itemStyle: {
+        ...style,
+        color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+          { offset: 0, color: accentStrong },
+          { offset: 1, color: accentLight }
+        ])
+      },
+      label: { ...label, formatter: ({ data }) => data.text },
+      data: data.rows.map(([, count]) => ({
+        value: count,
+        text: formatCount(count) + ' · ' + percent(rate(count, data.total)),
+        count,
+        pct: percent(rate(count, data.total))
+      }))
+    }];
+
+    const max = Math.max(1, ...series.flatMap(({ data }) => data.map(point => point.value)));
+    return {
+      height: labels.length * (paired ? 46 : 31) + (paired ? 18 : 14),
+      option: {
+        tooltip: {
+          ...tooltipBase,
+          trigger: 'item',
+          formatter: ({ name, seriesName, data }) => {
+            const value = paired ? `${formatCount(data.count)} 条 · ${data.pct}` : `${data.text}`;
+            const title = seriesName && seriesName !== 'JD 数' ? `${name} · ${seriesName}` : name;
+            return `<b>${title}</b><br/>${paired ? '命中' : 'JD 数'}：${value}`;
+          }
+        },
+        grid: { top: 6, bottom: 6, left: labelWidth + 5, right: paired ? 88 : 76 },
+        xAxis: { type: 'value', show: false, max },
+        yAxis: {
+          ...categoryAxis(labels, { width: labelWidth - 7, overflow: 'break', lineHeight: 12 }),
+          inverse: true
+        },
+        series
+      }
+    };
+  }
+
+  function columns(data, width) {
+    const sums = data.rows.map(([, counts]) => counts.reduce((a, b) => a + b, 0));
+    const chart = {
+      height: 212,
+      option: {
+        tooltip: {
+          ...tooltipBase,
+          trigger: 'axis',
+          axisPointer: { type: 'shadow', shadowStyle: { color: `rgba(${accentRgb}, .08)` } },
+          formatter: params => {
+            const index = params[0].dataIndex;
+            const [label] = data.rows[index];
+            const values = data.rows[index][1];
+            const total = values.reduce((a, b) => a + b, 0);
+            const rows = data.series.map((name, i) => {
+              const dot = `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;background:${data.colors[i]}"></span>`;
+              return `<div>${dot}${name}：${formatCount(values[i])}</div>`;
+            }).join('');
+            return `<b>${label}</b>${rows}<div style="margin-top:4px;padding-top:4px;border-top:1px solid rgba(255,255,255,.18)">合计：${formatCount(total)} 条</div>`;
+          }
+        },
+        grid: { top: 20, bottom: 56, left: 26, right: 5 },
+        xAxis: {
+          type: 'category',
+          data: data.rows.map(([label]) => label.replace('—', '\n')),
+          axisLine: { show: false },
+          axisTick: { show: false },
+          axisLabel: {
+            interval: 0,
+            color: muted,
+            fontSize: width < 360 ? 10 : 11,
+            lineHeight: 12,
+            formatter: (value, index) => value + '\n{total|共 ' + sums[index] + ' 条}',
+            rich: {
+              total: { color: inkSoft, fontSize: 10, fontWeight: 600, lineHeight: 14 }
+            }
+          }
+        },
+        yAxis: {
+          type: 'value',
+          minInterval: 1,
+          splitNumber: 3,
+          axisLabel: { color: muted, fontSize: 10 },
+          splitLine: { lineStyle: { color: line } }
+        },
+        series: data.series.map((name, index) => ({
+          name,
+          type: 'bar',
+          stack: 'jd',
+          barMaxWidth: 52,
+          itemStyle: { color: data.colors[index] },
+          data: data.rows.map(([, counts]) => counts[index])
+        }))
+      }
+    };
+    return chart;
+  }
+
+  function heatmaps(data, width) {
+    const labelWidth = Math.min(146, Math.round(width * 0.31));
+    const maxColumns = Math.max(1, Math.floor((width - labelWidth - 8) / 49));
+    const groups = [];
+    for (let start = 0; start < data.headings.length; start += maxColumns) {
+      const headings = data.headings.slice(start, start + maxColumns);
+      const cellWidth = (width - labelWidth - 8) / headings.length;
+      const points = data.rows.flatMap(([, values], row) => headings.map((_, column) => {
+        const index = start + column;
+        const count = values[index];
+        const value = rate(count, data.bases[index]);
+        const opacity = count ? 0.09 + Math.min(0.44, value * 0.0075) : 0;
+        return {
+          value: [column, row, value],
+          count,
+          pct: percent(value),
+          label: { color: count ? ink : '#b6bccb' },
+          text: formatCount(count) + '\n' + percent(value),
+          itemStyle: { color: `rgba(${accentRgb},` + opacity + ')' }
+        };
+      }));
+      groups.push({
+        height: data.rows.length * 34 + 44,
+        option: {
+          tooltip: {
+            ...tooltipBase,
+            trigger: 'item',
+            formatter: ({ data: point }) => {
+              const row = data.rows[point.value[1]][0];
+              const heading = data.headings[point.value[0]];
+              return `<b>${row}</b><br/>${heading}：${formatCount(point.count)} 条 · ${point.pct}`;
+            }
+          },
+          grid: { top: 39, bottom: 5, left: labelWidth, right: 5 },
+          xAxis: {
+            ...categoryAxis(headings, { width: cellWidth - 3, overflow: 'break', lineHeight: 12 }),
+            position: 'top'
+          },
+          yAxis: {
+            ...categoryAxis(data.rows.map(([name]) => name), {
+              width: labelWidth - 8, overflow: 'break', lineHeight: 12
+            }),
+            inverse: true
+          },
+          series: [{
+            type: 'heatmap',
+            data: points,
+            itemStyle: { borderColor: '#fff', borderWidth: 2, borderRadius: 5 },
+            label: { show: true, color: ink, fontSize: 11, lineHeight: 13, formatter: ({ data }) => data.text }
+          }]
+        }
+      });
+    }
+    return groups;
+  }
+
+  function update(visual) {
+    const host = visual.querySelector('.chart-host');
+    const data = JSON.parse(visual.querySelector('script').textContent);
+    let lastWidth;
+    let charts = [];
+
+    const draw = () => {
+      const width = Math.floor(visual.getBoundingClientRect().width);
+      if (!width || width === lastWidth) return;
+      lastWidth = width;
+      charts.forEach(chart => chart.dispose());
+      charts = [];
+      host.replaceChildren();
+      try {
+        const kind = visual.dataset.chart;
+        const layouts = kind === 'heatmap' ? heatmaps(data, width) : [
+          kind === 'columns' ? columns(data, width) : horizontal(data, width, kind === 'paired')
+        ];
+        for (const { height, option } of layouts) {
+          const panel = document.createElement('div');
+          host.append(panel);
+          panel.style.height = height + 'px';
+          const chart = echarts.init(panel, null, { renderer: 'svg', width, height });
+          charts.push(chart);
+          chart.setOption({
+            animation: true,
+            animationDuration: 520,
+            animationEasing: 'cubicOut',
+            textStyle: { fontFamily: 'Inter, system-ui, PingFang SC, Microsoft YaHei, sans-serif' },
+            ...option
+          });
+        }
+        visual.classList.add('chart-ready');
+      } catch (error) {
+        charts.forEach(chart => chart.dispose());
+        charts = [];
+        host.replaceChildren();
+        visual.classList.remove('chart-ready');
+        console.error('招聘图表加载失败', error);
+      }
+    };
+    draw();
+    new ResizeObserver(draw).observe(visual);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    if (!window.echarts) return;
+    document.querySelectorAll('.chart-visual').forEach(update);
+  });
+})();
+</script>
+</body>
+</html>

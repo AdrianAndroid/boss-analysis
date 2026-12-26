@@ -1,0 +1,36 @@
+{
+  "platform": "moka",
+  "label": "Moka 招聘板（app.mokahr.com）",
+  "recon_date": "2026-12-26",
+  "mechanism": "Moka 官网招聘组件。jobs/v2 响应体被加密（{data: 密文, necromancer}），前端解密后经 JSON.parse 得到明文；采集器通过 CDP Page.addScriptToEvaluateOnNewDocument 在页面脚本前注入 JSON.parse 钩子捕获解密后的载荷，再驱动分页 URL，不破解加密、不伪造签名。",
+  "boards": [
+    {
+      "key": "moonshot",
+      "dir": "moka-moonshot",
+      "label": "月之暗面 Moonshot AI（Kimi）",
+      "org": "moonshot",
+      "site_id": 148506,
+      "start_url": "https://app.mokahr.com/apply/moonshot/148506#/jobs?page=1&anchorName=jobsList",
+      "page_url": "https://app.mokahr.com/apply/moonshot/148506#/jobs?page={page}&anchorName=jobsList",
+      "detail_url_template": "https://app.mokahr.com/apply/moonshot/148506#/job/{id}",
+      "page_size": 30,
+      "probe_total_2026_12_26": 113,
+      "note": "careers.kimi.com 首页『加入我们』唯一招聘入口指向该 Moka 板（页面标题 Kimi社会招聘），但板内职位性质含全职/兼职/实习，岗位对象带 showIsCampus/campusSites 字段，校招/实习同在一板；113 为全量。",
+      "fields": [
+        "id(uuid)", "title", "commitment(全职/实习/兼职)", "prior(急招标记)", "status(open)",
+        "locations[{provinceName,cityName,country}]", "zhineng{id,name}（职能类，如 产品类/Product）",
+        "jobDescription(HTML 全文，职责与要求合并)", "publishedAt/openedAt/createdAt/updatedAt",
+        "showIsCampus/campusSites/hireMode"
+      ]
+    }
+  ],
+  "timing": { "delay_min_seconds": 3, "delay_max_seconds": 6, "max_pages_per_run_default": 4, "page_load_wait_seconds": 25 },
+  "risk": {
+    "signals": ["验证码", "滑块", "人机", "captcha", "forbidden", "访问受限", "access denied", "请求过于频繁", "login required"],
+    "policy": "捕获超时且页面出现风控/登录文案即写 failure.risk=true 停止该板，驱动以退出码 3 停止，交人工在 ego 窗口处理；不自动重试、不绕过。"
+  },
+  "storage": {
+    "checkpoint": "data/moka-<board>/checkpoint.json（gitignore）",
+    "local_control": "data/moka-collect-config.json（gitignore）：{boards?:[key], maxPagesPerRun?}"
+  }
+}

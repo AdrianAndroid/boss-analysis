@@ -1,0 +1,47 @@
+{
+  "platform": "feishu",
+  "label": "飞书招聘官网门户（*.jobs.feishu.cn）",
+  "recon_date": "2026-12-26",
+  "mechanism": "飞书招聘官网门户。列表接口 GET /api/v1/search/job/posts 带前端生成的 _signature（字节 webmssdk），裸 fetch/复用签名均回退为猎头平台 HTML；采集器不逆向签名，而是通过 CDP Page.addScriptToEvaluateOnNewDocument 预置 JSON.parse 钩子捕获页面自身签名请求的明文响应，用 ?current=N 分页 URL 直接翻页。列表响应的 description/requirement 即完整 JD（已与详情接口 job_post_detail 比对，长度一致），无需开详情页。",
+  "host": "https://vrfi1sk8a0.jobs.feishu.cn",
+  "boards": [
+    {
+      "key": "minimax-campus",
+      "dir": "feishu-minimax-campus",
+      "label": "MiniMax 校招门户（2027届校招 / 2028届实习 / 日常实习 / Top Talent）",
+      "portal": "379481",
+      "page_url": "https://vrfi1sk8a0.jobs.feishu.cn/379481/?keywords=&category=&location=&project=&type=&job_hot_flag=&current={page}&limit=10&functionCategory=&tag=",
+      "detail_url_template": "https://vrfi1sk8a0.jobs.feishu.cn/379481/position/{id}/detail",
+      "page_size": 10,
+      "probe_total_2026_12_26": 119,
+      "note": "www.minimax.cn/careers 的校招/实习/TopTalent 按钮均指向该 storefront（project 参数为招聘项目过滤）；不带 project 的门户全量 119。"
+    },
+    {
+      "key": "minimax-social",
+      "dir": "feishu-minimax-social",
+      "label": "MiniMax 社招门户（社招 / 社招实习 / 外包）",
+      "portal": "index",
+      "page_url": "https://vrfi1sk8a0.jobs.feishu.cn/index/?keywords=&category=&location=&project=&type=&job_hot_flag=&current={page}&limit=10&functionCategory=&tag=",
+      "detail_url_template": "https://vrfi1sk8a0.jobs.feishu.cn/index/position/{id}/detail",
+      "page_size": 10,
+      "probe_total_2026_12_26": 208,
+      "note": "校招门户顶栏『MiniMax社招』指向 /index/；筛选含外包/大模型业务/研发/算法/系统等项目，岗位 recruit_type.parent 仍可能是社招/校招（社招实习同时出现在此门户）。"
+    }
+  ],
+  "cross_board_dedupe": "两门户可能有同一 position id（如实习岗同时在社招门户展示），构建时按 id 全局去重，渠道归属按门户+recruit_type 标注。",
+  "fields": [
+    "id（数字字符串，详情 URL 用）", "title", "description/requirement（纯文本全文）",
+    "city_list[]（城市名）", "recruit_type{name:全职/实习, parent.name:社招/校招}",
+    "tag_list[{name}]（紧急/高优）", "publish_time（毫秒时间戳）",
+    "job_post_info.address_list[].name、job_post_info.code（职位编号）、job_post_info.department/job_function/job_category（列表常为 null）"
+  ],
+  "timing": { "delay_min_seconds": 3, "delay_max_seconds": 6, "max_pages_per_run_default": 4, "page_load_wait_seconds": 25 },
+  "risk": {
+    "signals": ["验证码", "滑块", "人机", "captcha", "forbidden", "访问受限", "access denied", "请求过于频繁", "login"],
+    "policy": "捕获超时且页面出现风控/登录文案即写 failure.risk=true 停止该板，驱动以退出码 3 停止，交人工在 ego 窗口处理；不自动重试、不绕过签名。"
+  },
+  "storage": {
+    "checkpoint": "data/feishu-<board>/checkpoint.json（gitignore）",
+    "local_control": "data/feishu-collect-config.json（gitignore）：{boards?:[key], maxPagesPerRun?}"
+  }
+}
