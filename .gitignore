@@ -58,3 +58,7 @@ data/jd-collect-config.json
 # 拼多多校招原始 checkpoint 与本地采集控制
 data/pdd-*/
 data/pdd-collect-config.json
+
+# 腾讯/网易/美团公开 API 原始 checkpoint 与本地采集控制
+data/cn-public-*/
+data/cn-public-collect-config.json

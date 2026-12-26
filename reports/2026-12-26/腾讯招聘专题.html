@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>腾讯招聘专题 · 2026-12-26</title>
+<meta name="description" content="腾讯 2026-12-26 快照：在招岗位的结构、技能、城市与任职要求分析。">
+<style>:root {
+  color-scheme: light;
+  --ink: #14201d;
+  --muted: #556662;
+  --line: #dfe9e4;
+  --line-soft: #ecf3ef;
+  --canvas: #f3f7f5;
+  --paper: #ffffff;
+  --accent: #0f766e;
+  --accent-strong: #0b5a54;
+  --accent-soft: #e6f4ef;
+  --accent-tint: #cde9e1;
+  --radius: 18px;
+  --shadow-card: 0 1px 2px rgba(13, 43, 37, .05), 0 14px 34px -24px rgba(13, 43, 37, .35);
+  font-family: "Inter", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--canvas);
+  line-height: 1.6;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 460px at 88% -6%, rgba(160, 214, 197, .32), transparent 70%),
+    radial-gradient(760px 380px at 4% 12%, rgba(214, 233, 226, .5), transparent 70%),
+    var(--canvas);
+  background-attachment: fixed;
+}
+.page { width: min(1360px, calc(100% - 64px)); margin: 0 auto; padding: 26px 0 72px; counter-reset: section; }
+a { color: var(--accent); text-underline-offset: .22em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.back {
+  display: inline-flex; align-items: center; gap: 6px; margin-bottom: 16px;
+  padding: 6px 14px 6px 11px; border-radius: 999px; font-size: 13px; font-weight: 500;
+  text-decoration: none; color: var(--accent-strong); background: rgba(255, 255, 255, .75);
+  border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(13, 43, 37, .05);
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.back:hover { background: #fff; border-color: var(--accent-tint); transform: translateX(-2px); }
+
+h1, h2, h3, h4, h5, p, figure { margin: 0; }
+.hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  color: #f4fffb; border-radius: 26px; padding: clamp(26px, 4.4vw, 56px);
+  background: linear-gradient(132deg, #0c2a24 0%, #124036 48%, #1a5a49 100%);
+  box-shadow: 0 26px 60px -34px rgba(8, 38, 32, .85), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+.hero::before, .hero::after {
+  content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none;
+}
+.hero::before {
+  width: 420px; height: 420px; right: -110px; top: -190px;
+  background: radial-gradient(circle, rgba(126, 217, 190, .38), transparent 68%);
+}
+.hero::after {
+  width: 360px; height: 360px; left: -140px; bottom: -220px;
+  background: radial-gradient(circle, rgba(50, 141, 122, .5), transparent 70%);
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 13px; border-radius: 999px; font-size: 13px; letter-spacing: .02em;
+  color: #c6efe0; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16);
+}
+.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #7ee0bd; box-shadow: 0 0 0 4px rgba(126, 224, 189, .18); }
+h1 {
+  margin: 14px 0 6px; font-size: clamp(36px, 5vw, 64px); line-height: 1.1;
+  letter-spacing: -.035em; font-weight: 800;
+  background: linear-gradient(100deg, #ffffff 20%, #c8f0e2 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-subtitle { color: #cde7de; font-size: clamp(15px, 1.8vw, 20px); max-width: 52ch; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-top: 30px; }
+.kpis div {
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 14px; padding: 16px 18px; backdrop-filter: blur(4px);
+}
+.kpis div:first-child {
+  background: linear-gradient(140deg, #c9f2e2 0%, #9fe4cc 100%);
+  border-color: transparent; color: #0d332b;
+  box-shadow: 0 12px 28px -18px rgba(0, 0, 0, .55);
+}
+.kpis strong { display: block; font-size: clamp(27px, 3.8vw, 44px); line-height: 1.05; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.kpis span { display: block; margin-top: 7px; font-size: 13px; opacity: .88; }
+
+.findings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0 0; }
+.findings div {
+  position: relative; overflow: hidden; background: var(--paper); border: 1px solid var(--line);
+  border-radius: 14px; padding: 16px 18px 16px 20px; box-shadow: var(--shadow-card);
+}
+.findings div::before {
+  content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px;
+  border-radius: 4px; background: linear-gradient(180deg, #2fa88c, #0f766e);
+}
+.findings strong { color: var(--accent-strong); font-size: 14px; letter-spacing: .01em; }
+.findings p { font-size: 14px; color: var(--muted); margin-top: 4px; line-height: 1.6; }
+
+.report-section { margin-top: 46px; counter-increment: section; }
+h2 {
+  display: flex; align-items: center; gap: 12px;
+  font-size: clamp(23px, 2.8vw, 31px); line-height: 1.25; letter-spacing: -.02em;
+  padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line);
+}
+h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; padding: 4px 0; border-radius: 999px;
+  font-size: 12px; font-weight: 700; letter-spacing: .08em; font-variant-numeric: tabular-nums;
+  color: var(--accent-strong); background: var(--accent-soft); border: 1px solid var(--accent-tint);
+}
+.section-intro, .section-note { color: var(--muted); font-size: 14px; max-width: 98ch; margin: 0 0 16px; line-height: 1.72; }
+.section-note { margin: 16px 0 0; padding: 12px 16px; background: rgba(230, 244, 239, .55); border-radius: 10px; }
+.section-intro strong { color: var(--ink); }
+
+.chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; }
+.wide { grid-column: 1 / -1; }
+.ks-figure, .profile {
+  min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--paper); box-shadow: var(--shadow-card);
+  transition: box-shadow .22s ease, border-color .22s ease;
+}
+.ks-figure:hover, .profile:hover { border-color: #cfe3db; box-shadow: 0 1px 2px rgba(13, 43, 37, .05), 0 22px 42px -26px rgba(13, 43, 37, .42); }
+.ks-figure h3, .profile h3 { font-size: 17px; line-height: 1.35; letter-spacing: -.01em; }
+.ks-figure h3 { display: flex; align-items: center; gap: 9px; }
+.ks-figure h3::before {
+  content: ""; flex: none; width: 4px; height: 16px; border-radius: 3px;
+  background: linear-gradient(180deg, #34b295, #0f766e);
+}
+.ks-figure > p { font-size: 13px; color: var(--muted); margin: 6px 0 16px; }
+
+.bar-list { display: grid; gap: 9px; }
+.bar-row { display: grid; grid-template-columns: minmax(115px, 1.1fr) minmax(36px, 2fr) minmax(67px, auto); align-items: center; gap: 9px; font-size: 13px; }
+.track, .ks-track { display: block; height: 9px; background: #e9f1ed; border-radius: 4px; }
+.track i, .ks-track i { display: block; height: 100%; width: var(--size); background: var(--color, var(--accent)); border-radius: inherit; }
+.bar-value { text-align: right; white-space: nowrap; }
+.bar-value small { margin-left: 3px; }
+strong, b, .heatmap, .bar-value, .term-list span, .ks-lane { font-variant-numeric: tabular-nums; }
+small, .muted, .term-list span { color: var(--muted); }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line-soft); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { color: var(--muted); font-weight: 600; }
+th, td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+thead th { background: #f2f8f5; vertical-align: bottom; color: #3f524d; }
+tbody tr:nth-child(even) { background: #fafcfa; }
+tbody tr:last-child > * { border-bottom: 0; }
+.heatmap { table-layout: fixed; }
+.heatmap th:first-child { width: 24%; overflow-wrap: anywhere; }
+.heatmap td { text-align: center; padding: 3px 2px; vertical-align: middle; }
+.heatmap thead th:not(:first-child) { text-align: center; overflow-wrap: anywhere; }
+.heatmap td span { display: block; border-radius: 6px; padding: 5px 2px; background: rgba(16, 122, 102, var(--tint)); }
+.heatmap td b, .heatmap td small { display: block; line-height: 1.28; }
+.heatmap td small { font-size: 11px; }
+
+.profile { margin-bottom: 16px; }
+.profile:last-child { margin-bottom: 0; }
+.profile-title { display: flex; gap: 10px; align-items: baseline; }
+.profile-title h3 { font-size: 19px; font-weight: 700; }
+.profile-title .muted, .minor-label, .skill-slice h4 span { font-size: 12px; }
+.minor-label {
+  color: var(--accent-strong); font-weight: 600; letter-spacing: .04em; margin-top: 14px;
+}
+.examples { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; margin: 6px 0 14px; padding: 0; font-size: 13px; }
+.examples li { min-width: 0; overflow-wrap: anywhere; }
+.examples a {
+  display: inline-flex; padding: 4px 11px; border-radius: 999px; text-decoration: none;
+  background: var(--accent-soft); border: 1px solid var(--accent-tint); color: var(--accent-strong);
+  font-size: 12.5px; line-height: 1.4; transition: background .18s ease, border-color .18s ease;
+}
+.examples a:hover { background: #d9efe7; border-color: #a9d8c8; }
+.skill-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.skill-slice {
+  border: 1px solid var(--line); background: linear-gradient(180deg, #fbfdfc 0%, #f4faf7 100%);
+  min-width: 0; border-radius: 12px; padding: 12px; font-size: 12px;
+}
+.skill-slice h4 { font-size: 13px; color: var(--ink); }
+.skill-slice h4 span { color: var(--muted); font-weight: 500; margin-left: 3px; }
+.skill-slice h5 { font-size: 12px; margin-top: 10px; color: #176653; letter-spacing: .02em; }
+.term-list { margin: 4px 0 0; padding: 0; list-style: none; line-height: 1.55; }
+.term-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 6px; padding: 2px 0; border-bottom: 1px solid #e7eeea; }
+.term-list li:last-child { border-bottom: 0; }
+.term-list span { white-space: nowrap; }
+
+.ks-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0; font-size: 12px; color: var(--muted); }
+.ks-legend span { display: flex; align-items: center; gap: 5px; }
+.ks-legend i { display: inline-block; width: 10px; height: 10px; background: var(--color); border-radius: 3px; }
+.ks-columns { display: grid; grid-template-columns: repeat(var(--groups), minmax(0, 1fr)); gap: 6px; text-align: center; margin-bottom: 10px; }
+.ks-column-bars { height: 132px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid #9db7ae; background: repeating-linear-gradient(to top, transparent 0 32px, #e6efeb 32px 33px); }
+.ks-stack { width: min(56%, 46px); height: var(--size); display: flex; flex-direction: column-reverse; position: relative; }
+.ks-stack b { position: absolute; bottom: 100%; width: 100%; font-size: 12px; padding-bottom: 2px; }
+.ks-segment { background: var(--color); height: var(--size); }
+.ks-time { display: block; margin-top: 5px; font-size: 11px; line-height: 1.25; }
+.ks-pair { display: grid; grid-template-columns: minmax(75px, 1fr) minmax(0, 3fr); gap: 8px; margin: 8px 0; align-items: center; font-size: 13px; }
+.ks-lanes { display: grid; gap: 3px; }
+.ks-lane { display: grid; grid-template-columns: minmax(0, 1fr) 80px; align-items: center; gap: 7px; font-size: 11px; }
+
+.method {
+  list-style: none; margin: 0; padding: 20px 24px; font-size: 14px; color: var(--muted);
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-card); display: grid; gap: 10px;
+}
+.method li { position: relative; padding-left: 18px; line-height: 1.72; }
+.method li::before {
+  content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px;
+  border-radius: 50%; background: #7cc7b2;
+}
+.sources { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-size: 14px; }
+.sources a { font-weight: 500; }
+
+.report-footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px;
+  margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 12.5px;
+}
+
+@media (max-width: 1020px) {
+  .page { width: calc(100% - 36px); }
+  .chart-grid { grid-template-columns: minmax(0, 1fr); }
+  .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .page { width: calc(100% - 24px); padding-top: 16px; }
+  .hero { border-radius: 20px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .findings { grid-template-columns: 1fr; gap: 10px; }
+  .findings div, .ks-figure, .profile { padding: 14px; }
+  .skill-grid { gap: 10px; }
+  .bar-row { grid-template-columns: minmax(84px, 1.15fr) minmax(24px, 1.6fr) minmax(66px, auto); gap: 6px; }
+  th, td { font-size: 12px; padding: 6px 5px; }
+  .method { padding: 16px; }
+}
+@media (max-width: 520px) {
+  .skill-grid { grid-template-columns: minmax(0, 1fr); }
+  .heatmap.many-columns thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .heatmap.many-columns tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 3px 0; }
+  .heatmap.many-columns th[scope="row"] { grid-column: 1 / -1; width: auto; color: var(--ink); }
+  .heatmap.many-columns td { border-bottom: 0; }
+  .heatmap td .cell-label { display: block; font-size: 10px; }
+}
+@media (min-width: 521px) {
+  .heatmap td .cell-label { display: none; }
+}
+
+.chart-host { width: 100%; }
+.chart-host > div + div { margin-top: 8px; }
+.chart-ready .chart-fallback {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media print {
+  body { background: #fff; }
+  .hero { box-shadow: none; }
+  .ks-figure, .profile, .findings div { box-shadow: none; break-inside: avoid; }
+}
+</style>
+<style>
+:root{
+  --accent:#0052d9; --accent-strong:#003fa8; --accent-soft:#eef3ff; --accent-tint:#c9d8ff;
+  --chart-accent:#0052d9; --chart-accent-strong:#003fa8; --chart-accent-light:#6b9bff;
+  --chart-accent-soft:#eef3ff; --chart-accent-rgb:0,82,217;
+  --chart-ink:#141a2e; --chart-ink-soft:#3a4566; --chart-muted:#6b7594; --chart-line:#e4e9f8;
+}
+body{background:
+  radial-gradient(900px 460px at 88% -6%, rgba(0,82,217,.2), transparent 70%),
+  radial-gradient(760px 380px at 4% 12%, rgba(201,216,255,.5), transparent 70%), var(--canvas);}
+.hero{background:linear-gradient(132deg,#0a0e1f 0%,#003fa8 55%,#0052d9 100%);
+  box-shadow:0 26px 60px -34px rgba(0,40,140,.85), inset 0 1px 0 rgba(255,255,255,.08);}
+.hero::before{background:radial-gradient(circle, rgba(120,160,255,.35), transparent 68%);}
+.hero::after{background:radial-gradient(circle, rgba(60,120,255,.4), transparent 70%);}
+.eyebrow{color:#c9d8ff;background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18);}
+.eyebrow::before{background:#8aadff;box-shadow:0 0 0 4px rgba(80,140,255,.22);}
+h1{background:linear-gradient(100deg,#ffffff 20%,#c9d8ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero-subtitle{color:#d4dfff;}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr));}
+.kpis div:first-child{background:linear-gradient(140deg,#d4dfff 0%,#8aadff 100%);border-color:transparent;color:#0a1a55;}
+.findings div::before{background:linear-gradient(180deg,#6b9bff,#0052d9);}
+.ks-figure h3::before,.report-section h2 .num,.minor-label{accent-color:#0052d9;}
+</style>
+<script defer src="../assets/echarts-6.0.0/echarts.min.js"></script>
+</head>
+<body>
+<main class="page">
+<a class="back" href="../../index.html">← 招聘分析首页</a>
+<a class="back" href="tencent-jd/">完整 JD 索引 →</a>
+<header class="hero"><p class="eyebrow">腾讯官方招聘 · 2026-12-26 快照</p><h1>腾讯招聘专题</h1><p class="hero-subtitle">在招什么岗位，各岗位需要什么技能</p><div class="kpis"><div><strong>1,899</strong><span>腾讯 JD</span></div><div><strong>1,899</strong><span>腾讯</span></div></div></header><div class="findings"><div><strong>最大的职位类别</strong><p>产品 734 条、技术 621 条、设计 220 条、销售、服务与支持 100 条。</p></div><div><strong>技术方向岗位占比</strong><p>按标题关键词归入任一技术方向的 JD 共 1,074 条，占全样本 56.6%；其中大模型 / AI / 算法方向 266 条。</p></div><div><strong>深圳岗位最集中</strong><p>1,040 条 JD 标注深圳，覆盖全部样本的 54.8%。</p></div></div><section class="report-section"><h2>现在需要哪些岗位</h2><p class="section-intro">类别沿用官网字段；技术方向由本专题按标题关键词归类。</p><div class="chart-grid"><figure class="ks-figure"><h3>各类别岗位有多少</h3><p>条长按 JD 数缩放，比例以全部 JD 为分母。</p><div class="chart-visual" data-chart="bars"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["产品",734],["技术",621],["设计",220],["销售、服务与支持",100],["营销与公关",76],["未分类",49],["战略与投资",33],["行政支持",26],["内容",14],["法律与公共策略",11],["人力资源",9],["财务",6]],"total":1899}</script><div class="chart-fallback"><div class="bar-list"><div class="bar-row"><span>产品</span><span class="track" aria-hidden="true"><i style="--size:100.000%"></i></span><span class="bar-value"><b>734</b> <small>38.7%</small></span></div><div class="bar-row"><span>技术</span><span class="track" aria-hidden="true"><i style="--size:84.605%"></i></span><span class="bar-value"><b>621</b> <small>32.7%</small></span></div><div class="bar-row"><span>设计</span><span class="track" aria-hidden="true"><i style="--size:29.973%"></i></span><span class="bar-value"><b>220</b> <small>11.6%</small></span></div><div class="bar-row"><span>销售、服务与支持</span><span class="track" aria-hidden="true"><i style="--size:13.624%"></i></span><span class="bar-value"><b>100</b> <small>5.3%</small></span></div><div class="bar-row"><span>营销与公关</span><span class="track" aria-hidden="true"><i style="--size:10.354%"></i></span><span class="bar-value"><b>76</b> <small>4.0%</small></span></div><div class="bar-row"><span>未分类</span><span class="track" aria-hidden="true"><i style="--size:6.676%"></i></span><span class="bar-value"><b>49</b> <small>2.6%</small></span></div><div class="bar-row"><span>战略与投资</span><span class="track" aria-hidden="true"><i style="--size:4.496%"></i></span><span class="bar-value"><b>33</b> <small>1.7%</small></span></div><div class="bar-row"><span>行政支持</span><span class="track" aria-hidden="true"><i style="--size:3.542%"></i></span><span class="bar-value"><b>26</b> <small>1.4%</small></span></div><div class="bar-row"><span>内容</span><span class="track" aria-hidden="true"><i style="--size:1.907%"></i></span><span class="bar-value"><b>14</b> <small>0.7%</small></span></div><div class="bar-row"><span>法律与公共策略</span><span class="track" aria-hidden="true"><i style="--size:1.499%"></i></span><span class="bar-value"><b>11</b> <small>0.6%</small></span></div><div class="bar-row"><span>人力资源</span><span class="track" aria-hidden="true"><i style="--size:1.226%"></i></span><span class="bar-value"><b>9</b> <small>0.5%</small></span></div><div class="bar-row"><span>财务</span><span class="track" aria-hidden="true"><i style="--size:0.817%"></i></span><span class="bar-value"><b>6</b> <small>0.3%</small></span></div></div></div></div></figure><figure class="ks-figure"><h3>岗位标题中的技术方向</h3><p>按标题匹配，同一份 JD 可计入多个方向。</p><div class="chart-visual" data-chart="heatmap"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["产品 / 设计 / 运营 / 商业化",[588,588]],["大模型 / AI / 算法",[266,266]],["后端 / 平台 / 基础设施",[185,185]],["前端 / 客户端 / 移动端",[113,113]],["测试 / 质量 / 安全",[83,83]],["数据 / 分析",[24,24]]],"headings":["全样本","腾讯"],"bases":[1899,1899]}</script><div class="chart-fallback"><div class="table-wrap"><table class="heatmap"><thead><tr><th scope="col">技术方向</th><th scope="col">全样本</th><th scope="col">腾讯</th></tr></thead><tbody><tr><th scope="row">产品 / 设计 / 运营 / 商业化</th><td><span style="--tint:0.322"><b>588</b><small>31.0%</small></span></td><td><span style="--tint:0.322"><b>588</b><small>31.0%</small></span></td></tr><tr><th scope="row">大模型 / AI / 算法</th><td><span style="--tint:0.195"><b>266</b><small>14.0%</small></span></td><td><span style="--tint:0.195"><b>266</b><small>14.0%</small></span></td></tr><tr><th scope="row">后端 / 平台 / 基础设施</th><td><span style="--tint:0.163"><b>185</b><small>9.7%</small></span></td><td><span style="--tint:0.163"><b>185</b><small>9.7%</small></span></td></tr><tr><th scope="row">前端 / 客户端 / 移动端</th><td><span style="--tint:0.135"><b>113</b><small>6.0%</small></span></td><td><span style="--tint:0.135"><b>113</b><small>6.0%</small></span></td></tr><tr><th scope="row">测试 / 质量 / 安全</th><td><span style="--tint:0.123"><b>83</b><small>4.4%</small></span></td><td><span style="--tint:0.123"><b>83</b><small>4.4%</small></span></td></tr><tr><th scope="row">数据 / 分析</th><td><span style="--tint:0.099"><b>24</b><small>1.3%</small></span></td><td><span style="--tint:0.099"><b>24</b><small>1.3%</small></span></td></tr></tbody></table></div></div></div></figure></div></section><section class="report-section"><h2>技能需求总览</h2><div class="chart-grid"><figure class="ks-figure"><h3>高频技能与任职要求覆盖</h3><p>同一技能在同一份 JD 中只计一次。</p><div class="chart-visual" data-chart="heatmap"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["Agent",[302,0]],["大模型",[258,0]],["稳定性",[198,0]],["多模态",[118,0]],["数据分析",[117,0]],["团队协作",[102,0]],["用户体验",[97,0]],["性能优化",[95,0]],["Python",[82,0]],["Go",[64,0]],["机器学习",[62,0]],["分布式",[58,0]],["RAG",[43,0]],["可观测",[43,0]],["模型训练",[42,0]],["系统设计",[40,0]],["mcp",[38,0]],["产品设计",[38,0]],["kubernetes",[37,0]],["SQL",[35,0]],["强化学习",[34,0]],["深度学习",[33,0]],["用户增长",[33,0]],["C++",[32,0]]],"headings":["JD 正文","任职要求"],"bases":[1899,1899]}</script><div class="chart-fallback"><div class="table-wrap"><table class="heatmap"><thead><tr><th scope="col">技能</th><th scope="col">JD 正文</th><th scope="col">任职要求</th></tr></thead><tbody><tr><th scope="row">Agent</th><td><span style="--tint:0.209"><b>302</b><small>15.9%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">大模型</th><td><span style="--tint:0.192"><b>258</b><small>13.6%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">稳定性</th><td><span style="--tint:0.168"><b>198</b><small>10.4%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">多模态</th><td><span style="--tint:0.137"><b>118</b><small>6.2%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">数据分析</th><td><span style="--tint:0.136"><b>117</b><small>6.2%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">团队协作</th><td><span style="--tint:0.130"><b>102</b><small>5.4%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">用户体验</th><td><span style="--tint:0.128"><b>97</b><small>5.1%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">性能优化</th><td><span style="--tint:0.128"><b>95</b><small>5.0%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">Python</th><td><span style="--tint:0.122"><b>82</b><small>4.3%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">Go</th><td><span style="--tint:0.115"><b>64</b><small>3.4%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">机器学习</th><td><span style="--tint:0.114"><b>62</b><small>3.3%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">分布式</th><td><span style="--tint:0.113"><b>58</b><small>3.1%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">RAG</th><td><span style="--tint:0.107"><b>43</b><small>2.3%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">可观测</th><td><span style="--tint:0.107"><b>43</b><small>2.3%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">模型训练</th><td><span style="--tint:0.107"><b>42</b><small>2.2%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">系统设计</th><td><span style="--tint:0.106"><b>40</b><small>2.1%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">mcp</th><td><span style="--tint:0.105"><b>38</b><small>2.0%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">产品设计</th><td><span style="--tint:0.105"><b>38</b><small>2.0%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">kubernetes</th><td><span style="--tint:0.105"><b>37</b><small>1.9%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">SQL</th><td><span style="--tint:0.104"><b>35</b><small>1.8%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">强化学习</th><td><span style="--tint:0.103"><b>34</b><small>1.8%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">深度学习</th><td><span style="--tint:0.103"><b>33</b><small>1.7%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">用户增长</th><td><span style="--tint:0.103"><b>33</b><small>1.7%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr><tr><th scope="row">C++</th><td><span style="--tint:0.103"><b>32</b><small>1.7%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr></tbody></table></div></div></div></figure><figure class="ks-figure"><h3>技能族覆盖</h3><p>命中一个技能族的任一词即计入。</p><div class="chart-visual" data-chart="heatmap"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["AI 基础",[397,397]],["Agent 与编排",[334,334]],["质量与安全",[235,235]],["产品 / 运营",[218,218]],["后端 / 云",[216,216]],["数据",[212,212]],["编程语言",[146,146]],["设计 / 内容",[143,143]],["移动端 / 跨端",[137,137]],["通用能力",[127,127]],["AI 工程栈",[92,92]],["游戏",[85,85]],["经营 / 职能",[71,71]],["销售 / 服务",[64,64]],["音视频 / 通信",[34,34]]],"headings":["全样本","腾讯"],"bases":[1899,1899]}</script><div class="chart-fallback"><div class="table-wrap"><table class="heatmap"><thead><tr><th scope="col">技能族</th><th scope="col">全样本</th><th scope="col">腾讯</th></tr></thead><tbody><tr><th scope="row">AI 基础</th><td><span style="--tint:0.247"><b>397</b><small>20.9%</small></span></td><td><span style="--tint:0.247"><b>397</b><small>20.9%</small></span></td></tr><tr><th scope="row">Agent 与编排</th><td><span style="--tint:0.222"><b>334</b><small>17.6%</small></span></td><td><span style="--tint:0.222"><b>334</b><small>17.6%</small></span></td></tr><tr><th scope="row">质量与安全</th><td><span style="--tint:0.183"><b>235</b><small>12.4%</small></span></td><td><span style="--tint:0.183"><b>235</b><small>12.4%</small></span></td></tr><tr><th scope="row">产品 / 运营</th><td><span style="--tint:0.176"><b>218</b><small>11.5%</small></span></td><td><span style="--tint:0.176"><b>218</b><small>11.5%</small></span></td></tr><tr><th scope="row">后端 / 云</th><td><span style="--tint:0.175"><b>216</b><small>11.4%</small></span></td><td><span style="--tint:0.175"><b>216</b><small>11.4%</small></span></td></tr><tr><th scope="row">数据</th><td><span style="--tint:0.174"><b>212</b><small>11.2%</small></span></td><td><span style="--tint:0.174"><b>212</b><small>11.2%</small></span></td></tr><tr><th scope="row">编程语言</th><td><span style="--tint:0.148"><b>146</b><small>7.7%</small></span></td><td><span style="--tint:0.148"><b>146</b><small>7.7%</small></span></td></tr><tr><th scope="row">设计 / 内容</th><td><span style="--tint:0.146"><b>143</b><small>7.5%</small></span></td><td><span style="--tint:0.146"><b>143</b><small>7.5%</small></span></td></tr><tr><th scope="row">移动端 / 跨端</th><td><span style="--tint:0.144"><b>137</b><small>7.2%</small></span></td><td><span style="--tint:0.144"><b>137</b><small>7.2%</small></span></td></tr><tr><th scope="row">通用能力</th><td><span style="--tint:0.140"><b>127</b><small>6.7%</small></span></td><td><span style="--tint:0.140"><b>127</b><small>6.7%</small></span></td></tr><tr><th scope="row">AI 工程栈</th><td><span style="--tint:0.126"><b>92</b><small>4.8%</small></span></td><td><span style="--tint:0.126"><b>92</b><small>4.8%</small></span></td></tr><tr><th scope="row">游戏</th><td><span style="--tint:0.124"><b>85</b><small>4.5%</small></span></td><td><span style="--tint:0.124"><b>85</b><small>4.5%</small></span></td></tr><tr><th scope="row">经营 / 职能</th><td><span style="--tint:0.118"><b>71</b><small>3.7%</small></span></td><td><span style="--tint:0.118"><b>71</b><small>3.7%</small></span></td></tr><tr><th scope="row">销售 / 服务</th><td><span style="--tint:0.115"><b>64</b><small>3.4%</small></span></td><td><span style="--tint:0.115"><b>64</b><small>3.4%</small></span></td></tr><tr><th scope="row">音视频 / 通信</th><td><span style="--tint:0.103"><b>34</b><small>1.8%</small></span></td><td><span style="--tint:0.103"><b>34</b><small>1.8%</small></span></td></tr></tbody></table></div></div></div></figure><figure class="ks-figure"><h3>经常一起出现的技能</h3><p>在全样本高频的 18 项技能中计算共现。</p><div class="chart-visual" data-chart="bars"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["Agent + 大模型",128],["Agent + 稳定性",68],["多模态 + 大模型",65],["大模型 + 稳定性",59],["Agent + 多模态",47],["大模型 + 模型训练",36],["分布式 + 大模型",33],["可观测 + 稳定性",32],["Python + 机器学习",28],["Agent + 数据分析",27],["性能优化 + 稳定性",26],["Agent + mcp",24]],"total":1899}</script><div class="chart-fallback"><div class="bar-list"><div class="bar-row"><span>Agent + 大模型</span><span class="track" aria-hidden="true"><i style="--size:100.000%"></i></span><span class="bar-value"><b>128</b> <small>6.7%</small></span></div><div class="bar-row"><span>Agent + 稳定性</span><span class="track" aria-hidden="true"><i style="--size:53.125%"></i></span><span class="bar-value"><b>68</b> <small>3.6%</small></span></div><div class="bar-row"><span>多模态 + 大模型</span><span class="track" aria-hidden="true"><i style="--size:50.781%"></i></span><span class="bar-value"><b>65</b> <small>3.4%</small></span></div><div class="bar-row"><span>大模型 + 稳定性</span><span class="track" aria-hidden="true"><i style="--size:46.094%"></i></span><span class="bar-value"><b>59</b> <small>3.1%</small></span></div><div class="bar-row"><span>Agent + 多模态</span><span class="track" aria-hidden="true"><i style="--size:36.719%"></i></span><span class="bar-value"><b>47</b> <small>2.5%</small></span></div><div class="bar-row"><span>大模型 + 模型训练</span><span class="track" aria-hidden="true"><i style="--size:28.125%"></i></span><span class="bar-value"><b>36</b> <small>1.9%</small></span></div><div class="bar-row"><span>分布式 + 大模型</span><span class="track" aria-hidden="true"><i style="--size:25.781%"></i></span><span class="bar-value"><b>33</b> <small>1.7%</small></span></div><div class="bar-row"><span>可观测 + 稳定性</span><span class="track" aria-hidden="true"><i style="--size:25.000%"></i></span><span class="bar-value"><b>32</b> <small>1.7%</small></span></div><div class="bar-row"><span>Python + 机器学习</span><span class="track" aria-hidden="true"><i style="--size:21.875%"></i></span><span class="bar-value"><b>28</b> <small>1.5%</small></span></div><div class="bar-row"><span>Agent + 数据分析</span><span class="track" aria-hidden="true"><i style="--size:21.094%"></i></span><span class="bar-value"><b>27</b> <small>1.4%</small></span></div><div class="bar-row"><span>性能优化 + 稳定性</span><span class="track" aria-hidden="true"><i style="--size:20.312%"></i></span><span class="bar-value"><b>26</b> <small>1.4%</small></span></div><div class="bar-row"><span>Agent + mcp</span><span class="track" aria-hidden="true"><i style="--size:18.750%"></i></span><span class="bar-value"><b>24</b> <small>1.3%</small></span></div></div></div></div></figure><figure class="ks-figure"><h3>主要技术方向的技能</h3><p>括号为任职要求命中条数。</p><div class="table-wrap"><table><thead><tr><th>技术方向</th><th>JD 数</th><th>高频任职要求</th></tr></thead><tbody><tr><td>产品 / 设计 / 运营 / 商业化</td><td>588</td><td>词表暂无命中</td></tr><tr><td>大模型 / AI / 算法</td><td>266</td><td>词表暂无命中</td></tr><tr><td>后端 / 平台 / 基础设施</td><td>185</td><td>词表暂无命中</td></tr><tr><td>前端 / 客户端 / 移动端</td><td>113</td><td>词表暂无命中</td></tr><tr><td>测试 / 质量 / 安全</td><td>83</td><td>词表暂无命中</td></tr><tr><td>数据 / 分析</td><td>24</td><td>词表暂无命中</td></tr></tbody></table></div></figure></div></section><section class="report-section"><h2>各岗位分别需要什么技能</h2><p class="section-intro">覆盖全部官网职位类别。每块列出最多 15 项，数字为命中条数与该块 JD 覆盖率。任职要求去除了显式「加分项」之后的内容，行内优先条件仍可能计入。</p><article class="profile"><div class="profile-title"><h3>产品</h3><span class="muted">734 条 JD</span></div><p class="minor-label">官网岗位示例</p><ul class="examples"><li><a href="http://careers.tencent.com/jobdesc.html?postId=2136776966735581184">开放世界-美术项目管理</a></li><li><a href="http://careers.tencent.com/jobdesc.html?postId=2089546405189435392">魔方在研轻动作风格化游戏预研项目资深叙事设计师</a></li><li><a href="http://careers.tencent.com/jobdesc.html?postId=2131317425986252800">金铲铲之战-游戏海外合作管理</a></li></ul><div class="skill-grid"><div class="skill-slice"><h4>全部入口 <span>734 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>Agent <span>100 · 13.6%</span></li><li>数据分析 <span>82 · 11.2%</span></li><li>大模型 <span>48 · 6.5%</span></li><li>用户体验 <span>48 · 6.5%</span></li><li>团队协作 <span>42 · 5.7%</span></li><li>产品设计 <span>31 · 4.2%</span></li><li>稳定性 <span>26 · 3.5%</span></li><li>系统设计 <span>26 · 3.5%</span></li><li>多模态 <span>25 · 3.4%</span></li><li>用户增长 <span>23 · 3.1%</span></li><li>Go <span>22 · 3.0%</span></li><li>RAG <span>19 · 2.6%</span></li><li>关卡设计 <span>18 · 2.5%</span></li><li>指标体系 <span>18 · 2.5%</span></li><li>项目管理 <span>16 · 2.2%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>产品 / 运营 <span>134 · 18.3%</span></li><li>数据 <span>119 · 16.2%</span></li><li>Agent 与编排 <span>113 · 15.4%</span></li><li>AI 基础 <span>81 · 11.0%</span></li><li>设计 / 内容 <span>64 · 8.7%</span></li><li>通用能力 <span>57 · 7.8%</span></li><li>后端 / 云 <span>52 · 7.1%</span></li><li>游戏 <span>49 · 6.7%</span></li><li>质量与安全 <span>34 · 4.6%</span></li><li>编程语言 <span>33 · 4.5%</span></li><li>经营 / 职能 <span>30 · 4.1%</span></li><li>AI 工程栈 <span>15 · 2.0%</span></li><li>销售 / 服务 <span>15 · 2.0%</span></li><li>音视频 / 通信 <span>12 · 1.6%</span></li><li>移动端 / 跨端 <span>10 · 1.4%</span></li></ul></div><div class="skill-slice"><h4>腾讯 <span>734 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>Agent <span>100 · 13.6%</span></li><li>数据分析 <span>82 · 11.2%</span></li><li>大模型 <span>48 · 6.5%</span></li><li>用户体验 <span>48 · 6.5%</span></li><li>团队协作 <span>42 · 5.7%</span></li><li>产品设计 <span>31 · 4.2%</span></li><li>稳定性 <span>26 · 3.5%</span></li><li>系统设计 <span>26 · 3.5%</span></li><li>多模态 <span>25 · 3.4%</span></li><li>用户增长 <span>23 · 3.1%</span></li><li>Go <span>22 · 3.0%</span></li><li>RAG <span>19 · 2.6%</span></li><li>关卡设计 <span>18 · 2.5%</span></li><li>指标体系 <span>18 · 2.5%</span></li><li>项目管理 <span>16 · 2.2%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>产品 / 运营 <span>134 · 18.3%</span></li><li>数据 <span>119 · 16.2%</span></li><li>Agent 与编排 <span>113 · 15.4%</span></li><li>AI 基础 <span>81 · 11.0%</span></li><li>设计 / 内容 <span>64 · 8.7%</span></li><li>通用能力 <span>57 · 7.8%</span></li><li>后端 / 云 <span>52 · 7.1%</span></li><li>游戏 <span>49 · 6.7%</span></li><li>质量与安全 <span>34 · 4.6%</span></li><li>编程语言 <span>33 · 4.5%</span></li><li>经营 / 职能 <span>30 · 4.1%</span></li><li>AI 工程栈 <span>15 · 2.0%</span></li><li>销售 / 服务 <span>15 · 2.0%</span></li><li>音视频 / 通信 <span>12 · 1.6%</span></li><li>移动端 / 跨端 <span>10 · 1.4%</span></li></ul></div></div></article><article class="profile"><div class="profile-title"><h3>技术</h3><span class="muted">621 条 JD</span></div><p class="minor-label">官网岗位示例</p><ul class="examples"><li><a href="http://careers.tencent.com/jobdesc.html?postId=2136391081061965824">营销云-产品售前解决方案架构师</a></li><li><a href="http://careers.tencent.com/jobdesc.html?postId=2080545122713518080">芯片架构师(北京/深圳)</a></li><li><a href="http://careers.tencent.com/jobdesc.html?postId=2092149612814184448">混元视频感知与理解算法研究员（北京/上海）(深圳)</a></li></ul><div class="skill-grid"><div class="skill-slice"><h4>全部入口 <span>621 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>大模型 <span>182 · 29.3%</span></li><li>Agent <span>168 · 27.1%</span></li><li>稳定性 <span>158 · 25.4%</span></li><li>多模态 <span>83 · 13.4%</span></li><li>性能优化 <span>69 · 11.1%</span></li><li>Python <span>64 · 10.3%</span></li><li>分布式 <span>53 · 8.5%</span></li><li>机器学习 <span>44 · 7.1%</span></li><li>可观测 <span>37 · 6.0%</span></li><li>模型训练 <span>35 · 5.6%</span></li><li>用户体验 <span>34 · 5.5%</span></li><li>kubernetes <span>33 · 5.3%</span></li><li>强化学习 <span>31 · 5.0%</span></li><li>C++ <span>28 · 4.5%</span></li><li>高并发 <span>28 · 4.5%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>AI 基础 <span>274 · 44.1%</span></li><li>质量与安全 <span>185 · 29.8%</span></li><li>Agent 与编排 <span>177 · 28.5%</span></li><li>后端 / 云 <span>156 · 25.1%</span></li><li>移动端 / 跨端 <span>97 · 15.6%</span></li><li>编程语言 <span>84 · 13.5%</span></li><li>AI 工程栈 <span>72 · 11.6%</span></li><li>数据 <span>53 · 8.5%</span></li><li>设计 / 内容 <span>34 · 5.5%</span></li><li>通用能力 <span>31 · 5.0%</span></li><li>音视频 / 通信 <span>21 · 3.4%</span></li><li>产品 / 运营 <span>20 · 3.2%</span></li><li>游戏 <span>20 · 3.2%</span></li><li>销售 / 服务 <span>14 · 2.3%</span></li><li>经营 / 职能 <span>12 · 1.9%</span></li></ul></div><div class="skill-slice"><h4>腾讯 <span>621 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>大模型 <span>182 · 29.3%</span></li><li>Agent <span>168 · 27.1%</span></li><li>稳定性 <span>158 · 25.4%</span></li><li>多模态 <span>83 · 13.4%</span></li><li>性能优化 <span>69 · 11.1%</span></li><li>Python <span>64 · 10.3%</span></li><li>分布式 <span>53 · 8.5%</span></li><li>机器学习 <span>44 · 7.1%</span></li><li>可观测 <span>37 · 6.0%</span></li><li>模型训练 <span>35 · 5.6%</span></li><li>用户体验 <span>34 · 5.5%</span></li><li>kubernetes <span>33 · 5.3%</span></li><li>强化学习 <span>31 · 5.0%</span></li><li>C++ <span>28 · 4.5%</span></li><li>高并发 <span>28 · 4.5%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>AI 基础 <span>274 · 44.1%</span></li><li>质量与安全 <span>185 · 29.8%</span></li><li>Agent 与编排 <span>177 · 28.5%</span></li><li>后端 / 云 <span>156 · 25.1%</span></li><li>移动端 / 跨端 <span>97 · 15.6%</span></li><li>编程语言 <span>84 · 13.5%</span></li><li>AI 工程栈 <span>72 · 11.6%</span></li><li>数据 <span>53 · 8.5%</span></li><li>设计 / 内容 <span>34 · 5.5%</span></li><li>通用能力 <span>31 · 5.0%</span></li><li>音视频 / 通信 <span>21 · 3.4%</span></li><li>产品 / 运营 <span>20 · 3.2%</span></li><li>游戏 <span>20 · 3.2%</span></li><li>销售 / 服务 <span>14 · 2.3%</span></li><li>经营 / 职能 <span>12 · 1.9%</span></li></ul></div></div></article><article class="profile"><div class="profile-title"><h3>设计</h3><span class="muted">220 条 JD</span></div><p class="minor-label">官网岗位示例</p><ul class="examples"><li><a href="http://careers.tencent.com/jobdesc.html?postId=2092884393290022912">魔方工作室-《火影忍者》手游GUI视觉设计师</a></li><li><a href="http://careers.tencent.com/jobdesc.html?postId=2114604532846739456">天美魂斗罗手游-游戏特效（Unity）</a></li><li><a href="http://careers.tencent.com/jobdesc.html?postId=2070157480662581248">《灰境行者》-3D游戏特效设计师-UE5</a></li></ul><div class="skill-grid"><div class="skill-slice"><h4>全部入口 <span>220 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>性能优化 <span>19 · 8.6%</span></li><li>视觉设计 <span>12 · 5.5%</span></li><li>团队协作 <span>11 · 5.0%</span></li><li>Unreal Engine <span>7 · 3.2%</span></li><li>用户体验 <span>7 · 3.2%</span></li><li>需求分析 <span>7 · 3.2%</span></li><li>Python <span>6 · 2.7%</span></li><li>交互设计 <span>6 · 2.7%</span></li><li>界面设计 <span>6 · 2.7%</span></li><li>用户调研 <span>5 · 2.3%</span></li><li>稳定性 <span>5 · 2.3%</span></li><li>Agent <span>4 · 1.8%</span></li><li>用户研究 <span>4 · 1.8%</span></li><li>C++ <span>3 · 1.4%</span></li><li>UI 设计 <span>3 · 1.4%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>设计 / 内容 <span>25 · 11.4%</span></li><li>移动端 / 跨端 <span>22 · 10.0%</span></li><li>产品 / 运营 <span>15 · 6.8%</span></li><li>游戏 <span>13 · 5.9%</span></li><li>通用能力 <span>12 · 5.5%</span></li><li>Agent 与编排 <span>8 · 3.6%</span></li><li>编程语言 <span>6 · 2.7%</span></li><li>质量与安全 <span>5 · 2.3%</span></li><li>AI 基础 <span>2 · 0.9%</span></li><li>后端 / 云 <span>2 · 0.9%</span></li><li>经营 / 职能 <span>2 · 0.9%</span></li><li>数据 <span>1 · 0.5%</span></li></ul></div><div class="skill-slice"><h4>腾讯 <span>220 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>性能优化 <span>19 · 8.6%</span></li><li>视觉设计 <span>12 · 5.5%</span></li><li>团队协作 <span>11 · 5.0%</span></li><li>Unreal Engine <span>7 · 3.2%</span></li><li>用户体验 <span>7 · 3.2%</span></li><li>需求分析 <span>7 · 3.2%</span></li><li>Python <span>6 · 2.7%</span></li><li>交互设计 <span>6 · 2.7%</span></li><li>界面设计 <span>6 · 2.7%</span></li><li>用户调研 <span>5 · 2.3%</span></li><li>稳定性 <span>5 · 2.3%</span></li><li>Agent <span>4 · 1.8%</span></li><li>用户研究 <span>4 · 1.8%</span></li><li>C++ <span>3 · 1.4%</span></li><li>UI 设计 <span>3 · 1.4%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>设计 / 内容 <span>25 · 11.4%</span></li><li>移动端 / 跨端 <span>22 · 10.0%</span></li><li>产品 / 运营 <span>15 · 6.8%</span></li><li>游戏 <span>13 · 5.9%</span></li><li>通用能力 <span>12 · 5.5%</span></li><li>Agent 与编排 <span>8 · 3.6%</span></li><li>编程语言 <span>6 · 2.7%</span></li><li>质量与安全 <span>5 · 2.3%</span></li><li>AI 基础 <span>2 · 0.9%</span></li><li>后端 / 云 <span>2 · 0.9%</span></li><li>经营 / 职能 <span>2 · 0.9%</span></li><li>数据 <span>1 · 0.5%</span></li></ul></div></div></article><article class="profile"><div class="profile-title"><h3>销售、服务与支持</h3><span class="muted">100 条 JD</span></div><p class="minor-label">官网岗位示例</p><ul class="examples"><li><a href="http://careers.tencent.com/jobdesc.html?postId=2102317495095570432">腾讯云数字金融行业销售</a></li><li><a href="http://careers.tencent.com/jobdesc.html?postId=2108839013749276672">腾讯云-渠道产品行销经理-Agent方向</a></li><li><a href="https://tencent.wd1.myworkdayjobs.com/Tencent_Careers/job/US-California-Palo-Alto/Tencent-Cloud-Sales-Trainee_R108551">Tencent Cloud Sales Trainee 108551</a></li></ul><div class="skill-grid"><div class="skill-slice"><h4>全部入口 <span>100 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>Go <span>10 · 10.0%</span></li><li>商务谈判 <span>7 · 7.0%</span></li><li>团队协作 <span>5 · 5.0%</span></li><li>大模型 <span>3 · 3.0%</span></li><li>客户开发 <span>3 · 3.0%</span></li><li>数据分析 <span>3 · 3.0%</span></li><li>项目推进 <span>3 · 3.0%</span></li><li>Agent <span>2 · 2.0%</span></li><li>workflow <span>2 · 2.0%</span></li><li>用户调研 <span>2 · 2.0%</span></li><li>mcp <span>1 · 1.0%</span></li><li>供应商管理 <span>1 · 1.0%</span></li><li>商业化策略 <span>1 · 1.0%</span></li><li>用户运营 <span>1 · 1.0%</span></li><li>稳定性 <span>1 · 1.0%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>编程语言 <span>10 · 10.0%</span></li><li>销售 / 服务 <span>10 · 10.0%</span></li><li>产品 / 运营 <span>8 · 8.0%</span></li><li>通用能力 <span>5 · 5.0%</span></li><li>AI 基础 <span>3 · 3.0%</span></li><li>Agent 与编排 <span>3 · 3.0%</span></li><li>数据 <span>3 · 3.0%</span></li><li>经营 / 职能 <span>1 · 1.0%</span></li><li>质量与安全 <span>1 · 1.0%</span></li><li>音视频 / 通信 <span>1 · 1.0%</span></li></ul></div><div class="skill-slice"><h4>腾讯 <span>100 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>Go <span>10 · 10.0%</span></li><li>商务谈判 <span>7 · 7.0%</span></li><li>团队协作 <span>5 · 5.0%</span></li><li>大模型 <span>3 · 3.0%</span></li><li>客户开发 <span>3 · 3.0%</span></li><li>数据分析 <span>3 · 3.0%</span></li><li>项目推进 <span>3 · 3.0%</span></li><li>Agent <span>2 · 2.0%</span></li><li>workflow <span>2 · 2.0%</span></li><li>用户调研 <span>2 · 2.0%</span></li><li>mcp <span>1 · 1.0%</span></li><li>供应商管理 <span>1 · 1.0%</span></li><li>商业化策略 <span>1 · 1.0%</span></li><li>用户运营 <span>1 · 1.0%</span></li><li>稳定性 <span>1 · 1.0%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>编程语言 <span>10 · 10.0%</span></li><li>销售 / 服务 <span>10 · 10.0%</span></li><li>产品 / 运营 <span>8 · 8.0%</span></li><li>通用能力 <span>5 · 5.0%</span></li><li>AI 基础 <span>3 · 3.0%</span></li><li>Agent 与编排 <span>3 · 3.0%</span></li><li>数据 <span>3 · 3.0%</span></li><li>经营 / 职能 <span>1 · 1.0%</span></li><li>质量与安全 <span>1 · 1.0%</span></li><li>音视频 / 通信 <span>1 · 1.0%</span></li></ul></div></div></article><article class="profile"><div class="profile-title"><h3>营销与公关</h3><span class="muted">76 条 JD</span></div><p class="minor-label">官网岗位示例</p><ul class="examples"><li><a href="http://careers.tencent.com/jobdesc.html?postId=2079091692916621312">腾讯云海外社媒传播经理</a></li><li><a href="http://careers.tencent.com/jobdesc.html?postId=2091551219238744064">腾讯游戏-营销策划经理</a></li><li><a href="https://tencent.wd1.myworkdayjobs.com/Tencent_Careers/job/US-California-Palo-Alto/Marketing-Intern_R108206">Marketing Intern 108206</a></li></ul><div class="skill-grid"><div class="skill-slice"><h4>全部入口 <span>76 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>数据分析 <span>10 · 13.2%</span></li><li>团队协作 <span>8 · 10.5%</span></li><li>品牌营销 <span>6 · 7.9%</span></li><li>广告投放 <span>6 · 7.9%</span></li><li>用户增长 <span>6 · 7.9%</span></li><li>项目管理 <span>6 · 7.9%</span></li><li>预算管理 <span>6 · 7.9%</span></li><li>项目推进 <span>5 · 6.6%</span></li><li>Go <span>3 · 3.9%</span></li><li>内容策划 <span>3 · 3.9%</span></li><li>商务谈判 <span>3 · 3.9%</span></li><li>A/B 测试 <span>2 · 2.6%</span></li><li>SQL <span>2 · 2.6%</span></li><li>Unity <span>2 · 2.6%</span></li><li>数据可视化 <span>2 · 2.6%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>产品 / 运营 <span>23 · 30.3%</span></li><li>数据 <span>14 · 18.4%</span></li><li>经营 / 职能 <span>12 · 15.8%</span></li><li>通用能力 <span>10 · 13.2%</span></li><li>设计 / 内容 <span>6 · 7.9%</span></li><li>编程语言 <span>5 · 6.6%</span></li><li>销售 / 服务 <span>3 · 3.9%</span></li><li>AI 基础 <span>2 · 2.6%</span></li><li>游戏 <span>2 · 2.6%</span></li><li>移动端 / 跨端 <span>2 · 2.6%</span></li><li>Agent 与编排 <span>1 · 1.3%</span></li></ul></div><div class="skill-slice"><h4>腾讯 <span>76 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>数据分析 <span>10 · 13.2%</span></li><li>团队协作 <span>8 · 10.5%</span></li><li>品牌营销 <span>6 · 7.9%</span></li><li>广告投放 <span>6 · 7.9%</span></li><li>用户增长 <span>6 · 7.9%</span></li><li>项目管理 <span>6 · 7.9%</span></li><li>预算管理 <span>6 · 7.9%</span></li><li>项目推进 <span>5 · 6.6%</span></li><li>Go <span>3 · 3.9%</span></li><li>内容策划 <span>3 · 3.9%</span></li><li>商务谈判 <span>3 · 3.9%</span></li><li>A/B 测试 <span>2 · 2.6%</span></li><li>SQL <span>2 · 2.6%</span></li><li>Unity <span>2 · 2.6%</span></li><li>数据可视化 <span>2 · 2.6%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>产品 / 运营 <span>23 · 30.3%</span></li><li>数据 <span>14 · 18.4%</span></li><li>经营 / 职能 <span>12 · 15.8%</span></li><li>通用能力 <span>10 · 13.2%</span></li><li>设计 / 内容 <span>6 · 7.9%</span></li><li>编程语言 <span>5 · 6.6%</span></li><li>销售 / 服务 <span>3 · 3.9%</span></li><li>AI 基础 <span>2 · 2.6%</span></li><li>游戏 <span>2 · 2.6%</span></li><li>移动端 / 跨端 <span>2 · 2.6%</span></li><li>Agent 与编排 <span>1 · 1.3%</span></li></ul></div></div></article><article class="profile"><div class="profile-title"><h3>未分类</h3><span class="muted">49 条 JD</span></div><p class="minor-label">官网岗位示例</p><ul class="examples"><li><a href="http://careers.tencent.com/jobdesc.html?postId=2135979422858272768">游戏交互设计师</a></li><li><a href="http://careers.tencent.com/jobdesc.html?postId=2080866356584169472">微信安全-大模型算法工程师-内容风控方向</a></li><li><a href="http://careers.tencent.com/jobdesc.html?postId=2102953118521274368">证券-AI全栈开发高级工程师</a></li></ul><div class="skill-grid"><div class="skill-slice"><h4>全部入口 <span>49 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>Agent <span>22 · 44.9%</span></li><li>大模型 <span>16 · 32.7%</span></li><li>风险识别 <span>11 · 22.4%</span></li><li>数据分析 <span>9 · 18.4%</span></li><li>稳定性 <span>7 · 14.3%</span></li><li>机器学习 <span>6 · 12.2%</span></li><li>深度学习 <span>6 · 12.2%</span></li><li>多模态 <span>5 · 10.2%</span></li><li>用户体验 <span>5 · 10.2%</span></li><li>视觉设计 <span>5 · 10.2%</span></li><li>模型训练 <span>4 · 8.2%</span></li><li>自然语言处理 <span>4 · 8.2%</span></li><li>交互设计 <span>3 · 6.1%</span></li><li>可观测 <span>3 · 6.1%</span></li><li>性能优化 <span>3 · 6.1%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>Agent 与编排 <span>25 · 51.0%</span></li><li>AI 基础 <span>24 · 49.0%</span></li><li>数据 <span>14 · 28.6%</span></li><li>销售 / 服务 <span>12 · 24.5%</span></li><li>质量与安全 <span>9 · 18.4%</span></li><li>设计 / 内容 <span>8 · 16.3%</span></li><li>后端 / 云 <span>5 · 10.2%</span></li><li>移动端 / 跨端 <span>5 · 10.2%</span></li><li>产品 / 运营 <span>4 · 8.2%</span></li><li>AI 工程栈 <span>3 · 6.1%</span></li><li>通用能力 <span>3 · 6.1%</span></li><li>编程语言 <span>2 · 4.1%</span></li><li>游戏 <span>1 · 2.0%</span></li></ul></div><div class="skill-slice"><h4>腾讯 <span>49 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>Agent <span>22 · 44.9%</span></li><li>大模型 <span>16 · 32.7%</span></li><li>风险识别 <span>11 · 22.4%</span></li><li>数据分析 <span>9 · 18.4%</span></li><li>稳定性 <span>7 · 14.3%</span></li><li>机器学习 <span>6 · 12.2%</span></li><li>深度学习 <span>6 · 12.2%</span></li><li>多模态 <span>5 · 10.2%</span></li><li>用户体验 <span>5 · 10.2%</span></li><li>视觉设计 <span>5 · 10.2%</span></li><li>模型训练 <span>4 · 8.2%</span></li><li>自然语言处理 <span>4 · 8.2%</span></li><li>交互设计 <span>3 · 6.1%</span></li><li>可观测 <span>3 · 6.1%</span></li><li>性能优化 <span>3 · 6.1%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>Agent 与编排 <span>25 · 51.0%</span></li><li>AI 基础 <span>24 · 49.0%</span></li><li>数据 <span>14 · 28.6%</span></li><li>销售 / 服务 <span>12 · 24.5%</span></li><li>质量与安全 <span>9 · 18.4%</span></li><li>设计 / 内容 <span>8 · 16.3%</span></li><li>后端 / 云 <span>5 · 10.2%</span></li><li>移动端 / 跨端 <span>5 · 10.2%</span></li><li>产品 / 运营 <span>4 · 8.2%</span></li><li>AI 工程栈 <span>3 · 6.1%</span></li><li>通用能力 <span>3 · 6.1%</span></li><li>编程语言 <span>2 · 4.1%</span></li><li>游戏 <span>1 · 2.0%</span></li></ul></div></div></article><article class="profile"><div class="profile-title"><h3>战略与投资</h3><span class="muted">33 条 JD</span></div><p class="minor-label">官网岗位示例</p><ul class="examples"><li><a href="http://careers.tencent.com/jobdesc.html?postId=2071425534142885888">腾讯游戏-商业分析师-游戏行业方向</a></li><li><a href="http://careers.tencent.com/jobdesc.html?postId=2036298139094384640">腾讯投资-投资运营高级分析师/经理-财务分析方向</a></li><li><a href="http://careers.tencent.com/jobdesc.html?postId=2057421659916382208">腾讯投资-Fund Investment Associate / Associate Director</a></li></ul><div class="skill-grid"><div class="skill-slice"><h4>全部入口 <span>33 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>团队协作 <span>5 · 15.2%</span></li><li>大模型 <span>5 · 15.2%</span></li><li>Agent <span>4 · 12.1%</span></li><li>Go <span>4 · 12.1%</span></li><li>商业分析 <span>4 · 12.1%</span></li><li>项目管理 <span>3 · 9.1%</span></li><li>Excel <span>2 · 6.1%</span></li><li>用户研究 <span>2 · 6.1%</span></li><li>财务分析 <span>2 · 6.1%</span></li><li>预算管理 <span>2 · 6.1%</span></li><li>SQL <span>1 · 3.0%</span></li><li>workflow <span>1 · 3.0%</span></li><li>商业化策略 <span>1 · 3.0%</span></li><li>商务谈判 <span>1 · 3.0%</span></li><li>多模态 <span>1 · 3.0%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>产品 / 运营 <span>8 · 24.2%</span></li><li>经营 / 职能 <span>7 · 21.2%</span></li><li>AI 基础 <span>5 · 15.2%</span></li><li>编程语言 <span>5 · 15.2%</span></li><li>通用能力 <span>5 · 15.2%</span></li><li>Agent 与编排 <span>4 · 12.1%</span></li><li>数据 <span>4 · 12.1%</span></li><li>后端 / 云 <span>1 · 3.0%</span></li><li>移动端 / 跨端 <span>1 · 3.0%</span></li><li>设计 / 内容 <span>1 · 3.0%</span></li><li>销售 / 服务 <span>1 · 3.0%</span></li></ul></div><div class="skill-slice"><h4>腾讯 <span>33 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>团队协作 <span>5 · 15.2%</span></li><li>大模型 <span>5 · 15.2%</span></li><li>Agent <span>4 · 12.1%</span></li><li>Go <span>4 · 12.1%</span></li><li>商业分析 <span>4 · 12.1%</span></li><li>项目管理 <span>3 · 9.1%</span></li><li>Excel <span>2 · 6.1%</span></li><li>用户研究 <span>2 · 6.1%</span></li><li>财务分析 <span>2 · 6.1%</span></li><li>预算管理 <span>2 · 6.1%</span></li><li>SQL <span>1 · 3.0%</span></li><li>workflow <span>1 · 3.0%</span></li><li>商业化策略 <span>1 · 3.0%</span></li><li>商务谈判 <span>1 · 3.0%</span></li><li>多模态 <span>1 · 3.0%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>产品 / 运营 <span>8 · 24.2%</span></li><li>经营 / 职能 <span>7 · 21.2%</span></li><li>AI 基础 <span>5 · 15.2%</span></li><li>编程语言 <span>5 · 15.2%</span></li><li>通用能力 <span>5 · 15.2%</span></li><li>Agent 与编排 <span>4 · 12.1%</span></li><li>数据 <span>4 · 12.1%</span></li><li>后端 / 云 <span>1 · 3.0%</span></li><li>移动端 / 跨端 <span>1 · 3.0%</span></li><li>设计 / 内容 <span>1 · 3.0%</span></li><li>销售 / 服务 <span>1 · 3.0%</span></li></ul></div></div></article><article class="profile"><div class="profile-title"><h3>行政支持</h3><span class="muted">26 条 JD</span></div><p class="minor-label">官网岗位示例</p><ul class="examples"><li><a href="https://tencent.wd1.myworkdayjobs.com/Tencent_Careers/job/France-Paris/XMLNAME--Tencent-Cloud-2028-Bright-Star-Program--Procurement-Business-Management-Intern--Cloud-Supply-Chain_R108522">[Tencent Cloud 2028 Bright Star Program] Procurement Business Management Intern, Cloud Supply Chain 108522</a></li><li><a href="https://tencent.wd1.myworkdayjobs.com/Tencent_Careers/job/Germany/XMLNAME--Tencent-Cloud-2028-Bright-Star-Program--Procurement-Business-Management-Intern--Cloud-Supply-Chain_R108521">[Tencent Cloud 2028 Bright Star Program] Procurement Business Management Intern, Cloud Supply Chain 108521</a></li><li><a href="https://tencent.wd1.myworkdayjobs.com/Tencent_Careers/job/Singapore-CapitaSky/XMLNAME--Tencent-Cloud-2028-Bright-Star-Program--Procurement-Business-Management-Intern--Cloud-Supply-Chain_R108520">[Tencent Cloud 2028 Bright Star Program] Procurement Business Management Intern, Cloud Supply Chain 108520</a></li></ul><div class="skill-grid"><div class="skill-slice"><h4>全部入口 <span>26 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>商务谈判 <span>9 · 34.6%</span></li><li>市场调研 <span>3 · 11.5%</span></li><li>供应商管理 <span>2 · 7.7%</span></li><li>大模型 <span>1 · 3.8%</span></li><li>幻觉 <span>1 · 3.8%</span></li><li>数据分析 <span>1 · 3.8%</span></li><li>稳定性 <span>1 · 3.8%</span></li><li>项目管理 <span>1 · 3.8%</span></li><li>风险管理 <span>1 · 3.8%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>销售 / 服务 <span>9 · 34.6%</span></li><li>产品 / 运营 <span>3 · 11.5%</span></li><li>经营 / 职能 <span>3 · 11.5%</span></li><li>AI 基础 <span>1 · 3.8%</span></li><li>AI 工程栈 <span>1 · 3.8%</span></li><li>数据 <span>1 · 3.8%</span></li><li>质量与安全 <span>1 · 3.8%</span></li></ul></div><div class="skill-slice"><h4>腾讯 <span>26 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>商务谈判 <span>9 · 34.6%</span></li><li>市场调研 <span>3 · 11.5%</span></li><li>供应商管理 <span>2 · 7.7%</span></li><li>大模型 <span>1 · 3.8%</span></li><li>幻觉 <span>1 · 3.8%</span></li><li>数据分析 <span>1 · 3.8%</span></li><li>稳定性 <span>1 · 3.8%</span></li><li>项目管理 <span>1 · 3.8%</span></li><li>风险管理 <span>1 · 3.8%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>销售 / 服务 <span>9 · 34.6%</span></li><li>产品 / 运营 <span>3 · 11.5%</span></li><li>经营 / 职能 <span>3 · 11.5%</span></li><li>AI 基础 <span>1 · 3.8%</span></li><li>AI 工程栈 <span>1 · 3.8%</span></li><li>数据 <span>1 · 3.8%</span></li><li>质量与安全 <span>1 · 3.8%</span></li></ul></div></div></article><article class="profile"><div class="profile-title"><h3>内容</h3><span class="muted">14 条 JD</span></div><p class="minor-label">官网岗位示例</p><ul class="examples"><li><a href="http://careers.tencent.com/jobdesc.html?postId=1977621466354700288">腾讯视频-AI 技术制片人</a></li><li><a href="http://careers.tencent.com/jobdesc.html?postId=2130931465456893952">混元AIGC视频内容专家（编导方向）（北京/深圳/上海）</a></li><li><a href="http://careers.tencent.com/jobdesc.html?postId=2134896521970372608">WorkBuddy-AI内容场景运营</a></li></ul><div class="skill-grid"><div class="skill-slice"><h4>全部入口 <span>14 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>剪辑 <span>5 · 35.7%</span></li><li>多模态 <span>2 · 14.3%</span></li><li>跨部门协作 <span>2 · 14.3%</span></li><li>Go <span>1 · 7.1%</span></li><li>openai <span>1 · 7.1%</span></li><li>prompt <span>1 · 7.1%</span></li><li>产品设计 <span>1 · 7.1%</span></li><li>内容运营 <span>1 · 7.1%</span></li><li>团队协作 <span>1 · 7.1%</span></li><li>大模型 <span>1 · 7.1%</span></li><li>数据分析 <span>1 · 7.1%</span></li><li>机器学习 <span>1 · 7.1%</span></li><li>项目推进 <span>1 · 7.1%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>设计 / 内容 <span>5 · 35.7%</span></li><li>AI 基础 <span>4 · 28.6%</span></li><li>产品 / 运营 <span>3 · 21.4%</span></li><li>通用能力 <span>3 · 21.4%</span></li><li>AI 工程栈 <span>1 · 7.1%</span></li><li>Agent 与编排 <span>1 · 7.1%</span></li><li>数据 <span>1 · 7.1%</span></li><li>编程语言 <span>1 · 7.1%</span></li></ul></div><div class="skill-slice"><h4>腾讯 <span>14 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>剪辑 <span>5 · 35.7%</span></li><li>多模态 <span>2 · 14.3%</span></li><li>跨部门协作 <span>2 · 14.3%</span></li><li>Go <span>1 · 7.1%</span></li><li>openai <span>1 · 7.1%</span></li><li>prompt <span>1 · 7.1%</span></li><li>产品设计 <span>1 · 7.1%</span></li><li>内容运营 <span>1 · 7.1%</span></li><li>团队协作 <span>1 · 7.1%</span></li><li>大模型 <span>1 · 7.1%</span></li><li>数据分析 <span>1 · 7.1%</span></li><li>机器学习 <span>1 · 7.1%</span></li><li>项目推进 <span>1 · 7.1%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>设计 / 内容 <span>5 · 35.7%</span></li><li>AI 基础 <span>4 · 28.6%</span></li><li>产品 / 运营 <span>3 · 21.4%</span></li><li>通用能力 <span>3 · 21.4%</span></li><li>AI 工程栈 <span>1 · 7.1%</span></li><li>Agent 与编排 <span>1 · 7.1%</span></li><li>数据 <span>1 · 7.1%</span></li><li>编程语言 <span>1 · 7.1%</span></li></ul></div></div></article><article class="profile"><div class="profile-title"><h3>法律与公共策略</h3><span class="muted">11 条 JD</span></div><p class="minor-label">官网岗位示例</p><ul class="examples"><li><a href="http://careers.tencent.com/jobdesc.html?postId=2101714701686849536">行业与产业研究员(北京）</a></li><li><a href="http://careers.tencent.com/jobdesc.html?postId=2088138150559006720">Overseas Financial and Public Affairs-International Public Affairs Manager</a></li><li><a href="http://careers.tencent.com/jobdesc.html?postId=2098314409523982336">金融公共事务高级经理</a></li></ul><div class="skill-grid"><div class="skill-slice"><h4>全部入口 <span>11 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>Agent <span>1 · 9.1%</span></li><li>团队协作 <span>1 · 9.1%</span></li><li>机器学习 <span>1 · 9.1%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>AI 基础 <span>1 · 9.1%</span></li><li>Agent 与编排 <span>1 · 9.1%</span></li><li>通用能力 <span>1 · 9.1%</span></li></ul></div><div class="skill-slice"><h4>腾讯 <span>11 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>Agent <span>1 · 9.1%</span></li><li>团队协作 <span>1 · 9.1%</span></li><li>机器学习 <span>1 · 9.1%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>AI 基础 <span>1 · 9.1%</span></li><li>Agent 与编排 <span>1 · 9.1%</span></li><li>通用能力 <span>1 · 9.1%</span></li></ul></div></div></article><article class="profile"><div class="profile-title"><h3>人力资源</h3><span class="muted">9 条 JD</span></div><p class="minor-label">官网岗位示例</p><ul class="examples"><li><a href="http://careers.tencent.com/jobdesc.html?postId=2100492350349553664">CDG招聘经理（投资并购方向）</a></li><li><a href="http://careers.tencent.com/jobdesc.html?postId=2112019668372992000">HRBP - 职能线</a></li><li><a href="https://tencent.wd1.myworkdayjobs.com/Tencent_Careers/job/Singapore-CapitaSky/Talent-Acquisition-Intern_R108385-1">Talent Acquisition Intern 108385</a></li></ul><div class="skill-grid"><div class="skill-slice"><h4>全部入口 <span>9 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>Excel <span>1 · 11.1%</span></li><li>workflow <span>1 · 11.1%</span></li><li>数据可视化 <span>1 · 11.1%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>Agent 与编排 <span>1 · 11.1%</span></li><li>数据 <span>1 · 11.1%</span></li></ul></div><div class="skill-slice"><h4>腾讯 <span>9 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>Excel <span>1 · 11.1%</span></li><li>workflow <span>1 · 11.1%</span></li><li>数据可视化 <span>1 · 11.1%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>Agent 与编排 <span>1 · 11.1%</span></li><li>数据 <span>1 · 11.1%</span></li></ul></div></div></article><article class="profile"><div class="profile-title"><h3>财务</h3><span class="muted">6 条 JD</span></div><p class="minor-label">官网岗位示例</p><ul class="examples"><li><a href="http://careers.tencent.com/jobdesc.html?postId=2076596159308279808">S2-税务经理</a></li><li><a href="http://careers.tencent.com/jobdesc.html?postId=2077675571617378304">S2-财报专家</a></li><li><a href="http://careers.tencent.com/jobdesc.html?postId=2076576932677468160">S2-税务经理—转让定价方向</a></li></ul><div class="skill-grid"><div class="skill-slice"><h4>全部入口 <span>6 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>财务分析 <span>3 · 50.0%</span></li><li>指标体系 <span>1 · 16.7%</span></li><li>预算管理 <span>1 · 16.7%</span></li><li>风险管理 <span>1 · 16.7%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>经营 / 职能 <span>4 · 66.7%</span></li><li>数据 <span>1 · 16.7%</span></li></ul></div><div class="skill-slice"><h4>腾讯 <span>6 条</span></h4><h5>任职要求</h5><p class="muted">词表暂无命中</p><h5>JD 正文</h5><ul class="term-list"><li>财务分析 <span>3 · 50.0%</span></li><li>指标体系 <span>1 · 16.7%</span></li><li>预算管理 <span>1 · 16.7%</span></li><li>风险管理 <span>1 · 16.7%</span></li></ul><h5>技能族</h5><ul class="term-list"><li>经营 / 职能 <span>4 · 66.7%</span></li><li>数据 <span>1 · 16.7%</span></li></ul></div></div></article></section><section class="report-section"><h2>在哪些城市招聘</h2><p class="section-intro">本期覆盖 39 个城市/地区。</p><div class="chart-grid"><figure class="ks-figure"><h3>覆盖的城市</h3><p>多地点 JD 会计入多个城市。</p><div class="chart-visual" data-chart="heatmap"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["深圳",[1040,1040]],["广州",[169,169]],["上海",[153,153]],["北京",[153,153]],["新加坡",[108,108]],["成都",[42,42]],["杭州",[30,30]],["东京",[27,27]],["帕罗奥多",[23,23]],["伦敦",[20,20]],["吉隆坡",[17,17]],["雅加达",[15,15]],["曼谷",[11,11]],["首尔",[10,10]],["阿姆斯特丹",[8,8]],["中国香港",[7,7]],["法兰克福",[7,7]],["洛杉矶",[7,7]],["武汉",[6,6]],["巴黎",[5,5]],["大阪",[4,4]],["奥克兰",[4,4]],["泰国-远程",[4,4]],["西安",[4,4]],["贝尔维尤",[4,4]],["重庆",[4,4]],["悉尼",[3,3]],["南京",[2,2]],["尔湾",[2,2]],["Germany",[1,1]],["伊斯坦布尔",[1,1]],["利雅得",[1,1]],["华沙",[1,1]],["厦门",[1,1]],["慕尼黑",[1,1]],["济南",[1,1]],["越南-远程",[1,1]],["郑州",[1,1]],["长沙",[1,1]],["官网未显示地点",[0,0]]],"headings":["全样本","腾讯"],"bases":[1899,1899]}</script><div class="chart-fallback"><div class="table-wrap"><table class="heatmap"><thead><tr><th scope="col">城市</th><th scope="col">全样本</th><th scope="col">腾讯</th></tr></thead><tbody><tr><th scope="row">深圳</th><td><span style="--tint:0.501"><b>1,040</b><small>54.8%</small></span></td><td><span style="--tint:0.501"><b>1,040</b><small>54.8%</small></span></td></tr><tr><th scope="row">广州</th><td><span style="--tint:0.157"><b>169</b><small>8.9%</small></span></td><td><span style="--tint:0.157"><b>169</b><small>8.9%</small></span></td></tr><tr><th scope="row">上海</th><td><span style="--tint:0.150"><b>153</b><small>8.1%</small></span></td><td><span style="--tint:0.150"><b>153</b><small>8.1%</small></span></td></tr><tr><th scope="row">北京</th><td><span style="--tint:0.150"><b>153</b><small>8.1%</small></span></td><td><span style="--tint:0.150"><b>153</b><small>8.1%</small></span></td></tr><tr><th scope="row">新加坡</th><td><span style="--tint:0.133"><b>108</b><small>5.7%</small></span></td><td><span style="--tint:0.133"><b>108</b><small>5.7%</small></span></td></tr><tr><th scope="row">成都</th><td><span style="--tint:0.107"><b>42</b><small>2.2%</small></span></td><td><span style="--tint:0.107"><b>42</b><small>2.2%</small></span></td></tr><tr><th scope="row">杭州</th><td><span style="--tint:0.102"><b>30</b><small>1.6%</small></span></td><td><span style="--tint:0.102"><b>30</b><small>1.6%</small></span></td></tr><tr><th scope="row">东京</th><td><span style="--tint:0.101"><b>27</b><small>1.4%</small></span></td><td><span style="--tint:0.101"><b>27</b><small>1.4%</small></span></td></tr><tr><th scope="row">帕罗奥多</th><td><span style="--tint:0.099"><b>23</b><small>1.2%</small></span></td><td><span style="--tint:0.099"><b>23</b><small>1.2%</small></span></td></tr><tr><th scope="row">伦敦</th><td><span style="--tint:0.098"><b>20</b><small>1.1%</small></span></td><td><span style="--tint:0.098"><b>20</b><small>1.1%</small></span></td></tr><tr><th scope="row">吉隆坡</th><td><span style="--tint:0.097"><b>17</b><small>0.9%</small></span></td><td><span style="--tint:0.097"><b>17</b><small>0.9%</small></span></td></tr><tr><th scope="row">雅加达</th><td><span style="--tint:0.096"><b>15</b><small>0.8%</small></span></td><td><span style="--tint:0.096"><b>15</b><small>0.8%</small></span></td></tr><tr><th scope="row">曼谷</th><td><span style="--tint:0.094"><b>11</b><small>0.6%</small></span></td><td><span style="--tint:0.094"><b>11</b><small>0.6%</small></span></td></tr><tr><th scope="row">首尔</th><td><span style="--tint:0.094"><b>10</b><small>0.5%</small></span></td><td><span style="--tint:0.094"><b>10</b><small>0.5%</small></span></td></tr><tr><th scope="row">阿姆斯特丹</th><td><span style="--tint:0.093"><b>8</b><small>0.4%</small></span></td><td><span style="--tint:0.093"><b>8</b><small>0.4%</small></span></td></tr><tr><th scope="row">中国香港</th><td><span style="--tint:0.093"><b>7</b><small>0.4%</small></span></td><td><span style="--tint:0.093"><b>7</b><small>0.4%</small></span></td></tr><tr><th scope="row">法兰克福</th><td><span style="--tint:0.093"><b>7</b><small>0.4%</small></span></td><td><span style="--tint:0.093"><b>7</b><small>0.4%</small></span></td></tr><tr><th scope="row">洛杉矶</th><td><span style="--tint:0.093"><b>7</b><small>0.4%</small></span></td><td><span style="--tint:0.093"><b>7</b><small>0.4%</small></span></td></tr><tr><th scope="row">武汉</th><td><span style="--tint:0.092"><b>6</b><small>0.3%</small></span></td><td><span style="--tint:0.092"><b>6</b><small>0.3%</small></span></td></tr><tr><th scope="row">巴黎</th><td><span style="--tint:0.092"><b>5</b><small>0.3%</small></span></td><td><span style="--tint:0.092"><b>5</b><small>0.3%</small></span></td></tr><tr><th scope="row">大阪</th><td><span style="--tint:0.092"><b>4</b><small>0.2%</small></span></td><td><span style="--tint:0.092"><b>4</b><small>0.2%</small></span></td></tr><tr><th scope="row">奥克兰</th><td><span style="--tint:0.092"><b>4</b><small>0.2%</small></span></td><td><span style="--tint:0.092"><b>4</b><small>0.2%</small></span></td></tr><tr><th scope="row">泰国-远程</th><td><span style="--tint:0.092"><b>4</b><small>0.2%</small></span></td><td><span style="--tint:0.092"><b>4</b><small>0.2%</small></span></td></tr><tr><th scope="row">西安</th><td><span style="--tint:0.092"><b>4</b><small>0.2%</small></span></td><td><span style="--tint:0.092"><b>4</b><small>0.2%</small></span></td></tr><tr><th scope="row">贝尔维尤</th><td><span style="--tint:0.092"><b>4</b><small>0.2%</small></span></td><td><span style="--tint:0.092"><b>4</b><small>0.2%</small></span></td></tr><tr><th scope="row">重庆</th><td><span style="--tint:0.092"><b>4</b><small>0.2%</small></span></td><td><span style="--tint:0.092"><b>4</b><small>0.2%</small></span></td></tr><tr><th scope="row">悉尼</th><td><span style="--tint:0.091"><b>3</b><small>0.2%</small></span></td><td><span style="--tint:0.091"><b>3</b><small>0.2%</small></span></td></tr><tr><th scope="row">南京</th><td><span style="--tint:0.091"><b>2</b><small>0.1%</small></span></td><td><span style="--tint:0.091"><b>2</b><small>0.1%</small></span></td></tr><tr><th scope="row">尔湾</th><td><span style="--tint:0.091"><b>2</b><small>0.1%</small></span></td><td><span style="--tint:0.091"><b>2</b><small>0.1%</small></span></td></tr><tr><th scope="row">Germany</th><td><span style="--tint:0.090"><b>1</b><small>0.1%</small></span></td><td><span style="--tint:0.090"><b>1</b><small>0.1%</small></span></td></tr><tr><th scope="row">伊斯坦布尔</th><td><span style="--tint:0.090"><b>1</b><small>0.1%</small></span></td><td><span style="--tint:0.090"><b>1</b><small>0.1%</small></span></td></tr><tr><th scope="row">利雅得</th><td><span style="--tint:0.090"><b>1</b><small>0.1%</small></span></td><td><span style="--tint:0.090"><b>1</b><small>0.1%</small></span></td></tr><tr><th scope="row">华沙</th><td><span style="--tint:0.090"><b>1</b><small>0.1%</small></span></td><td><span style="--tint:0.090"><b>1</b><small>0.1%</small></span></td></tr><tr><th scope="row">厦门</th><td><span style="--tint:0.090"><b>1</b><small>0.1%</small></span></td><td><span style="--tint:0.090"><b>1</b><small>0.1%</small></span></td></tr><tr><th scope="row">慕尼黑</th><td><span style="--tint:0.090"><b>1</b><small>0.1%</small></span></td><td><span style="--tint:0.090"><b>1</b><small>0.1%</small></span></td></tr><tr><th scope="row">济南</th><td><span style="--tint:0.090"><b>1</b><small>0.1%</small></span></td><td><span style="--tint:0.090"><b>1</b><small>0.1%</small></span></td></tr><tr><th scope="row">越南-远程</th><td><span style="--tint:0.090"><b>1</b><small>0.1%</small></span></td><td><span style="--tint:0.090"><b>1</b><small>0.1%</small></span></td></tr><tr><th scope="row">郑州</th><td><span style="--tint:0.090"><b>1</b><small>0.1%</small></span></td><td><span style="--tint:0.090"><b>1</b><small>0.1%</small></span></td></tr><tr><th scope="row">长沙</th><td><span style="--tint:0.090"><b>1</b><small>0.1%</small></span></td><td><span style="--tint:0.090"><b>1</b><small>0.1%</small></span></td></tr><tr><th scope="row">官网未显示地点</th><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td><td><span style="--tint:0.000"><b>0</b><small>0.0%</small></span></td></tr></tbody></table></div></div></div></figure></div></section><section class="report-section"><h2>学历与工作经验要求</h2><div class="chart-grid"><figure class="ks-figure"><h3>学历要求分布（文本提取）</h3><p>从任职要求文本提取最低学历。</p><div class="chart-visual" data-chart="bars"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["本科",18],["博士",3]],"total":1899}</script><div class="chart-fallback"><div class="bar-list"><div class="bar-row"><span>本科</span><span class="track" aria-hidden="true"><i style="--size:100.000%"></i></span><span class="bar-value"><b>18</b> <small>0.9%</small></span></div><div class="bar-row"><span>博士</span><span class="track" aria-hidden="true"><i style="--size:16.667%"></i></span><span class="bar-value"><b>3</b> <small>0.2%</small></span></div></div></div></div></figure><figure class="ks-figure"><h3>工作年限分布（文本提取）</h3><p>从任职要求文本提取。</p><div class="chart-visual" data-chart="bars"><div class="chart-host" aria-hidden="true"></div><script type="application/json">{"rows":[["5年以上",19],["3年以上",9],["2年以上",4],["1年以上",3],["3-5年",2],["8年以上",2],["2-3年",1],["2-8年",1]],"total":1899}</script><div class="chart-fallback"><div class="bar-list"><div class="bar-row"><span>5年以上</span><span class="track" aria-hidden="true"><i style="--size:100.000%"></i></span><span class="bar-value"><b>19</b> <small>1.0%</small></span></div><div class="bar-row"><span>3年以上</span><span class="track" aria-hidden="true"><i style="--size:47.368%"></i></span><span class="bar-value"><b>9</b> <small>0.5%</small></span></div><div class="bar-row"><span>2年以上</span><span class="track" aria-hidden="true"><i style="--size:21.053%"></i></span><span class="bar-value"><b>4</b> <small>0.2%</small></span></div><div class="bar-row"><span>1年以上</span><span class="track" aria-hidden="true"><i style="--size:15.789%"></i></span><span class="bar-value"><b>3</b> <small>0.2%</small></span></div><div class="bar-row"><span>3-5年</span><span class="track" aria-hidden="true"><i style="--size:10.526%"></i></span><span class="bar-value"><b>2</b> <small>0.1%</small></span></div><div class="bar-row"><span>8年以上</span><span class="track" aria-hidden="true"><i style="--size:10.526%"></i></span><span class="bar-value"><b>2</b> <small>0.1%</small></span></div><div class="bar-row"><span>2-3年</span><span class="track" aria-hidden="true"><i style="--size:5.263%"></i></span><span class="bar-value"><b>1</b> <small>0.1%</small></span></div><div class="bar-row"><span>2-8年</span><span class="track" aria-hidden="true"><i style="--size:5.263%"></i></span><span class="bar-value"><b>1</b> <small>0.1%</small></span></div></div></div></div></figure></div></section><section class="report-section"><h2>近 30 天发布的岗位</h2><p class="section-intro">发布日期由官网返回；窗口包含采集当天。</p><figure class="ks-figure"><h3>近 30 天仍在列的岗位</h3><p>日期窗口 2026-11-27 至 2026-12-26。</p><div class="table-wrap"><table><thead><tr><th>分组</th><th>日期字段</th><th>窗口内 JD</th><th>组内总量</th></tr></thead><tbody><tr><td>腾讯</td><td>官网发布日期</td><td>1,210 · 63.7%</td><td>1,899</td></tr></tbody></table></div></figure></section><section class="report-section"><h2>数据口径与来源</h2>
+        <ul class="method">
+          <li>采集时间 2026-12-26；腾讯官网在岗 <strong>1,899</strong> 条，
+          正文不完整 0 条。数据来自 腾讯招聘官网（careers.tencent.com） 公开 JSON API，
+          ego lite 真实浏览器页面上下文内同源 fetch，匿名可访问，未使用登录凭据。</li>
+          <li>技能按 <code>config/skills_learning.json</code> 词表匹配并合并同义词；学历与年限由正文正则提取。
+          职位上架、下架与刷新会改变快照，招聘状态以官网为准。</li>
+        </ul>
+        <p class="sources">
+          <a href="https://careers.tencent.com/">腾讯招聘官网</a>
+          <a href="tencent-jd/">完整 JD 索引（本专题）</a>
+        </p>
+    </section>
+<footer class="report-footer">
+  <span>腾讯招聘专题 · 2026-12-26 快照</span>
+  <span>数据来源：腾讯招聘官网（careers.tencent.com） · 图表由 ECharts 渲染，离线可看</span>
+</footer>
+</main>
+<script>(() => {
+  const cssVar = (name, fallback) => (getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback);
+  const ink = cssVar('--chart-ink', '#1f2430');
+  const inkSoft = cssVar('--chart-ink-soft', '#41485a');
+  const muted = cssVar('--chart-muted', '#6b7280');
+  const line = cssVar('--chart-line', '#e8ebf2');
+  const accent = cssVar('--chart-accent', '#5b5bd6');
+  const accentStrong = cssVar('--chart-accent-strong', '#4444c7');
+  const accentLight = cssVar('--chart-accent-light', '#9a9af2');
+  const accentSoft = cssVar('--chart-accent-soft', '#eef0ff');
+  const accentRgb = cssVar('--chart-accent-rgb', '91,91,214');
+  const formatCount = new Intl.NumberFormat('zh-CN').format;
+  const tooltipBase = {
+    backgroundColor: 'rgba(17, 19, 28, .94)',
+    borderWidth: 0,
+    padding: [8, 11],
+    textStyle: { color: '#f7f8ff', fontSize: 12, lineHeight: 18 },
+    extraCssText: 'border-radius:9px;box-shadow:0 10px 26px -14px rgba(0,0,0,.55);'
+  };
+
+  function rate(count, base) {
+    return base ? 100 * count / base : 0;
+  }
+
+  function percent(value) {
+    return value.toFixed(1) + '%';
+  }
+
+  function categoryAxis(data, axisLabel) {
+    return {
+      type: 'category', data,
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: { interval: 0, color: muted, fontSize: 11, ...axisLabel }
+    };
+  }
+
+  function horizontal(data, width, paired) {
+    const labels = data.rows.map(([label]) => label);
+    const labelWidth = Math.min(paired ? 94 : 146, Math.round(width * (paired ? 0.26 : 0.34)));
+    const label = { show: true, position: 'right', color: inkSoft, fontSize: paired ? 10.5 : 11 };
+    const style = { borderRadius: [0, 5, 5, 0] };
+    const series = paired ? data.series.map((name, index) => ({
+      name,
+      type: 'bar',
+      barMaxWidth: 8,
+      itemStyle: { ...style, color: data.colors[index] },
+      label: { ...label, formatter: ({ data }) => data.text },
+      data: data.rows.map(([, counts]) => {
+        const count = counts[index];
+        const value = rate(count, data.bases[index]);
+        return {
+          value,
+          text: formatCount(count),
+          count,
+          pct: percent(value)
+        };
+      })
+    })) : [{
+      name: 'JD 数',
+      type: 'bar',
+      barMaxWidth: 14,
+      showBackground: true,
+      backgroundStyle: { color: accentSoft, borderRadius: 5 },
+      itemStyle: {
+        ...style,
+        color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+          { offset: 0, color: accentStrong },
+          { offset: 1, color: accentLight }
+        ])
+      },
+      label: { ...label, formatter: ({ data }) => data.text },
+      data: data.rows.map(([, count]) => ({
+        value: count,
+        text: formatCount(count) + ' · ' + percent(rate(count, data.total)),
+        count,
+        pct: percent(rate(count, data.total))
+      }))
+    }];
+
+    const max = Math.max(1, ...series.flatMap(({ data }) => data.map(point => point.value)));
+    return {
+      height: labels.length * (paired ? 46 : 31) + (paired ? 18 : 14),
+      option: {
+        tooltip: {
+          ...tooltipBase,
+          trigger: 'item',
+          formatter: ({ name, seriesName, data }) => {
+            const value = paired ? `${formatCount(data.count)} 条 · ${data.pct}` : `${data.text}`;
+            const title = seriesName && seriesName !== 'JD 数' ? `${name} · ${seriesName}` : name;
+            return `<b>${title}</b><br/>${paired ? '命中' : 'JD 数'}：${value}`;
+          }
+        },
+        grid: { top: 6, bottom: 6, left: labelWidth + 5, right: paired ? 88 : 76 },
+        xAxis: { type: 'value', show: false, max },
+        yAxis: {
+          ...categoryAxis(labels, { width: labelWidth - 7, overflow: 'break', lineHeight: 12 }),
+          inverse: true
+        },
+        series
+      }
+    };
+  }
+
+  function columns(data, width) {
+    const sums = data.rows.map(([, counts]) => counts.reduce((a, b) => a + b, 0));
+    const chart = {
+      height: 212,
+      option: {
+        tooltip: {
+          ...tooltipBase,
+          trigger: 'axis',
+          axisPointer: { type: 'shadow', shadowStyle: { color: `rgba(${accentRgb}, .08)` } },
+          formatter: params => {
+            const index = params[0].dataIndex;
+            const [label] = data.rows[index];
+            const values = data.rows[index][1];
+            const total = values.reduce((a, b) => a + b, 0);
+            const rows = data.series.map((name, i) => {
+              const dot = `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;background:${data.colors[i]}"></span>`;
+              return `<div>${dot}${name}：${formatCount(values[i])}</div>`;
+            }).join('');
+            return `<b>${label}</b>${rows}<div style="margin-top:4px;padding-top:4px;border-top:1px solid rgba(255,255,255,.18)">合计：${formatCount(total)} 条</div>`;
+          }
+        },
+        grid: { top: 20, bottom: 56, left: 26, right: 5 },
+        xAxis: {
+          type: 'category',
+          data: data.rows.map(([label]) => label.replace('—', '\n')),
+          axisLine: { show: false },
+          axisTick: { show: false },
+          axisLabel: {
+            interval: 0,
+            color: muted,
+            fontSize: width < 360 ? 10 : 11,
+            lineHeight: 12,
+            formatter: (value, index) => value + '\n{total|共 ' + sums[index] + ' 条}',
+            rich: {
+              total: { color: inkSoft, fontSize: 10, fontWeight: 600, lineHeight: 14 }
+            }
+          }
+        },
+        yAxis: {
+          type: 'value',
+          minInterval: 1,
+          splitNumber: 3,
+          axisLabel: { color: muted, fontSize: 10 },
+          splitLine: { lineStyle: { color: line } }
+        },
+        series: data.series.map((name, index) => ({
+          name,
+          type: 'bar',
+          stack: 'jd',
+          barMaxWidth: 52,
+          itemStyle: { color: data.colors[index] },
+          data: data.rows.map(([, counts]) => counts[index])
+        }))
+      }
+    };
+    return chart;
+  }
+
+  function heatmaps(data, width) {
+    const labelWidth = Math.min(146, Math.round(width * 0.31));
+    const maxColumns = Math.max(1, Math.floor((width - labelWidth - 8) / 49));
+    const groups = [];
+    for (let start = 0; start < data.headings.length; start += maxColumns) {
+      const headings = data.headings.slice(start, start + maxColumns);
+      const cellWidth = (width - labelWidth - 8) / headings.length;
+      const points = data.rows.flatMap(([, values], row) => headings.map((_, column) => {
+        const index = start + column;
+        const count = values[index];
+        const value = rate(count, data.bases[index]);
+        const opacity = count ? 0.09 + Math.min(0.44, value * 0.0075) : 0;
+        return {
+          value: [column, row, value],
+          count,
+          pct: percent(value),
+          label: { color: count ? ink : '#b6bccb' },
+          text: formatCount(count) + '\n' + percent(value),
+          itemStyle: { color: `rgba(${accentRgb},` + opacity + ')' }
+        };
+      }));
+      groups.push({
+        height: data.rows.length * 34 + 44,
+        option: {
+          tooltip: {
+            ...tooltipBase,
+            trigger: 'item',
+            formatter: ({ data: point }) => {
+              const row = data.rows[point.value[1]][0];
+              const heading = data.headings[point.value[0]];
+              return `<b>${row}</b><br/>${heading}：${formatCount(point.count)} 条 · ${point.pct}`;
+            }
+          },
+          grid: { top: 39, bottom: 5, left: labelWidth, right: 5 },
+          xAxis: {
+            ...categoryAxis(headings, { width: cellWidth - 3, overflow: 'break', lineHeight: 12 }),
+            position: 'top'
+          },
+          yAxis: {
+            ...categoryAxis(data.rows.map(([name]) => name), {
+              width: labelWidth - 8, overflow: 'break', lineHeight: 12
+            }),
+            inverse: true
+          },
+          series: [{
+            type: 'heatmap',
+            data: points,
+            itemStyle: { borderColor: '#fff', borderWidth: 2, borderRadius: 5 },
+            label: { show: true, color: ink, fontSize: 11, lineHeight: 13, formatter: ({ data }) => data.text }
+          }]
+        }
+      });
+    }
+    return groups;
+  }
+
+  function update(visual) {
+    const host = visual.querySelector('.chart-host');
+    const data = JSON.parse(visual.querySelector('script').textContent);
+    let lastWidth;
+    let charts = [];
+
+    const draw = () => {
+      const width = Math.floor(visual.getBoundingClientRect().width);
+      if (!width || width === lastWidth) return;
+      lastWidth = width;
+      charts.forEach(chart => chart.dispose());
+      charts = [];
+      host.replaceChildren();
+      try {
+        const kind = visual.dataset.chart;
+        const layouts = kind === 'heatmap' ? heatmaps(data, width) : [
+          kind === 'columns' ? columns(data, width) : horizontal(data, width, kind === 'paired')
+        ];
+        for (const { height, option } of layouts) {
+          const panel = document.createElement('div');
+          host.append(panel);
+          panel.style.height = height + 'px';
+          const chart = echarts.init(panel, null, { renderer: 'svg', width, height });
+          charts.push(chart);
+          chart.setOption({
+            animation: true,
+            animationDuration: 520,
+            animationEasing: 'cubicOut',
+            textStyle: { fontFamily: 'Inter, system-ui, PingFang SC, Microsoft YaHei, sans-serif' },
+            ...option
+          });
+        }
+        visual.classList.add('chart-ready');
+      } catch (error) {
+        charts.forEach(chart => chart.dispose());
+        charts = [];
+        host.replaceChildren();
+        visual.classList.remove('chart-ready');
+        console.error('招聘图表加载失败', error);
+      }
+    };
+    draw();
+    new ResizeObserver(draw).observe(visual);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    if (!window.echarts) return;
+    document.querySelectorAll('.chart-visual').forEach(update);
+  });
+})();
+</script>
+</body>
+</html>

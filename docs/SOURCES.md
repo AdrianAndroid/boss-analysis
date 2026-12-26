@@ -42,6 +42,7 @@ python3 scripts/build_ats_report.py
 | 13 | MiniMax 招聘双门户 | 飞书招聘门户（*.jobs.feishu.cn），搜索接口需 `_signature`；ego lite 浏览器内 JSON.parse 钩子取明文，`?current=N` 翻页 | ❌ | `config/feishu_boards.json` | `fetch_cn_ats_ego.mjs feishu`（驱动 `run_cn_ats_collect.sh feishu`） | `build_ai_startup_reports.py minimax` | `data/feishu-minimax-{campus,social}/checkpoint.json` | 专题快照（2026-12-26） |
 | 14 | 京东招聘全量 JD | 两个不同源：社招 zhaopin.jd.com（form-urlencoded）+ 校招/实习/TGT campus.jd.com（JSON，body 需 parameter 包裹）；ego lite 浏览器内同源 fetch，匿名 | ❌ | `config/jd_boards.json` | `fetch_jd_ego.mjs`（驱动 `run_jd_collect.sh`） | `build_jd_report.py`（主题 `ai_startup_dashboard.js`） | `data/jd-{social,campus-*}/checkpoint.json` | 专题快照（2026-12-26） |
 | 15 | 拼多多校招 | careers.pddglobalhr.com（非 careers.pinduoduo.com），仅校招；列表接口含 jobDuty，serveRequirement 需逐条调 detail 补全；ego lite 浏览器内同源 fetch，匿名 | ❌ | `config/pdd_boards.json` | `fetch_pdd_ego.mjs`（驱动 `run_pdd_collect.sh`） | `build_pdd_report.py`（主题 `ai_startup_dashboard.js`） | `data/pdd-campus/checkpoint.json` | 专题快照（2026-12-26） |
+| 16 | 腾讯/网易/美团 公开 JSON API | 三家均为公开 API，ego lite 浏览器内同源 fetch，匿名；腾讯 GET query、网易 POST `{currentPage,pageSize:200}`、美团 POST `page:{pageNo,pageSize}`+`keywords`（分页参数名不同，已实测修正） | ❌ | `config/cn_public_boards.json` | `fetch_cn_public_ego.mjs`（驱动 `run_cn_public_collect.sh`） | `build_cn_public_reports.py all`（主题 `ai_startup_dashboard.js`） | `data/cn-public-{tencent,netease,meituan}/checkpoint.json` | 专题快照（2026-12-26） |
 
 关联文件：技能词典 `config/skills_dict.json`、教程映射 `curriculum/skill_map.json`。
 
@@ -213,6 +214,21 @@ python3 scripts/build_ats_report.py
 - 规模：**35** 条（管培生 20 / 研发专场 7 / 仓储类管培生 4 / 区域业务管培生 4），全部 2027 届，上海 23 条最集中，5 条标注「紧缺」。
 - 采集：`zsh scripts/run_pdd_collect.sh` 循环 `ego-browser nodejs < scripts/fetch_pdd_ego.mjs`；页间 3–6s 抖动、逐页原子落盘 `data/pdd-campus/checkpoint.json`。进度 `python3 -I scripts/pdd_collect_status.py`：完成 0、风控 2、进行中 1。本地控制 `data/pdd-collect-config.json`（已 gitignore）。
 - 构建：`python3 scripts/build_pdd_report.py` → `reports/2026-12-26/拼多多校招专题.html` + `reports/2026-12-26/pdd-jd/`（**35** 条、1 分片）。复用双栏阅读器模板。
+
+### 腾讯 / 网易 / 美团（2026-12-26 快照，ego lite 浏览器）
+
+三家均为 12-09 已验证的公开 JSON API，ego lite 浏览器页面上下文内同源 fetch 匿名可用，无签名/加密/WAF。共用一个采集器 `fetch_cn_public_ego.mjs` + 配置 `config/cn_public_boards.json`，分页参数名各不相同（已实测修正）：
+
+| 公司 | 接口 | 方法 | 分页参数 | pageSize | 总数 | JD 字段 |
+|---|---|---|---|---|---|---|
+| 腾讯 | `/tencentcareer/api/post/Query` | GET | `pageIndex`（query 参数） | ≤100 | **1,899** | `Responsibility`（职责+要求合并） |
+| 网易 | `/api/hr163/position/queryPage` | POST | **`currentPage`**（不是 pageNum/page） | ≤200 | **2,396** | `requirement`（要求）+ `description`（职责） |
+| 美团 | `/api/official/job/getJobList` | POST | **`page:{pageNo,pageSize}`**（嵌套对象）+ **`keywords`**（不是 keyword） | ≤100 | **3,413** | `jobDuty`（职责）+ `jobRequirement`（要求） |
+
+- **分页踩坑记录**：网易 `pageNum`/`page` 参数被忽略（12 页全返回同一批），正确参数是 `currentPage`；美团扁平 `pageNo`/`keyword` 参数被忽略（始终返回第 1 条），正确格式是 `page:{pageNo,pageSize}` 嵌套对象 + `keywords` 字段。两家均通过 CDP 钩子捕获页面自身请求确认正确格式后修复重采。
+- 美团 `department` 字段是数组（可能为空），构建器已做类型兼容；部分网易记录无 `beeUrl`，阅读器回退到职位列表页链接。
+- 采集：`zsh scripts/run_cn_public_collect.sh` 循环 `ego-browser nodejs < scripts/fetch_cn_public_ego.mjs`；每轮每板最多 5 页、页间 3–6s 抖动。进度 `python3 -I scripts/cn_public_collect_status.py`。本地控制 `data/cn-public-collect-config.json`（已 gitignore）。
+- 构建：`python3 scripts/build_cn_public_reports.py all` → 三个专题 + 三个阅读器（腾讯蓝 / 网易红 / 美团黄主题）。
 
 ## 七、报告发布规则（GitHub Pages）
 

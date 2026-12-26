@@ -1,0 +1,81 @@
+{
+  "platform": "cn-public",
+  "label": "国内大厂公开 JSON API（腾讯/网易/美团）",
+  "recon_date": "2026-12-26",
+  "mechanism": "三家均为公开 JSON API，ego lite 浏览器页面上下文内同源 fetch，匿名可访问，无签名/加密/WAF。12-09 裸请求已验证 200。",
+  "boards": [
+    {
+      "key": "tencent",
+      "dir": "cn-public-tencent",
+      "label": "腾讯",
+      "origin": "https://careers.tencent.com",
+      "entry_url": "https://careers.tencent.com/tencentcareer.html",
+      "method": "GET",
+      "path_template": "/tencentcareer/api/post/Query?keyword=&pageIndex={page}&pageSize=100&language=zh-cn&area=cn",
+      "page_size": 100,
+      "response_shape": "data_posts",
+      "probe_total_2026_12_26": 1899,
+      "fields": {
+        "id": "PostId", "title": "RecruitPostName", "code": "RecruitPostId",
+        "description": "Responsibility", "requirements": "",
+        "city": "LocationName", "category": "CategoryName", "department": "BGName",
+        "publish_date": "LastUpdateTime", "url": "PostURL",
+        "extra": ["ProductName", "ComName", "RequireWorkYearsName"]
+      },
+      "note": "GET query 参数，pageSize 上限 100，Data.Count=1899，约 19 页。Responsibility 含 JD 全文（职责+要求合并）。PostURL 指向 jobdesc.html?postId=。"
+    },
+    {
+      "key": "netease",
+      "dir": "cn-public-netease",
+      "label": "网易",
+      "origin": "https://hr.163.com",
+      "entry_url": "https://hr.163.com/",
+      "method": "POST",
+      "path_template": "/api/hr163/position/queryPage",
+      "body_template": "{\"currentPage\":{page},\"pageSize\":200,\"keyword\":\"\"}",
+      "content_type": "application/json",
+      "page_size": 200,
+      "response_shape": "data_list",
+      "probe_total_2026_12_26": 2396,
+      "fields": {
+        "id": "id", "title": "name", "code": "id",
+        "description": "description", "requirements": "requirement",
+        "city": "workPlaceList", "category": "firstPostTypeName", "department": "firstDepName",
+        "publish_date": "updateTime", "url": "beeUrl",
+        "extra": ["reqEducationName", "reqWorkYearsName", "product", "productName", "workType", "recruitNum"]
+      },
+      "note": "POST JSON，pageSize 上限 200，data.total=2396，12 页。requirement（要求全文）+ description（职责全文）分开。workPlaceList 是城市数组。"
+    },
+    {
+      "key": "meituan",
+      "dir": "cn-public-meituan",
+      "label": "美团",
+      "origin": "https://zhaopin.meituan.com",
+      "entry_url": "https://zhaopin.meituan.com/",
+      "method": "POST",
+      "path_template": "/api/official/job/getJobList",
+      "body_template": "{\"page\":{\"pageNo\":{page},\"pageSize\":100},\"jobShareType\":\"1\",\"keywords\":\"\",\"cityList\":[],\"department\":[],\"jfJgList\":[],\"jobType\":[],\"typeCode\":[],\"specialCode\":[]}",
+      "content_type": "application/json",
+      "page_size": 20,
+      "response_shape": "data_list_page",
+      "probe_total_2026_12_26": 3415,
+      "fields": {
+        "id": "jobUnionId", "title": "name", "code": "jobUnionId",
+        "description": "jobDuty", "requirements": "jobRequirement",
+        "city": "cityList", "category": "jobFamily", "department": "department",
+        "publish_date": "firstPostTime", "url": "",
+        "extra": ["jobFamilyGroup", "workYear", "refreshTime", "tag", "projectName"]
+      },
+      "note": "POST JSON，pageSize 固定 20（传 50/100 也回 20），data.page.totalCount=3415，171 页。jobDuty（职责）+ jobRequirement（要求）分开。cityList 是 [{name}] 数组。department 是数组（可能为空）。"
+    }
+  ],
+  "timing": { "delay_min_seconds": 3, "delay_max_seconds": 6, "max_pages_per_run_default": 4, "page_load_wait_seconds": 5 },
+  "risk": {
+    "signals": ["验证码", "滑块", "人机", "captcha", "forbidden", "访问受限", "请求过于频繁", "403", "429"],
+    "policy": "命中即写 failure.risk=true、coverage.status=risk_stopped，退出码 3 停止驱动；不自动重试、不绕过。"
+  },
+  "storage": {
+    "checkpoint": "data/cn-public-<board>/checkpoint.json（gitignore）",
+    "local_control": "data/cn-public-collect-config.json（gitignore）"
+  }
+}
