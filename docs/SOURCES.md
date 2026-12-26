@@ -41,6 +41,7 @@ python3 scripts/build_ats_report.py
 | 12 | 月之暗面 Moonshot（Kimi）招聘板 | Moka ATS（app.mokahr.com），jobs/v2 响应加密；ego lite 浏览器内 JSON.parse 钩子取解密明文 | ❌ | `config/moka_boards.json` | `fetch_cn_ats_ego.mjs moka`（驱动 `run_cn_ats_collect.sh moka`） | `build_ai_startup_reports.py moonshot` | `data/moka-moonshot/checkpoint.json` | 专题快照（2026-12-26） |
 | 13 | MiniMax 招聘双门户 | 飞书招聘门户（*.jobs.feishu.cn），搜索接口需 `_signature`；ego lite 浏览器内 JSON.parse 钩子取明文，`?current=N` 翻页 | ❌ | `config/feishu_boards.json` | `fetch_cn_ats_ego.mjs feishu`（驱动 `run_cn_ats_collect.sh feishu`） | `build_ai_startup_reports.py minimax` | `data/feishu-minimax-{campus,social}/checkpoint.json` | 专题快照（2026-12-26） |
 | 14 | 京东招聘全量 JD | 两个不同源：社招 zhaopin.jd.com（form-urlencoded）+ 校招/实习/TGT campus.jd.com（JSON，body 需 parameter 包裹）；ego lite 浏览器内同源 fetch，匿名 | ❌ | `config/jd_boards.json` | `fetch_jd_ego.mjs`（驱动 `run_jd_collect.sh`） | `build_jd_report.py`（主题 `ai_startup_dashboard.js`） | `data/jd-{social,campus-*}/checkpoint.json` | 专题快照（2026-12-26） |
+| 15 | 拼多多校招 | careers.pddglobalhr.com（非 careers.pinduoduo.com），仅校招；列表接口含 jobDuty，serveRequirement 需逐条调 detail 补全；ego lite 浏览器内同源 fetch，匿名 | ❌ | `config/pdd_boards.json` | `fetch_pdd_ego.mjs`（驱动 `run_pdd_collect.sh`） | `build_pdd_report.py`（主题 `ai_startup_dashboard.js`） | `data/pdd-campus/checkpoint.json` | 专题快照（2026-12-26） |
 
 关联文件：技能词典 `config/skills_dict.json`、教程映射 `curriculum/skill_map.json`。
 
@@ -201,6 +202,17 @@ python3 scripts/build_ats_report.py
   - 项目类型来自 `GET /api/wx/position/getProjectList`：`talent`（TGT 顶尖青年技术天才计划）、`present`（应届生：JDS 新星/TET 管理培训生/新锐之星）、`internship`（实习生）。
 - 采集：`zsh scripts/run_jd_collect.sh` 循环 `ego-browser nodejs < scripts/fetch_jd_ego.mjs`；每轮每渠道最多 5 页、页间 3–6s 抖动、逐页原子落盘 `data/jd-<channel>/checkpoint.json`、按 id 去重（社招 positionId 与校招 publishId 命名空间不同，预期零重叠）。进度 `python3 -I scripts/jd_collect_status.py`：全完成 0、风控 2、进行中 1；驱动风控退出 3。本地控制 `data/jd-collect-config.json`（已 gitignore）。
 - 构建：`python3 scripts/build_jd_report.py` → `reports/2026-12-26/京东招聘专题.html` + `reports/2026-12-26/jd-jd/`（**1,262** 条完整 JD、13 个分片；社招 1,072 / 应届生 51 / TGT 77 / 实习 62）。复用双栏阅读器模板，京东红主题在 `ai_startup_dashboard.js`（CSS 变量驱动）。
+
+### 拼多多（2026-12-26 快照，ego lite 浏览器）
+
+- 背景：12-09 探测 `careers.pinduoduo.com/api/careers/api/position/list` 返回 403（error_code 40003），但真实招聘站在 **careers.pddglobalhr.com**（不同域名），ego lite 浏览器内匿名可用。仅校招渠道（2027 届），**无社招**（所有 social 端点返回 40003 需签名，不接）。
+- **两阶段采集**（列表 + 详情补全）：
+  - 列表 `POST /api/careers/api/recruit/position/list` body `{page, size:10}`：响应 `{success, result:{list[], total:"35"}}`；size 固定返回 10（传 50/100/200 也回 10）；列表项含 `jobDuty`（职责全文）但 **`serveRequirement` 为空**。
+  - 详情 `POST /api/careers/api/recruit/position/detail` body `{id, t:null}`：响应含 `serveRequirement`（要求全文）+ `jobDuty` + `bonus`（加分项）+ `shareUrl`。逐条补全，共 35 次。
+  - 合计约 4 页列表 + 35 次详情 = 39 次请求，全部同源匿名 fetch，一轮完成。
+- 规模：**35** 条（管培生 20 / 研发专场 7 / 仓储类管培生 4 / 区域业务管培生 4），全部 2027 届，上海 23 条最集中，5 条标注「紧缺」。
+- 采集：`zsh scripts/run_pdd_collect.sh` 循环 `ego-browser nodejs < scripts/fetch_pdd_ego.mjs`；页间 3–6s 抖动、逐页原子落盘 `data/pdd-campus/checkpoint.json`。进度 `python3 -I scripts/pdd_collect_status.py`：完成 0、风控 2、进行中 1。本地控制 `data/pdd-collect-config.json`（已 gitignore）。
+- 构建：`python3 scripts/build_pdd_report.py` → `reports/2026-12-26/拼多多校招专题.html` + `reports/2026-12-26/pdd-jd/`（**35** 条、1 分片）。复用双栏阅读器模板。
 
 ## 七、报告发布规则（GitHub Pages）
 

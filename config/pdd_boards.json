@@ -1,0 +1,48 @@
+{
+  "platform": "pdd",
+  "label": "拼多多校招（careers.pddglobalhr.com）",
+  "recon_date": "2026-12-26",
+  "mechanism": "拼多多招聘站在 careers.pddglobalhr.com（非 careers.pinduoduo.com），仅校招渠道，无社招（social 端点全部返回 error_code 40003 需签名）。列表接口 POST /api/careers/api/recruit/position/list body {page,size} 返回 jobDuty 但 serveRequirement 为空；需逐条调 POST /api/careers/api/recruit/position/detail body {id} 补全任职要求。均在 ego lite 真实浏览器页面上下文内同源 fetch，匿名可访问。",
+  "boards": [
+    {
+      "key": "pdd-campus",
+      "dir": "pdd-campus",
+      "label": "拼多多校招",
+      "origin": "https://careers.pddglobalhr.com",
+      "entry_url": "https://careers.pddglobalhr.com/campus",
+      "list_path": "/api/careers/api/recruit/position/list",
+      "detail_path": "/api/careers/api/recruit/position/detail",
+      "list_method": "POST",
+      "list_content_type": "application/json",
+      "list_body_template": "{\"page\":{page},\"size\":10}",
+      "detail_body_template": "{\"id\":\"{id}\",\"t\":null}",
+      "page_size": 10,
+      "probe_total_2026_12_26": 35,
+      "response_shape": "success_result_list",
+      "detail_response_shape": "success_result",
+      "note": "size 参数固定返回 10 条（传 50/100/200 也回 10）。total 为字符串。列表项含 jobDuty 全文但 serveRequirement 为空，需逐条调 detail 补全。detail 返回 serveRequirement（要求全文）+ jobDuty（职责全文）+ bonus（加分项）。约 4 页列表 + 35 次详情 = 39 次请求。"
+    }
+  ],
+  "field_map": {
+    "list": {
+      "id": "id", "title": "name", "code": "code",
+      "city": "workLocationName", "category": "jobName",
+      "recruit_type": "recruitTypeName", "batch": "graduationYear",
+      "description": "jobDuty", "requirements": "",
+      "publish_ts": "releaseTime", "tags": "labelList"
+    },
+    "detail": {
+      "requirements": "serveRequirement", "description": "jobDuty",
+      "bonus": "bonus", "share_url": "shareUrl"
+    }
+  },
+  "timing": { "delay_min_seconds": 3, "delay_max_seconds": 6, "max_pages_per_run_default": 4, "page_load_wait_seconds": 8 },
+  "risk": {
+    "signals": ["40003", "error_code", "验证码", "滑块", "人机", "captcha", "forbidden", "访问受限", "请求过于频繁"],
+    "policy": "命中 40003 或风控文案立即停止，不自动重试、不绕过。"
+  },
+  "storage": {
+    "checkpoint": "data/pdd-campus/checkpoint.json（gitignore）",
+    "local_control": "data/pdd-collect-config.json（gitignore）"
+  }
+}
