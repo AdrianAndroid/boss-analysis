@@ -24,7 +24,7 @@ from build_kuaishou_report import ROOT, analyze, load_skills, normalized, read_j
 from build_xiaomi_report import derive_education, derive_experience
 from kuaishou_dashboard import STYLES, count_terms, row_values, split_by, tagged
 from kuaishou_report_charts import (
-    bar_rows, exact_table, figure, grid, heatmap, ranked, section, share,
+    bar_rows, exact_table, figure, grid, heatmap, pie_rows, ranked, section, share,
 )
 
 CHART_SCRIPT = ROOT / "scripts" / "ai_startup_dashboard.js"
@@ -198,7 +198,7 @@ def build_report(all_jobs, company_jobs, snapshot):
     pie_data = [(d, n) for d, n in ranked(all_directions, 14)]
     pie_chart = figure(
         "什么方向最火？", f"全部 {total:,} 条 JD 按岗位方向分布；同一 JD 按标题+正文关键词归入一个方向。",
-        bar_rows(pie_data, total),
+        pie_rows(pie_data, total),
     )
 
     # 2. 各公司方向分布热力图
@@ -226,10 +226,10 @@ def build_report(all_jobs, company_jobs, snapshot):
         skill_counts = count_terms(dir_jobs, "hits")
         top_skills = ranked(skill_counts, 15)
 
-        # 该方向的公司分布
+        # 该方向的公司分布饼图
         company_pie = figure(
             f"{direction} · 公司分布", f"{dir_count:,} 条 JD，覆盖 {len(dir_companies)} 家公司。",
-            bar_rows(ranked(dir_companies), dir_count),
+            pie_rows(ranked(dir_companies), dir_count),
         )
 
         # 该方向的技能条形图

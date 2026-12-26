@@ -102,6 +102,51 @@
     };
   }
 
+  function pie(data, width) {
+    const total = data.rows.reduce((s, [, n]) => s + n, 0);
+    const palette = [accent, accentLight, accentStrong, '#38bdf8', '#34d399', '#fbbf24', '#f87171', '#a78bfa', '#f472b6', '#2dd4bf'];
+    const items = data.rows.map(([label, count], i) => ({
+      name: label,
+      value: count,
+      itemStyle: { color: palette[i % palette.length] },
+      label: { show: count / total > 0.03, formatter: `${label}\n${formatCount(count)} · ${(100*count/total).toFixed(1)}%`, color: ink, fontSize: 11, lineHeight: 14 },
+      labelLine: { show: count / total > 0.03, length: 12, length2: 8 },
+    }));
+    return {
+      height: Math.max(280, Math.min(420, data.rows.length * 28 + 80)),
+      option: {
+        tooltip: {
+          ...tooltipBase,
+          trigger: 'item',
+          formatter: ({ name, value, percent }) => `<b>${name}</b><br/>${formatCount(value)} 条 · ${percent}%`,
+        },
+        series: [{
+          type: 'pie',
+          radius: ['38%', '68%'],
+          center: ['42%', '50%'],
+          avoidLabelOverlap: true,
+          itemStyle: { borderColor: '#fff', borderWidth: 2, borderRadius: 4 },
+          label: { show: true, color: ink, fontSize: 11 },
+          labelLine: { length: 14, length2: 10 },
+          data: items,
+        }],
+        legend: {
+          orient: 'vertical',
+          right: 8,
+          top: 'center',
+          textStyle: { color: inkSoft, fontSize: 11 },
+          itemWidth: 14,
+          itemHeight: 14,
+          itemGap: 6,
+          formatter: (name) => {
+            const item = items.find(i => i.name === name);
+            return item ? `${name}  ${formatCount(item.value)}` : name;
+          },
+        },
+      },
+    };
+  }
+
   function columns(data, width) {
     const sums = data.rows.map(([, counts]) => counts.reduce((a, b) => a + b, 0));
     const chart = {
@@ -232,7 +277,9 @@
       try {
         const kind = visual.dataset.chart;
         const layouts = kind === 'heatmap' ? heatmaps(data, width) : [
-          kind === 'columns' ? columns(data, width) : horizontal(data, width, kind === 'paired')
+          kind === 'columns' ? columns(data, width) :
+          kind === 'pie' ? pie(data, width) :
+          horizontal(data, width, kind === 'paired')
         ];
         for (const { height, option } of layouts) {
           const panel = document.createElement('div');

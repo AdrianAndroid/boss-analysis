@@ -167,6 +167,18 @@ def bar_rows(rows, total):
     return echarts("bars", {"rows": rows, "total": total}, fallback)
 
 
+def pie_rows(rows, total=None):
+    """Render a pie chart of label→count pairs. total defaults to the sum."""
+    if total is None:
+        total = sum(count for _, count in rows)
+    fallback = '<div class="bar-list">' + ''.join(
+        f'<div class="bar-row"><span>{escape(label)}</span>'
+        f'<span class="bar-value"><b>{count:,}</b> <small>{share(count, total):.1%}</small></span></div>'
+        for label, count in rows
+    ) + '</div>'
+    return echarts("pie", {"rows": rows, "total": total}, fallback)
+
+
 def heatmap(row_name, headings, rows, bases=None):
     """Render a matrix with within-column percentages when denominators are supplied."""
     peak = max((value for _, values in rows for value in values), default=0)
