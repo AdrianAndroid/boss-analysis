@@ -1,0 +1,106 @@
+{
+  "source": "xiaomi_careers",
+  "label": "小米招聘官网",
+  "site": "https://hr.xiaomi.com/website/opportunities.html",
+  "backed_by": "飞书招聘（岗位详情页域名为 xiaomi.jobs.f.mioffice.cn）；官网 /website/api/agent/searchJobPage 同源代理，匿名可取",
+  "recon_date": "2026-12-26",
+  "endpoint": {
+    "origin": "https://hr.xiaomi.com",
+    "path": "/website/api/agent/searchJobPage",
+    "method": "GET",
+    "page_size_default": 100,
+    "page_size_max_accepted": 100,
+    "params": {
+      "keyword": "",
+      "cityZhNames": "",
+      "pageSize": 100,
+      "pageNum": 1,
+      "type": "招聘项目类型，见 channels[].type；全部时不传"
+    },
+    "success_shape": "code === 0 && Array.isArray(data.list)",
+    "pagination_fields": {
+      "total": "岗位总数（跨页稳定）",
+      "pageTotal": "总页数（按实际 pageSize 计算）",
+      "pageNum": "当前页",
+      "pageSize": "当前页大小"
+    },
+    "note": "请求越界页返回 code=50000000、message='Error occurred while calling elasticsearch'，必须以 pageTotal 为界，不要探空页。"
+  },
+  "channels": [
+    {
+      "key": "social",
+      "dir": "xiaomi-social",
+      "label": "社招",
+      "type": 1,
+      "probe_total_2026_12_26": 1995,
+      "detail": "record.type=1"
+    },
+    {
+      "key": "campus",
+      "dir": "xiaomi-campus",
+      "label": "校招",
+      "type": 2,
+      "probe_total_2026_12_26": 1060,
+      "detail": "record.type=2，含顶尖人才子集"
+    },
+    {
+      "key": "intern",
+      "dir": "xiaomi-intern",
+      "label": "实习",
+      "type": 3,
+      "probe_total_2026_12_26": 576,
+      "detail": "record.type=3"
+    },
+    {
+      "key": "top-talent",
+      "dir": "xiaomi-top-talent",
+      "label": "顶尖人才",
+      "type": 4,
+      "probe_total_2026_12_26": 177,
+      "subset_of": "campus",
+      "detail": "type=4 为查询过滤，返回记录自身 type 仍为 2；与校招渠道按 id 去重合并，channels[] 多归属"
+    }
+  ],
+  "probe_all_total_2026_12_26": 3631,
+  "probe_union_note": "1995(社招)+1060(校招)+576(实习)=3631，与不带 type 的全部总数一致；顶尖人才 177 是校招子集，不计入并集。",
+  "record_fields": [
+    "id（官网 agent 主键，单渠道去重键）",
+    "jobPostId（飞书职位 id，详情 URL 用）",
+    "jobId（飞书内部 id）",
+    "larkJobCode（A/J 编号，如 A121431）",
+    "title",
+    "cityZhNames[]",
+    "levelOneDeptName（一级部门，如 汽车部/手机部/中国区）",
+    "description（职责全文）",
+    "requirement（要求全文）",
+    "publishTime（YYYY-MM-DD）",
+    "type（记录自身招聘类型 1/2/3）",
+    "url（飞书招聘详情页）",
+    "expectedJobLevel / jobLevelMin / jobLevelMax / jobLevelRange"
+  ],
+  "detail_url_template": "https://xiaomi.jobs.f.mioffice.cn/index/position/{jobPostId}/detail",
+  "timing": {
+    "delay_min_seconds": 3,
+    "delay_max_seconds": 6,
+    "max_pages_per_channel_per_round_default": 5,
+    "run_budget_ms_default": 520000,
+    "note": "ego-browser nodejs 单轮进程有时长约束，按轮驱动；每轮每渠道最多 5 页，断点在 checkpoint.next.pageNum。"
+  },
+  "risk": {
+    "waf": "MiWAF（裸 curl 访问首页返回 403『您的请求可能对网站造成安全威胁…MiWAF用户支持话题群』）",
+    "approach": "走 ego-browser 真实 Chromium（用户本机已安装的 ego lite v2.3.1 / CLI 0.6.6），在 hr.xiaomi.com 页面上下文内 page.fetch 同源请求，匿名可用，无需登录、不触碰凭据。",
+    "stop_signals": ["HTTP 401/403/412/429", "MiWAF 拦截 HTML", "安全验证/验证码/滑块", "code!=0 且文案命中风控正则"],
+    "policy": "命中即写 failure.risk=true、coverage.status=risk_stopped，退出码 3 停止驱动，交用户在 ego 窗口人工确认后续采；不自动重试、不绕过。"
+  },
+  "gates": {
+    "min_unique_records": 3000,
+    "require_description_nonempty_rate": 0.99,
+    "require_requirement_nonempty_rate": 0.99,
+    "unique_id_required": true
+  },
+  "storage": {
+    "checkpoint": "data/xiaomi-<channel>/checkpoint.json（已 gitignore，仅本地保留原始底稿）",
+    "local_control": "data/xiaomi-collect-config.json（已 gitignore）：{channels?, maxPagesPerChannel?, maxRunMs?}",
+    "published": "reports/<日期>/xiaomi-jd/ 双栏 JD 索引与《小米招聘专题》HTML（构建脚本生成后入库）"
+  }
+}

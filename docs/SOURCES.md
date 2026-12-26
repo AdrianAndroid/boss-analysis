@@ -37,6 +37,7 @@ python3 scripts/build_ats_report.py
 | 8 | 腾讯 / 网易 / 美团 / 字节 招聘官网 | 公开 JSON API（国内优先） | ❌ | `config/cn_company_boards.json` | `fetch_cn_boards.py` | `build_cn_boards.py` | `data/external/cn_boards/latest/` | 实时拉取（12s 间隔） |
 | 9 | 实习僧 / V2EX / 电鸭 | SSR HTML + 社区 API | ❌ | 待建 | 待写 | 待写 | — | 按周 |
 | 10 | 快手 / 百度 / 阿里巴巴 招聘官网全量 JD | 官网 SPA + 浏览器内同源 JSON/表单接口（复用用户登录会话，不导出凭据） | 快手：浏览器登录；百度：浏览器登录；阿里：匿名 | — | 快手：浏览器断点采集；百度/阿里：`fetch_*_ego.mjs`（ego-browser） | `build_kuaishou_report.py` / `build_baidu_report.py` / `build_alibaba_report.py` + 对应 `build_*_jd.py` | `data/kuaishou-*/`、`data/baidu-*/`、`data/alibaba-*/checkpoint.json` | 专题快照（不定期） |
+| 11 | 小米招聘官网全量 JD | 官网 SPA + MiWAF；ego lite 浏览器内同源 JSON 接口（匿名） | ❌ | `config/xiaomi_boards.json` | `fetch_xiaomi_ego.mjs`（ego-browser） | `build_xiaomi_report.py` / `build_xiaomi_jd.py`（主题 `xiaomi_dashboard.py/.js`） | `data/xiaomi-<channel>/checkpoint.json` | 专题快照（2026-12-26） |
 
 关联文件：技能词典 `config/skills_dict.json`、教程映射 `curriculum/skill_map.json`。
 
@@ -166,6 +167,15 @@ python3 scripts/build_ats_report.py
 - 渠道：社招 `talent.alibaba.com/off-campus/position-list?lang=zh`（3,928 条，79 页）；校招子域 `campus-talent.alibaba.com/campus/position?lang=zh&batchId=...`，`channel="campus_official_site"`——**必须用校招专用 channel，照抄社招 channel 会返回异常大集合**。批次：应届 `100000760001`（440，阿里星同批次不单列）、日常实习 `100000560002`（380）、研究型实习 `100000560001`（226）。合计 **4,974 条 / 约 101 页**。
 - 采集：`zsh scripts/run_alibaba_collect.sh` 循环 `ego-browser nodejs < scripts/fetch_alibaba_ego.mjs`；每轮 5 页/渠道、3–6s 抖动、逐页原子落盘 `data/alibaba-<channel>/checkpoint.json`、按 id 去重、每渠道开始前重建页面取 csrf；风控/csrf 失效立即停止（状态脚本退出码 2，驱动退出码 3），交人工确认后续采。本地控制 `data/alibaba-collect-config.json`（已 gitignore）。
 - 构建：`python3 scripts/build_alibaba_report.py` → `reports/2026-12-25/阿里巴巴招聘专题.html`；`python3 scripts/build_alibaba_jd.py` → `reports/2026-12-25/alibaba-jd/`（复用双栏阅读器，阿里橙主题 `scripts/alibaba_dashboard.py/.js`）。
+
+### 小米（2026-12-26 快照，ego lite 浏览器）
+
+- 背景：裸 curl 访问 `hr.xiaomi.com` 被 **MiWAF** 直接 403（「您的请求可能对网站造成安全威胁…MiWAF用户支持话题群」），12-09 探测的 `/api/careers/position/list` 路径也是错的（返回 SPA HTML）；ego lite 真实浏览器（CLI 0.6.6 / usage guide v2.3.1，Chromium 160）打开 `https://hr.xiaomi.com/website/opportunities.html` 正常，无需登录。
+- 接口：`GET /website/api/agent/searchJobPage?keyword=&cityZhNames=&pageSize=100&pageNum=<n>&type=<1|2|3|4>`，端点与 `PROJECT_TYPE_MAP`（社招 1 / 校招 2 / 实习 3 / 顶尖人才 4）来自官网 `assets/js/jobs.js`。`pageSize` 实测上限 **100**（传 500 也只回 100）；越界页返回 `code=50000000, message="Error occurred while calling elasticsearch"`，必须严格按响应的 `data.pageTotal` 翻页。成功形态 `code===0 && Array.isArray(data.list)`，分页字段 `data.{total,pageTotal,pageNum,pageSize}`。
+- 字段：每条已含 `description`（职责全文）、`requirement`（要求全文）、`cityZhNames[]`、`levelOneDeptName`（一级部门）、`publishTime`、`larkJobCode`（A 编号）、`type`（记录自身类型 1/2/3）、`jobPostId/jobId` 与飞书招聘托管详情 URL（`xiaomi.jobs.f.mioffice.cn/index/position/<jobPostId>/detail`），**无需开详情页**；无结构化职位类别/学历/经验字段。
+- 渠道规模（2026-12-26）：社招 **1,995**（20 页）、校招 **1,060**（11 页）、实习 **576**（6 页）、顶尖人才 **177**（2 页）；不带 `type` 的 total=**3,631** = 社招+校招+实习。顶尖人才是跨渠道精选子集（160 条校招 type=2 + 17 条实习 type=3），按官网 `id` 全局去重并统一归组后四组为 社招 1,995 / 校招 900 / 实习 559 / 顶尖人才 177，合计仍为 3,631。
+- 采集：`zsh scripts/run_xiaomi_collect.sh` 循环 `"$HOME/.local/bin/ego-browser" nodejs < scripts/fetch_xiaomi_ego.mjs`；每轮每渠道最多 5 页、页间 3–6s 随机抖动、逐页原子落盘 `data/xiaomi-<channel>/checkpoint.json`、渠道内按 `id` 去重。进度 `python3 -I scripts/xiaomi_collect_status.py`：全完成退出 0、风控停止 2、进行中 1；驱动遇 2 以退出码 3 停止。本地控制文件 `data/xiaomi-collect-config.json`（`{channels?,maxPagesPerChannel?,maxRunMs?}`，已 gitignore）。命中 401/403/412/429、MiWAF 拦截 HTML 或风控文案时写 `failure.risk=true` 立即停止，不自动重试、不绕过，交用户在 ego 窗口人工确认后续采。
+- 构建：`python3 scripts/build_xiaomi_report.py` → `reports/2026-12-26/小米招聘专题.html`（以一级部门为分类轴；学历与工作年限由任职要求正则提取，报告中已标注为文本提取口径）；`python3 scripts/build_xiaomi_jd.py` → `reports/2026-12-26/xiaomi-jd/`（**3,627** 条完整 JD、37 个分片；4 条社招 JD 的 `requirement` 为空被阅读器跳过，报告计数仍保留）。复用双栏阅读器模板，小米橙主题在 `scripts/xiaomi_dashboard.py` / `xiaomi_dashboard.js`。
 
 ## 七、报告发布规则（GitHub Pages）
 
