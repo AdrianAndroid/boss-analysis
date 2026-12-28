@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>各来源岗位分布饼图 · 2026-12-28</title>
+<meta name="description" content="12 家招聘来源 30,768 条 JD 的类别、方向、城市与月份分布饼图。">
+<style>
+:root{--ink:#16201d;--ink-soft:#3a4b47;--muted:#66756f;--line:#e2eae6;--canvas:#f4f8f6;--paper:#fff;
+--accent:#0f766e;--blue:#257de0;--radius:18px;--shadow:0 1px 2px rgba(13,43,37,.05),0 14px 34px -24px rgba(13,43,37,.35);}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 420px at 90% -8%,rgba(37,125,224,.12),transparent 70%),var(--canvas);
+color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;}
+.wrap{max-width:1280px;margin:0 auto;padding:22px 24px 64px}
+a.back{display:inline-block;margin-bottom:14px;color:var(--accent);text-decoration:none;font-size:.92rem;font-weight:600}
+.hero{background:linear-gradient(132deg,#0c2a24 0%,#12504a 52%,#0f766e 100%);color:#f2fbf7;border-radius:26px;
+padding:clamp(26px,4vw,46px);box-shadow:0 26px 60px -34px rgba(8,38,32,.85),inset 0 1px 0 rgba(255,255,255,.08)}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:#cdeee4;background:rgba(255,255,255,.09);
+border:1px solid rgba(255,255,255,.18);padding:5px 13px;border-radius:999px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#5ee0bd;box-shadow:0 0 0 4px rgba(126,224,189,.18)}
+.hero h1{margin:14px 0 6px;font-size:clamp(30px,4.4vw,52px);line-height:1.1;letter-spacing:-.03em;font-weight:800}
+.hero p.sub{margin:0;color:#cfe7df;font-size:clamp(14px,1.6vw,18px);max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.kpis div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 18px}
+.kpis strong{display:block;font-size:clamp(24px,3.2vw,38px);line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpis span{display:block;margin-top:6px;font-size:13px;opacity:.88}
+.controls{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+margin:22px 0 18px;padding:12px 14px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.dim-tab{border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);font:inherit;font-size:.88rem;font-weight:600;
+padding:7px 14px;border-radius:999px;cursor:pointer;transition:all .15s}
+.dim-tab:hover{border-color:var(--accent);color:var(--accent)}
+.dim-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.controls select{margin-left:auto;font:inherit;font-size:.9rem;padding:8px 12px;border:1px solid var(--line);
+border-radius:10px;background:var(--paper);color:var(--ink);max-width:260px}
+.note{font-size:.8rem;color:var(--muted);flex-basis:100%;margin:2px 2px 0}
+.detail{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.85fr);gap:16px;align-items:stretch;scroll-margin-top:150px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px}
+.card h2{margin:0 0 2px;font-size:1.12rem}
+.card .cap{margin:0 0 10px;font-size:.82rem;color:var(--muted)}
+#hero-pie{width:100%;height:440px}
+.rank{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.rank li{display:grid;grid-template-columns:minmax(110px,150px) 1fr auto;gap:10px;align-items:center;font-size:.86rem}
+.rank-name{display:inline-flex;align-items:center;gap:7px;color:var(--ink-soft);min-width:0}
+.rank-name i{width:9px;height:9px;border-radius:3px;flex:none}
+.rank-bar{height:8px;background:#eef3f0;border-radius:99px;overflow:hidden}
+.rank-bar b{display:block;height:100%;border-radius:99px}
+.rank-val{display:inline-flex;gap:7px;align-items:baseline;font-variant-numeric:tabular-nums}
+.rank-val b{font-size:.9rem}.rank-val small{color:var(--muted);font-size:.76rem;min-width:42px;text-align:right}
+details.table-view{margin-top:14px}
+details.table-view summary{cursor:pointer;font-size:.85rem;font-weight:600;color:var(--accent)}
+.table-wrap{max-height:320px;overflow:auto;margin-top:8px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{padding:7px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:#f1f7f4;color:var(--ink-soft);font-weight:700}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.section-title{margin:34px 0 4px;font-size:1.35rem;letter-spacing:-.01em}
+.section-sub{margin:0 0 16px;color:var(--muted);font-size:.9rem}
+.mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mini-card{text-align:left;font:inherit;cursor:pointer;background:var(--paper);border:1px solid var(--line);
+border-radius:16px;box-shadow:var(--shadow);padding:14px 14px 6px;transition:transform .15s,border-color .15s}
+.mini-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.mini-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.mini-head b{font-size:.98rem}
+.mini-head em{font-style:normal;font-size:.74rem;color:var(--muted);white-space:nowrap}
+.mini-chart{display:block;width:100%;height:210px}
+.trend-card{margin-top:16px}
+#trend-chart{width:100%;height:340px}
+.method{margin-top:30px;font-size:.86rem;color:var(--ink-soft)}
+.method ul{padding-left:20px}.method li{margin:5px 0}
+.method a{color:var(--accent)}
+footer{margin-top:26px;color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:1020px){.mini-grid{grid-template-columns:repeat(2,1fr)}.detail{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.mini-grid{grid-template-columns:1fr}.controls select{margin-left:0;width:100%}#hero-pie{height:360px}.rank li{grid-template-columns:120px 1fr auto}}
+</style>
+<script defer src="../assets/echarts-6.0.0/echarts.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../index.html">← 招聘分析首页</a>
+  <header class="hero">
+    <span class="eyebrow">来源岗位分布 · 2026-12-28 汇总</span>
+    <h1>每家来源，都在招什么岗位</h1>
+    <p class="sub">12 个招聘来源、30,768 条完整 JD 索引：用饼图看职位类别、岗位方向、城市与发布月份结构；点任意来源卡片可下钻。</p>
+    <div class="kpis">
+      <div><strong>12</strong><span>招聘来源（公司专题）</span></div>
+      <div><strong>30,768</strong><span>汇总 JD 索引（条）</span></div>
+      <div><strong>5</strong><span>分布维度（可切换）</span></div>
+      <div><strong>2026-12-22 ~ 2026-12-26</strong><span>各来源快照日期范围</span></div>
+    </div>
+  </header>
+
+  <div class="controls" role="group" aria-label="分布维度与来源筛选">
+    <div class="tabs" id="dim-tabs"></div>
+    <select id="source-select" aria-label="选择来源">
+      <option value="all">全部来源汇总</option>
+    </select>
+    <p class="note">*默认的「岗位方向」是跨来源统一关键词归类（同一 JD 只归一个方向，强专项优先），适合横向比较；「官网职位类别」沿用各家自己的 taxonomy（如研发/技术类/技术含义相近），更适合选中单个来源后查看。「来源内分组」是各专题阅读器第 5 个字段，口径不一。每个饼图取前 7 项，其余并入「其他」。</p>
+  </div>
+
+  <section class="detail" id="detail">
+    <div class="card">
+      <h2 id="hero-title">分布</h2>
+      <p class="cap" id="hero-sub"></p>
+      <div id="hero-pie" role="img" aria-label="所选维度的饼图"></div>
+      <details class="table-view">
+        <summary>查看数据表（无障碍视图）</summary>
+        <div class="table-wrap"><table id="data-table"></table></div>
+      </details>
+    </div>
+    <div class="card">
+      <h2>占比排行</h2>
+      <p class="cap">颜色与左侧饼图、下方各来源小图一致；长尾项统一为灰色。</p>
+      <ul class="rank" id="rank-list"></ul>
+    </div>
+  </section>
+
+  <h2 class="section-title">每个来源一张饼图</h2>
+  <p class="section-sub">同一维度下，同一类别在所有饼图中使用同一颜色；点击卡片在上方下钻该来源。</p>
+  <section class="mini-grid" id="mini-grid" aria-label="各来源分布饼图"></section>
+
+  <h2 class="section-title">招聘岗位的时间趋势</h2>
+  <p class="section-sub">按每条 JD 的发布/更新月份统计快照内仍在招的岗位；展开最近 6 个月，更早（最早可到 2018 年的常青岗原始发布日期）合并为「之前」。这是「在招岗位的时间结构」，不等同于跨期市场趋势——真正的趋势需要同一来源多期快照对比。美团 3,413 条索引未带日期，计入下方口径但不进时间轴。</p>
+  <section class="card trend-card"><div id="trend-chart" role="img" aria-label="发布月份趋势柱状图"></div></section>
+
+  <section class="card method">
+    <h2>数据口径</h2>
+    <ul>
+      <li>数据来自仓库已发布的 12 个双栏 JD 索引（<code>reports/&lt;日期&gt;/*-jd/data/index.json</code>），合计 30,768 条；不依赖本机未入库的原始 checkpoint。</li>
+      <li>「职位类别」直接采用各官网/专题字段；「岗位方向」由标题按 14 个统一方向做关键词归类（强专项：游戏、汽车/座舱、硬件/芯片/机器人优先匹配），同一 JD 只归一个方向。</li>
+      <li>城市统计中多地点 JD 在每个城市各计一次，并合并「北京/北京市」等同城异写；月份从日期字段解析，3,670 条无日期（主要是美团索引未含日期字段）不进入时间轴；早于近 6 个月的日期合并为一栏。</li>
+      <li>各来源快照日期为 2026-12-22 ~ 2026-12-26，跨来源数量对比受采集日期与去重口径影响；拼多多仅含校招 35 条，月之暗面/MiniMax 为 ATS 门户样本。</li>
+    </ul>
+    <p>返回 <a href="../../index.html">招聘分析首页</a> 或查看各公司独立专题与 JD 阅读器。</p>
+  </section>
+
+  <footer><span>各来源岗位分布饼图 · 汇总 2026-12-28</span><span>12 个来源 · 30,768 条 JD · ECharts 离线渲染</span></footer>
+</div>
+
+<script id="distribution-data" type="application/json">{"generated":"2026-12-28","palette":["#257de0","#f47230","#00b894","#f2a600","#ee7fac","#008a17","#6a4ce2","#ec4647"],"colorSeeds":{"category":["研发","产品","技术类","运营类","运营","技术","汽车部"],"direction":["算法 / AI / 大模型","运营","产品","汽车 / 座舱","硬件 / 芯片 / 机器人","游戏"],"city":["北京","上海","杭州","深圳","广州","成都","南京"],"month":["2026-12","2026-11","未标注日期","2026-10","2026-07","2026-08","2026-09"],"cohort":["社招","美团","网易","腾讯","实习","校招","后端研发"]},"sources":[{"key":"bytedance","name":"字节跳动","snapshot":"2026-12-22","count":9332,"dims":{"category":[["研发",4232],["运营",2031],["产品",1545],["职能 / 支持",678],["销售",468],["设计",209],["市场",145],["游戏策划",24]],"direction":[["算法 / AI / 大模型",2456],["其他",3395],["运营",1028],["产品",878],["后端 / 服务端",571],["测试 / 质量 / 安全",529],["硬件 / 芯片 / 机器人",475]],"city":[["北京",5164],["上海",3537],["深圳",1337],["杭州",1144],["广州",226],["成都",188],["西安",117],["其他",196]],"month":[["2026-04",557],["2026-11",412],["2026-05",411],["2026-07",408],["2026-06",392],["2026-10",390],["2026-08",380],["其他",6382]],"cohort":[["后端研发",1000],["运营 · 综合",972],["产品经理与产品策略",698],["研发 · 其他方向",528],["销售 · 综合",445],["大模型训练与研究",334],["云原生 / 基础架构",309],["其他",5046]]}},{"key":"kuaishou","name":"快手","snapshot":"2026-12-22","count":1194,"dims":{"category":[["算法类",361],["工程类",295],["产品类",144],["运营类",118],["职能类",87],["分析类",45],["市场类",28],["其他",116]],"direction":[["算法 / AI / 大模型",480],["其他",347],["运营",107],["产品",79],["游戏",76],["数据 / 大数据",59],["职能 / 支持",46]],"city":[["北京",1056],["杭州",180],["深圳",77],["上海",57],["成都",27],["广州",16],["武汉",5],["其他",12]],"month":[["2026-10",341],["2026-11",285],["2026-12",193],["2026-09",71],["2026-08",70],["2026-07",62],["2026-06",58],["其他",114]],"cohort":[["国内社招",714],["27 届应届",251],["27 届留用实习",229]]}},{"key":"alibaba","name":"阿里巴巴","snapshot":"2026-12-25","count":4974,"dims":{"category":[["技术类",2169],["销售/BD类",762],["运营类",759],["综合类",488],["产品类",345],["物流&供应链",82],["市场",67],["其他",302]],"direction":[["其他",2008],["算法 / AI / 大模型",1315],["运营",630],["市场 / 品牌 / 公关",300],["产品",248],["硬件 / 芯片 / 机器人",247],["职能 / 支持",226]],"city":[["杭州",3188],["北京",1560],["上海",969],["广州",264],["深圳",264],["成都",155],["武汉",58],["其他",643]],"month":[["2026-12",2602],["2026-11",1284],["2026-10",360],["2026-08",338],["2026-07",131],["2026-03",105],["2026-09",59],["其他",95]],"cohort":[["社招",3928],["2027应届",440],["日常实习",380],["研究型实习",226]]}},{"key":"baidu","name":"百度","snapshot":"2026-12-25","count":2197,"dims":{"category":[["技术",996],["产品",769],["综合",184],["政企",165],["销售",82],["官网未分类",1]],"direction":[["算法 / AI / 大模型",574],["其他",852],["产品",233],["运营",195],["后端 / 服务端",125],["前端 / 客户端 / 移动端",117],["汽车 / 座舱",101]],"city":[["北京",1861],["上海",290],["深圳",196],["新加坡共和国",43],["广州",35],["杭州",31],["成都",16],["其他",107]],"month":[["2026-07",1229],["2026-11",194],["2026-12",168],["2026-10",138],["2026-09",116],["2026-08",115],["2026-05",23],["其他",214]],"cohort":[["社招",1586],["实习",450],["校招应届",161]]}},{"key":"xiaomi","name":"小米","snapshot":"2026-12-26","count":3627,"dims":{"category":[["汽车部",1026],["生态链",885],["手机部",525],["中国区",425],["国际业务部",202],["集团技术委员会",191],["集团信息技术部",90],["其他",283]],"direction":[["其他",1538],["汽车 / 座舱",977],["算法 / AI / 大模型",327],["硬件 / 芯片 / 机器人",280],["运营",204],["测试 / 质量 / 安全",174],["产品",127]],"city":[["北京",1819],["上海",647],["南京",471],["武汉",287],["西安",152],["深圳",89],["慕尼黑",47],["其他",791]],"month":[["2026-08",718],["2026-10",499],["2026-12",421],["2026-11",386],["2026-09",358],["2026-06",164],["2026-07",154],["其他",927]],"cohort":[["社招",1991],["校招",900],["实习",559],["顶尖人才",177]]}},{"key":"tencent","name":"腾讯","snapshot":"2026-12-26","count":1899,"dims":{"category":[["产品",734],["技术",621],["设计",220],["销售、服务与支持",100],["营销与公关",76],["未分类",49],["战略与投资",33],["其他",66]],"direction":[["其他",812],["游戏",363],["算法 / AI / 大模型",338],["设计 / 创意",123],["产品",112],["运营",96],["销售 / 客服",55]],"city":[["深圳",1040],["广州",169],["北京",153],["上海",153],["新加坡",108],["成都",42],["杭州",30],["其他",204]],"month":[["2026-12",1106],["2026-11",429],["2026-10",196],["2026-09",41],["2026-08",32],["2026-07",29],["2025-09",12],["其他",54]],"cohort":[["腾讯",1899]]}},{"key":"netease","name":"网易","snapshot":"2026-12-26","count":2396,"dims":{"category":[["游戏艺术",611],["游戏策划",437],["市场",268],["游戏程序",217],["运营",160],["职能支持",113],["技术",111],["其他",479]],"direction":[["其他",926],["设计 / 创意",536],["游戏",428],["运营",213],["市场 / 品牌 / 公关",108],["算法 / AI / 大模型",103],["销售 / 客服",82]],"city":[],"month":[["2026-12",1000],["2026-11",476],["2026-10",226],["2026-09",214],["2026-08",96],["2026-07",92],["2026-06",60],["其他",232]],"cohort":[["网易",2396]]}},{"key":"meituan","name":"美团","snapshot":"2026-12-26","count":3413,"dims":{"category":[["零售类",830],["技术类",728],["运营类",566],["销售、客服与支持类",513],["职能类",313],["产品类",278],["商业分析类",124],["其他",61]],"direction":[["其他",1577],["算法 / AI / 大模型",572],["运营",519],["职能 / 支持",257],["产品",194],["市场 / 品牌 / 公关",178],["销售 / 客服",116]],"city":[["北京",2269],["上海",815],["深圳",462],["成都",243],["广州",210],["杭州",140],["武汉",109],["其他",1734]],"month":[["未标注日期",3413]],"cohort":[["美团",3413]]}},{"key":"jd","name":"京东","snapshot":"2026-12-26","count":1262,"dims":{"category":[["运营类",842],["研发类",162],["TGT实习生",45],["采销类",42],["TGT",32],["技术方向",24],["职能类",13],["其他",102]],"direction":[["其他",652],["销售 / 客服",242],["运营",150],["算法 / AI / 大模型",122],["产品",43],["测试 / 质量 / 安全",29],["市场 / 品牌 / 公关",24]],"city":[["北京",525],["广东省",135],["上海",69],["山东省",33],["四川省",32],["湖北省",26],["江苏省",23],["其他",229]],"month":[["2026-12",308],["2026-11",277],["2026-10",202],["2026-09",202],["2026-07",114],["2026-08",67],["2024-03",39],["其他",53]],"cohort":[["社招",1072],["TGT专项",77],["实习",62],["应届生",51]]}},{"key":"moonshot","name":"月之暗面","snapshot":"2026-12-26","count":113,"dims":{"category":[["技术类",48],["运营类",15],["职能类",14],["市场类",12],["产品类",11],["算法类",7],["其它",3],["其他",3]],"direction":[["算法 / AI / 大模型",43],["其他",50],["职能 / 支持",6],["运营",5],["测试 / 质量 / 安全",4],["后端 / 服务端",3],["硬件 / 芯片 / 机器人",2]],"city":[["北京",72],["上海",14],["广东",3],["新加坡",2],["美国",2],["成都",2]],"month":[["2026-12",17],["2026-09",14],["2026-08",12],["2026-11",10],["2026-05",9],["2026-06",8],["2025-02",8],["其他",35]],"cohort":[["全职",113]]}},{"key":"minimax","name":"MiniMax","snapshot":"2026-12-26","count":326,"dims":{"category":[["AI / 算法 / 研究",154],["研发 / 技术 / 数据",69],["市场 / 销售 / 商务",49],["职能 / 支持",29],["运营 / 生态",15],["产品 / 设计",10]],"direction":[["算法 / AI / 大模型",172],["其他",99],["运营",14],["职能 / 支持",13],["市场 / 品牌 / 公关",10],["后端 / 服务端",10],["测试 / 质量 / 安全",8]],"city":[["上海",303],["北京",233],["旧金山",16],["中国香港",11],["深圳",8],["新加坡",6],["伦敦",5],["其他",24]],"month":[["2026-07",28],["2026-09",27],["2026-10",25],["2026-05",25],["2026-11",23],["2026-08",23],["2026-06",23],["其他",152]],"cohort":[["社招",207],["校招",119]]}},{"key":"pdd","name":"拼多多","snapshot":"2026-12-26","count":35,"dims":{"category":[["职能",7],["研发",7],["仓储类",4],["运营",4],["区域业务",4],["产品",2],["市场营销",1],["其他",6]],"direction":[["运营",8],["职能 / 支持",8],["其他",11],["算法 / AI / 大模型",3],["设计 / 创意",2],["前端 / 客户端 / 移动端",2],["后端 / 服务端",1]],"city":[["上海",23],["全国多省区",4],["广东省",4],["广东肇庆",1],["广东（广州/肇庆）",1],["广东省（如肇庆、东莞）",1],["河北雄安",1]],"month":[["2026-09",31],["2026-11",3],["2026-10",1]],"cohort":[["管培生",20],["研发专场",7],["仓储类管培生",4],["区域业务管培生",4]]}}],"overall":{"count":30768,"dims":{"category":[["研发",4239],["产品",3114],["技术类",2945],["运营类",2300],["运营",2195],["技术",1728],["汽车部",1026],["其他",13221]],"direction":[["其他",15612],["算法 / AI / 大模型",6505],["运营",3169],["产品",1963],["汽车 / 座舱",1203],["硬件 / 芯片 / 机器人",1174],["游戏",1142]],"city":[["北京",14712],["上海",6877],["杭州",4721],["深圳",3473],["广州",931],["成都",705],["南京",604],["其他",4988]],"month":[["2026-12",6202],["2026-11",3779],["未标注日期",3670],["2026-10",2381],["2026-07",2252],["2026-08",1851],["2026-09",1500],["其他",9133]],"cohort":[["社招",8784],["美团",3413],["网易",2396],["腾讯",1899],["实习",1071],["校招",1019],["后端研发",1000],["其他",11186]]}},"trend":{"months":[["2026-07 之前",9133],["2026-07",2252],["2026-08",1851],["2026-09",1500],["2026-10",2381],["2026-11",3779],["2026-12",6202]],"undated":3670},"snapshotRange":"2026-12-22 ~ 2026-12-26"}</script>
+<script>/* 各来源岗位分布饼图看板：维度切换 + 总览饼图 + 12 个来源小饼图 + 月份趋势。
+ * 数据由 build_source_distribution_pies.py 注入 <script id="distribution-data">。
+ * 配色遵循 dataviz 规范的 8 色分类板（已通过 validate_palette.js light 校验），
+ * 维度内全局 TOP7 实体固定取色，长尾统一中性灰，保证同一类别跨饼图同色。
+ */
+(function () {
+  "use strict";
+
+  const DATA = JSON.parse(document.getElementById("distribution-data").textContent);
+  const PALETTE = DATA.palette;
+  const NEUTRAL = "#9aa9a5";
+  const OTHER = "#c6cfcb";
+
+  const DIMS = [
+    { key: "direction", label: "岗位方向（统一归类）" },
+    { key: "category", label: "官网职位类别" },
+    { key: "city", label: "工作城市" },
+    { key: "month", label: "发布月份" },
+    { key: "cohort", label: "来源内分组*" },
+  ];
+
+  // 默认用跨来源统一的岗位方向；各公司官网类别口径不一，在单来源视图下更准确。
+  const state = { dim: "direction", source: "all" };
+  const charts = new Map();
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const fmt = (n) => Number(n || 0).toLocaleString("zh-CN");
+
+  // 每个维度的稳定实体→颜色表（种子为该维度全局 TOP7 名称）。
+  const colorMaps = {};
+  for (const dim of DIMS) {
+    const map = new Map();
+    (DATA.colorSeeds[dim.key] || []).forEach((name, i) => map.set(name, PALETTE[i]));
+    map.set("其他", OTHER);
+    colorMaps[dim.key] = map;
+  }
+  function colorFor(dim, name) {
+    return colorMaps[dim].get(name) || NEUTRAL;
+  }
+
+  function pairsFor(sourceKey, dim) {
+    if (sourceKey === "all") return (DATA.overall.dims[dim] || []).slice();
+    const s = DATA.sources.find((x) => x.key === sourceKey);
+    return s ? (s.dims[dim] || []).slice() : [];
+  }
+  function totalFor(sourceKey) {
+    if (sourceKey === "all") return DATA.overall.count;
+    const s = DATA.sources.find((x) => x.key === sourceKey);
+    return s ? s.count : 0;
+  }
+
+  function pieOption(pairs, dim, mini) {
+    const total = pairs.reduce((a, [, v]) => a + v, 0);
+    return {
+      color: PALETTE,
+      tooltip: {
+        trigger: "item",
+        backgroundColor: "rgba(13,38,33,.94)",
+        borderWidth: 0,
+        padding: [8, 11],
+        textStyle: { color: "#f2fbf7", fontSize: 12, lineHeight: 18 },
+        extraCssText: "border-radius:9px;box-shadow:0 10px 26px -14px rgba(0,0,0,.55);",
+        formatter: (p) => {
+          const pct = total ? ((p.value / total) * 100).toFixed(1) : "0.0";
+          return `${p.name}<br/><b>${fmt(p.value)}</b> 条 · ${pct}%`;
+        },
+      },
+      legend: mini
+        ? { type: "scroll", bottom: 0, icon: "circle", itemWidth: 8, itemHeight: 8,
+            textStyle: { color: "#556662", fontSize: 10.5 }, pageIconSize: 10, pageTextStyle: { fontSize: 10 } }
+        : { show: false },
+      series: [
+        {
+          type: "pie",
+          radius: mini ? ["40%", "64%"] : ["42%", "70%"],
+          center: ["50%", mini ? "43%" : "47%"],
+          avoidLabelOverlap: true,
+          itemStyle: { borderColor: "#ffffff", borderWidth: 2, borderRadius: 5 },
+          label: mini
+            ? { show: false }
+            : { show: true, color: "#3a4b47", fontSize: 11.5, lineHeight: 15,
+                formatter: (p) => `${p.name}\n${p.percent.toFixed(1)}%` },
+          labelLine: mini ? { show: false } : { length: 12, length2: 10, lineStyle: { color: "#9aa9a5" } },
+          emphasis: { scale: true, scaleSize: 4, label: { fontWeight: 700 } },
+          data: pairs.map(([name, value]) => ({
+            name, value,
+            itemStyle: { color: colorFor(state.dim, name) },
+          })),
+        },
+      ],
+    };
+  }
+
+  // ---------- 控制条 ----------
+  function buildControls() {
+    const tabs = $("#dim-tabs");
+    tabs.innerHTML = "";
+    for (const dim of DIMS) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dim-tab" + (dim.key === state.dim ? " active" : "");
+      btn.textContent = dim.label;
+      btn.addEventListener("click", () => {
+        state.dim = dim.key;
+        $$(".dim-tab", tabs).forEach((b) => b.classList.toggle("active", b === btn));
+        renderAll();
+      });
+      tabs.appendChild(btn);
+    }
+    const sel = $("#source-select");
+    for (const s of DATA.sources) {
+      const o = document.createElement("option");
+      o.value = s.key;
+      o.textContent = `${s.name}（${fmt(s.count)}）`;
+      sel.appendChild(o);
+    }
+    sel.addEventListener("change", () => {
+      state.source = sel.value;
+      renderHero();
+    });
+  }
+
+  // ---------- 主饼图 + 排行 + 数据表 ----------
+  let heroChart;
+  function renderHero() {
+    const pairs = pairsFor(state.source, state.dim);
+    const total = totalFor(state.source);
+    if (!heroChart) heroChart = echarts.init($("#hero-pie"), null, { renderer: "svg" });
+    heroChart.setOption(pieOption(pairs, state.dim, false), true);
+
+    $("#hero-title").textContent =
+      (state.source === "all" ? "全部来源" : DATA.sources.find((s) => s.key === state.source).name)
+      + " · " + DIMS.find((d) => d.key === state.dim).label;
+    $("#hero-sub").textContent = `共 ${fmt(total)} 条 JD；饼图按该维度的数量取前 7 项，其余并入「其他」。`;
+
+    const max = pairs.reduce((a, [, v]) => Math.max(a, v), 0) || 1;
+    $("#rank-list").innerHTML = pairs.map(([name, value]) => {
+      const pct = total ? (value / total) * 100 : 0;
+      const color = colorFor(state.dim, name);
+      return `<li>
+        <span class="rank-name"><i style="background:${color}"></i>${name}</span>
+        <span class="rank-bar"><b style="width:${(value / max) * 100}%;background:${color}"></b></span>
+        <span class="rank-val"><b>${fmt(value)}</b><small>${pct.toFixed(1)}%</small></span>
+      </li>`;
+    }).join("");
+
+    $("#data-table").innerHTML =
+      "<thead><tr><th>项</th><th>JD 数</th><th>占比</th></tr></thead><tbody>"
+      + pairs.map(([name, value]) => {
+        const pct = total ? ((value / total) * 100).toFixed(2) : "0.00";
+        return `<tr><td>${name}</td><td>${fmt(value)}</td><td>${pct}%</td></tr>`;
+      }).join("") + "</tbody>";
+  }
+
+  // ---------- 12 个来源小饼图 ----------
+  function buildMinis() {
+    const grid = $("#mini-grid");
+    grid.innerHTML = "";
+    for (const s of DATA.sources) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "mini-card";
+      card.dataset.key = s.key;
+      card.innerHTML =
+        `<span class="mini-head"><b>${s.name}</b><em>${fmt(s.count)} 条 · ${s.snapshot}</em></span>`
+        + `<span class="mini-chart" id="mini-${s.key}"></span>`;
+      card.addEventListener("click", () => {
+        state.source = s.key;
+        $("#source-select").value = s.key;
+        renderHero();
+        $("#detail").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      grid.appendChild(card);
+      const chart = echarts.init($(`#mini-${s.key}`, card), null, { renderer: "svg" });
+      charts.set(s.key, chart);
+    }
+  }
+  function renderMinis() {
+    for (const s of DATA.sources) {
+      const chart = charts.get(s.key);
+      if (chart) chart.setOption(pieOption(s.dims[state.dim] || [], state.dim, true), true);
+    }
+  }
+
+  // ---------- 月份趋势（正确的时间序列形式：单序列柱状） ----------
+  let trendChart;
+  function renderTrend() {
+    const months = DATA.trend.months;
+    trendChart = echarts.init($("#trend-chart"), null, { renderer: "svg" });
+    trendChart.setOption({
+      tooltip: { trigger: "axis", axisPointer: { type: "shadow" },
+        backgroundColor: "rgba(13,38,33,.94)", borderWidth: 0,
+        textStyle: { color: "#f2fbf7", fontSize: 12 },
+        formatter: (ps) => `${ps[0].name}<br/><b>${fmt(ps[0].value)}</b> 条在招 JD 标注该月` },
+      grid: { left: 52, right: 18, top: 24, bottom: 56 },
+      xAxis: { type: "category", data: months.map(([m]) => m),
+        axisLine: { lineStyle: { color: "#c2c2c2" } }, axisTick: { show: false },
+        axisLabel: { color: "#666666", fontSize: 10.5, rotate: 42 } },
+      yAxis: { type: "value", splitLine: { lineStyle: { color: "#e7e7e7" } },
+        axisLabel: { color: "#666666", fontSize: 11, formatter: (v) => (v >= 1000 ? (v / 1000) + "k" : v) } },
+      series: [{
+        type: "bar", data: months.map(([, v]) => v), barMaxWidth: 30,
+        itemStyle: { color: "#257de0", borderRadius: [5, 5, 0, 0] },
+        emphasis: { itemStyle: { color: "#1b64be" } },
+      }],
+    });
+  }
+
+  function renderAll() {
+    renderHero();
+    renderMinis();
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    buildControls();
+    buildMinis();
+    renderTrend();
+    renderAll();
+    window.addEventListener("resize", () => {
+      if (heroChart) heroChart.resize();
+      if (trendChart) trendChart.resize();
+      charts.forEach((c) => c.resize());
+    });
+  });
+})();
+</script>
+</body>
+</html>
