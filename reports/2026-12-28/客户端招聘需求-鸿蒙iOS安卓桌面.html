@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客户端招聘需求 · 鸿蒙 / iOS / 安卓 / 桌面端 · 2026-12-28</title>
+<script defer src="../assets/echarts-6.0.0/echarts.min.js"></script>
+<style>
+:root{--ink:#14202b;--soft:#3d4c5c;--muted:#6b7885;--line:#e3e9ef;--canvas:#f4f7fb;--paper:#fff;--indigo:#3b5bdb;}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 420px at 92% -8%,rgba(59,91,219,.14),transparent 70%),var(--canvas);
+color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;font-size:15px}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 24px 64px}
+a.back{color:var(--indigo);text-decoration:none;font-weight:600;font-size:.92rem}
+.hero{background:linear-gradient(132deg,#101d33 0%,#24408a 50%,#3b5bdb 100%);color:#f1f5ff;border-radius:26px;padding:clamp(28px,4vw,46px);margin-top:14px;box-shadow:0 26px 60px -34px rgba(20,40,110,.85)}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:#d8e4ff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:5px 13px;border-radius:999px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#8fb0ff}
+.hero h1{margin:14px 0 8px;font-size:clamp(26px,4vw,44px);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+.hero p{margin:0;color:#dce7ff;max-width:80ch}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.kpis div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:15px 18px}
+.kpis strong{display:block;font-size:clamp(22px,3vw,34px);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpis span{display:block;margin-top:6px;font-size:12.5px;opacity:.9}
+h2.sec{margin:36px 0 6px;font-size:1.42rem;letter-spacing:-.01em}
+p.sec-sub{margin:0 0 18px;color:var(--muted);font-size:.92rem;max-width:82ch}
+.findings{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.finding{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--indigo);border-radius:16px;padding:17px 19px;box-shadow:0 16px 38px -28px rgba(20,40,110,.5)}
+.finding:nth-child(2){border-top-color:#ec4647}.finding:nth-child(3){border-top-color:#00b894}
+.finding b.big{display:block;font-size:1.45rem;color:var(--indigo);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.finding:nth-child(2) b.big{color:#ec4647}.finding:nth-child(3) b.big{color:#00a383}
+.finding h3{margin:0 0 5px;font-size:1rem}
+.finding p{margin:0;font-size:.88rem;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px rgba(20,40,110,.05),0 16px 38px -28px rgba(20,40,110,.45);padding:18px 20px}
+.card h3{margin:0 0 8px;font-size:1.04rem}
+.cap{margin:0 0 10px;font-size:.82rem;color:var(--muted)}
+.chart{width:100%;height:320px}
+.table-wrap{overflow-x:auto;border:1px solid #dce4ee;border-radius:14px;background:#fff;box-shadow:0 8px 24px -20px rgba(20,40,110,.5);margin:6px 0 8px}
+table.std{width:100%;border-collapse:collapse;font-size:13.5px}
+table.std thead th{background:#eef3fc;color:#263a63;font-weight:700;font-size:12.5px;text-align:left;padding:12px 14px;border-bottom:2px solid #d6e0f2;white-space:nowrap;position:sticky;top:0}
+table.std tbody td{padding:10px 14px;border-bottom:1px solid #eef2f7;vertical-align:middle}
+table.std tbody tr:nth-child(even){background:#fafcff}
+table.std tbody tr:hover{background:#f2f6ff}
+table.std tbody tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.strong{font-weight:650;color:#101d33;white-space:nowrap}
+.muted{color:var(--muted)}.small{font-size:12px;font-weight:400}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px}
+.bar-cell{display:flex;align-items:center;gap:10px;min-width:200px}
+.bar{flex:1;height:8px;background:#e9eef7;border-radius:99px;overflow:hidden;min-width:100px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2b53c8,#6f95ff)}
+.bar-pct{font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums;min-width:48px;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{font-size:13px;background:#f1f5ff;border:1px solid #d8e2f7;border-radius:999px;padding:5px 13px;color:var(--soft)}
+.chip b{color:var(--indigo);font-variant-numeric:tabular-nums}
+.track-tag{font-size:12px;font-weight:700;white-space:nowrap}
+.ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ex-card h3{display:flex;align-items:center;gap:4px}
+.job-list{list-style:none;margin:6px 0 0;padding:0}
+.job-list li{padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px;line-height:1.55}
+.job-list li:last-child{border-bottom:none}
+.job-list a{color:var(--ink);text-decoration:none;font-weight:600}
+.job-list a:hover{color:var(--indigo);text-decoration:underline}
+.ai-tag{font-style:normal;font-size:10.5px;font-weight:800;color:#fff;background:linear-gradient(90deg,#257de0,#00b894);border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.note{font-size:.84rem;color:var(--muted);margin-top:10px}
+footer{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--indigo);text-decoration:none}
+@media(max-width:980px){.grid2,.grid3,.findings,.kpis,.ex-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid2,.grid3,.findings,.kpis,.ex-grid{grid-template-columns:1fr}.hero h1{font-size:25px}}
+</style></head>
+<body><div class="wrap">
+<a class="back" href="../../index.html">← 招聘分析首页</a>
+<header class="hero">
+  <span class="eyebrow">客户端招聘需求 · 鸿蒙 / iOS / 安卓 / 桌面端 · 2026-12-28</span>
+  <h1>客户端开发还有多少岗位？鸿蒙、iOS、安卓、桌面端一次看清</h1>
+  <p>从 12 家大厂 <strong style="color:#fff">30,768</strong> 条 JD 中，按「平台/客户端名词 + 研发岗」精确识别出 <strong style="color:#fff">664</strong> 个客户端研发岗位（排除产品/运营/客服、服务端/后端等误匹配），其中 <strong style="color:#fff">43</strong> 个岗位标题本身就是大模型 / Agent / 端侧 AI 方向——这是移动开发转型最直接的卡位池。</p>
+  <div class="kpis">
+    <div><strong>664</strong><span>客户端研发岗位</span></div>
+    <div><strong>29</strong><span>鸿蒙 / HarmonyOS 主方向</span></div>
+    <div><strong>96</strong><span>iOS 主方向</span></div>
+    <div><strong>197</strong><span>安卓主方向（另有桌面 54）</span></div>
+  </div>
+</header>
+
+<h2 class="sec">一、核心结果</h2>
+<section class="findings">
+  <div class="finding"><b class="big">安卓基本盘最大</b><h3>Android 岗位数量领先</h3><p>精确口径下安卓/Android 是客户端第一大平台，叠加 Kotlin/NDK/音视频等生态技能；字节（移动 OS/剪映/TikTok）、小米（手机/汽车）需求最集中。</p></div>
+  <div class="finding"><b class="big">鸿蒙是增量亮点</b><h3>鸿蒙岗位少但增速与战略权重高</h3><p>纯鸿蒙主方向岗位目前为数十个量级，但出现「Android / 鸿蒙」双修、ArkTS、原生鸿蒙 OS 相关岗（月之暗面等也在招），属于竞争小、政策与生态推动的增量窗口。</p></div>
+  <div class="finding"><b class="big">43 个 AI 交叉岗</b><h3>客户端 × 大模型是转型卡位</h3><p>百度 PC+Mobile 端、月暗 Kimi 桌面端与 Android/鸿蒙、美团 AI Coding 移动端、字节移动 OS Agent/大模型客户端——客户端工程师正被 AI 应用与端侧智能重新需要。</p></div>
+</section>
+
+<h2 class="sec">二、平台分布饼图</h2>
+<p class="sec-sub">左：客户端研发岗的主方向（排他归类）；中：全部 30,768 条 JD 中的平台生态技能提及（需求广度，多标签）；右：客户端岗位的公司分布。</p>
+<section class="grid3">
+  <div class="card"><h3>客户端岗位主方向</h3><p class="cap">664 个精确客户端研发岗</p><div id="chart-track" class="chart"></div></div>
+  <div class="card"><h3>平台技能需求提及（全样本）</h3><p class="cap">标题+正文多标签计数</p><div id="chart-mention" class="chart"></div></div>
+  <div class="card"><h3>客户端岗位 · 公司分布</h3><p class="cap">按客户端研发岗数量</p><div id="chart-company" class="chart"></div></div>
+</section>
+
+<h2 class="sec">三、平台需求总表（规范表格）</h2>
+<p class="sec-sub">「主方向岗位」按标题/优先级排他归类；「客户端岗中提及」为这些岗位正文里出现该平台信号的数量（多标签，如 Android+鸿蒙双修）；「全样本技能提及」是全部 JD 中的平台生态广度，末列是占 30,768 条的比例条。</p>
+<div class="table-wrap"><table class="std">
+<thead><tr><th>平台 / 方向</th><th class="num">主方向岗位</th><th class="num">客户端岗中提及</th><th class="num">全样本技能提及</th><th>占全部 JD</th></tr></thead>
+<tbody><tr>
+          <td class='strong'><span class='dot' style='background:#ec4647'></span>鸿蒙/HarmonyOS</td>
+          <td class='num'><b>29</b></td>
+          <td class='num'>36</td>
+          <td class='num'>79</td>
+          <td class='bar-cell'><div class='bar'><i style='width:7.4%'></i></div>
+          <span class='bar-pct'>0.3%</span></td></tr><tr>
+          <td class='strong'><span class='dot' style='background:#0ea5e9'></span>iOS</td>
+          <td class='num'><b>96</b></td>
+          <td class='num'>150</td>
+          <td class='num'>381</td>
+          <td class='bar-cell'><div class='bar'><i style='width:35.6%'></i></div>
+          <span class='bar-pct'>1.2%</span></td></tr><tr>
+          <td class='strong'><span class='dot' style='background:#257de0'></span>安卓/Android</td>
+          <td class='num'><b>197</b></td>
+          <td class='num'>314</td>
+          <td class='num'>767</td>
+          <td class='bar-cell'><div class='bar'><i style='width:71.6%'></i></div>
+          <span class='bar-pct'>2.5%</span></td></tr><tr>
+          <td class='strong'><span class='dot' style='background:#6a4ce2'></span>桌面端(Win/Mac/Linux)</td>
+          <td class='num'><b>54</b></td>
+          <td class='num'>99</td>
+          <td class='num'>321</td>
+          <td class='bar-cell'><div class='bar'><i style='width:30.0%'></i></div>
+          <span class='bar-pct'>1.0%</span></td></tr><tr>
+          <td class='strong'><span class='dot' style='background:#00b894'></span>跨端(Flutter/RN/小程序)</td>
+          <td class='num'><b>62</b></td>
+          <td class='num'>213</td>
+          <td class='num'>689</td>
+          <td class='bar-cell'><div class='bar'><i style='width:64.3%'></i></div>
+          <span class='bar-pct'>2.2%</span></td></tr><tr>
+          <td class='strong'><span class='dot' style='background:#f47230'></span>游戏客户端</td>
+          <td class='num'><b>107</b></td>
+          <td class='num'>125</td>
+          <td class='num'>1,071</td>
+          <td class='bar-cell'><div class='bar'><i style='width:100.0%'></i></div>
+          <span class='bar-pct'>3.5%</span></td></tr><tr><td class='strong'><span class='dot' style='background:#94a3b8'></span>通用客户端/移动</td><td class='num'><b>119</b></td><td class='num muted'>—</td><td class='num muted'>—</td><td><span class='muted small'>标题仅写「客户端/移动端」，未注明具体平台</span></td></tr></tbody></table></div>
+
+<h2 class="sec">四、公司 × 平台需求矩阵</h2>
+<p class="sec-sub">数字为该公司客户端研发岗正文中提到对应平台的岗位数（多标签）；· 表示本期未见。</p>
+<div class="table-wrap"><table class="std">
+<thead><tr><th>公司</th><th class="num">客户端岗</th><th class='num'>鸿蒙</th><th class='num'>iOS</th><th class='num'>安卓</th><th class='num'>桌面端</th><th class='num'>跨端</th><th class='num'>游戏客户端</th></tr></thead>
+<tbody><tr><td class='strong'>字节跳动</td><td class='num'><b>312</b></td><td class='num'>19</td><td class='num'>86</td><td class='num'>184</td><td class='num'>45</td><td class='num'>107</td><td class='num'>11</td></tr><tr><td class='strong'>腾讯</td><td class='num'><b>87</b></td><td class='num'>2</td><td class='num'>4</td><td class='num'>7</td><td class='num'>17</td><td class='num'>16</td><td class='num'>38</td></tr><tr><td class='strong'>网易</td><td class='num'><b>86</b></td><td class='num'>·</td><td class='num'>16</td><td class='num'>18</td><td class='num'>7</td><td class='num'>9</td><td class='num'>66</td></tr><tr><td class='strong'>百度</td><td class='num'><b>79</b></td><td class='num'>7</td><td class='num'>21</td><td class='num'>38</td><td class='num'>13</td><td class='num'>42</td><td class='num'>·</td></tr><tr><td class='strong'>小米</td><td class='num'><b>43</b></td><td class='num'>·</td><td class='num'>3</td><td class='num'>35</td><td class='num'>6</td><td class='num'>11</td><td class='num'>·</td></tr><tr><td class='strong'>阿里巴巴</td><td class='num'><b>30</b></td><td class='num'>6</td><td class='num'>15</td><td class='num'>18</td><td class='num'>7</td><td class='num'>18</td><td class='num'>5</td></tr><tr><td class='strong'>快手</td><td class='num'><b>17</b></td><td class='num'>·</td><td class='num'>1</td><td class='num'>7</td><td class='num'>2</td><td class='num'>5</td><td class='num'>5</td></tr><tr><td class='strong'>美团</td><td class='num'><b>4</b></td><td class='num'>1</td><td class='num'>2</td><td class='num'>3</td><td class='num'>·</td><td class='num'>1</td><td class='num'>·</td></tr><tr><td class='strong'>月之暗面</td><td class='num'><b>3</b></td><td class='num'>1</td><td class='num'>·</td><td class='num'>1</td><td class='num'>1</td><td class='num'>2</td><td class='num'>·</td></tr><tr><td class='strong'>京东</td><td class='num'><b>1</b></td><td class='num'>·</td><td class='num'>1</td><td class='num'>1</td><td class='num'>·</td><td class='num'>·</td><td class='num'>·</td></tr><tr><td class='strong'>MiniMax</td><td class='num'><b>1</b></td><td class='num'>·</td><td class='num'>·</td><td class='num'>1</td><td class='num'>·</td><td class='num'>1</td><td class='num'>·</td></tr><tr><td class='strong'>拼多多</td><td class='num'><b>1</b></td><td class='num'>·</td><td class='num'>1</td><td class='num'>1</td><td class='num'>1</td><td class='num'>1</td><td class='num'>·</td></tr></tbody></table></div>
+
+<h2 class="sec">五、客户端 × AI 的真实在招岗位</h2>
+<p class="sec-sub">从 <strong>43</strong> 个标题即 AI / 大模型 / Agent / 端侧方向的客户端岗中选出的代表（点击直达官网），覆盖端侧大模型、AI 应用、AI Coding、桌面 AI 助手等转型方向。</p>
+<div class="table-wrap"><table class="std" style="min-width:760px">
+<thead><tr><th>公司</th><th>岗位</th><th>主方向</th><th>城市</th></tr></thead>
+<tbody><tr><td class='strong'>字节跳动</td><td><a href='https://jobs.bytedance.com/experienced/position/7622953967484356917/detail' target='_blank' rel='noopener'>高级Android开发工程师-AI Music</a></td><td><span class='track-tag' style='color:#257de0'>安卓/Android</span></td><td class='muted'>上海</td></tr><tr><td class='strong'>字节跳动</td><td><a href='https://jobs.bytedance.com/experienced/position/7543098455054010642/detail' target='_blank' rel='noopener'>AI应用Android开发工程师 - 移动OS</a></td><td><span class='track-tag' style='color:#257de0'>安卓/Android</span></td><td class='muted'>上海</td></tr><tr><td class='strong'>字节跳动</td><td><a href='https://jobs.bytedance.com/experienced/position/7629295788983994677/detail' target='_blank' rel='noopener'>客户端资深研发工程师（大模型AI方向）-TikTok搜索(北京/上海)</a></td><td><span class='track-tag' style='color:#0ea5e9'>iOS</span></td><td class='muted'>北京</td></tr><tr><td class='strong'>字节跳动</td><td><a href='https://jobs.bytedance.com/experienced/position/7443719117657377031/detail' target='_blank' rel='noopener'>前端开发工程师（AI应用开发方向）-Dev Infra</a></td><td><span class='track-tag' style='color:#94a3b8'>通用客户端/移动</span></td><td class='muted'>深圳</td></tr><tr><td class='strong'>字节跳动</td><td><a href='https://jobs.bytedance.com/experienced/position/7706072815013464325/detail' target='_blank' rel='noopener'>游戏客户端开发（不问凡尘） - AIGC</a></td><td><span class='track-tag' style='color:#f47230'>游戏客户端</span></td><td class='muted'>杭州</td></tr><tr><td class='strong'>字节跳动</td><td><a href='https://jobs.bytedance.com/experienced/position/7623353309626484997/detail' target='_blank' rel='noopener'>AI Agent客户端研发工程师（抖音AI创作） - 抖音研发</a></td><td><span class='track-tag' style='color:#0ea5e9'>iOS</span></td><td class='muted'>北京</td></tr><tr><td class='strong'>字节跳动</td><td><a href='https://jobs.bytedance.com/experienced/position/7085632275303893255/detail' target='_blank' rel='noopener'>AI Agent前端开发工程师-开发者服务</a></td><td><span class='track-tag' style='color:#6a4ce2'>桌面端</span></td><td class='muted'>广州</td></tr><tr><td class='strong'>字节跳动</td><td><a href='https://jobs.bytedance.com/experienced/position/6999981460782598413/detail' target='_blank' rel='noopener'>高级前端开发工程师-AI应用与创新</a></td><td><span class='track-tag' style='color:#00b894'>跨端</span></td><td class='muted'>深圳</td></tr><tr><td class='strong'>字节跳动</td><td><a href='https://jobs.bytedance.com/experienced/position/6942392959539235109/detail' target='_blank' rel='noopener'>AI Agent前端开发工程师-开发者服务</a></td><td><span class='track-tag' style='color:#6a4ce2'>桌面端</span></td><td class='muted'>杭州</td></tr><tr><td class='strong'>字节跳动</td><td><a href='https://jobs.bytedance.com/experienced/position/7503454381487900936/detail' target='_blank' rel='noopener'>前端开发工程师-抖音AI应用工具</a></td><td><span class='track-tag' style='color:#94a3b8'>通用客户端/移动</span></td><td class='muted'>深圳</td></tr><tr><td class='strong'>字节跳动</td><td><a href='https://jobs.bytedance.com/experienced/position/7644478185666038069/detail' target='_blank' rel='noopener'>AI Agent开发工程师（Android方向）-TikTok用户增长</a></td><td><span class='track-tag' style='color:#257de0'>安卓/Android</span></td><td class='muted'>上海</td></tr><tr><td class='strong'>字节跳动</td><td><a href='https://jobs.bytedance.com/experienced/position/6704578984681670925/detail' target='_blank' rel='noopener'>AI应用前端开发工程师-抖音</a></td><td><span class='track-tag' style='color:#94a3b8'>通用客户端/移动</span></td><td class='muted'>北京</td></tr><tr><td class='strong'>字节跳动</td><td><a href='https://jobs.bytedance.com/experienced/position/7550971282021320968/detail' target='_blank' rel='noopener'>AI Agent前端开发工程师 - Seed 产品研发</a></td><td><span class='track-tag' style='color:#6a4ce2'>桌面端</span></td><td class='muted'>北京/杭州</td></tr><tr><td class='strong'>字节跳动</td><td><a href='https://jobs.bytedance.com/experienced/position/7630810408144587061/detail' target='_blank' rel='noopener'>前端开发工程师（货架AI应用方向）-产品研发和工程架构</a></td><td><span class='track-tag' style='color:#94a3b8'>通用客户端/移动</span></td><td class='muted'>杭州</td></tr></tbody></table></div>
+
+<h2 class="sec">六、分平台代表职位</h2>
+<section class="ex-grid"><div class='card ex-card'><h3><span class='dot' style='background:#257de0'></span>安卓/Android <span class='muted small'>197 岗 · 代表职位</span></h3><ul class='job-list'><li><a href='https://jobs.bytedance.com/experienced/position/7440048475281180946/detail' target='_blank' rel='noopener'>字节跳动 · Android高级开发工程师-移动OS（北京/深圳）</a><span class='muted'> 北京</span></li><li><a href='https://jobs.bytedance.com/experienced/position/7127255924070861070/detail' target='_blank' rel='noopener'>字节跳动 · Android研发工程师（基础技术方向）-剪映（深圳）</a><span class='muted'> 深圳</span></li><li><a href='https://jobs.bytedance.com/experienced/position/7126850907816102151/detail' target='_blank' rel='noopener'>字节跳动 · Android开发工程师-TikTok生活服务</a><span class='muted'> 上海</span></li><li><a href='https://jobs.bytedance.com/experienced/position/7156534872059480334/detail' target='_blank' rel='noopener'>字节跳动 · Android资深研发工程师-TikTok社交</a><span class='muted'> 上海</span></li><li><a href='https://jobs.bytedance.com/experienced/position/7164347076094986504/detail' target='_blank' rel='noopener'>字节跳动 · Android开发（高级）工程师 -汽水音乐</a><span class='muted'> 上海</span></li></ul></div><div class='card ex-card'><h3><span class='dot' style='background:#00b894'></span>跨端(Flutter/RN/小程序) <span class='muted small'>62 岗 · 代表职位</span></h3><ul class='job-list'><li><a href='https://jobs.bytedance.com/experienced/position/7306431498819242249/detail' target='_blank' rel='noopener'>字节跳动 · 前端开发工程师-TikTok生活服务</a><span class='muted'> 上海</span></li><li><a href='https://jobs.bytedance.com/experienced/position/7306437933854198066/detail' target='_blank' rel='noopener'>字节跳动 · 前端开发工程师-TikTok生活服务</a><span class='muted'> 北京</span></li><li><a href='https://jobs.bytedance.com/experienced/position/7520217089988462856/detail' target='_blank' rel='noopener'>字节跳动 · 高级前端开发工程师-TikTok（上海/杭州）</a><span class='muted'> 上海</span></li><li><a href='https://jobs.bytedance.com/experienced/position/7478955370721364231/detail' target='_blank' rel='noopener'>字节跳动 · 客户端引擎技术专家-抖音</a><span class='muted'> 上海</span></li><li><a href='https://jobs.bytedance.com/experienced/position/6935327562403137823/detail' target='_blank' rel='noopener'>字节跳动 · 高级前端开发工程师-即梦AI（深圳/广州/北京）</a><span class='muted'> 深圳</span></li></ul></div><div class='card ex-card'><h3><span class='dot' style='background:#ec4647'></span>鸿蒙/HarmonyOS <span class='muted small'>29 岗 · 代表职位</span></h3><ul class='job-list'><li><a href='https://jobs.bytedance.com/experienced/position/7695749131931814197/detail' target='_blank' rel='noopener'>字节跳动 · 大前端开发工程师 - Seed 产品研发</a><span class='muted'> 上海</span></li><li><a href='https://jobs.bytedance.com/experienced/position/7300815588849944859/detail' target='_blank' rel='noopener'>字节跳动 · 客户端研发工程师-抖音研发</a><span class='muted'> 杭州</span></li><li><a href='https://jobs.bytedance.com/experienced/position/7313770106563512626/detail' target='_blank' rel='noopener'>字节跳动 · 资深安全研发工程师（客户端方向） - 安全与风控</a><span class='muted'> 北京/杭州</span></li><li><a href='https://jobs.bytedance.com/experienced/position/7713842026706045189/detail' target='_blank' rel='noopener'>字节跳动 · 鸿蒙/安卓/iOS客户端开发工程师（抖音相机） - 抖音研发</a><span class='muted'> 北京/杭州</span></li><li><a href='https://jobs.bytedance.com/experienced/position/7644028935898663173/detail' target='_blank' rel='noopener'>字节跳动 · 大前端开发工程师-番茄小说/红果短剧</a><span class='muted'> 广州</span></li></ul></div><div class='card ex-card'><h3><span class='dot' style='background:#0ea5e9'></span>iOS <span class='muted small'>96 岗 · 代表职位</span></h3><ul class='job-list'><li><a href='https://jobs.bytedance.com/experienced/position/7647527261022046517/detail' target='_blank' rel='noopener'>字节跳动 · TikTok客户端研发工程师-开放平台</a><span class='muted'> 上海</span></li><li><a href='https://jobs.bytedance.com/experienced/position/7629295788983994677/detail' target='_blank' rel='noopener'>字节跳动 · 客户端资深研发工程师（大模型AI方向）-TikTok搜索(北京/上海)</a><span class='muted'> 北京</span><em class=ai-tag>AI</em></li><li><a href='https://jobs.bytedance.com/experienced/position/7600308485550115077/detail' target='_blank' rel='noopener'>字节跳动 · 客户端研发工程师-抖音商城APP</a><span class='muted'> 杭州</span></li><li><a href='https://jobs.bytedance.com/experienced/position/7623353309626484997/detail' target='_blank' rel='noopener'>字节跳动 · AI Agent客户端研发工程师（抖音AI创作） - 抖音研发</a><span class='muted'> 北京</span><em class=ai-tag>AI</em></li><li><a href='https://jobs.bytedance.com/experienced/position/7628067504472803589/detail' target='_blank' rel='noopener'>字节跳动 · iOS客户端研发工程师-豆包</a><span class='muted'> 北京</span></li></ul></div><div class='card ex-card'><h3><span class='dot' style='background:#f47230'></span>游戏客户端 <span class='muted small'>107 岗 · 代表职位</span></h3><ul class='job-list'><li><a href='https://jobs.bytedance.com/experienced/position/7670762086656264453/detail' target='_blank' rel='noopener'>字节跳动 · 游戏客户端开发工程师（代号对决） - Bluesea Studio</a><span class='muted'> 北京</span></li><li><a href='https://jobs.bytedance.com/experienced/position/7711933638699927813/detail' target='_blank' rel='noopener'>字节跳动 · 资深游戏客户端开发（CCG卡牌） - ZERO36工作室</a><span class='muted'> 上海</span></li><li><a href='https://jobs.bytedance.com/experienced/position/7706072815013464325/detail' target='_blank' rel='noopener'>字节跳动 · 游戏客户端开发（不问凡尘） - AIGC</a><span class='muted'> 杭州</span><em class=ai-tag>AI</em></li><li><a href='https://jobs.bytedance.com/experienced/position/7412954309808097562/detail' target='_blank' rel='noopener'>字节跳动 · Unity客户端开发工程师-抖音直播（北京/上海/深圳）</a><span class='muted'> 深圳</span></li><li><a href='https://jobs.bytedance.com/experienced/position/7429641899558537498/detail' target='_blank' rel='noopener'>字节跳动 · UE5客户端开发工程师</a><span class='muted'> 深圳</span></li></ul></div><div class='card ex-card'><h3><span class='dot' style='background:#6a4ce2'></span>桌面端(Win/Mac/Linux) <span class='muted small'>54 岗 · 代表职位</span></h3><ul class='job-list'><li><a href='https://jobs.bytedance.com/experienced/position/7345680727906617627/detail' target='_blank' rel='noopener'>字节跳动 · Windows客户端研发 - 飞连</a><span class='muted'> 北京/杭州</span></li><li><a href='https://jobs.bytedance.com/experienced/position/7361336122171738418/detail' target='_blank' rel='noopener'>字节跳动 · 客户端MacOS研发 - 飞连</a><span class='muted'> 北京/杭州</span></li><li><a href='https://jobs.bytedance.com/experienced/position/7085632275303893255/detail' target='_blank' rel='noopener'>字节跳动 · AI Agent前端开发工程师-开发者服务</a><span class='muted'> 广州</span><em class=ai-tag>AI</em></li><li><a href='https://jobs.bytedance.com/experienced/position/7652282721662765317/detail' target='_blank' rel='noopener'>字节跳动 · 桌面端Agent Sandbox研发工程师/专家 - Seed 桌面OS</a><span class='muted'> 北京/杭州</span></li><li><a href='https://jobs.bytedance.com/experienced/position/7684216941162924341/detail' target='_blank' rel='noopener'>字节跳动 · C++开发工程师 - Seed 桌面OS</a><span class='muted'> 上海/杭州</span></li></ul></div><div class='card ex-card'><h3><span class='dot' style='background:#94a3b8'></span>通用客户端/移动 <span class='muted small'>119 岗 · 代表职位</span></h3><ul class='job-list'><li><a href='https://jobs.bytedance.com/experienced/position/7343407121956686117/detail' target='_blank' rel='noopener'>字节跳动 · 前端开发工程师-广告</a><span class='muted'> 杭州</span></li><li><a href='https://jobs.bytedance.com/experienced/position/7443719117657377031/detail' target='_blank' rel='noopener'>字节跳动 · 前端开发工程师（AI应用开发方向）-Dev Infra</a><span class='muted'> 深圳</span><em class=ai-tag>AI</em></li><li><a href='https://jobs.bytedance.com/experienced/position/7239621386574137658/detail' target='_blank' rel='noopener'>字节跳动 · 前端开发工程师/专家-火山引擎</a><span class='muted'> 北京</span></li><li><a href='https://jobs.bytedance.com/experienced/position/7306122884597401882/detail' target='_blank' rel='noopener'>字节跳动 · 前端开发工程师-激励平台</a><span class='muted'> 深圳</span></li><li><a href='https://jobs.bytedance.com/experienced/position/7298701827012069642/detail' target='_blank' rel='noopener'>字节跳动 · 高级前端开发工程师-抖音游戏</a><span class='muted'> 广州</span></li></ul></div></section>
+
+<h2 class="sec">七、客户端岗位城市 TOP 10</h2>
+<div class="chips"><span class='chip'><b>247</b> 北京</span><span class='chip'><b>155</b> 深圳</span><span class='chip'><b>111</b> 上海</span><span class='chip'><b>81</b> 杭州</span><span class='chip'><b>32</b> 广州</span><span class='chip'><b>19</b> 南京</span><span class='chip'><b>8</b> 成都</span><span class='chip'><b>7</b> 武汉</span><span class='chip'><b>1</b> 苏州</span><span class='chip'><b>1</b> 西安</span></div>
+
+<p class="note">口径：2026-12-28 快照，样本为 12 家大厂公开 JD；客户端研发岗经「平台/客户端名词 + 研发词」双条件精确识别并排除产品/运营/客服等误匹配；平台技能为标题+正文的词典多标签匹配，代表要求/提及。完整复算数据见同目录 <a href="client-roles.json">client-roles.json</a>；移动开发转型大模型的技能缺口见 <a href="移动开发转型大模型-分析结果.html">转型专项报告</a>，全量趋势见 <a href="招聘技术与需求趋势-分析结果.html">技术与需求趋势结果</a>。</p>
+
+<footer><span>客户端招聘需求（鸿蒙/iOS/安卓/桌面）· 2026-12-28</span><span>12 来源 · 30,768 JD · ECharts 离线渲染</span></footer>
+</div>
+
+<script id="client-data" type="application/json">{"track":[{"name":"安卓/Android","value":197,"itemStyle":{"color":"#257de0"}},{"name":"通用客户端/移动","value":119,"itemStyle":{"color":"#94a3b8"}},{"name":"游戏客户端","value":107,"itemStyle":{"color":"#f47230"}},{"name":"iOS","value":96,"itemStyle":{"color":"#0ea5e9"}},{"name":"跨端(Flutter/RN/小程序)","value":62,"itemStyle":{"color":"#00b894"}},{"name":"桌面端(Win/Mac/Linux)","value":54,"itemStyle":{"color":"#6a4ce2"}},{"name":"鸿蒙/HarmonyOS","value":29,"itemStyle":{"color":"#ec4647"}}],"mention":[{"name":"游戏客户端","value":1071,"itemStyle":{"color":"#f47230"}},{"name":"安卓/Android","value":767,"itemStyle":{"color":"#257de0"}},{"name":"跨端(Flutter/RN/小程序)","value":689,"itemStyle":{"color":"#00b894"}},{"name":"iOS","value":381,"itemStyle":{"color":"#0ea5e9"}},{"name":"桌面端(Win/Mac/Linux)","value":321,"itemStyle":{"color":"#6a4ce2"}},{"name":"鸿蒙/HarmonyOS","value":79,"itemStyle":{"color":"#ec4647"}}],"company":[{"name":"字节跳动","value":312,"itemStyle":{"color":"#94a3b8"}},{"name":"腾讯","value":87,"itemStyle":{"color":"#94a3b8"}},{"name":"网易","value":86,"itemStyle":{"color":"#94a3b8"}},{"name":"百度","value":79,"itemStyle":{"color":"#94a3b8"}},{"name":"小米","value":43,"itemStyle":{"color":"#94a3b8"}},{"name":"阿里巴巴","value":30,"itemStyle":{"color":"#94a3b8"}},{"name":"快手","value":17,"itemStyle":{"color":"#94a3b8"}},{"name":"美团","value":4,"itemStyle":{"color":"#94a3b8"}},{"name":"月之暗面","value":3,"itemStyle":{"color":"#94a3b8"}},{"name":"京东","value":1,"itemStyle":{"color":"#94a3b8"}},{"name":"MiniMax","value":1,"itemStyle":{"color":"#94a3b8"}},{"name":"拼多多","value":1,"itemStyle":{"color":"#94a3b8"}}],"city":[{"name":"北京","value":247,"itemStyle":{"color":"#94a3b8"}},{"name":"深圳","value":155,"itemStyle":{"color":"#94a3b8"}},{"name":"上海","value":111,"itemStyle":{"color":"#94a3b8"}},{"name":"杭州","value":81,"itemStyle":{"color":"#94a3b8"}},{"name":"广州","value":32,"itemStyle":{"color":"#94a3b8"}},{"name":"南京","value":19,"itemStyle":{"color":"#94a3b8"}},{"name":"成都","value":8,"itemStyle":{"color":"#94a3b8"}},{"name":"武汉","value":7,"itemStyle":{"color":"#94a3b8"}}]}</script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var D = JSON.parse(document.getElementById('client-data').textContent);
+  function donut(id, data) {
+    var c = echarts.init(document.getElementById(id), null, { renderer: 'svg' });
+    c.setOption({
+      tooltip: { trigger: 'item', textStyle: { fontSize: 12 },
+        formatter: function (p) { return p.name + '<br/><b>' + p.value.toLocaleString() + '</b> · ' + p.percent.toFixed(1) + '%'; } },
+      legend: { type: 'scroll', bottom: 0, icon: 'circle', itemWidth: 8, itemHeight: 8, textStyle: { fontSize: 10.5, color: '#556662' } },
+      series: [{ type: 'pie', radius: ['42%', '68%'], center: ['50%', '45%'],
+        itemStyle: { borderColor: '#fff', borderWidth: 2, borderRadius: 5 },
+        label: { fontSize: 11, color: '#334155', formatter: '{b}\n{d}%' }, labelLine: { length: 11, length2: 8 },
+        data: data }]
+    });
+    window.addEventListener('resize', function () { c.resize(); });
+  }
+  donut('chart-track', D.track); donut('chart-mention', D.mention); donut('chart-company', D.company);
+});
+</script>
+</body></html>

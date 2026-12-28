@@ -1,0 +1,926 @@
+{
+  "date": "2026-12-28",
+  "total_jd": 30768,
+  "client_eng": 664,
+  "ai_client": 43,
+  "tracks": [
+    [
+      "安卓/Android",
+      197
+    ],
+    [
+      "通用客户端/移动",
+      119
+    ],
+    [
+      "游戏客户端",
+      107
+    ],
+    [
+      "iOS",
+      96
+    ],
+    [
+      "跨端(Flutter/RN/小程序)",
+      62
+    ],
+    [
+      "桌面端(Win/Mac/Linux)",
+      54
+    ],
+    [
+      "鸿蒙/HarmonyOS",
+      29
+    ]
+  ],
+  "plat_in_client": [
+    [
+      "安卓/Android",
+      314
+    ],
+    [
+      "跨端(Flutter/RN/小程序)",
+      213
+    ],
+    [
+      "iOS",
+      150
+    ],
+    [
+      "游戏客户端",
+      125
+    ],
+    [
+      "桌面端(Win/Mac/Linux)",
+      99
+    ],
+    [
+      "鸿蒙/HarmonyOS",
+      36
+    ]
+  ],
+  "plat_mention_all": [
+    [
+      "游戏客户端",
+      1071
+    ],
+    [
+      "安卓/Android",
+      767
+    ],
+    [
+      "跨端(Flutter/RN/小程序)",
+      689
+    ],
+    [
+      "iOS",
+      381
+    ],
+    [
+      "桌面端(Win/Mac/Linux)",
+      321
+    ],
+    [
+      "鸿蒙/HarmonyOS",
+      79
+    ]
+  ],
+  "companies": [
+    [
+      "字节跳动",
+      312
+    ],
+    [
+      "腾讯",
+      87
+    ],
+    [
+      "网易",
+      86
+    ],
+    [
+      "百度",
+      79
+    ],
+    [
+      "小米",
+      43
+    ],
+    [
+      "阿里巴巴",
+      30
+    ],
+    [
+      "快手",
+      17
+    ],
+    [
+      "美团",
+      4
+    ],
+    [
+      "月之暗面",
+      3
+    ],
+    [
+      "京东",
+      1
+    ],
+    [
+      "MiniMax",
+      1
+    ],
+    [
+      "拼多多",
+      1
+    ]
+  ],
+  "company_plat": {
+    "字节跳动": [
+      [
+        "安卓/Android",
+        184
+      ],
+      [
+        "跨端(Flutter/RN/小程序)",
+        107
+      ],
+      [
+        "iOS",
+        86
+      ],
+      [
+        "桌面端(Win/Mac/Linux)",
+        45
+      ],
+      [
+        "鸿蒙/HarmonyOS",
+        19
+      ],
+      [
+        "游戏客户端",
+        11
+      ]
+    ],
+    "快手": [
+      [
+        "安卓/Android",
+        7
+      ],
+      [
+        "跨端(Flutter/RN/小程序)",
+        5
+      ],
+      [
+        "游戏客户端",
+        5
+      ],
+      [
+        "桌面端(Win/Mac/Linux)",
+        2
+      ],
+      [
+        "iOS",
+        1
+      ]
+    ],
+    "阿里巴巴": [
+      [
+        "安卓/Android",
+        18
+      ],
+      [
+        "跨端(Flutter/RN/小程序)",
+        18
+      ],
+      [
+        "iOS",
+        15
+      ],
+      [
+        "桌面端(Win/Mac/Linux)",
+        7
+      ],
+      [
+        "鸿蒙/HarmonyOS",
+        6
+      ],
+      [
+        "游戏客户端",
+        5
+      ]
+    ],
+    "百度": [
+      [
+        "跨端(Flutter/RN/小程序)",
+        42
+      ],
+      [
+        "安卓/Android",
+        38
+      ],
+      [
+        "iOS",
+        21
+      ],
+      [
+        "桌面端(Win/Mac/Linux)",
+        13
+      ],
+      [
+        "鸿蒙/HarmonyOS",
+        7
+      ]
+    ],
+    "小米": [
+      [
+        "安卓/Android",
+        35
+      ],
+      [
+        "跨端(Flutter/RN/小程序)",
+        11
+      ],
+      [
+        "桌面端(Win/Mac/Linux)",
+        6
+      ],
+      [
+        "iOS",
+        3
+      ]
+    ],
+    "腾讯": [
+      [
+        "游戏客户端",
+        38
+      ],
+      [
+        "桌面端(Win/Mac/Linux)",
+        17
+      ],
+      [
+        "跨端(Flutter/RN/小程序)",
+        16
+      ],
+      [
+        "安卓/Android",
+        7
+      ],
+      [
+        "iOS",
+        4
+      ],
+      [
+        "鸿蒙/HarmonyOS",
+        2
+      ]
+    ],
+    "网易": [
+      [
+        "游戏客户端",
+        66
+      ],
+      [
+        "安卓/Android",
+        18
+      ],
+      [
+        "iOS",
+        16
+      ],
+      [
+        "跨端(Flutter/RN/小程序)",
+        9
+      ],
+      [
+        "桌面端(Win/Mac/Linux)",
+        7
+      ]
+    ],
+    "美团": [
+      [
+        "安卓/Android",
+        3
+      ],
+      [
+        "iOS",
+        2
+      ],
+      [
+        "鸿蒙/HarmonyOS",
+        1
+      ],
+      [
+        "跨端(Flutter/RN/小程序)",
+        1
+      ]
+    ],
+    "京东": [
+      [
+        "iOS",
+        1
+      ],
+      [
+        "安卓/Android",
+        1
+      ]
+    ],
+    "月之暗面": [
+      [
+        "跨端(Flutter/RN/小程序)",
+        2
+      ],
+      [
+        "桌面端(Win/Mac/Linux)",
+        1
+      ],
+      [
+        "鸿蒙/HarmonyOS",
+        1
+      ],
+      [
+        "安卓/Android",
+        1
+      ]
+    ],
+    "MiniMax": [
+      [
+        "安卓/Android",
+        1
+      ],
+      [
+        "跨端(Flutter/RN/小程序)",
+        1
+      ]
+    ],
+    "拼多多": [
+      [
+        "iOS",
+        1
+      ],
+      [
+        "安卓/Android",
+        1
+      ],
+      [
+        "桌面端(Win/Mac/Linux)",
+        1
+      ],
+      [
+        "跨端(Flutter/RN/小程序)",
+        1
+      ]
+    ]
+  },
+  "cities": [
+    [
+      "北京",
+      247
+    ],
+    [
+      "深圳",
+      155
+    ],
+    [
+      "上海",
+      111
+    ],
+    [
+      "杭州",
+      81
+    ],
+    [
+      "广州",
+      32
+    ],
+    [
+      "南京",
+      19
+    ],
+    [
+      "成都",
+      8
+    ],
+    [
+      "武汉",
+      7
+    ],
+    [
+      "苏州",
+      1
+    ],
+    [
+      "西安",
+      1
+    ]
+  ],
+  "examples": {
+    "安卓/Android": [
+      {
+        "company": "字节跳动",
+        "title": "Android高级开发工程师-移动OS（北京/深圳）",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7440048475281180946/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "Android研发工程师（基础技术方向）-剪映（深圳）",
+        "city": "深圳",
+        "url": "https://jobs.bytedance.com/experienced/position/7127255924070861070/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "Android开发工程师-TikTok生活服务",
+        "city": "上海",
+        "url": "https://jobs.bytedance.com/experienced/position/7126850907816102151/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "Android资深研发工程师-TikTok社交",
+        "city": "上海",
+        "url": "https://jobs.bytedance.com/experienced/position/7156534872059480334/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "Android开发（高级）工程师 -汽水音乐",
+        "city": "上海",
+        "url": "https://jobs.bytedance.com/experienced/position/7164347076094986504/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "Android技术专家 - TikTok 搜索",
+        "city": "上海/北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7704616896725895477/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "Android研发工程师（编译与研发体验）-产品研发和工程架构",
+        "city": "上海",
+        "url": "https://jobs.bytedance.com/experienced/position/7633849420694014213/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "高级Android开发工程师-AI Music",
+        "city": "上海",
+        "url": "https://jobs.bytedance.com/experienced/position/7622953967484356917/detail",
+        "ai": true
+      }
+    ],
+    "跨端(Flutter/RN/小程序)": [
+      {
+        "company": "字节跳动",
+        "title": "前端开发工程师-TikTok生活服务",
+        "city": "上海",
+        "url": "https://jobs.bytedance.com/experienced/position/7306431498819242249/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "前端开发工程师-TikTok生活服务",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7306437933854198066/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "高级前端开发工程师-TikTok（上海/杭州）",
+        "city": "上海",
+        "url": "https://jobs.bytedance.com/experienced/position/7520217089988462856/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "客户端引擎技术专家-抖音",
+        "city": "上海",
+        "url": "https://jobs.bytedance.com/experienced/position/7478955370721364231/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "高级前端开发工程师-即梦AI（深圳/广州/北京）",
+        "city": "深圳",
+        "url": "https://jobs.bytedance.com/experienced/position/6935327562403137823/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "前端开发工程师—今日头条",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7050432243412781349/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "高级前端开发工程师-AI应用与创新",
+        "city": "深圳",
+        "url": "https://jobs.bytedance.com/experienced/position/6999981460782598413/detail",
+        "ai": true
+      },
+      {
+        "company": "字节跳动",
+        "title": "高级前端开发工程师-AI国际化",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7310953652833847562/detail",
+        "ai": false
+      }
+    ],
+    "鸿蒙/HarmonyOS": [
+      {
+        "company": "字节跳动",
+        "title": "大前端开发工程师 - Seed 产品研发",
+        "city": "上海",
+        "url": "https://jobs.bytedance.com/experienced/position/7695749131931814197/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "客户端研发工程师-抖音研发",
+        "city": "杭州",
+        "url": "https://jobs.bytedance.com/experienced/position/7300815588849944859/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "资深安全研发工程师（客户端方向） - 安全与风控",
+        "city": "北京/杭州",
+        "url": "https://jobs.bytedance.com/experienced/position/7313770106563512626/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "鸿蒙/安卓/iOS客户端开发工程师（抖音相机） - 抖音研发",
+        "city": "北京/杭州",
+        "url": "https://jobs.bytedance.com/experienced/position/7713842026706045189/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "大前端开发工程师-番茄小说/红果短剧",
+        "city": "广州",
+        "url": "https://jobs.bytedance.com/experienced/position/7644028935898663173/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "客户端开发工程师-地图",
+        "city": "北京/深圳",
+        "url": "https://jobs.bytedance.com/experienced/position/7085292469630355719/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "AI全栈/客户端开发工程师（抖音相机） - 抖音研发",
+        "city": "深圳",
+        "url": "https://jobs.bytedance.com/experienced/position/7701641472892487941/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "客户端架构师 - 抖音研发",
+        "city": "上海/北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7036989875258640654/detail",
+        "ai": false
+      }
+    ],
+    "iOS": [
+      {
+        "company": "字节跳动",
+        "title": "TikTok客户端研发工程师-开放平台",
+        "city": "上海",
+        "url": "https://jobs.bytedance.com/experienced/position/7647527261022046517/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "客户端资深研发工程师（大模型AI方向）-TikTok搜索(北京/上海)",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7629295788983994677/detail",
+        "ai": true
+      },
+      {
+        "company": "字节跳动",
+        "title": "客户端研发工程师-抖音商城APP",
+        "city": "杭州",
+        "url": "https://jobs.bytedance.com/experienced/position/7600308485550115077/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "AI Agent客户端研发工程师（抖音AI创作） - 抖音研发",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7623353309626484997/detail",
+        "ai": true
+      },
+      {
+        "company": "字节跳动",
+        "title": "iOS客户端研发工程师-豆包",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7628067504472803589/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "客户端开发工程师（SaaS方向）-抖音电商",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7657410042866796805/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "大前端开发工程师 - 番茄小说/红果短剧/番茄畅听",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7671258649274190085/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "前端开发工程师-番茄小说/番茄畅听/红果短剧（上海）",
+        "city": "上海",
+        "url": "https://jobs.bytedance.com/experienced/position/6906742729859746061/detail",
+        "ai": false
+      }
+    ],
+    "游戏客户端": [
+      {
+        "company": "字节跳动",
+        "title": "游戏客户端开发工程师（代号对决） - Bluesea Studio",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7670762086656264453/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "资深游戏客户端开发（CCG卡牌） - ZERO36工作室",
+        "city": "上海",
+        "url": "https://jobs.bytedance.com/experienced/position/7711933638699927813/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "游戏客户端开发（不问凡尘） - AIGC",
+        "city": "杭州",
+        "url": "https://jobs.bytedance.com/experienced/position/7706072815013464325/detail",
+        "ai": true
+      },
+      {
+        "company": "字节跳动",
+        "title": "Unity客户端开发工程师-抖音直播（北京/上海/深圳）",
+        "city": "深圳",
+        "url": "https://jobs.bytedance.com/experienced/position/7412954309808097562/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "UE5客户端开发工程师",
+        "city": "深圳",
+        "url": "https://jobs.bytedance.com/experienced/position/7429641899558537498/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "Unity客户端开发工程师-抖音直播（北京/上海/深圳）",
+        "city": "深圳",
+        "url": "https://jobs.bytedance.com/experienced/position/7625916321725270325/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "游戏资深客户端开发 - 心光工作室",
+        "city": "杭州",
+        "url": "https://jobs.bytedance.com/experienced/position/7698354274004797701/detail",
+        "ai": false
+      },
+      {
+        "company": "快手",
+        "title": "UE客户端系统开发-【游戏事业部】",
+        "city": "杭州",
+        "url": "https://zhaopin.kuaishou.cn/#/official/social/job-info/32987",
+        "ai": false
+      }
+    ],
+    "桌面端(Win/Mac/Linux)": [
+      {
+        "company": "字节跳动",
+        "title": "Windows客户端研发 - 飞连",
+        "city": "北京/杭州",
+        "url": "https://jobs.bytedance.com/experienced/position/7345680727906617627/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "客户端MacOS研发 - 飞连",
+        "city": "北京/杭州",
+        "url": "https://jobs.bytedance.com/experienced/position/7361336122171738418/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "AI Agent前端开发工程师-开发者服务",
+        "city": "广州",
+        "url": "https://jobs.bytedance.com/experienced/position/7085632275303893255/detail",
+        "ai": true
+      },
+      {
+        "company": "字节跳动",
+        "title": "桌面端Agent Sandbox研发工程师/专家 - Seed 桌面OS",
+        "city": "北京/杭州",
+        "url": "https://jobs.bytedance.com/experienced/position/7652282721662765317/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "C++开发工程师 - Seed 桌面OS",
+        "city": "上海/杭州",
+        "url": "https://jobs.bytedance.com/experienced/position/7684216941162924341/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "研发PMO/TPM专家（技术基础横向/服务架构/质量稳定性/成本/机房/客户端架构） - 抖音研发",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7699474897831233845/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "AI Agent前端开发工程师-开发者服务",
+        "city": "杭州",
+        "url": "https://jobs.bytedance.com/experienced/position/6942392959539235109/detail",
+        "ai": true
+      },
+      {
+        "company": "字节跳动",
+        "title": "C++开发工程师 - Seed 桌面OS",
+        "city": "北京/深圳",
+        "url": "https://jobs.bytedance.com/experienced/position/7381750021450041638/detail",
+        "ai": false
+      }
+    ],
+    "通用客户端/移动": [
+      {
+        "company": "字节跳动",
+        "title": "前端开发工程师-广告",
+        "city": "杭州",
+        "url": "https://jobs.bytedance.com/experienced/position/7343407121956686117/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "前端开发工程师（AI应用开发方向）-Dev Infra",
+        "city": "深圳",
+        "url": "https://jobs.bytedance.com/experienced/position/7443719117657377031/detail",
+        "ai": true
+      },
+      {
+        "company": "字节跳动",
+        "title": "前端开发工程师/专家-火山引擎",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7239621386574137658/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "前端开发工程师-激励平台",
+        "city": "深圳",
+        "url": "https://jobs.bytedance.com/experienced/position/7306122884597401882/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "高级前端开发工程师-抖音游戏",
+        "city": "广州",
+        "url": "https://jobs.bytedance.com/experienced/position/7298701827012069642/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "前端开发工程师-抖音AI应用工具",
+        "city": "深圳",
+        "url": "https://jobs.bytedance.com/experienced/position/7503454381487900936/detail",
+        "ai": true
+      },
+      {
+        "company": "字节跳动",
+        "title": "AI前端开发工程师-集团信息系统",
+        "city": "上海/杭州",
+        "url": "https://jobs.bytedance.com/experienced/position/7559411661289146632/detail",
+        "ai": false
+      },
+      {
+        "company": "字节跳动",
+        "title": "Camera App开发工程师-移动OS",
+        "city": "深圳",
+        "url": "https://jobs.bytedance.com/experienced/position/7436295849074018568/detail",
+        "ai": false
+      }
+    ]
+  },
+  "ai_examples": [
+    {
+      "company": "字节跳动",
+      "title": "高级Android开发工程师-AI Music",
+      "city": "上海",
+      "url": "https://jobs.bytedance.com/experienced/position/7622953967484356917/detail",
+      "track": "安卓/Android"
+    },
+    {
+      "company": "字节跳动",
+      "title": "AI应用Android开发工程师 - 移动OS",
+      "city": "上海",
+      "url": "https://jobs.bytedance.com/experienced/position/7543098455054010642/detail",
+      "track": "安卓/Android"
+    },
+    {
+      "company": "字节跳动",
+      "title": "客户端资深研发工程师（大模型AI方向）-TikTok搜索(北京/上海)",
+      "city": "北京",
+      "url": "https://jobs.bytedance.com/experienced/position/7629295788983994677/detail",
+      "track": "iOS"
+    },
+    {
+      "company": "字节跳动",
+      "title": "前端开发工程师（AI应用开发方向）-Dev Infra",
+      "city": "深圳",
+      "url": "https://jobs.bytedance.com/experienced/position/7443719117657377031/detail",
+      "track": "通用客户端/移动"
+    },
+    {
+      "company": "字节跳动",
+      "title": "游戏客户端开发（不问凡尘） - AIGC",
+      "city": "杭州",
+      "url": "https://jobs.bytedance.com/experienced/position/7706072815013464325/detail",
+      "track": "游戏客户端"
+    },
+    {
+      "company": "字节跳动",
+      "title": "AI Agent客户端研发工程师（抖音AI创作） - 抖音研发",
+      "city": "北京",
+      "url": "https://jobs.bytedance.com/experienced/position/7623353309626484997/detail",
+      "track": "iOS"
+    },
+    {
+      "company": "字节跳动",
+      "title": "AI Agent前端开发工程师-开发者服务",
+      "city": "广州",
+      "url": "https://jobs.bytedance.com/experienced/position/7085632275303893255/detail",
+      "track": "桌面端(Win/Mac/Linux)"
+    },
+    {
+      "company": "字节跳动",
+      "title": "高级前端开发工程师-AI应用与创新",
+      "city": "深圳",
+      "url": "https://jobs.bytedance.com/experienced/position/6999981460782598413/detail",
+      "track": "跨端(Flutter/RN/小程序)"
+    },
+    {
+      "company": "字节跳动",
+      "title": "AI Agent前端开发工程师-开发者服务",
+      "city": "杭州",
+      "url": "https://jobs.bytedance.com/experienced/position/6942392959539235109/detail",
+      "track": "桌面端(Win/Mac/Linux)"
+    },
+    {
+      "company": "字节跳动",
+      "title": "前端开发工程师-抖音AI应用工具",
+      "city": "深圳",
+      "url": "https://jobs.bytedance.com/experienced/position/7503454381487900936/detail",
+      "track": "通用客户端/移动"
+    },
+    {
+      "company": "字节跳动",
+      "title": "AI Agent开发工程师（Android方向）-TikTok用户增长",
+      "city": "上海",
+      "url": "https://jobs.bytedance.com/experienced/position/7644478185666038069/detail",
+      "track": "安卓/Android"
+    },
+    {
+      "company": "字节跳动",
+      "title": "AI应用前端开发工程师-抖音",
+      "city": "北京",
+      "url": "https://jobs.bytedance.com/experienced/position/6704578984681670925/detail",
+      "track": "通用客户端/移动"
+    },
+    {
+      "company": "字节跳动",
+      "title": "AI Agent前端开发工程师 - Seed 产品研发",
+      "city": "北京/杭州",
+      "url": "https://jobs.bytedance.com/experienced/position/7550971282021320968/detail",
+      "track": "桌面端(Win/Mac/Linux)"
+    },
+    {
+      "company": "字节跳动",
+      "title": "前端开发工程师（货架AI应用方向）-产品研发和工程架构",
+      "city": "杭州",
+      "url": "https://jobs.bytedance.com/experienced/position/7630810408144587061/detail",
+      "track": "通用客户端/移动"
+    }
+  ]
+}
