@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大厂招聘技术与需求趋势 · 分析结果 · 2026-12-28</title>
+<script defer src="../assets/echarts-6.0.0/echarts.min.js"></script>
+<style>
+:root{--ink:#13241f;--soft:#3c4d48;--muted:#6a7a74;--line:#e3eae6;--canvas:#f3f8f6;--paper:#fff;--teal:#0f766e;--blue:#257de0;}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 420px at 92% -8%,rgba(37,125,224,.12),transparent 70%),var(--canvas);
+color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;font-size:15px}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 24px 64px}
+a.back{color:var(--teal);text-decoration:none;font-weight:600;font-size:.92rem}
+.hero{background:linear-gradient(132deg,#0a241e 0%,#114a43 52%,#0f766e 100%);color:#eefaf5;border-radius:26px;padding:clamp(28px,4vw,48px);margin-top:14px;
+box-shadow:0 26px 60px -34px rgba(8,38,32,.85)}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:#cdeee4;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);padding:5px 13px;border-radius:999px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#5ee0bd}
+.hero h1{margin:14px 0 8px;font-size:clamp(28px,4.4vw,50px);line-height:1.12;letter-spacing:-.02em;font-weight:800}
+.hero p{margin:0;color:#cfe7df;max-width:76ch}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.kpis div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:15px 18px}
+.kpis strong{display:block;font-size:clamp(22px,3vw,36px);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpis span{display:block;margin-top:6px;font-size:12.5px;opacity:.88}
+h2.sec{margin:38px 0 6px;font-size:1.45rem;letter-spacing:-.01em}
+p.sec-sub{margin:0 0 18px;color:var(--muted);font-size:.92rem;max-width:80ch}
+.findings{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.finding{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:16px;padding:17px 19px;box-shadow:0 14px 34px -26px rgba(13,43,37,.5)}
+.finding:nth-child(2){border-top-color:var(--blue)} .finding:nth-child(3){border-top-color:#f47230}
+.finding b.big{display:block;font-size:1.55rem;color:var(--teal);letter-spacing:-.02em;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.finding:nth-child(2) b.big{color:var(--blue)} .finding:nth-child(3) b.big{color:#ea6a22}
+.finding h3{margin:0 0 5px;font-size:1.02rem}
+.finding p{margin:0;font-size:.88rem;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px rgba(13,43,37,.05),0 16px 38px -28px rgba(13,43,37,.45);padding:18px 20px}
+.card h3{margin:0 0 2px;font-size:1.06rem}
+.cap{margin:0 0 10px;font-size:.82rem;color:var(--muted)}
+.chart{width:100%;height:330px}
+/* —— 规范表格 —— */
+.table-wrap{overflow-x:auto;border:1px solid #dfe7e3;border-radius:14px;background:#fff;box-shadow:0 8px 24px -20px rgba(13,43,37,.5);margin:6px 0 8px}
+table.std{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+table.std thead th{background:#eef6f3;color:#23423b;font-weight:700;font-size:12.5px;text-align:left;padding:12px 14px;border-bottom:2px solid #d7e5df;white-space:nowrap;position:sticky;top:0}
+table.std tbody td{padding:10px 14px;border-bottom:1px solid #eef3f0;vertical-align:middle}
+table.std tbody tr:nth-child(even){background:#fafcfb}
+table.std tbody tr:hover{background:#f0f9f6}
+table.std tbody tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.c-idx{color:var(--muted);width:34px}
+td.strong,.strong{font-weight:650;color:#102e28}
+.strong-teal{color:var(--teal);font-weight:700}
+.muted{color:var(--muted);font-size:.82rem}
+.fam-tag{display:inline-block;font-size:11.5px;font-weight:600;color:var(--c,#64748b);background:color-mix(in srgb,var(--c,#64748b) 12%,#fff);border:1px solid color-mix(in srgb,var(--c,#64748b) 30%,#fff);padding:2px 9px;border-radius:999px;white-space:nowrap}
+.bar-cell{display:flex;align-items:center;gap:10px;min-width:190px}
+.bar{flex:1;height:8px;background:#edf3f0;border-radius:99px;overflow:hidden;min-width:90px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#15897d,#37b39c)}
+.bar.teal i{background:linear-gradient(90deg,#1b64be,#5aa0f0)}
+.bar-pct{font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums;min-width:46px;text-align:right}
+.note{font-size:.84rem;color:var(--muted);margin-top:8px}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--teal);text-decoration:none}
+@media(max-width:980px){.grid2,.grid3,.findings,.kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid2,.grid3,.findings,.kpis{grid-template-columns:1fr}.hero h1{font-size:27px}}
+</style></head>
+<body><div class="wrap">
+<a class="back" href="../../index.html">← 招聘分析首页</a>
+<header class="hero">
+  <span class="eyebrow">技术与需求趋势 · 分析结果 · 2026-12-28</span>
+  <h1>大厂招聘，正在为什么技术和岗位买单？</h1>
+  <p>基于 12 家大厂 <strong style="color:#fff">30,768</strong> 条在招 JD（其中 <strong style="color:#fff">30,768</strong> 条含完整正文）计算的结果：岗位方向、技术技能覆盖、城市格局，以及 2026-12-28 复采对比出的「这几天新增岗位」类型。全部为分析结论，方法见末尾说明。</p>
+  <div class="kpis">
+    <div><strong>12</strong><span>覆盖大厂来源</span></div>
+    <div><strong>30,768</strong><span>在招 JD 样本</span></div>
+    <div><strong>7,724</strong><span>提到「大模型」的 JD</span></div>
+    <div><strong>5,664</strong><span>提到「Agent」的 JD</span></div>
+  </div>
+</header>
+
+<h2 class="sec">一、核心结论</h2>
+<p class="sec-sub">数字均来自下方饼图与规范表格，可在同目录 <code>trend-results.json</code> 复算。</p>
+<section class="findings">
+  <div class="finding"><b class="big">25.1%</b><h3>大模型已成第一技术关键词</h3><p>7,724 条 JD 提到大模型；Python 19.9%、机器学习 8.4%、深度学习 6.8%、强化学习 4.6%、PyTorch 5.9%，AI 基础技能族覆盖最广。</p></div>
+  <div class="finding"><b class="big">18.4%</b><h3>Agent / RAG 工程化需求爆发</h3><p>5,664 条提到 Agent，RAG 5.3%、多模态 8.5%；「Agent 与编排」成为独立技能族，对应 AI Agent 工程师、AI Coding、数字人等新工种。</p></div>
+  <div class="finding"><b class="big">140 + 62</b><h3>这几天新增偏商业落地与硬科技</h3><p>对比上期快照新增 140 个岗位（销售/客服 16%、AI 13%、运营 12%）；最近 3 天新发的 62 个里 AI、硬件/芯片/机器人、游戏占比明显升高。</p></div>
+  <div class="finding"><b class="big">北京 14,712</b><h3>需求高度集中在头部城市</h3><p>多地点计数下北京断档第一，上海、杭州、深圳、广州构成第二梯队；杭州强在电商/云/AI，深圳强在硬件与跨境。</p></div>
+  <div class="finding"><b class="big">12 → 1</b><h3>公司专长分化清晰</h3><p>小米偏汽车/硬件，腾讯/网易偏游戏与内容，阿里/美团偏电商商业化与运营，百度/月暗/MiniMax 偏 AI；新增岗位结构与各自战略一致。</p></div>
+  <div class="finding"><b class="big">≈ 1 / 4</b><h3>「数据」是通用底座技能族</h3><p>数据技能族覆盖 54.4% 的 JD，数据分析单技能 25.3% 为全部具体技能第一；SQL 8.1%，数据工程与分析是跨方向通用要求。</p></div>
+</section>
+
+<h2 class="sec">二、需求结构：岗位方向、公司与城市</h2>
+<p class="sec-sub">三张饼图回答「岗位都分布在哪」；长尾统一并入灰色「其他」，颜色在各图中按类别稳定映射。</p>
+<section class="grid3">
+  <div class="card"><h3>岗位方向分布</h3><p class="cap">按标题统一归入 14 方向（30,768 条）</p><div id="chart-dir" class="chart"></div></div>
+  <div class="card"><h3>12 家公司 JD 量格局</h3><p class="cap">各来源在招 JD 占比</p><div id="chart-company" class="chart"></div></div>
+  <div class="card"><h3>城市需求分布</h3><p class="cap">多地点 JD 在每个城市各计一次</p><div id="chart-city" class="chart"></div></div>
+</section>
+
+<h2 class="sec">三、技术趋势：企业在为什么技能付费</h2>
+<p class="sec-sub">从 30,768 条 JD 正文按技能词典 + 同义词归一匹配；左为技能族覆盖，下表为 TOP 20 具体技能与覆盖率。</p>
+<section class="grid2">
+  <div class="card"><h3>技能族需求覆盖</h3><p class="cap">一条 JD 命中同族多个技能只计一次</p><div id="chart-family" class="chart"></div></div>
+  <div class="card"><h3>TOP 20 具体技术 / 通用技能</h3>
+    <div class="table-wrap"><table class="std"><thead><tr><th class="num">#</th><th>技能</th><th>所属技能族</th><th class="num">覆盖 JD</th><th>覆盖率（/正文样本）</th></tr></thead>
+    <tbody><tr><td class='num c-idx'>1</td><td class='strong'>数据分析</td><td><span class='fam-tag' style='--c:#00b894'>数据</span></td><td class='num'>7,781</td><td class='bar-cell'><div class='bar'><i style='width:25.3%'></i></div><span class='bar-pct'>25.3%</span></td></tr>
+<tr><td class='num c-idx'>2</td><td class='strong'>大模型</td><td><span class='fam-tag' style='--c:#257de0'>AI 基础</span></td><td class='num'>7,724</td><td class='bar-cell'><div class='bar'><i style='width:25.1%'></i></div><span class='bar-pct'>25.1%</span></td></tr>
+<tr><td class='num c-idx'>3</td><td class='strong'>Python</td><td><span class='fam-tag' style='--c:#f47230'>编程语言</span></td><td class='num'>6,117</td><td class='bar-cell'><div class='bar'><i style='width:19.9%'></i></div><span class='bar-pct'>19.9%</span></td></tr>
+<tr><td class='num c-idx'>4</td><td class='strong'>Agent</td><td><span class='fam-tag' style='--c:#6a4ce2'>Agent 与编排</span></td><td class='num'>5,664</td><td class='bar-cell'><div class='bar'><i style='width:18.4%'></i></div><span class='bar-pct'>18.4%</span></td></tr>
+<tr><td class='num c-idx'>5</td><td class='strong'>团队协作</td><td><span class='fam-tag' style='--c:#94a3b8'>通用能力</span></td><td class='num'>5,308</td><td class='bar-cell'><div class='bar'><i style='width:17.3%'></i></div><span class='bar-pct'>17.3%</span></td></tr>
+<tr><td class='num c-idx'>6</td><td class='strong'>稳定性</td><td><span class='fam-tag' style='--c:#ec4647'>质量与安全</span></td><td class='num'>3,823</td><td class='bar-cell'><div class='bar'><i style='width:12.4%'></i></div><span class='bar-pct'>12.4%</span></td></tr>
+<tr><td class='num c-idx'>7</td><td class='strong'>C++</td><td><span class='fam-tag' style='--c:#f47230'>编程语言</span></td><td class='num'>3,737</td><td class='bar-cell'><div class='bar'><i style='width:12.1%'></i></div><span class='bar-pct'>12.1%</span></td></tr>
+<tr><td class='num c-idx'>8</td><td class='strong'>Java</td><td><span class='fam-tag' style='--c:#f47230'>编程语言</span></td><td class='num'>2,996</td><td class='bar-cell'><div class='bar'><i style='width:9.7%'></i></div><span class='bar-pct'>9.7%</span></td></tr>
+<tr><td class='num c-idx'>9</td><td class='strong'>用户体验</td><td><span class='fam-tag' style='--c:#d946ef'>设计 / 内容</span></td><td class='num'>2,967</td><td class='bar-cell'><div class='bar'><i style='width:9.6%'></i></div><span class='bar-pct'>9.6%</span></td></tr>
+<tr><td class='num c-idx'>10</td><td class='strong'>项目管理</td><td><span class='fam-tag' style='--c:#008a17'>经营 / 职能</span></td><td class='num'>2,852</td><td class='bar-cell'><div class='bar'><i style='width:9.3%'></i></div><span class='bar-pct'>9.3%</span></td></tr>
+<tr><td class='num c-idx'>11</td><td class='strong'>逻辑思维</td><td><span class='fam-tag' style='--c:#94a3b8'>通用能力</span></td><td class='num'>2,829</td><td class='bar-cell'><div class='bar'><i style='width:9.2%'></i></div><span class='bar-pct'>9.2%</span></td></tr>
+<tr><td class='num c-idx'>12</td><td class='strong'>Go</td><td><span class='fam-tag' style='--c:#f47230'>编程语言</span></td><td class='num'>2,665</td><td class='bar-cell'><div class='bar'><i style='width:8.7%'></i></div><span class='bar-pct'>8.7%</span></td></tr>
+<tr><td class='num c-idx'>13</td><td class='strong'>多模态</td><td><span class='fam-tag' style='--c:#257de0'>AI 基础</span></td><td class='num'>2,625</td><td class='bar-cell'><div class='bar'><i style='width:8.5%'></i></div><span class='bar-pct'>8.5%</span></td></tr>
+<tr><td class='num c-idx'>14</td><td class='strong'>机器学习</td><td><span class='fam-tag' style='--c:#257de0'>AI 基础</span></td><td class='num'>2,577</td><td class='bar-cell'><div class='bar'><i style='width:8.4%'></i></div><span class='bar-pct'>8.4%</span></td></tr>
+<tr><td class='num c-idx'>15</td><td class='strong'>分布式</td><td><span class='fam-tag' style='--c:#f2a600'>后端 / 云</span></td><td class='num'>2,521</td><td class='bar-cell'><div class='bar'><i style='width:8.2%'></i></div><span class='bar-pct'>8.2%</span></td></tr>
+<tr><td class='num c-idx'>16</td><td class='strong'>SQL</td><td><span class='fam-tag' style='--c:#f47230'>编程语言</span></td><td class='num'>2,482</td><td class='bar-cell'><div class='bar'><i style='width:8.1%'></i></div><span class='bar-pct'>8.1%</span></td></tr>
+<tr><td class='num c-idx'>17</td><td class='strong'>数据结构</td><td><span class='fam-tag' style='--c:#257de0'>AI 基础</span></td><td class='num'>2,131</td><td class='bar-cell'><div class='bar'><i style='width:6.9%'></i></div><span class='bar-pct'>6.9%</span></td></tr>
+<tr><td class='num c-idx'>18</td><td class='strong'>深度学习</td><td><span class='fam-tag' style='--c:#257de0'>AI 基础</span></td><td class='num'>2,090</td><td class='bar-cell'><div class='bar'><i style='width:6.8%'></i></div><span class='bar-pct'>6.8%</span></td></tr>
+<tr><td class='num c-idx'>19</td><td class='strong'>性能优化</td><td><span class='fam-tag' style='--c:#0d9488'>移动端 / 跨端</span></td><td class='num'>1,870</td><td class='bar-cell'><div class='bar'><i style='width:6.1%'></i></div><span class='bar-pct'>6.1%</span></td></tr>
+<tr><td class='num c-idx'>20</td><td class='strong'>模型训练</td><td><span class='fam-tag' style='--c:#257de0'>AI 基础</span></td><td class='num'>1,863</td><td class='bar-cell'><div class='bar'><i style='width:6.1%'></i></div><span class='bar-pct'>6.1%</span></td></tr></tbody></table></div>
+  </div>
+</section>
+
+<h2 class="sec">四、这几天新增了什么类型的岗位</h2>
+<p class="sec-sub">2026-12-28 复采 12 家并与 12-22/25/26 上期快照对比。左：可比 11 家的 140 个新增岗位类型；中：其中发布日期 ≥12-26 的 62 个最新岗位；右：字节按发布时间窗口识别的 83 个近一周新岗（旧字节索引为策展子集，标题 diff 会失真，故用时间口径）。</p>
+<section class="grid3">
+  <div class="card"><h3>全部新增 · 类型（140）</h3><div id="chart-new" class="chart"></div></div>
+  <div class="card"><h3>近 3 天新发 · 类型（62）</h3><div id="chart-recent" class="chart"></div></div>
+  <div class="card"><h3>字节近一周新岗 · 类型（83）</h3><div id="chart-byte" class="chart"></div></div>
+</section>
+
+<h2 class="sec">五、12 家公司关键结果（规范明细表）</h2>
+<p class="sec-sub">「大模型 / Agent」为该公司正文中提到对应技能的 JD 数；「本轮新增」为对比上期快照的新岗位数（字节为发布时间窗口口径）。</p>
+<div class="table-wrap"><table class="std">
+<thead><tr><th>公司</th><th class="num">在招 JD</th><th>第一大方向（占比）</th><th class="num">大模型 JD</th><th class="num">Agent JD</th><th class="num">本轮新增</th><th class="num">近 3 天</th></tr></thead>
+<tbody><tr><td class='strong'>字节跳动</td><td class='num'>9,332</td><td>算法 / AI / 大模型 <span class='muted'>(26.3%)</span></td><td class='num'>2,888</td><td class='num'>2,062</td><td class='num strong-teal'>83</td><td class='num'>83 <span class='muted'>发布时间窗口≥12-22</span></td></tr>
+<tr><td class='strong'>阿里巴巴</td><td class='num'>4,974</td><td>其他 <span class='muted'>(29.3%)</span></td><td class='num'>1,790</td><td class='num'>1,490</td><td class='num strong-teal'>81</td><td class='num'>28 </td></tr>
+<tr><td class='strong'>小米</td><td class='num'>3,627</td><td>其他 <span class='muted'>(30.5%)</span></td><td class='num'>437</td><td class='num'>260</td><td class='num strong-teal'>16</td><td class='num'>12 </td></tr>
+<tr><td class='strong'>美团</td><td class='num'>3,413</td><td>其他 <span class='muted'>(34.9%)</span></td><td class='num'>716</td><td class='num'>622</td><td class='num strong-teal'>16</td><td class='num'>0 </td></tr>
+<tr><td class='strong'>网易</td><td class='num'>2,396</td><td>其他 <span class='muted'>(28.6%)</span></td><td class='num'>128</td><td class='num'>177</td><td class='num strong-teal'>8</td><td class='num'>8 </td></tr>
+<tr><td class='strong'>百度</td><td class='num'>2,197</td><td>算法 / AI / 大模型 <span class='muted'>(26.1%)</span></td><td class='num'>688</td><td class='num'>365</td><td class='num strong-teal'>4</td><td class='num'>0 </td></tr>
+<tr><td class='strong'>腾讯</td><td class='num'>1,899</td><td>其他 <span class='muted'>(32.0%)</span></td><td class='num'>258</td><td class='num'>302</td><td class='num strong-teal'>10</td><td class='num'>10 </td></tr>
+<tr><td class='strong'>京东</td><td class='num'>1,262</td><td>其他 <span class='muted'>(46.0%)</span></td><td class='num'>159</td><td class='num'>104</td><td class='num strong-teal'>0</td><td class='num'>0 </td></tr>
+<tr><td class='strong'>快手</td><td class='num'>1,194</td><td>算法 / AI / 大模型 <span class='muted'>(40.2%)</span></td><td class='num'>426</td><td class='num'>158</td><td class='num strong-teal'>0</td><td class='num'>0 </td></tr>
+<tr><td class='strong'>MiniMax</td><td class='num'>326</td><td>算法 / AI / 大模型 <span class='muted'>(52.8%)</span></td><td class='num'>168</td><td class='num'>82</td><td class='num strong-teal'>3</td><td class='num'>2 </td></tr>
+<tr><td class='strong'>月之暗面</td><td class='num'>113</td><td>算法 / AI / 大模型 <span class='muted'>(38.1%)</span></td><td class='num'>64</td><td class='num'>41</td><td class='num strong-teal'>1</td><td class='num'>1 </td></tr>
+<tr><td class='strong'>拼多多</td><td class='num'>35</td><td>运营 <span class='muted'>(22.9%)</span></td><td class='num'>2</td><td class='num'>1</td><td class='num strong-teal'>1</td><td class='num'>1 </td></tr></tbody></table></div>
+
+<h2 class="sec">六、城市 TOP 12</h2>
+<div class="table-wrap"><table class="std" style="min-width:480px">
+<thead><tr><th class="num">#</th><th>城市</th><th class="num">提及 JD</th><th>占全部 JD 比例 / 相对首位</th></tr></thead>
+<tbody><tr><td class='num c-idx'>1</td><td class='strong'>北京</td><td class='num'>14,712</td><td class='bar-cell'><div class='bar teal'><i style='width:100.0%'></i></div><span class='bar-pct'>47.8%</span></td></tr>
+<tr><td class='num c-idx'>2</td><td class='strong'>上海</td><td class='num'>6,877</td><td class='bar-cell'><div class='bar teal'><i style='width:46.7%'></i></div><span class='bar-pct'>22.4%</span></td></tr>
+<tr><td class='num c-idx'>3</td><td class='strong'>杭州</td><td class='num'>4,721</td><td class='bar-cell'><div class='bar teal'><i style='width:32.1%'></i></div><span class='bar-pct'>15.3%</span></td></tr>
+<tr><td class='num c-idx'>4</td><td class='strong'>深圳</td><td class='num'>3,473</td><td class='bar-cell'><div class='bar teal'><i style='width:23.6%'></i></div><span class='bar-pct'>11.3%</span></td></tr>
+<tr><td class='num c-idx'>5</td><td class='strong'>广州</td><td class='num'>931</td><td class='bar-cell'><div class='bar teal'><i style='width:6.3%'></i></div><span class='bar-pct'>3.0%</span></td></tr>
+<tr><td class='num c-idx'>6</td><td class='strong'>成都</td><td class='num'>705</td><td class='bar-cell'><div class='bar teal'><i style='width:4.8%'></i></div><span class='bar-pct'>2.3%</span></td></tr>
+<tr><td class='num c-idx'>7</td><td class='strong'>南京</td><td class='num'>604</td><td class='bar-cell'><div class='bar teal'><i style='width:4.1%'></i></div><span class='bar-pct'>2.0%</span></td></tr>
+<tr><td class='num c-idx'>8</td><td class='strong'>武汉</td><td class='num'>496</td><td class='bar-cell'><div class='bar teal'><i style='width:3.4%'></i></div><span class='bar-pct'>1.6%</span></td></tr>
+<tr><td class='num c-idx'>9</td><td class='strong'>西安</td><td class='num'>397</td><td class='bar-cell'><div class='bar teal'><i style='width:2.7%'></i></div><span class='bar-pct'>1.3%</span></td></tr>
+<tr><td class='num c-idx'>10</td><td class='strong'>重庆</td><td class='num'>172</td><td class='bar-cell'><div class='bar teal'><i style='width:1.2%'></i></div><span class='bar-pct'>0.6%</span></td></tr>
+<tr><td class='num c-idx'>11</td><td class='strong'>新加坡</td><td class='num'>151</td><td class='bar-cell'><div class='bar teal'><i style='width:1.0%'></i></div><span class='bar-pct'>0.5%</span></td></tr>
+<tr><td class='num c-idx'>12</td><td class='strong'>广东省</td><td class='num'>140</td><td class='bar-cell'><div class='bar teal'><i style='width:1.0%'></i></div><span class='bar-pct'>0.5%</span></td></tr></tbody></table></div>
+
+<p class="note">口径：数据为 2026-12-22 至 12-28 的在招快照，招聘需求随时间变化；技能为 JD 文本提及率（不等于实际雇佣或技术落地）；占比、样本量与复算数据见同目录 <a href="trend-results.json">trend-results.json</a> 与 <a href="update-diff.json">update-diff.json</a>。分析方法与可持续的多期趋势框架见 <a href="招聘技术与需求趋势分析框架.html">《分析框架（方法手册）》</a>。</p>
+
+<footer><span>大厂招聘技术与需求趋势 · 分析结果 · 2026-12-28</span><span>12 来源 · 30,768 JD · ECharts 离线渲染</span></footer>
+</div>
+
+<script id="trend-data" type="application/json">{"dir":[{"name":"其他","value":15612,"itemStyle":{"color":"#c6cfcb"}},{"name":"算法 / AI / 大模型","value":6505,"itemStyle":{"color":"#257de0"}},{"name":"运营","value":3169,"itemStyle":{"color":"#f47230"}},{"name":"产品","value":1963,"itemStyle":{"color":"#f2a600"}},{"name":"汽车 / 座舱","value":1203,"itemStyle":{"color":"#0ea5e9"}},{"name":"硬件 / 芯片 / 机器人","value":1174,"itemStyle":{"color":"#ee7fac"}},{"name":"游戏","value":1142,"itemStyle":{"color":"#ec4647"}}],"company":[{"name":"字节跳动","value":9332,"itemStyle":{"color":"#257de0"}},{"name":"阿里巴巴","value":4974,"itemStyle":{"color":"#f47230"}},{"name":"小米","value":3627,"itemStyle":{"color":"#00b894"}},{"name":"美团","value":3413,"itemStyle":{"color":"#f2a600"}},{"name":"网易","value":2396,"itemStyle":{"color":"#ee7fac"}},{"name":"百度","value":2197,"itemStyle":{"color":"#008a17"}},{"name":"腾讯","value":1899,"itemStyle":{"color":"#6a4ce2"}},{"name":"其他","value":2930,"itemStyle":{"color":"#c6cfcb"}}],"city":[{"name":"北京","value":14712,"itemStyle":{"color":"#257de0"}},{"name":"上海","value":6877,"itemStyle":{"color":"#f47230"}},{"name":"杭州","value":4721,"itemStyle":{"color":"#00b894"}},{"name":"深圳","value":3473,"itemStyle":{"color":"#f2a600"}},{"name":"广州","value":931,"itemStyle":{"color":"#ee7fac"}},{"name":"成都","value":705,"itemStyle":{"color":"#008a17"}},{"name":"南京","value":604,"itemStyle":{"color":"#6a4ce2"}},{"name":"其他","value":1673,"itemStyle":{"color":"#c6cfcb"}}],"family":[{"name":"AI 基础","value":10573,"itemStyle":{"color":"#257de0"}},{"name":"数据","value":10382,"itemStyle":{"color":"#00b894"}},{"name":"编程语言","value":9555,"itemStyle":{"color":"#f47230"}},{"name":"通用能力","value":9105,"itemStyle":{"color":"#94a3b8"}},{"name":"产品 / 运营","value":7540,"itemStyle":{"color":"#ee7fac"}},{"name":"Agent 与编排","value":5974,"itemStyle":{"color":"#6a4ce2"}},{"name":"后端 / 云","value":5706,"itemStyle":{"color":"#f2a600"}},{"name":"其他","value":24725,"itemStyle":{"color":"#c6cfcb"}}],"new":[{"name":"其他","value":62,"itemStyle":{"color":"#c6cfcb"}},{"name":"销售 / 客服","value":23,"itemStyle":{"color":"#00b894"}},{"name":"算法 / AI / 大模型","value":18,"itemStyle":{"color":"#257de0"}},{"name":"运营","value":17,"itemStyle":{"color":"#f47230"}},{"name":"硬件 / 芯片 / 机器人","value":7,"itemStyle":{"color":"#ee7fac"}},{"name":"职能 / 支持","value":7,"itemStyle":{"color":"#008a17"}},{"name":"产品","value":6,"itemStyle":{"color":"#f2a600"}}],"recent":[{"name":"其他","value":25,"itemStyle":{"color":"#c6cfcb"}},{"name":"算法 / AI / 大模型","value":8,"itemStyle":{"color":"#257de0"}},{"name":"运营","value":8,"itemStyle":{"color":"#f47230"}},{"name":"硬件 / 芯片 / 机器人","value":6,"itemStyle":{"color":"#ee7fac"}},{"name":"产品","value":5,"itemStyle":{"color":"#f2a600"}},{"name":"销售 / 客服","value":5,"itemStyle":{"color":"#00b894"}},{"name":"游戏","value":5,"itemStyle":{"color":"#ec4647"}}],"byte":[{"name":"其他","value":34,"itemStyle":{"color":"#c6cfcb"}},{"name":"算法 / AI / 大模型","value":20,"itemStyle":{"color":"#257de0"}},{"name":"运营","value":12,"itemStyle":{"color":"#f47230"}},{"name":"产品","value":6,"itemStyle":{"color":"#f2a600"}},{"name":"游戏","value":4,"itemStyle":{"color":"#ec4647"}},{"name":"职能 / 支持","value":4,"itemStyle":{"color":"#008a17"}},{"name":"销售 / 客服","value":3,"itemStyle":{"color":"#00b894"}}]}</script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var D = JSON.parse(document.getElementById('trend-data').textContent);
+  function donut(id, data) {
+    var c = echarts.init(document.getElementById(id), null, { renderer: 'svg' });
+    c.setOption({
+      tooltip: { trigger: 'item', textStyle: { fontSize: 12 },
+        formatter: function (p) { return p.name + '<br/><b>' + p.value.toLocaleString() + '</b> · ' + p.percent.toFixed(1) + '%'; } },
+      legend: { type: 'scroll', bottom: 0, icon: 'circle', itemWidth: 8, itemHeight: 8, textStyle: { fontSize: 10.5, color: '#556662' } },
+      series: [{ type: 'pie', radius: ['42%', '68%'], center: ['50%', '45%'],
+        itemStyle: { borderColor: '#fff', borderWidth: 2, borderRadius: 5 },
+        label: { fontSize: 11, color: '#3a4b47', formatter: '{b}\n{d}%' }, labelLine: { length: 11, length2: 8 },
+        data: data }]
+    });
+    window.addEventListener('resize', function () { c.resize(); });
+  }
+  donut('chart-dir', D.dir); donut('chart-company', D.company); donut('chart-city', D.city);
+  donut('chart-family', D.family); donut('chart-new', D.new); donut('chart-recent', D.recent); donut('chart-byte', D.byte);
+});
+</script>
+</body></html>
