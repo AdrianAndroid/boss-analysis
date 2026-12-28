@@ -1,0 +1,1114 @@
+{
+  "date": "2026-12-28",
+  "counts": {
+    "total": 30768,
+    "ai_dir": 6505,
+    "llm": 4836,
+    "mobile": 889,
+    "intersection": 78
+  },
+  "roles_llm": [
+    [
+      "AI 算法/模型研究",
+      1948
+    ],
+    [
+      "Agent/AI 应用工程",
+      1679
+    ],
+    [
+      "其他 LLM 相关",
+      439
+    ],
+    [
+      "AI 工程/推理/Infra",
+      420
+    ],
+    [
+      "AI 产品",
+      192
+    ],
+    [
+      "AI 数据",
+      89
+    ],
+    [
+      "FDE/解决方案/售前",
+      34
+    ],
+    [
+      "端侧/移动 AI",
+      26
+    ],
+    [
+      "多模态/数字人/音视频",
+      9
+    ]
+  ],
+  "roles_intersection": [
+    [
+      "Agent/AI 应用工程",
+      25
+    ],
+    [
+      "AI 算法/模型研究",
+      21
+    ],
+    [
+      "端侧/移动 AI",
+      17
+    ],
+    [
+      "其他 LLM 相关",
+      8
+    ],
+    [
+      "多模态/数字人/音视频",
+      3
+    ],
+    [
+      "FDE/解决方案/售前",
+      2
+    ],
+    [
+      "AI 产品",
+      2
+    ]
+  ],
+  "cities_intersection": [
+    [
+      "北京",
+      36
+    ],
+    [
+      "上海",
+      14
+    ],
+    [
+      "深圳",
+      13
+    ],
+    [
+      "杭州",
+      10
+    ],
+    [
+      "成都",
+      1
+    ],
+    [
+      "南京",
+      1
+    ]
+  ],
+  "lang": {
+    "llm": [
+      [
+        "Python",
+        2214
+      ],
+      [
+        "C/C++",
+        1203
+      ],
+      [
+        "Java",
+        544
+      ],
+      [
+        "JS/TS/Node",
+        169
+      ],
+      [
+        "Go",
+        157
+      ],
+      [
+        "SQL",
+        129
+      ],
+      [
+        "Rust",
+        82
+      ],
+      [
+        "Swift/Obj-C",
+        34
+      ],
+      [
+        "Kotlin",
+        21
+      ],
+      [
+        "Dart/Flutter",
+        7
+      ]
+    ],
+    "mobile": [
+      [
+        "C/C++",
+        228
+      ],
+      [
+        "Kotlin",
+        174
+      ],
+      [
+        "Python",
+        147
+      ],
+      [
+        "Swift/Obj-C",
+        99
+      ],
+      [
+        "Java",
+        75
+      ],
+      [
+        "Dart/Flutter",
+        40
+      ],
+      [
+        "JS/TS/Node",
+        32
+      ],
+      [
+        "Go",
+        10
+      ],
+      [
+        "Rust",
+        10
+      ],
+      [
+        "SQL",
+        1
+      ]
+    ],
+    "x": [
+      [
+        "Python",
+        29
+      ],
+      [
+        "C/C++",
+        16
+      ],
+      [
+        "JS/TS/Node",
+        11
+      ],
+      [
+        "Kotlin",
+        10
+      ],
+      [
+        "Java",
+        10
+      ],
+      [
+        "Swift/Obj-C",
+        6
+      ],
+      [
+        "Rust",
+        5
+      ],
+      [
+        "Dart/Flutter",
+        1
+      ],
+      [
+        "SQL",
+        1
+      ],
+      [
+        "Go",
+        1
+      ]
+    ]
+  },
+  "skills": {
+    "llm": [
+      [
+        "大模型/LLM",
+        4156
+      ],
+      [
+        "多模态/AIGC",
+        2262
+      ],
+      [
+        "Agent/智能体",
+        2037
+      ],
+      [
+        "强化学习/RLHF",
+        1513
+      ],
+      [
+        "PyTorch",
+        1261
+      ],
+      [
+        "推理部署/vLLM",
+        1190
+      ],
+      [
+        "微调/SFT/LoRA",
+        1028
+      ],
+      [
+        "模型评测",
+        1026
+      ],
+      [
+        "RAG/检索增强",
+        880
+      ],
+      [
+        "Prompt/提示词",
+        808
+      ],
+      [
+        "预训练",
+        562
+      ],
+      [
+        "LangChain/编排",
+        509
+      ],
+      [
+        "训练框架/分布式",
+        497
+      ],
+      [
+        "向量库/Embedding",
+        158
+      ]
+    ],
+    "mobile": [
+      [
+        "大模型/LLM",
+        144
+      ],
+      [
+        "Agent/智能体",
+        94
+      ],
+      [
+        "多模态/AIGC",
+        77
+      ],
+      [
+        "推理部署/vLLM",
+        68
+      ],
+      [
+        "RAG/检索增强",
+        38
+      ],
+      [
+        "LangChain/编排",
+        33
+      ],
+      [
+        "模型评测",
+        30
+      ],
+      [
+        "PyTorch",
+        29
+      ],
+      [
+        "Prompt/提示词",
+        22
+      ],
+      [
+        "强化学习/RLHF",
+        22
+      ],
+      [
+        "微调/SFT/LoRA",
+        20
+      ],
+      [
+        "预训练",
+        7
+      ],
+      [
+        "训练框架/分布式",
+        6
+      ],
+      [
+        "向量库/Embedding",
+        5
+      ]
+    ],
+    "x": [
+      [
+        "大模型/LLM",
+        62
+      ],
+      [
+        "多模态/AIGC",
+        45
+      ],
+      [
+        "Agent/智能体",
+        40
+      ],
+      [
+        "模型评测",
+        21
+      ],
+      [
+        "PyTorch",
+        20
+      ],
+      [
+        "推理部署/vLLM",
+        20
+      ],
+      [
+        "RAG/检索增强",
+        18
+      ],
+      [
+        "LangChain/编排",
+        17
+      ],
+      [
+        "强化学习/RLHF",
+        13
+      ],
+      [
+        "Prompt/提示词",
+        13
+      ],
+      [
+        "微调/SFT/LoRA",
+        12
+      ],
+      [
+        "预训练",
+        7
+      ],
+      [
+        "训练框架/分布式",
+        6
+      ],
+      [
+        "向量库/Embedding",
+        4
+      ]
+    ]
+  },
+  "edu_role": {
+    "AI 工程/推理/Infra": [
+      [
+        "",
+        206
+      ],
+      [
+        "本科",
+        130
+      ],
+      [
+        "硕士",
+        56
+      ],
+      [
+        "博士",
+        28
+      ]
+    ],
+    "AI 算法/模型研究": [
+      [
+        "",
+        815
+      ],
+      [
+        "本科",
+        511
+      ],
+      [
+        "硕士",
+        439
+      ],
+      [
+        "博士",
+        183
+      ]
+    ],
+    "Agent/AI 应用工程": [
+      [
+        "本科",
+        665
+      ],
+      [
+        "",
+        656
+      ],
+      [
+        "硕士",
+        187
+      ],
+      [
+        "博士",
+        171
+      ]
+    ],
+    "其他 LLM 相关": [
+      [
+        "本科",
+        203
+      ],
+      [
+        "",
+        202
+      ],
+      [
+        "硕士",
+        26
+      ],
+      [
+        "博士",
+        8
+      ]
+    ],
+    "AI 产品": [
+      [
+        "本科",
+        120
+      ],
+      [
+        "",
+        70
+      ],
+      [
+        "硕士",
+        2
+      ]
+    ],
+    "端侧/移动 AI": [
+      [
+        "本科",
+        10
+      ],
+      [
+        "",
+        10
+      ],
+      [
+        "博士",
+        4
+      ],
+      [
+        "硕士",
+        2
+      ]
+    ],
+    "FDE/解决方案/售前": [
+      [
+        "",
+        16
+      ],
+      [
+        "本科",
+        11
+      ],
+      [
+        "硕士",
+        7
+      ]
+    ],
+    "AI 数据": [
+      [
+        "本科",
+        44
+      ],
+      [
+        "",
+        29
+      ],
+      [
+        "硕士",
+        13
+      ],
+      [
+        "博士",
+        3
+      ]
+    ],
+    "多模态/数字人/音视频": [
+      [
+        "本科",
+        5
+      ],
+      [
+        "",
+        3
+      ],
+      [
+        "硕士",
+        1
+      ]
+    ]
+  },
+  "exp_role": {
+    "AI 工程/推理/Infra": [
+      [
+        "",
+        367
+      ],
+      [
+        "3年以上",
+        24
+      ],
+      [
+        "5年以上",
+        11
+      ],
+      [
+        "2年以上",
+        8
+      ]
+    ],
+    "AI 算法/模型研究": [
+      [
+        "",
+        1558
+      ],
+      [
+        "3年以上",
+        158
+      ],
+      [
+        "2年以上",
+        73
+      ],
+      [
+        "1年以上",
+        50
+      ]
+    ],
+    "Agent/AI 应用工程": [
+      [
+        "",
+        1196
+      ],
+      [
+        "3年以上",
+        196
+      ],
+      [
+        "2年以上",
+        84
+      ],
+      [
+        "5年以上",
+        79
+      ]
+    ],
+    "其他 LLM 相关": [
+      [
+        "",
+        271
+      ],
+      [
+        "3年以上",
+        68
+      ],
+      [
+        "5年以上",
+        38
+      ],
+      [
+        "2年以上",
+        26
+      ]
+    ],
+    "AI 产品": [
+      [
+        "",
+        70
+      ],
+      [
+        "3年以上",
+        57
+      ],
+      [
+        "5年以上",
+        28
+      ],
+      [
+        "2年以上",
+        16
+      ]
+    ],
+    "端侧/移动 AI": [
+      [
+        "",
+        15
+      ],
+      [
+        "2年以上",
+        4
+      ],
+      [
+        "3年以上",
+        3
+      ],
+      [
+        "5年以上",
+        2
+      ]
+    ],
+    "FDE/解决方案/售前": [
+      [
+        "",
+        20
+      ],
+      [
+        "5年以上",
+        6
+      ],
+      [
+        "3年以上",
+        3
+      ],
+      [
+        "1年以上",
+        2
+      ]
+    ],
+    "AI 数据": [
+      [
+        "",
+        66
+      ],
+      [
+        "3年以上",
+        10
+      ],
+      [
+        "2年以上",
+        3
+      ],
+      [
+        "5年经验",
+        2
+      ]
+    ],
+    "多模态/数字人/音视频": [
+      [
+        "",
+        7
+      ],
+      [
+        "2年以上",
+        1
+      ],
+      [
+        "3-5年",
+        1
+      ]
+    ]
+  },
+  "examples": {
+    "AI 工程/推理/Infra": [
+      {
+        "company": "字节跳动",
+        "title": "多模态大模型训练推理加速技术专家 - Data-抖音/直播/电商/剪映",
+        "city": "上海/北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7706788056227055877/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "广告大模型训练/推理优化研发工程师 - 中国交易与广告",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7641800518625085749/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "AI/大模型网络研发工程师",
+        "city": "深圳",
+        "url": "https://jobs.bytedance.com/experienced/position/7368291846094113074/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "大模型战略采购 - AI算力基础设施",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7719782960195406133/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "AI搜索资深研发工程师/架构师-基础设施",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7202587515143702843/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "大模型推理存储系统专家 - Seed Model",
+        "city": "杭州",
+        "url": "https://jobs.bytedance.com/experienced/position/7450383628510759186/detail"
+      }
+    ],
+    "AI 算法/模型研究": [
+      {
+        "company": "字节跳动",
+        "title": "AI for System研究员 - 基础技术",
+        "city": "北京/杭州",
+        "url": "https://jobs.bytedance.com/experienced/position/7705025633407437061/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "推荐大模型算法工程师-抖音直播",
+        "city": "深圳",
+        "url": "https://jobs.bytedance.com/experienced/position/7641144934246402357/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "算法工程师（ETA履约/智能定价/物流搜推融合方向）-国际电商",
+        "city": "上海",
+        "url": "https://jobs.bytedance.com/experienced/position/7637024139616389381/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "视觉算法工程师（人机交互/XR多模态方向）-PICO",
+        "city": "上海",
+        "url": "https://jobs.bytedance.com/experienced/position/7628090564875798789/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "电商平台治理算法工程师-国际电商",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7623698989555222789/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "用户增长算法工程师-国际支付",
+        "city": "上海/北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7594406053282892037/detail"
+      }
+    ],
+    "Agent/AI 应用工程": [
+      {
+        "company": "字节跳动",
+        "title": "Agent大模型算法专家（抖音保险） - 内容消费与非闭环营销",
+        "city": "北京/杭州",
+        "url": "https://jobs.bytedance.com/experienced/position/7670826156086987061/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "AIGC算法工程师（AI达人/数字人方向） - Commercial AI",
+        "city": "上海/北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7651832487132563765/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "Agent账号/凭据安全策略算法工程师 - Seed 安全研发",
+        "city": "上海/北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7622980833426901301/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "大模型应用架构师-Dev Infra",
+        "city": "深圳",
+        "url": "https://jobs.bytedance.com/experienced/position/7615515849081145653/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "豆包大模型Agent Harness算法工程师 - Seed MaaS",
+        "city": "深圳",
+        "url": "https://jobs.bytedance.com/experienced/position/7601812921946491189/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "豆包大模型算法工程师（AIGC Agent方向） - Seed MaaS",
+        "city": "杭州",
+        "url": "https://jobs.bytedance.com/experienced/position/7601795064759601413/detail"
+      }
+    ],
+    "其他 LLM 相关": [
+      {
+        "company": "字节跳动",
+        "title": "大模型评测工程师-Data（北京/上海）",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7657772613481236789/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "大模型测试开发工程师-抖音",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7537622862884210951/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "治理策略运营（大模型方向）-泛娱乐",
+        "city": "杭州",
+        "url": "https://jobs.bytedance.com/experienced/position/7496868679537543432/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "广告影像导演 - Seed MaaS",
+        "city": "上海/北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7704971849029830917/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "Seedance2.5评测专家（广告方向） - Seed MaaS",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7708672991366809861/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "高级Android开发工程师 - 中国交易与广告",
+        "city": "上海",
+        "url": "https://jobs.bytedance.com/experienced/position/6919028126253320462/detail"
+      }
+    ],
+    "AI 产品": [
+      {
+        "company": "字节跳动",
+        "title": "商业化产品负责人（文娱行业）-中国广告产品",
+        "city": "北京/杭州",
+        "url": "https://jobs.bytedance.com/experienced/position/7716390402869823797/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "豆包AI大模型产品解决方案 - Seed MaaS",
+        "city": "上海/北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7704886462958455045/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "豆包AI大模型产品运营 - Seed MaaS",
+        "city": "上海/北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7697103846730434821/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "豆包AI大模型产品解决方案架构师 - Seed MaaS",
+        "city": "成都",
+        "url": "https://jobs.bytedance.com/experienced/position/7483074865621321991/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "广告样式产品经理（创意分发方向）-中国广告产品",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7719004812977735989/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "AI产品研发工程师-AI Platform",
+        "city": "上海",
+        "url": "https://jobs.bytedance.com/experienced/position/7444821233546545416/detail"
+      }
+    ],
+    "端侧/移动 AI": [
+      {
+        "company": "字节跳动",
+        "title": "Agent软件架构师-移动OS",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7569139847785400581/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "客户端资深研发工程师（大模型AI方向）-TikTok搜索(北京/上海)",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7629295788983994677/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "AI Agent应用架构师 - 移动OS",
+        "city": "北京/深圳",
+        "url": "https://jobs.bytedance.com/experienced/position/7701657043006261557/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "AI Agent客户端研发工程师（抖音AI创作） - 抖音研发",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7623353309626484997/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "AI Agent研发工程师 - 移动OS",
+        "city": "北京/深圳",
+        "url": "https://jobs.bytedance.com/experienced/position/7668227613516630325/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "端侧AI算法工程技术专家 - Data-抖音/直播/电商/剪映",
+        "city": "上海/北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7706816492655102261/detail"
+      }
+    ],
+    "FDE/解决方案/售前": [
+      {
+        "company": "字节跳动",
+        "title": "大模型安全方向解决方案专家-安全与风控",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7589495956620216581/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "Maas平台架构师-火山方舟大模型平台",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7486005256011778312/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "AI大模型解决方案（政务行业） - 创造力服务平台",
+        "city": "深圳",
+        "url": "https://jobs.bytedance.com/experienced/position/7343940906804332810/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "数据处理架构师-AI Data",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7647031673959385349/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "解决方案工程师 - AI for Science",
+        "city": "上海/北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7652016053652490501/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "豆包大模型解决方案专家（手机厂商） - Seed MaaS",
+        "city": "深圳",
+        "url": "https://jobs.bytedance.com/experienced/position/7700817389149260037/detail"
+      }
+    ],
+    "AI 数据": [
+      {
+        "company": "字节跳动",
+        "title": "大模型评测研发工程师-AI数据与安全",
+        "city": "上海",
+        "url": "https://jobs.bytedance.com/experienced/position/7592585733037492485/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "大模型数据服务资源运营管理 - AI数据与安全",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7434092652188829990/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "大模型专家社区运营 - AI数据与安全",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7508628329562900743/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "豆包AI大模型数据分析 - Seed MaaS",
+        "city": "上海/北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7644171893146929461/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "智能模型数据平台工程师-AI Data",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7605137191711263029/detail"
+      },
+      {
+        "company": "字节跳动",
+        "title": "大模型数据挖掘工程师-AI数据与安全",
+        "city": "北京",
+        "url": "https://jobs.bytedance.com/experienced/position/7586966022906071349/detail"
+      }
+    ],
+    "多模态/数字人/音视频": [
+      {
+        "company": "快手",
+        "title": "大模型数据交付专家（视频/图像生成方向）-【可灵AI专项】",
+        "city": "北京",
+        "url": "https://zhaopin.kuaishou.cn/#/official/social/job-info/27596"
+      },
+      {
+        "company": "快手",
+        "title": "音视频大模型评测工程师",
+        "city": "北京",
+        "url": "https://campus.kuaishou.cn/recruit/campus/e/#/campus/job-info/13135"
+      },
+      {
+        "company": "快手",
+        "title": "【留用实习】音视频大模型评测工程师",
+        "city": "北京",
+        "url": "https://campus.kuaishou.cn/recruit/campus/e/#/campus/job-info/11575"
+      },
+      {
+        "company": "快手",
+        "title": "【留用实习】大模型评测工程师-图像方向",
+        "city": "北京",
+        "url": "https://campus.kuaishou.cn/recruit/campus/e/#/campus/job-info/11329"
+      },
+      {
+        "company": "阿里巴巴",
+        "title": "智多星-大模型评测实习生-图像方向",
+        "city": "北京",
+        "url": "https://campus-talent.alibaba.com/campus/position/199911100005"
+      },
+      {
+        "company": "百度",
+        "title": "AI 产品经理（C 端影像 / 图像智能方向）（J100547）",
+        "city": "北京市",
+        "url": "https://talent.baidu.com/jobs/detail/SOCIAL/c930faf2-24d5-42e7-8ead-1b46161c4f0e"
+      }
+    ]
+  },
+  "target_titles": [
+    [
+      "高级Android开发工程师 - 中国交易与广告",
+      2
+    ],
+    [
+      "AI Agent客户端研发工程师（抖音AI创作） - 抖音研发",
+      2
+    ],
+    [
+      "Agent客户端软件工程师-移动OS",
+      2
+    ],
+    [
+      "音视频大模型算法工程师",
+      2
+    ],
+    [
+      "顶尖应届-OS Agent算法工程师-手机",
+      2
+    ],
+    [
+      "客户端资深研发工程师（大模型AI方向）-TikTok搜索(北京/上海)",
+      1
+    ],
+    [
+      "AI原生业务策略专家（移动端广告） - 国际化广告业务",
+      1
+    ],
+    [
+      "Sensor融合感知算法-豆包手机助手（北京/深圳）",
+      1
+    ],
+    [
+      "音视频多模态算法工程师-Seed",
+      1
+    ],
+    [
+      "Android开发工程师 - 中国交易与广告",
+      1
+    ],
+    [
+      "豆包大模型解决方案专家（手机厂商） - Seed MaaS",
+      1
+    ],
+    [
+      "AI领航官（移动端广告） - 国际化广告业务",
+      1
+    ]
+  ]
+}

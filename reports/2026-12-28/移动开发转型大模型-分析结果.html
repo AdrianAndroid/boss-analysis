@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>移动开发转型大模型 / Agent · 数据结果 · 2026-12-28</title>
+<script defer src="../assets/echarts-6.0.0/echarts.min.js"></script>
+<style>
+:root{--ink:#13241f;--soft:#3c4d48;--muted:#6a7a74;--line:#e3eae6;--canvas:#f4f8fb;--paper:#fff;--blue:#257de0;--teal:#0f766e;--orange:#f47230;}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 420px at 92% -8%,rgba(244,114,48,.14),transparent 70%),var(--canvas);
+color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;font-size:15px}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 24px 64px}
+a.back{color:var(--blue);text-decoration:none;font-weight:600;font-size:.92rem}
+.hero{background:linear-gradient(132deg,#10233f 0%,#1b4a8a 48%,#257de0 100%);color:#f2f7ff;border-radius:26px;padding:clamp(28px,4vw,48px);margin-top:14px;box-shadow:0 26px 60px -34px rgba(16,40,90,.85)}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:#d6e6ff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:5px 13px;border-radius:999px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#7fb4ff}
+.hero h1{margin:14px 0 8px;font-size:clamp(26px,4vw,44px);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+.hero p{margin:0;color:#dce9ff;max-width:78ch}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.kpis div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:15px 18px}
+.kpis strong{display:block;font-size:clamp(22px,3vw,34px);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpis span{display:block;margin-top:6px;font-size:12.5px;opacity:.9}
+h2.sec{margin:36px 0 6px;font-size:1.42rem;letter-spacing:-.01em}
+p.sec-sub{margin:0 0 18px;color:var(--muted);font-size:.92rem;max-width:82ch}
+.findings{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.finding{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:16px;padding:17px 19px;box-shadow:0 16px 38px -28px rgba(16,40,90,.5)}
+.finding:nth-child(2){border-top-color:var(--orange)} .finding:nth-child(3){border-top-color:var(--teal)}
+.finding b.big{display:block;font-size:1.5rem;color:var(--blue);letter-spacing:-.02em;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.finding:nth-child(2) b.big{color:var(--orange)} .finding:nth-child(3) b.big{color:var(--teal)}
+.finding h3{margin:0 0 5px;font-size:1rem}
+.finding p{margin:0;font-size:.88rem;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px rgba(13,43,37,.05),0 16px 38px -28px rgba(13,43,37,.45);padding:18px 20px}
+.card h3{margin:0 0 2px;font-size:1.05rem}
+.cap{margin:0 0 10px;font-size:.82rem;color:var(--muted)}
+.chart{width:100%;height:330px}
+.table-wrap{overflow-x:auto;border:1px solid #dde5ee;border-radius:14px;background:#fff;box-shadow:0 8px 24px -20px rgba(16,40,90,.5);margin:6px 0 8px}
+table.std{width:100%;border-collapse:collapse;font-size:13.5px;min-width:600px}
+table.std thead th{background:#eef4fc;color:#233a5c;font-weight:700;font-size:12.5px;text-align:left;padding:12px 14px;border-bottom:2px solid #d6e2f2;white-space:nowrap}
+table.std tbody td{padding:11px 14px;border-bottom:1px solid #eef2f7;vertical-align:middle}
+table.std tbody tr:nth-child(even){background:#fafcff}
+table.std tbody tr:hover{background:#f1f7ff}
+table.std tbody tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.small{font-size:12px;line-height:1.55;min-width:130px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.strong{font-weight:650;color:#10233f;white-space:nowrap}
+.strong-teal{color:var(--teal);font-weight:700}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px}
+.bar-cell{display:flex;align-items:center;gap:10px;min-width:210px}
+.bar{flex:1;height:8px;background:#e9f0fa;border-radius:99px;overflow:hidden;min-width:110px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#1b64be,#5aa0f0)}
+.bar-cell b{font-size:12.5px;min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
+td.gap{color:#ec4647;font-weight:700}
+.pri{font-size:11.5px;font-weight:700;border:1px solid;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.examples{font-size:12.5px;line-height:1.7;min-width:280px}
+.examples a{color:var(--blue);text-decoration:none}
+.examples a:hover{text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
+.chip{font-size:13px;background:#f1f7ff;border:1px solid #d6e2f2;border-radius:999px;padding:5px 13px;color:var(--soft)}
+.chip b{color:var(--blue);font-variant-numeric:tabular-nums}
+.note{font-size:.84rem;color:var(--muted);margin-top:10px}
+footer{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--blue);text-decoration:none}
+@media(max-width:980px){.grid2,.grid3,.findings,.kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid2,.grid3,.findings,.kpis{grid-template-columns:1fr}.hero h1{font-size:25px}}
+</style></head>
+<body><div class="wrap">
+<a class="back" href="../../index.html">← 招聘分析首页</a>
+<header class="hero">
+  <span class="eyebrow">移动开发转型 · 大模型 / Agent 方向 · 数据结果 · 2026-12-28</span>
+  <h1>移动开发 → 大模型 / 语言 / Agent：数据给出的转型路径与缺口</h1>
+  <p>从 12 家大厂 <strong style="color:#fff">30,768</strong> 条 JD 中，识别出 <strong style="color:#fff">4,836</strong> 个大模型/Agent 核心岗、<strong style="color:#fff">889</strong> 个移动开发岗，以及两者交叉的 <strong style="color:#fff">78</strong> 个「移动 + AI」卡位岗。下列语言、技能、角色与缺口全部由 JD 正文实算。</p>
+  <div class="kpis">
+    <div><strong>4,836</strong><span>大模型 / Agent 核心岗位</span></div>
+    <div><strong>46%</strong><span>LLM 岗要求 Python</span></div>
+    <div><strong>42%</strong><span>LLM 岗提到 Agent</span></div>
+    <div><strong>18%</strong><span>LLM 岗要求 RAG / 检索增强</span></div>
+  </div>
+</header>
+
+<h2 class="sec">一、给移动开发的核心结论</h2>
+<p class="sec-sub">结论先行，数字来自下方饼图与规范明细表。</p>
+<section class="findings">
+  <div class="finding"><b class="big">Python 第一门槛</b><h3>语言不是归零，而是「+ Python」</h3><p>LLM 岗编程语言中 Python 覆盖最高（46%），C/C++、Java、Go 仍占重要份额；你的 Kotlin/Swift/Java/客户端工程与性能优化经验，在端侧 AI、AI SDK、Agent 工程、音视频/数字人岗位可直接迁移。</p></div>
+  <div class="finding"><b class="big">Agent 是最大入口</b><h3>优先补 Agent / RAG / 应用工程</h3><p>LLM 岗中 Agent 提及 42%、RAG 18%，且大量新增岗是「AI Agent 应用开发 / AI Coding / 数字人」而非算法研究——更看重工程落地，正是移动/客户端工程师的转型切口。</p></div>
+  <div class="finding"><b class="big">78 个交叉岗</b><h3>最佳卡位：端侧 / 移动 AI 与跨端 AI 应用</h3><p>「移动技能 × 大模型」交叉岗位集中在端侧大模型部署、AI SDK、跨端 AI 应用、数字人与音视频智能；竞争小于纯算法岗，且你的客户端性能/渲染/NDK 经验是差异化壁垒。</p></div>
+</section>
+
+<h2 class="sec">二、LLM 岗位长什么样：角色与语言（饼图）</h2>
+<p class="sec-sub">左：大模型核心岗的角色类型；中：LLM 岗编程语言提及结构；右：移动 × LLM 交叉岗的角色类型。</p>
+<section class="grid3">
+  <div class="card"><h3>LLM 岗位角色类型</h3><p class="cap">按标题规则归类（4,836 岗）</p><div id="chart-role" class="chart"></div></div>
+  <div class="card"><h3>LLM 岗编程语言</h3><p class="cap">在标题+正文中提及的语言计数</p><div id="chart-lang" class="chart"></div></div>
+  <div class="card"><h3>移动 × LLM 交叉岗角色</h3><p class="cap">同时命中移动信号与大模型核心</p><div id="chart-roleX" class="chart"></div></div>
+</section>
+
+<h2 class="sec">三、语言迁移对照表（规范表格）</h2>
+<p class="sec-sub">同一语言在「LLM 岗 / 移动岗 / 交叉岗」三类岗位中的覆盖率——看你已掌握的语言在目标岗位还剩多少权重。</p>
+<div class="table-wrap"><table class="std">
+<thead><tr><th>语言</th><th>LLM 岗覆盖率</th><th class="num">移动岗</th><th class="num">移动×AI</th></tr></thead>
+<tbody><tr>
+          <td class='strong'><span class='dot' style='background:#257de0'></span>Python</td>
+          <td class='bar-cell'><div class='bar'><i style='width:46%;background:#257de0'></i></div><b>45.8%</b></td>
+          <td class='num'>16.5%</td><td class='num strong-teal'>37.2%</td></tr><tr>
+          <td class='strong'><span class='dot' style='background:#f47230'></span>C/C++</td>
+          <td class='bar-cell'><div class='bar'><i style='width:25%;background:#257de0'></i></div><b>24.9%</b></td>
+          <td class='num'>25.6%</td><td class='num strong-teal'>20.5%</td></tr><tr>
+          <td class='strong'><span class='dot' style='background:#ec4647'></span>Java</td>
+          <td class='bar-cell'><div class='bar'><i style='width:11%;background:#257de0'></i></div><b>11.2%</b></td>
+          <td class='num'>8.4%</td><td class='num strong-teal'>12.8%</td></tr><tr>
+          <td class='strong'><span class='dot' style='background:#00b894'></span>Go</td>
+          <td class='bar-cell'><div class='bar'><i style='width:3%;background:#257de0'></i></div><b>3.2%</b></td>
+          <td class='num'>1.1%</td><td class='num strong-teal'>1.3%</td></tr><tr>
+          <td class='strong'><span class='dot' style='background:#f2a600'></span>JS/TS/Node</td>
+          <td class='bar-cell'><div class='bar'><i style='width:4%;background:#257de0'></i></div><b>3.5%</b></td>
+          <td class='num'>3.6%</td><td class='num strong-teal'>14.1%</td></tr><tr>
+          <td class='strong'><span class='dot' style='background:#6a4ce2'></span>Rust</td>
+          <td class='bar-cell'><div class='bar'><i style='width:2%;background:#257de0'></i></div><b>1.7%</b></td>
+          <td class='num'>1.1%</td><td class='num strong-teal'>6.4%</td></tr><tr>
+          <td class='strong'><span class='dot' style='background:#7c3aed'></span>Kotlin</td>
+          <td class='bar-cell'><div class='bar'><i style='width:0%;background:#257de0'></i></div><b>0.4%</b></td>
+          <td class='num'>19.6%</td><td class='num strong-teal'>12.8%</td></tr><tr>
+          <td class='strong'><span class='dot' style='background:#0ea5e9'></span>Swift/Obj-C</td>
+          <td class='bar-cell'><div class='bar'><i style='width:1%;background:#257de0'></i></div><b>0.7%</b></td>
+          <td class='num'>11.1%</td><td class='num strong-teal'>7.7%</td></tr><tr>
+          <td class='strong'><span class='dot' style='background:#0891b2'></span>Dart/Flutter</td>
+          <td class='bar-cell'><div class='bar'><i style='width:0%;background:#257de0'></i></div><b>0.1%</b></td>
+          <td class='num'>4.5%</td><td class='num strong-teal'>1.3%</td></tr><tr>
+          <td class='strong'><span class='dot' style='background:#64748b'></span>SQL</td>
+          <td class='bar-cell'><div class='bar'><i style='width:3%;background:#257de0'></i></div><b>2.7%</b></td>
+          <td class='num'>0.1%</td><td class='num strong-teal'>1.3%</td></tr></tbody></table></div>
+
+<h2 class="sec">四、转型技能缺口与优先级（规范表格）</h2>
+<p class="sec-sub">按 LLM 岗覆盖率排序；「缺口」= LLM 岗覆盖率 − 移动岗覆盖率，差值越大越是移动开发需要补的；优先级综合覆盖面与缺口。</p>
+<div class="table-wrap"><table class="std">
+<thead><tr><th>LLM 技能</th><th>LLM 岗覆盖率</th><th class="num">移动岗</th><th class="num">交叉岗</th><th class="num">缺口(pp)</th><th>优先级</th></tr></thead>
+<tbody><tr>
+          <td class='strong'>大模型/LLM</td>
+          <td class='bar-cell'><div class='bar'><i style='width:86%'></i></div><b>85.9%</b></td>
+          <td class='num'>16.2%</td><td class='num strong-teal'>79.5%</td>
+          <td class='num gap'>+69.7</td>
+          <td><span class='pri' style='color:#ec4647;border-color:#ec464755;background:#ec464714'>高</span></td></tr><tr>
+          <td class='strong'>多模态/AIGC</td>
+          <td class='bar-cell'><div class='bar'><i style='width:47%'></i></div><b>46.8%</b></td>
+          <td class='num'>8.7%</td><td class='num strong-teal'>57.7%</td>
+          <td class='num gap'>+38.1</td>
+          <td><span class='pri' style='color:#ec4647;border-color:#ec464755;background:#ec464714'>高</span></td></tr><tr>
+          <td class='strong'>Agent/智能体</td>
+          <td class='bar-cell'><div class='bar'><i style='width:42%'></i></div><b>42.1%</b></td>
+          <td class='num'>10.6%</td><td class='num strong-teal'>51.3%</td>
+          <td class='num gap'>+31.5</td>
+          <td><span class='pri' style='color:#ec4647;border-color:#ec464755;background:#ec464714'>高</span></td></tr><tr>
+          <td class='strong'>强化学习/RLHF</td>
+          <td class='bar-cell'><div class='bar'><i style='width:31%'></i></div><b>31.3%</b></td>
+          <td class='num'>2.5%</td><td class='num strong-teal'>16.7%</td>
+          <td class='num gap'>+28.8</td>
+          <td><span class='pri' style='color:#ec4647;border-color:#ec464755;background:#ec464714'>高</span></td></tr><tr>
+          <td class='strong'>PyTorch</td>
+          <td class='bar-cell'><div class='bar'><i style='width:26%'></i></div><b>26.1%</b></td>
+          <td class='num'>3.3%</td><td class='num strong-teal'>25.6%</td>
+          <td class='num gap'>+22.8</td>
+          <td><span class='pri' style='color:#ec4647;border-color:#ec464755;background:#ec464714'>高</span></td></tr><tr>
+          <td class='strong'>推理部署/vLLM</td>
+          <td class='bar-cell'><div class='bar'><i style='width:25%'></i></div><b>24.6%</b></td>
+          <td class='num'>7.6%</td><td class='num strong-teal'>25.6%</td>
+          <td class='num gap'>+17.0</td>
+          <td><span class='pri' style='color:#ec4647;border-color:#ec464755;background:#ec464714'>高</span></td></tr><tr>
+          <td class='strong'>微调/SFT/LoRA</td>
+          <td class='bar-cell'><div class='bar'><i style='width:21%'></i></div><b>21.3%</b></td>
+          <td class='num'>2.2%</td><td class='num strong-teal'>15.4%</td>
+          <td class='num gap'>+19.1</td>
+          <td><span class='pri' style='color:#ec4647;border-color:#ec464755;background:#ec464714'>高</span></td></tr><tr>
+          <td class='strong'>模型评测</td>
+          <td class='bar-cell'><div class='bar'><i style='width:21%'></i></div><b>21.2%</b></td>
+          <td class='num'>3.4%</td><td class='num strong-teal'>26.9%</td>
+          <td class='num gap'>+17.8</td>
+          <td><span class='pri' style='color:#ec4647;border-color:#ec464755;background:#ec464714'>高</span></td></tr><tr>
+          <td class='strong'>RAG/检索增强</td>
+          <td class='bar-cell'><div class='bar'><i style='width:18%'></i></div><b>18.2%</b></td>
+          <td class='num'>4.3%</td><td class='num strong-teal'>23.1%</td>
+          <td class='num gap'>+13.9</td>
+          <td><span class='pri' style='color:#ec4647;border-color:#ec464755;background:#ec464714'>高</span></td></tr><tr>
+          <td class='strong'>Prompt/提示词</td>
+          <td class='bar-cell'><div class='bar'><i style='width:17%'></i></div><b>16.7%</b></td>
+          <td class='num'>2.5%</td><td class='num strong-teal'>16.7%</td>
+          <td class='num gap'>+14.2</td>
+          <td><span class='pri' style='color:#ec4647;border-color:#ec464755;background:#ec464714'>高</span></td></tr><tr>
+          <td class='strong'>预训练</td>
+          <td class='bar-cell'><div class='bar'><i style='width:12%'></i></div><b>11.6%</b></td>
+          <td class='num'>0.8%</td><td class='num strong-teal'>9.0%</td>
+          <td class='num gap'>+10.8</td>
+          <td><span class='pri' style='color:#f2a600;border-color:#f2a60055;background:#f2a60014'>中</span></td></tr><tr>
+          <td class='strong'>LangChain/编排</td>
+          <td class='bar-cell'><div class='bar'><i style='width:10%'></i></div><b>10.5%</b></td>
+          <td class='num'>3.7%</td><td class='num strong-teal'>21.8%</td>
+          <td class='num gap'>+6.8</td>
+          <td><span class='pri' style='color:#f2a600;border-color:#f2a60055;background:#f2a60014'>中</span></td></tr><tr>
+          <td class='strong'>训练框架/分布式</td>
+          <td class='bar-cell'><div class='bar'><i style='width:10%'></i></div><b>10.3%</b></td>
+          <td class='num'>0.7%</td><td class='num strong-teal'>7.7%</td>
+          <td class='num gap'>+9.6</td>
+          <td><span class='pri' style='color:#f2a600;border-color:#f2a60055;background:#f2a60014'>中</span></td></tr><tr>
+          <td class='strong'>向量库/Embedding</td>
+          <td class='bar-cell'><div class='bar'><i style='width:3%'></i></div><b>3.3%</b></td>
+          <td class='num'>0.6%</td><td class='num strong-teal'>5.1%</td>
+          <td class='num gap'>+2.7</td>
+          <td><span class='pri' style='color:#64748b;border-color:#64748b55;background:#64748b14'>了解</span></td></tr></tbody></table></div>
+
+<h2 class="sec">五、最值得转的目标角色与真实在招职位</h2>
+<p class="sec-sub">含各角色岗位数、典型学历/经验要求与 2 个当前在招代表岗位（点击直达官网）。</p>
+<div class="table-wrap"><table class="std" style="min-width:820px">
+<thead><tr><th>目标角色</th><th class="num">岗位数</th><th>典型门槛</th><th>代表在招职位</th></tr></thead>
+<tbody><tr>
+          <td class='strong'><span class='dot' style='background:#6a4ce2'></span>AI 算法/模型研究</td>
+          <td class='num'><b>1948</b></td>
+          <td class='muted small'>不限 815、本科 511<br>不限 1558、3年以上 158</td>
+          <td class='examples'><a href='https://jobs.bytedance.com/experienced/position/7705025633407437061/detail' target='_blank' rel='noopener'>字节跳动 · AI for System研究员 - 基础技术</a><span class='muted'> 北京/杭州</span><br><a href='https://jobs.bytedance.com/experienced/position/7641144934246402357/detail' target='_blank' rel='noopener'>字节跳动 · 推荐大模型算法工程师-抖音直播</a><span class='muted'> 深圳</span></td></tr><tr>
+          <td class='strong'><span class='dot' style='background:#257de0'></span>Agent/AI 应用工程</td>
+          <td class='num'><b>1679</b></td>
+          <td class='muted small'>本科 665、不限 656<br>不限 1196、3年以上 196</td>
+          <td class='examples'><a href='https://jobs.bytedance.com/experienced/position/7670826156086987061/detail' target='_blank' rel='noopener'>字节跳动 · Agent大模型算法专家（抖音保险） - 内容消费与非闭环营销</a><span class='muted'> 北京/杭州</span><br><a href='https://jobs.bytedance.com/experienced/position/7651832487132563765/detail' target='_blank' rel='noopener'>字节跳动 · AIGC算法工程师（AI达人/数字人方向） - Commercial AI</a><span class='muted'> 上海/北京</span></td></tr><tr>
+          <td class='strong'><span class='dot' style='background:#94a3b8'></span>其他 LLM 相关</td>
+          <td class='num'><b>439</b></td>
+          <td class='muted small'>本科 203、不限 202<br>不限 271、3年以上 68</td>
+          <td class='examples'><a href='https://jobs.bytedance.com/experienced/position/7657772613481236789/detail' target='_blank' rel='noopener'>字节跳动 · 大模型评测工程师-Data（北京/上海）</a><span class='muted'> 北京</span><br><a href='https://jobs.bytedance.com/experienced/position/7537622862884210951/detail' target='_blank' rel='noopener'>字节跳动 · 大模型测试开发工程师-抖音</a><span class='muted'> 北京</span></td></tr><tr>
+          <td class='strong'><span class='dot' style='background:#0ea5e9'></span>AI 工程/推理/Infra</td>
+          <td class='num'><b>420</b></td>
+          <td class='muted small'>不限 206、本科 130<br>不限 367、3年以上 24</td>
+          <td class='examples'><a href='https://jobs.bytedance.com/experienced/position/7706788056227055877/detail' target='_blank' rel='noopener'>字节跳动 · 多模态大模型训练推理加速技术专家 - Data-抖音/直播/电商/剪映</a><span class='muted'> 上海/北京</span><br><a href='https://jobs.bytedance.com/experienced/position/7641800518625085749/detail' target='_blank' rel='noopener'>字节跳动 · 广告大模型训练/推理优化研发工程师 - 中国交易与广告</a><span class='muted'> 北京</span></td></tr><tr>
+          <td class='strong'><span class='dot' style='background:#f2a600'></span>AI 产品</td>
+          <td class='num'><b>192</b></td>
+          <td class='muted small'>本科 120、不限 70<br>不限 70、3年以上 57</td>
+          <td class='examples'><a href='https://jobs.bytedance.com/experienced/position/7716390402869823797/detail' target='_blank' rel='noopener'>字节跳动 · 商业化产品负责人（文娱行业）-中国广告产品</a><span class='muted'> 北京/杭州</span><br><a href='https://jobs.bytedance.com/experienced/position/7704886462958455045/detail' target='_blank' rel='noopener'>字节跳动 · 豆包AI大模型产品解决方案 - Seed MaaS</a><span class='muted'> 上海/北京</span></td></tr><tr>
+          <td class='strong'><span class='dot' style='background:#0891b2'></span>AI 数据</td>
+          <td class='num'><b>89</b></td>
+          <td class='muted small'>本科 44、不限 29<br>不限 66、3年以上 10</td>
+          <td class='examples'><a href='https://jobs.bytedance.com/experienced/position/7592585733037492485/detail' target='_blank' rel='noopener'>字节跳动 · 大模型评测研发工程师-AI数据与安全</a><span class='muted'> 上海</span><br><a href='https://jobs.bytedance.com/experienced/position/7434092652188829990/detail' target='_blank' rel='noopener'>字节跳动 · 大模型数据服务资源运营管理 - AI数据与安全</a><span class='muted'> 北京</span></td></tr><tr>
+          <td class='strong'><span class='dot' style='background:#00b894'></span>FDE/解决方案/售前</td>
+          <td class='num'><b>34</b></td>
+          <td class='muted small'>不限 16、本科 11<br>不限 20、5年以上 6</td>
+          <td class='examples'><a href='https://jobs.bytedance.com/experienced/position/7589495956620216581/detail' target='_blank' rel='noopener'>字节跳动 · 大模型安全方向解决方案专家-安全与风控</a><span class='muted'> 北京</span><br><a href='https://jobs.bytedance.com/experienced/position/7486005256011778312/detail' target='_blank' rel='noopener'>字节跳动 · Maas平台架构师-火山方舟大模型平台</a><span class='muted'> 北京</span></td></tr><tr>
+          <td class='strong'><span class='dot' style='background:#f47230'></span>端侧/移动 AI</td>
+          <td class='num'><b>26</b></td>
+          <td class='muted small'>本科 10、不限 10<br>不限 15、2年以上 4</td>
+          <td class='examples'><a href='https://jobs.bytedance.com/experienced/position/7569139847785400581/detail' target='_blank' rel='noopener'>字节跳动 · Agent软件架构师-移动OS</a><span class='muted'> 北京</span><br><a href='https://jobs.bytedance.com/experienced/position/7629295788983994677/detail' target='_blank' rel='noopener'>字节跳动 · 客户端资深研发工程师（大模型AI方向）-TikTok搜索(北京/上海)</a><span class='muted'> 北京</span></td></tr><tr>
+          <td class='strong'><span class='dot' style='background:#ec4647'></span>多模态/数字人/音视频</td>
+          <td class='num'><b>9</b></td>
+          <td class='muted small'>本科 5、不限 3<br>不限 7、2年以上 1</td>
+          <td class='examples'><a href='https://zhaopin.kuaishou.cn/#/official/social/job-info/27596' target='_blank' rel='noopener'>快手 · 大模型数据交付专家（视频/图像生成方向）-【可灵AI专项】</a><span class='muted'> 北京</span><br><a href='https://campus.kuaishou.cn/recruit/campus/e/#/campus/job-info/13135' target='_blank' rel='noopener'>快手 · 音视频大模型评测工程师</a><span class='muted'> 北京</span></td></tr></tbody></table></div>
+
+<div class="card" style="margin-top:16px">
+  <h3>移动 × AI 交叉岗主要城市</h3>
+  <div class="chips"><span class='chip'><b>36</b> 北京</span><span class='chip'><b>14</b> 上海</span><span class='chip'><b>13</b> 深圳</span><span class='chip'><b>10</b> 杭州</span><span class='chip'><b>1</b> 成都</span><span class='chip'><b>1</b> 南京</span></div>
+  <p class="note">交叉岗绝对数量不大但精准；建议同时关注「Agent/AI 应用工程」大类（不强制移动背景），其岗位池大得多，可作为主投方向，把移动/客户端经验作为差异化卖点。</p>
+</div>
+
+<p class="note">口径：2026-12-28 快照，样本为 12 家大厂公开 JD；语言/技能为标题+正文的词典匹配覆盖率，代表「要求/提及」而非掌握程度；岗位角色由标题规则归类，存在边界交叉。完整复算数据见同目录 <a href="transition-llm.json">transition-llm.json</a>；全量技术与需求结果见 <a href="招聘技术与需求趋势-分析结果.html">《技术与需求趋势 · 分析结果》</a>，方法论见 <a href="招聘技术与需求趋势分析框架.html">分析框架</a>。</p>
+
+<footer><span>移动开发转型大模型 · 数据结果 · 2026-12-28</span><span>12 来源 · 30,768 JD · ECharts 离线渲染</span></footer>
+</div>
+
+<script id="transition-data" type="application/json">{"role":[{"name":"AI 算法/模型研究","value":1948,"itemStyle":{"color":"#6a4ce2"}},{"name":"Agent/AI 应用工程","value":1679,"itemStyle":{"color":"#257de0"}},{"name":"其他 LLM 相关","value":439,"itemStyle":{"color":"#94a3b8"}},{"name":"AI 工程/推理/Infra","value":420,"itemStyle":{"color":"#0ea5e9"}},{"name":"AI 产品","value":192,"itemStyle":{"color":"#f2a600"}},{"name":"AI 数据","value":89,"itemStyle":{"color":"#0891b2"}},{"name":"FDE/解决方案/售前","value":34,"itemStyle":{"color":"#00b894"}},{"name":"端侧/移动 AI","value":26,"itemStyle":{"color":"#f47230"}},{"name":"多模态/数字人/音视频","value":9,"itemStyle":{"color":"#ec4647"}}],"roleX":[{"name":"Agent/AI 应用工程","value":25,"itemStyle":{"color":"#257de0"}},{"name":"AI 算法/模型研究","value":21,"itemStyle":{"color":"#6a4ce2"}},{"name":"端侧/移动 AI","value":17,"itemStyle":{"color":"#f47230"}},{"name":"其他 LLM 相关","value":8,"itemStyle":{"color":"#94a3b8"}},{"name":"多模态/数字人/音视频","value":3,"itemStyle":{"color":"#ec4647"}},{"name":"FDE/解决方案/售前","value":2,"itemStyle":{"color":"#00b894"}},{"name":"AI 产品","value":2,"itemStyle":{"color":"#f2a600"}}],"lang":[{"name":"Python","value":2214,"itemStyle":{"color":"#257de0"}},{"name":"C/C++","value":1203,"itemStyle":{"color":"#f47230"}},{"name":"Java","value":544,"itemStyle":{"color":"#ec4647"}},{"name":"JS/TS/Node","value":169,"itemStyle":{"color":"#f2a600"}},{"name":"Go","value":157,"itemStyle":{"color":"#00b894"}},{"name":"SQL","value":129,"itemStyle":{"color":"#64748b"}},{"name":"Rust","value":82,"itemStyle":{"color":"#6a4ce2"}},{"name":"Swift/Obj-C","value":34,"itemStyle":{"color":"#0ea5e9"}},{"name":"Kotlin","value":21,"itemStyle":{"color":"#7c3aed"}},{"name":"Dart/Flutter","value":7,"itemStyle":{"color":"#0891b2"}}],"skill":[{"name":"大模型/LLM","value":4156,"itemStyle":{"color":"#257de0"}},{"name":"多模态/AIGC","value":2262,"itemStyle":{"color":"#f47230"}},{"name":"Agent/智能体","value":2037,"itemStyle":{"color":"#00b894"}},{"name":"强化学习/RLHF","value":1513,"itemStyle":{"color":"#f2a600"}},{"name":"PyTorch","value":1261,"itemStyle":{"color":"#ee7fac"}},{"name":"推理部署/vLLM","value":1190,"itemStyle":{"color":"#008a17"}},{"name":"微调/SFT/LoRA","value":1028,"itemStyle":{"color":"#6a4ce2"}},{"name":"模型评测","value":1026,"itemStyle":{"color":"#ec4647"}},{"name":"RAG/检索增强","value":880,"itemStyle":{"color":"#257de0"}},{"name":"Prompt/提示词","value":808,"itemStyle":{"color":"#f47230"}},{"name":"预训练","value":562,"itemStyle":{"color":"#00b894"}},{"name":"LangChain/编排","value":509,"itemStyle":{"color":"#f2a600"}},{"name":"训练框架/分布式","value":497,"itemStyle":{"color":"#ee7fac"}},{"name":"向量库/Embedding","value":158,"itemStyle":{"color":"#008a17"}}],"cityX":[{"name":"北京","value":36,"itemStyle":{"color":"#257de0"}},{"name":"上海","value":14,"itemStyle":{"color":"#f47230"}},{"name":"深圳","value":13,"itemStyle":{"color":"#00b894"}},{"name":"杭州","value":10,"itemStyle":{"color":"#f2a600"}},{"name":"成都","value":1,"itemStyle":{"color":"#ee7fac"}},{"name":"南京","value":1,"itemStyle":{"color":"#008a17"}}]}</script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var D = JSON.parse(document.getElementById('transition-data').textContent);
+  function donut(id, data) {
+    var c = echarts.init(document.getElementById(id), null, { renderer: 'svg' });
+    c.setOption({
+      tooltip: { trigger: 'item', textStyle: { fontSize: 12 },
+        formatter: function (p) { return p.name + '<br/><b>' + p.value.toLocaleString() + '</b> · ' + p.percent.toFixed(1) + '%'; } },
+      legend: { type: 'scroll', bottom: 0, icon: 'circle', itemWidth: 8, itemHeight: 8, textStyle: { fontSize: 10.5, color: '#556662' } },
+      series: [{ type: 'pie', radius: ['42%', '68%'], center: ['50%', '45%'],
+        itemStyle: { borderColor: '#fff', borderWidth: 2, borderRadius: 5 },
+        label: { fontSize: 11, color: '#3a4b47', formatter: '{b}\n{d}%' }, labelLine: { length: 11, length2: 8 },
+        data: data }]
+    });
+    window.addEventListener('resize', function () { c.resize(); });
+  }
+  donut('chart-role', D.role); donut('chart-lang', D.lang); donut('chart-roleX', D.roleX);
+});
+</script>
+</body></html>
