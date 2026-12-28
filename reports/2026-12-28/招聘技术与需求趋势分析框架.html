@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从大厂招聘信息分析技术与需求趋势：方法与维度手册</title>
+<style>
+:root{
+  --bg:#F5F6F8; --card:#FFFFFF; --line:#E6E8EC; --line-soft:#EEF0F3;
+  --ink:#1A1D23; --ink-2:#5B616B; --ink-3:#8A9099;
+  --accent:#2563A8; --accent-soft:#E8F0F9; --amber-soft:#FBF1E4;
+  --code-bg:#F2F4F7; --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:880px;margin:0 auto;padding:32px 22px 72px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 36px;box-shadow:0 1px 2px rgba(20,24,32,.06),0 4px 14px rgba(20,24,32,.05)}
+.doc h1{font-size:25px;font-weight:700;letter-spacing:.2px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.doc h2{font-size:19px;font-weight:600;margin:30px 0 14px;padding-top:6px}
+.doc h3{font-size:16px;font-weight:600;margin:22px 0 10px;color:var(--ink)}
+.doc p{margin:10px 0;color:var(--ink)}
+.doc ul,.doc ol{margin:10px 0;padding-left:22px}
+.doc li{margin:6px 0}
+.doc strong{font-weight:600}
+.doc a{color:var(--accent);text-decoration:none}
+.doc a:hover{text-decoration:underline}
+.doc blockquote{margin:14px 0;padding:12px 16px;background:var(--amber-soft);border-left:3px solid var(--amber-soft);border-radius:0 10px 10px 0;color:var(--ink-2);font-size:14px}
+.doc blockquote p{margin:4px 0}
+.doc code{font-family:"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;font-size:13px;background:var(--code-bg);border-radius:5px;padding:1.5px 6px}
+.doc pre{background:var(--code-bg);border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:14px 0}
+.doc pre code{background:transparent;padding:0;font-size:13px;line-height:1.6}
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line-soft);border-radius:10px}
+.doc table{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:auto;margin:0}
+.doc th,.doc td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top;white-space:normal;overflow-wrap:anywhere}
+.doc th{color:var(--ink-2);font-weight:600;font-size:12.5px;background:#FAFBFC;white-space:nowrap}
+.doc td:first-child{white-space:nowrap;color:var(--ink);font-weight:500}
+.doc tbody tr:last-child td{border-bottom:none}
+.doc tbody tr:hover{background:#FAFBFC}
+.doc img{max-width:100%;height:auto;border:1px solid var(--line-soft);border-radius:10px;margin:12px 0}
+.doc hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;color:var(--ink-2);font-size:13px;text-decoration:none}
+.back:hover{color:var(--accent)}
+footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;line-height:1.7}
+@media(max-width:640px){
+  .wrap{padding:18px 14px 48px}
+  .doc{padding:22px 18px}
+  .doc h1{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../index.html">← 返回看板 / 首页</a>
+  <article class="doc">
+<h1>从大厂招聘信息分析技术与需求趋势：方法与维度手册</h1>
+<blockquote>
+<p>2026-12-28 · 基于本仓库 12 家大厂、30,768 条在招 JD 索引与多期采集/对比实践整理
+适用：用招聘官网 / BOSS / ATS / 宏观招聘指数，做<strong>技术趋势</strong>与<strong>人才需求趋势</strong>的可持续分析
+配套：<code>docs/SOURCES.md</code>（数据来源与合规）、<code>config/skills_learning.json</code>（技能词表）、<code>scripts/</code>（采集、治理、分析、发布脚本）</p>
+</blockquote>
+<h2>目录</h2>
+<ol>
+<li>一页速览</li>
+<li>先界定问题：招聘数据能回答什么</li>
+<li>数据底座：采什么、从哪采</li>
+<li>数据治理：让不同公司可比</li>
+<li>分析维度体系（十个维度）</li>
+<li>分析方法与统计工具箱</li>
+<li>图表选型与扁平文档写法</li>
+<li>落地到本仓库：资产地图与标准流水线</li>
+<li>多期快照 Runbook（周更 / 月更）</li>
+<li>分析陷阱与合规清单</li>
+<li>立刻可做的 12 个分析题目</li>
+<li>附录：字段字典与公式速查</li>
+</ol>
+<hr>
+<h2>1. 一页速览</h2>
+<ul>
+<li><strong>两条主线</strong>：① <strong>技术需求趋势</strong>——企业需要哪些语言、框架、AI/数据技能、技术栈组合，以及它们的兴衰；② <strong>人才需求趋势</strong>——岗位规模、结构、门槛（学历/经验）、地域、薪酬、招聘强度与流动的变化。</li>
+<li><strong>一个前提</strong>：单日快照只能看「结构」和「对比」；要看「趋势」，必须用<strong>固定口径 + 固定频率 + 多期快照</strong>，做存量 / 新增 / 下架 / 留存的生命周期对比。</li>
+<li><strong>一套维度</strong>：规模强度、结构分布、技术技能、人才门槛、城市地域、薪酬、时间趋势、公司竞争与组织信号、岗位质量、外部对照（详见第 5 节地图）。</li>
+<li><strong>一条流水线</strong>：定问题与口径 → 采集/更新并归档多期快照 → 清洗归一与质量检查 → 建「统一方向 + 技能族」分类层 → 算指标 / 对比 / diff → 出图与结论先行的扁平文档 → 发 Pages 并校验。</li>
+<li><strong>六个最容易犯错的点</strong>：把 JD 话术当真实技能；只看词频不看段落/权重；跨公司用绝对值而不是率；把「饼图里的其他桶」当单一类别；用单日数据讲时间趋势；忽视样本框偏差与合规边界。</li>
+</ul>
+<p>截至 2026-12-28 的一个示例读数（单日结构，非趋势）：在 30,768 条 JD 的标题统一归类中，<strong>算法 / AI / 大模型是最大的具名方向（6,505 条，21.1%）</strong>，其后是运营 10.3%、产品 6.4%、汽车/座舱 3.9%、硬件/芯片/机器人 3.8%、游戏 3.7%；未命中强信号的标题归入「其他」。</p>
+<hr>
+<h2>2. 先界定问题：招聘数据能回答什么</h2>
+<p>招聘 JD（职位描述）是企业<strong>主动、公开、结构化、高频更新</strong>的需求表达，适合回答「需求侧」问题：</p>
+<ul>
+<li><strong>结构问题（单日快照即可）</strong>：现在在招什么岗位？技术栈和技能要求如何构成？学历/经验/城市/薪酬门槛长什么样？</li>
+<li><strong>对比问题（同口径横截面）</strong>：公司之间、城市之间、校招与社招之间、AI 与传统岗位之间有什么差异？</li>
+<li><strong>趋势问题（必须多期快照）</strong>：哪些技能/方向/岗位类型在变多或变少？门槛在升还是降？新增了哪些新工种？招聘节奏与强度如何随时间变化？</li>
+</ul>
+<p><strong>不能直接回答的</strong>（需要换数据源或谨慎推断）：</p>
+<ul>
+<li>实际<strong>雇佣量 / 入职人数</strong>（在招 ≠ 已招，一个岗位可能长期挂着）；</li>
+<li><strong>人才供给</strong>数量与真实能力（招聘是需求侧；供给要用简历、社区、教育数据）；</li>
+<li>薪酬的<strong>实际成交价</strong>（JD 薪资带是报价，且大量官网不显示薪资）；</li>
+<li>技术的<strong>真实落地程度</strong>（JD 写了某技术，可能是愿景、复制模板或「优先」而非必需）；</li>
+<li>因果关系（招聘信号与业务增长、投融资、季节相关，但不能仅凭 JD 断言因果）。</li>
+</ul>
+<blockquote>
+<p>定位建议：把招聘数据当作企业战略与技术方向的<strong>滞后但诚实的信号</strong>——团队在为什么能力公开付费，比公关口径更难掩饰；但它是「需求意图」，不是「既成事实」。</p>
+</blockquote>
+<hr>
+<h2>3. 数据底座：采什么、从哪采</h2>
+<h3>3.1 一条 JD 的标准字段模型</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段层</th>
+<th>关键字段</th>
+<th>说明 / 用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标识</td>
+<td>来源 source、公司 company、渠道/批次 channel、postId/jobId/code、URL</td>
+<td>去重、跨期身份匹配、官网溯源</td>
+</tr>
+<tr>
+<td>文本</td>
+<td>标题 title、岗位职责 description、任职要求 requirements、加分项 bonus</td>
+<td>分类、技能/门槛/文本挖掘的主体</td>
+</tr>
+<tr>
+<td>组织</td>
+<td>BG/事业群、部门、业务线、团队</td>
+<td>公司内战略投入方向分析</td>
+</tr>
+<tr>
+<td>分类</td>
+<td>官网类别 category、职位类型、统一方向 direction（派生）</td>
+<td>结构与跨公司可比分析</td>
+</tr>
+<tr>
+<td>门槛</td>
+<td>学历 degree、经验年限 experience、专业、语言、职级</td>
+<td>人才门槛维度</td>
+</tr>
+<tr>
+<td>地理</td>
+<td>城市 cities（可多个）、工作地点原文、远程/出海</td>
+<td>地域与产业集群分析</td>
+</tr>
+<tr>
+<td>薪酬</td>
+<td>薪资原文、最低/最高、月薪/年薪、薪数</td>
+<td>薪酬分位（多来自 BOSS）</td>
+</tr>
+<tr>
+<td>时间</td>
+<td>发布时间 publishTime、更新时间、采集时间</td>
+<td>新鲜度、生命周期、趋势</td>
+</tr>
+<tr>
+<td>强度/状态</td>
+<td>招聘人数 recruitNum、急招标签、在架状态、测试/下架标记</td>
+<td>招聘强度、过滤噪声</td>
+</tr>
+<tr>
+<td>采集</td>
+<td>快照日期、采集器版本、断点 coverage</td>
+<td>数据血缘与质量审计</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.2 来源矩阵与各自偏差</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>本仓库资产</th>
+<th>信号特点</th>
+<th>主要偏差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12 家大厂官网（字节/阿里/百度/快手/小米/腾讯/网易/美团/京东/月暗/MiniMax/拼多多）</td>
+<td><code>data/&lt;source&gt;-*/checkpoint.json</code>、<code>reports/*/*-jd/data/index.json</code></td>
+<td>全量/近全量在招 JD，含完整正文，口径稳定</td>
+<td>只覆盖「能采到的在招岗」；蓝领/销售占比因公司而异；反爬与登录差异</td>
+</tr>
+<tr>
+<td>BOSS 直聘</td>
+<td><code>data/raw/</code>、<code>data/processed/</code>、<code>data/jobs_*.json</code></td>
+<td>北京推荐岗 + 薪资 + 右栏 JD，人工/VNC 流程</td>
+<td>推荐算法样本、地域集中北京、风控导致采样不连续</td>
+</tr>
+<tr>
+<td>Indeed Hiring Lab</td>
+<td><code>data/external/indeed/</code></td>
+<td>宏观招聘指数（美国/行业，日频）</td>
+<td>美国市场口径，只能做大盘对照</td>
+</tr>
+<tr>
+<td>Greenhouse / Ashby</td>
+<td><code>data/external/ats/</code></td>
+<td>海外 AI/数据公司结构化 JD</td>
+<td>海外样本，行业偏科技</td>
+</tr>
+<tr>
+<td>公开看板/社区（V2EX、电鸭、实习僧）</td>
+<td><code>docs/SOURCES.md</code> 来源 9（部分待建）</td>
+<td>远程、早期、校招实习信号，噪声低</td>
+<td>量小、非大厂主流岗位</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 采集工程与合规要点（本仓库实测）</h3>
+<ul>
+<li>优先<strong>公开 JSON 接口</strong>；SPA / 加密 / 签名 / 风控站点用 <strong>ego-browser 真实浏览器 + 同源 <code>page.fetch</code></strong>（指纹真实、复用登录态、不导出 cookie）；<code>docs/VNC_JD采集交接.md</code> 的人工/VNC 仅作风控升级后的兜底。</li>
+<li>节奏：串行、请求间隔 3–6 秒随机抖动、单浏览器、逐页<strong>原子落盘</strong>（<code>.tmp</code> + rename）、断点 <code>coverage{status,next,unique}</code>、遇验证码 / <code>no-auth</code> / 403 / 429 <strong>立即停止不重试</strong>。</li>
+<li>多期归档：复采前把旧 <code>checkpoint.json</code> 复制为 <code>checkpoint.&lt;日期&gt;.bak.json</code>，保证历史快照不被覆盖。</li>
+<li>注意运行时差异：ego 的 Node 运行时<strong>不继承 shell 环境变量</strong>；若采集器硬编码了别的 <code>ROOT</code>，在源码前注入 <code>process.env.BOSS_ROOT="&lt;仓库绝对路径&gt;";</code>（详见第 9 节）。</li>
+</ul>
+<hr>
+<h2>4. 数据治理：让不同公司可比</h2>
+<p>原始数据每家 schema、分类、日期、城市写法都不同，<strong>治理决定分析是否成立</strong>。</p>
+<h3>4.1 主键、去重与跨期身份</h3>
+<ul>
+<li>首选稳定主键：<code>postId / jobId / code / 详情 URL</code>；同公司多渠道要加渠道前缀（如 <code>social-&lt;id&gt;</code>、<code>campus-&lt;id&gt;</code>）。</li>
+<li>跨期 ID 换发（同岗重新发布拿到新 ID）时，用<strong>标题指纹</strong>兜底：NFKC 归一 + <code>casefold</code> + 只保留中英文与数字，再叠加公司、城市、学历。</li>
+<li>去重三层：单快照内 <code>postId</code> 唯一 → URL 唯一 → 标题指纹去重；过滤官网「测试职位 / 勿投」等噪声。</li>
+<li>本仓库 <code>scripts/diff_source_updates.py</code> 已实现「旧已发布索引 vs 新 checkpoint」的标题级 diff，并在相同数据上验证 8,366 条零误报。</li>
+</ul>
+<h3>4.2 双层分类体系（横向可比的关键）</h3>
+<ol>
+<li><strong>官网原始类别层</strong>：准确但不可比——「研发 / 技术类 / 技术」「产品 / 产品类」「销售/BD 类 / 销售 / 客服」是近义异写。</li>
+<li><strong>统一岗位方向层（派生）</strong>：用规则词典把标题（必要时加正文）归入约 14 个方向，例如：算法/AI/大模型、后端/服务端、前端/客户端/移动端、测试/质量/安全、数据/大数据、产品、设计/创意、运营、市场/品牌/公关、销售/客服、职能/支持、游戏、硬件/芯片/机器人、汽车/座舱，未命中归「其他」。
+   - 工程技巧：<strong>强专项优先</strong>（游戏、汽车/座舱、硬件/芯片的特征词先匹配），避免「游戏客户端」被宽泛的「客户端」规则抢走；规则可解释、可复现，再用人工抽检校准，必要时才上文本分类/聚类模型。
+   - 参考实现：<code>scripts/build_direction_report.py</code> 的 <code>DIRECTIONS</code> 与 <code>classify_direction()</code>、<code>scripts/build_source_distribution_pies.py</code> 的 <code>STRONG_SPECIFIC</code> 修正层。</li>
+</ol>
+<h3>4.3 字段标准化清单</h3>
+<ul>
+<li><strong>城市</strong>：拆分多地点（<code>北京/杭州</code>）、去同城异写后缀（<code>北京市 → 北京</code>）、归一都市圈；多地点 JD 在每个城市各计一次时必须注明「城市维度为提及次数」。</li>
+<li><strong>日期</strong>：兼容 <code>YYYY-MM-DD</code>、<code>YYYY.MM.DD</code>、毫秒/秒时间戳（按 UTC+8 转日）、相对时间；无法解析归入「无日期」，不要强行填值。</li>
+<li><strong>薪酬</strong>：解析 <code>15-25K·14薪</code>、<code>2-4万/月</code>、年薪；统一折算<strong>月薪中位数</strong>与<strong>年化现金</strong>（月薪 × 薪数）；按方向/城市/经验分层并报告分位 P25/P50/P75；官网一般无薪资，薪酬分析以 BOSS 为主且不可与其他源混口径。</li>
+<li><strong>经验/学历</strong>：经验统一为 <code>{from,to}</code> 年限或区间文本；学历枚举为 大专/本科/硕士/博士；保留原文以便审计。</li>
+<li><strong>技能同义词</strong>：以 <code>config/skills_learning.json</code> 的技能族 + <code>scripts/build_kuaishou_report.py</code> 的 <code>ALIASES</code>（如 <code>golang→Go</code>、<code>nlp→自然语言处理</code>、<code>智能体→Agent</code>、<code>k8s→kubernetes</code>）做归一，避免一个技能多种写法稀释覆盖率。</li>
+</ul>
+<h3>4.4 口径对齐与数据质量</h3>
+<ul>
+<li><strong>全量 vs 策展子集</strong>：典型教训——字节已发布 JD 索引是策展过滤后的 9,332 条，而公开接口全量为 10,000 条且含海外岗；直接做标题 diff 会虚高 1,334 个「差异」。跨快照对比前先确认旧索引是否≈全量；策展源改用<strong>发布时间窗口</strong>识别真新增。</li>
+<li><strong>渠道口径</strong>：校招 / 社招 / 实习 / 顶尖人才（如阿里 4 渠道、小米 4 渠道、京东 4 渠道）要分别打标，避免把实习与社招混合比较。</li>
+<li><strong>样本量门槛</strong>：单组 n &lt; 30（或交叉表每格期望 &lt; 5）只做个案展示，不报告百分比结论。</li>
+<li><strong>质量看板指标</strong>：记录数、主键唯一率、正文完整率、日期覆盖率、城市覆盖率、薪资覆盖率、正文长度分布、异常/测试岗数；每期采集先过质量闸门再分析。</li>
+</ul>
+<hr>
+<h2>5. 分析维度体系（十个维度）</h2>
+<h3>维度地图</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>维度</th>
+<th>核心问题</th>
+<th>关键指标</th>
+<th>首选图表</th>
+<th>本仓库主要数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>规模与招聘强度</td>
+<td>每家/每渠道在招多少、招多急</td>
+<td>在招数、招聘人数、急招率、新增/下架</td>
+<td>数字卡、条形、漏斗</td>
+<td>checkpoint、recruitNum、tags</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>结构与分布</td>
+<td>招的是哪类岗</td>
+<td>方向/类别/渠道占比、CRn、帕累托</td>
+<td>饼/环（≤7 类+其他）、条形、树图</td>
+<td><code>*-jd/index.json</code> 行字段</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>技术与技能需求</td>
+<td>需要什么技术、如何组合、兴衰</td>
+<td>技能覆盖率、技能族、共现/lift、差分</td>
+<td>条形、热力、共现网络、趋势线</td>
+<td>JD 正文 + <code>skills_learning.json</code></td>
+</tr>
+<tr>
+<td>D4</td>
+<td>人才门槛</td>
+<td>学历/经验/职级/专业要求多高</td>
+<td>经验中位/P25-P75、学历分布</td>
+<td>堆叠条、箱线、热力</td>
+<td>requirements 解析</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>城市与地域</td>
+<td>需求在哪些城市/产业集群</td>
+<td>城市频次、城市×方向、远程率</td>
+<td>地图、条形、交叉热力</td>
+<td>cities 字段</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>薪酬</td>
+<td>不同技能/门槛值多少钱</td>
+<td>薪资 P25/P50/P75、年化</td>
+<td>箱线、分组条形</td>
+<td>BOSS <code>jobs_*.json</code></td>
+</tr>
+<tr>
+<td>D7</td>
+<td>时间与趋势</td>
+<td>规模/结构/技能如何随时间变</td>
+<td>新增率、下架率、净增、留存、覆盖率差分</td>
+<td>折线/面积、堆叠柱、指数线</td>
+<td><strong>多期快照</strong>、发布时间</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>公司与竞争/组织</td>
+<td>公司间差异与战略投入</td>
+<td>公司×方向/技能矩阵、差异化技能</td>
+<td>热力、雷达、对比条</td>
+<td>跨公司合并集</td>
+</tr>
+<tr>
+<td>D9</td>
+<td>岗位质量与文本信号</td>
+<td>需求是具体还是话术</td>
+<td>JD 长度、量化率、模板相似度</td>
+<td>直方图、散点、评分卡</td>
+<td>正文文本</td>
+</tr>
+<tr>
+<td>D10</td>
+<td>外部对照</td>
+<td>招聘信号在大盘中的位置</td>
+<td>Indeed 指数、社区/投融资对照</td>
+<td>双轴分开的折线、指数</td>
+<td><code>data/external/indeed</code>、社区</td>
+</tr>
+</tbody>
+</table></div>
+<h3>D1 规模与招聘强度</h3>
+<ul>
+<li>指标：在招 JD 存量；<code>recruitNum</code> 求和（字段缺失率要报告）；急招/热门标签占比；单位时间新增岗位数；在架时长（需多期）。</li>
+<li>解读：总量受公司规模与采集口径影响，<strong>跨公司比较优先用结构占比与自身环比</strong>，少用绝对数排名。</li>
+<li>图表：KPI 数字卡 + 公司条形；招聘流程类（如有投递/转化）才用漏斗。</li>
+</ul>
+<h3>D2 结构与分布</h3>
+<ul>
+<li>用统一方向做跨公司饼图/环形图（本仓库 <code>reports/2026-12-28/来源岗位分布.html</code> 已实现 12 个来源同维度小饼图 + 可切换维度）。</li>
+<li>指标：各方向占比、CR3/CR5 集中度、帕累托累计；校/社/实习结构、BG 结构。</li>
+<li>注意：饼图切片 ≤ 7，长尾合并为「其他」并在文案说明「其他是合并桶，不等于分类器里的『其他』」。</li>
+</ul>
+<h3>D3 技术与技能需求（技术趋势的核心）</h3>
+<p>按下面五层做，才能从「词频」升级为「趋势洞察」：</p>
+<ol>
+<li><strong>技能词典分层</strong>：编程语言、框架/中间件/云原生、AI 与数据技能（LLM/Agent/RAG/向量/微调/评测）、工程效能、业务与领域知识、软技能；用技能族聚合（<code>skills_learning.json</code>）+ 别名归一。</li>
+<li><strong>覆盖率（提及率）</strong>：<code>覆盖率 = 命中某技能的 JD 数 / 有效 JD 数</code>。务必分四段统计——<strong>全文 / 岗位职责 / 任职要求 / 加分项</strong>：
+   - 任职要求段的覆盖率 ≈ 硬门槛；加分项段 ≈ 差异化/优先技能；全文覆盖率用于看声量。</li>
+<li><strong>技能组合（技术栈）</strong>：在同一 JD 内构建技能共现矩阵；用 <strong>Jaccard</strong> 与 <strong>提升度 lift = P(A∩B) / (P(A)·P(B))</strong> 找强组合，例如「Agent 工程师 = Python + LLM + RAG + 向量库 + 编排框架 + 评测」。输出共现网络或栈卡片。</li>
+<li><strong>重要性加权</strong>：覆盖率 × 所在段落权重（要求 &gt; 职责 &gt; 加分）× 是否含量化指标（年限、QPS、模型规模、团队规模）× 招聘人数，避免「会写在加分项里的流行词」被误判为核心需求。</li>
+<li><strong>新兴 vs 衰退（趋势）</strong>：
+   - 多期覆盖率差分 <code>Δ = 本期覆盖率 − 上期覆盖率</code>，按变化幅度与样本量排序；
+   - 监控<strong>新词/新版本</strong>（新模型名、新框架、新版本号、新职位名如 Agent 工程师 / FDE / AI Coding / 数字人训练 / 具身智能）；
+   - 用对比词频 / TF-IDF 找某方向相对全样本的「区别性技能」；
+   - 警惕：<strong>JD 话术扩散 ≠ 技术真实落地</strong>，需要结合量化要求、招聘人数、薪酬与外部指数交叉验证。</li>
+</ol>
+<h3>D4 人才门槛</h3>
+<ul>
+<li>经验：解析为年限数值，报告中位数与 P25/P75，按方向/城市/公司分组；学历分布（本/硕/博占比）；专业约束；外语与出海要求；职级序列（初级/高级/专家/Lead）。</li>
+<li>趋势解读：某方向经验中位数上移、学历门槛提高，常意味从「抢人扩张」转向「要即战力」；新兴方向（如 Agent/具身）常见「年限宽松但技能集中」。</li>
+</ul>
+<h3>D5 城市与地域</h3>
+<ul>
+<li>城市频次与排名（注意多地点重复计数）；城市 × 方向 / 技能热力图；城市等级与产业集群（北京的算法/AI、杭州的电商/云、深圳的硬件/跨境、上海的国际化/芯片）；远程与出海岗位占比。</li>
+<li>方法：交叉表 + 行百分比（每城市内方向结构）与列百分比（每方向的城市分布）分开解读。</li>
+</ul>
+<h3>D6 薪酬（数据可得时）</h3>
+<ul>
+<li>解析薪资区间 → 统一月薪；用 13/14/15/16 薪折算年化；报告 P25/P50/P75 与样本数；按方向、城市、经验、学历分层。</li>
+<li>薪酬强右偏且样本少，<strong>用分位数不用均值</strong>；BOSS 与官网/ATS 口径不可混；每个数字带 n。</li>
+</ul>
+<h3>D7 时间与趋势（正确的打开方式）</h3>
+<ul>
+<li><strong>单日快照只能做结构</strong>；趋势必须有同口径的重复观测。建议节奏：<strong>每周一次新增/下架 diff（看岗位流动与新类型），每月一次全量结构对比（看技能/门槛占比迁移）</strong>。</li>
+<li>岗位生命周期四象限（以稳定主键 + 标题指纹跨期匹配）：</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>判定</th>
+<th>指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>留存</td>
+<td>两期都在</td>
+<td>留存率 = 留存 / 上期存量</td>
+</tr>
+<tr>
+<td>新增</td>
+<td>本期有、上期无</td>
+<td>新增率 = 新增 / 上期存量</td>
+</tr>
+<tr>
+<td>下架</td>
+<td>上期有、本期无</td>
+<td>下架率 = 下架 / 上期存量</td>
+</tr>
+<tr>
+<td>重复发布/刷新</td>
+<td>同岗新 ID 或发布日期更新</td>
+<td>刷新占比、在架时长</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>规模趋势用折线/面积；结构趋势用 100% 堆叠柱；技能趋势用多线覆盖率或斜率图；首期可指数化为 100，并用 3–4 期移动平均降噪；报告环比/同比时注明窗口与季节性（招聘有明显的春招/秋招与年末节奏）。</li>
+<li><strong>新职类涌现</strong>：对「新增岗位」的标题做高频新词/聚类，连续 2–3 期稳定出现且数量增长，才认定为新工种，避免一次性噪声。</li>
+</ul>
+<h3>D8 公司对比与竞争 / 组织信号</h3>
+<ul>
+<li>构建「公司 × 方向 / 技能 / 门槛 / 城市」矩阵，统一用<strong>组内占比</strong>而非绝对数（控制每家采集量差异）；样本量小的公司（拼多多 36、月暗 114）只做定性。</li>
+<li>找<strong>差异化技能</strong>：某公司覆盖率显著高于行业基线的技能（可用覆盖率差 + 比例检验）。</li>
+<li>读组织/战略：JD 中的 BG、业务线与业务词是战略投入的诚实信号——例如本期数据中阿里密集出现 Agent / AI Coding（Qoder）/ 直播数字人、小米集中汽车与具身/零售、网易设计+游戏/AIGC、字节 Seed 基础设施与海外 TikTok、MiniMax 硬件/机器人。</li>
+<li>人才争夺：重叠技能集、同城同方向岗位密度、（如有）薪酬差。</li>
+</ul>
+<h3>D9 岗位质量与文本信号</h3>
+<ul>
+<li>指标：JD 正文长度与分节完整度（职责/要求/加分/地点）、量化表达密度（数字、年限、规模、性能指标）、模板化程度（跨 JD 文本相似度/复制粘贴率）、福利与成长表述、是否含明确技术栈而非空话。</li>
+<li>用途：区分「具体可分析的硬需求」与「泛化话术岗」；给技能覆盖率加权或做质量分层。</li>
+</ul>
+<h3>D10 外部对照</h3>
+<ul>
+<li>用 Indeed Hiring Lab 指数判断宏观招聘周期；用社区热度（V2EX/电鸭/牛客）、投融资与财报、开源热度对照技术趋势；把招聘信号放进「大盘周期 + 技术成熟度曲线」，避免把季节性收缩误读为某技术衰退。</li>
+</ul>
+<hr>
+<h2>6. 分析方法与统计工具箱</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方法 / 指标</th>
+<th>公式或做法</th>
+<th>用途与注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>占比 / 覆盖率</td>
+<td><code>部分 / 总体</code>；技能覆盖率 = 命中 JD / 有效 JD</td>
+<td>跨组比较的基本货币；报告分母 n</td>
+</tr>
+<tr>
+<td>环比 / 同比</td>
+<td><code>(本期 − 上期) / 上期</code></td>
+<td>窗口、口径必须一致；小基数慎用</td>
+</tr>
+<tr>
+<td>净增 / 新增率 / 下架率</td>
+<td>见 D7 四象限</td>
+<td>趋势与流动性</td>
+</tr>
+<tr>
+<td>指数化</td>
+<td><code>本期值 / 首期值 × 100</code></td>
+<td>多指标同图比较变化幅度</td>
+</tr>
+<tr>
+<td>分位数</td>
+<td>P25 / P50 / P75</td>
+<td>薪资、经验等偏态分布</td>
+</tr>
+<tr>
+<td>技能共现 / Jaccard</td>
+<td><code>|A∩B| / |A∪B|</code></td>
+<td>技术栈组合</td>
+</tr>
+<tr>
+<td>提升度 lift</td>
+<td><code>P(A∩B) / (P(A)·P(B))</code></td>
+<td>区分真组合与随机共现；&gt;1 正相关</td>
+</tr>
+<tr>
+<td>TF-IDF / 对比词频</td>
+<td>某组词频 × 逆文档频率</td>
+<td>找区别性技能/词（某方向 vs 全样本、本期 vs 上期）</td>
+</tr>
+<tr>
+<td>帕累托 / CRn</td>
+<td>降序累计占比、前 n 集中度</td>
+<td>结构集中度、饼图合并长尾</td>
+</tr>
+<tr>
+<td>比例标准误</td>
+<td><code>SE ≈ sqrt(p(1−p)/n)</code></td>
+<td>n≥30、交叉每格期望≥5 再下统计结论</td>
+</tr>
+<tr>
+<td>相关性</td>
+<td>相关系数 / 卡方检验</td>
+<td>只表示关联，<strong>不表示因果</strong></td>
+</tr>
+<tr>
+<td>最小样本门槛</td>
+<td>单组 n&lt;30 仅个案；图表标注 n</td>
+<td>防止小样本波动被放大</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>7. 图表选型与扁平文档写法</h2>
+<p><strong>按问题选图（一图一观点）</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>你想看</th>
+<th>选择</th>
+<th>不要用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构构成（≤7 类）</td>
+<td>饼图 / 环形图（+「其他」）</td>
+<td>超过 7 类的饼、带时间序列的饼</td>
+</tr>
+<tr>
+<td>类别排名</td>
+<td>横向条形（按值排序，直接标数值）</td>
+<td>未排序的彩色柱、3D 图</td>
+</tr>
+<tr>
+<td>随时间变化</td>
+<td>折线 / 面积 / 柱状（时间在横轴）</td>
+<td>饼图表达时间趋势</td>
+</tr>
+<tr>
+<td>两个维度交叉</td>
+<td>热力图（行内百分比）</td>
+<td>多系列饼图</td>
+</tr>
+<tr>
+<td>两个指标关系</td>
+<td>散点 / 气泡（样本量用大小）</td>
+<td>双 Y 轴强行合并不同量纲</td>
+</tr>
+<tr>
+<td>分布</td>
+<td>直方图 / 箱线图</td>
+<td>只给平均值</td>
+</tr>
+<tr>
+<td>构成随时间</td>
+<td>100% 堆叠柱 / 斜率图</td>
+<td>多个独立饼</td>
+</tr>
+<tr>
+<td>地理</td>
+<td>地图 / 城市条形</td>
+<td>无地理编码时硬上地图</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>颜色规范</strong>：分类用固定顺序的色盲安全板（本仓库饼图看板使用已通过校验的 8 色：<code>#257de0 #f47230 #00b894 #f2a600 #ee7fac #008a17 #6a4ce2 #ec4647</code>），「其他/长尾」统一中性灰 <code>#c6cfcb/#9aa9a5</code>；同一类别在所有图中颜色一致（稳定颜色映射，不要按排名重新取色）；颜色从不作为唯一编码，始终配文字标签或图例。</p>
+<p><strong>扁平文档（Flat Document）写法</strong>（本手册即范例）：</p>
+<ul>
+<li>单文件、线性叙事、顶部目录锚点；结论先行（TL;DR 与关键数字）。</li>
+<li>每节遵循固定节奏：<strong>小标题 → 一句话结论 → 图/表 → 口径与公式 → 解读与陷阱</strong>。</li>
+<li>图表用自包含 HTML + 内联 CSS / 本地 ECharts（<code>reports/assets/echarts-6.0.0/</code>），保证 <code>file://</code> 与 GitHub Pages 都能打开；纯文字手册用 <code>scripts/build_md_html.py</code> 从 Markdown 渲染统一版式。</li>
+<li>所有数字可复现：标注快照日期、样本量 n、分母与数据文件；把生成脚本与数据 JSON 一起提交。</li>
+<li>长明细表用 <code>&lt;details&gt;</code> 折叠或独立 JD 阅读器，主文档保持扁平可读。</li>
+</ul>
+<hr>
+<h2>8. 落地到本仓库：资产地图与标准流水线</h2>
+<h3>8.1 可直接复用的资产</h3>
+<ul>
+<li><strong>跨公司 JD 语料</strong>：<code>reports/2026-12-22/{bytedance,kuaishou}-jd/</code>、<code>reports/2026-12-25/{alibaba,baidu}-jd/</code>、<code>reports/2026-12-26/{xiaomi,tencent,netease,meituan,jd,moonshot,minimax,pdd}-jd/</code>，每个 <code>data/index.json</code> 含统一行 <code>[key,title,category,speciality,cohort,cities[],date,part,publicId]</code>，合计约 30,768 条，正文在分片 <code>jd-NNN.json</code>。</li>
+<li><strong>原始快照</strong>：<code>data/&lt;source&gt;-&lt;channel&gt;/checkpoint.json</code>（gitignore，含完整字段与 <code>coverage</code>）；百度/阿里旧版归档为 <code>checkpoint.20261225.bak.json</code>。</li>
+<li><strong>技能与分类</strong>：<code>config/skills_learning.json</code>（技能族）、<code>config/skills_dict.json</code>、<code>config/search_groups.json</code>、各 <code>config/*_boards.json</code>。</li>
+<li><strong>分析/构建脚本</strong>：</li>
+<li>采集：<code>scripts/run_{baidu,alibaba,xiaomi,jd,pdd,cn_public,cn_ats}_collect.sh</code>、<code>scripts/fetch_*_ego.mjs</code>、<code>scripts/fetch_bytedance_snapshot.py</code>、<code>scripts/fetch_cn_boards.py</code>；</li>
+<li>治理/对比：<code>scripts/diff_source_updates.py</code>（快照 diff + 方向归类）、<code>scripts/build_source_distribution_pies.py</code>（12 来源饼图看板）、<code>scripts/clean.py</code>、<code>scripts/prefilter.py</code>；</li>
+<li>分析/报告：<code>scripts/analyze.py</code>、<code>scripts/build_report.py</code>、<code>scripts/build_direction_report.py</code>、<code>scripts/build_cn_boards.py</code>、<code>scripts/build_learning_map.py</code>、<code>scripts/build_{kuaishou,baidu,alibaba,xiaomi,jd,pdd}_report.py</code> 与对应 <code>*_dashboard.py/.js</code>；</li>
+<li>发布：<code>scripts/build_md_html.py</code>（Markdown→扁平 HTML）、<code>scripts/publish_reports.py</code>。</li>
+<li><strong>已发布范例</strong>：12 家公司专题、《跨公司全景分析》《岗位方向 × 技能需求》《12 家来源岗位分布饼图》《招聘数据更新 · 新增岗位类型》（均在 <code>reports/2026-12-22/25/26/28/</code>）。</li>
+</ul>
+<h3>8.2 标准分析流水线（七步）</h3>
+<ol>
+<li><strong>定问题与口径</strong>：明确是结构 / 对比 / 趋势中的哪类，确定公司范围、渠道、时间窗、分母与最小样本。</li>
+<li><strong>采集 / 更新</strong>：跑对应 <code>run_*</code> 采集器；复采前归档旧快照；确认 <code>coverage.status=complete</code> 与质量检查。</li>
+<li><strong>清洗归一</strong>：主键去重、标题指纹、城市/日期/薪资/经验标准化、技能同义词归一、测试岗过滤。</li>
+<li><strong>建分类与技能层</strong>：官网类别 + 统一 14 方向双层；技能族与别名；必要时人工抽检分类准确率。</li>
+<li><strong>算指标 / 对比 / diff</strong>：覆盖率、占比、分位数、共现/lift、多期新增/下架/留存；小样本标注。</li>
+<li><strong>出图与写文档</strong>：按第 7 节选型；结论先行、一图一观点、写清口径与陷阱；产出 Markdown + 渲染扁平 HTML 或自包含交互页。</li>
+<li><strong>发布与校验</strong>：在 <code>index.html</code> 平铺入口卡片 → 只提交本次相关文件（不要裹挟工作区里用户未提交的 <code>README.md</code>/<code>docs/SPEC.md</code>/VNC 文档）→ <code>git push</code> → 轮询并 <code>curl -o /dev/null -w "%{http_code}"</code> 校验线上 200。</li>
+</ol>
+<hr>
+<h2>9. 多期快照 Runbook（周更 / 月更）</h2>
+<p><strong>周更（岗位流动 + 新增类型，约 30–60 分钟机器时间）</strong></p>
+<pre><code class="language-zsh">cd /Users/zhaojian/Desktop/boss-analysis
+
+# 1) 复采前归档上一期 checkpoint（以百度/阿里为例，其余采集器自带断点，可直接复跑覆盖前先备份目录）
+for f in data/baidu-*/checkpoint.json data/alibaba-*/checkpoint.json; do
+  cp &quot;$f&quot; &quot;$(dirname &quot;$f&quot;)/checkpoint.$(date +%Y%m%d).bak.json&quot;
+done
+
+# 2) 串行更新各来源（每个驱动内部断点续采、风控即停）
+zsh scripts/run_baidu_collect.sh 80
+zsh scripts/run_alibaba_collect.sh 80
+zsh scripts/run_cn_public_collect.sh 80      # 腾讯/网易/美团
+zsh scripts/run_xiaomi_collect.sh 80
+zsh scripts/run_jd_collect.sh 80
+zsh scripts/run_cn_ats_collect.sh moka 80    # 月之暗面
+zsh scripts/run_cn_ats_collect.sh feishu 80  # MiniMax
+zsh scripts/run_pdd_collect.sh 80
+python3 scripts/fetch_bytedance_snapshot.py   # 字节公开 API（分页已存在会跳过，需刷新先归档 tmp/bytedance-social/api）
+
+# 3) 关键坑：拉下来的采集器可能硬编码 ROOT=/Users/zhaojian/code/boss-analysis，
+#    ego 不继承 shell env；批量跑时在源码前注入当前仓库：
+printf 'process.env.BOSS_ROOT=&quot;%s&quot;;\n' &quot;$PWD&quot; | cat - scripts/fetch_cn_public_ego.mjs | ego-browser nodejs
+
+# 4) 生成「新增岗位类型」对比 JSON 与报告
+python3 scripts/diff_source_updates.py --json &quot;reports/$(date +%F)/update-diff.json&quot;
+python3 scripts/build_update_new_jobs_report.py   # 日期/路径按当期调整
+</code></pre>
+<p><strong>月更（结构与技能趋势）</strong>：在周更数据积累 ≥4 期后，对同一批公司重跑 <code>build_source_distribution_pies.py</code> 与 <code>build_direction_report.py</code>，新增「技能覆盖率月度差分」「方向占比斜率」「门槛中位数迁移」三类趋势图；把每期快照目录永久保留（gitignore 的原始 <code>data/</code> 可另行打包到 <code>data/archive/</code> 或对象存储），因为<strong>没有历史快照就没有趋势</strong>。</p>
+<hr>
+<h2>10. 分析陷阱与合规清单</h2>
+<p><strong>分析陷阱</strong></p>
+<ol>
+<li><strong>样本框偏差</strong>：只看得到「在招且能被采集到」的岗位；反爬、登录、平台覆盖、蓝领/销售过采样都会扭曲结构；结论限定在「本仓库覆盖的来源与快照日」。</li>
+<li><strong>JD 话术 ≠ 真实要求 ≠ 实际用工</strong>：流行词可能来自模板复制、加分项或愿景；用段落权重、量化程度、招聘人数、薪酬与外部数据交叉验证。</li>
+<li><strong>词频 ≠ 重要性</strong>：必须结合覆盖率、所在段落、技能族归并与共现，否则同义词与长尾会制造假象。</li>
+<li><strong>相关 ≠ 因果</strong>：招聘收缩、技术降温、季节、预算周期会同时变化；不要凭 JD 数据断言某技术兴衰的原因。</li>
+<li><strong>单日数据讲趋势</strong>：没有多期同口径快照时，只能称「快照结构」，不能称「趋势」；注意春招/秋招与年末季节性、月末集中刷新。</li>
+<li><strong>ID 换发与重复发布</strong>：同岗重新发布得到新 ID/新日期，会同时虚增「下架」与「新增」；用标题指纹与在架时长识别。</li>
+<li><strong>口径漂移</strong>：全量 vs 策展子集、分类规则版本变化、采集器字段变更都会造成伪变化；跨期对比前锁定口径并记录在报告。</li>
+<li><strong>重复计数</strong>：多城市 JD 在每城各计一次、多渠道/多批次可能重叠；跨渠道去重并注明计数单位。</li>
+<li><strong>薪资偏态与缺失</strong>：用分位数不用均值；样本 &lt;30 不报告；BOSS 薪资与官网「无薪资」不可混。</li>
+<li><strong>小样本过度解读</strong>：拼多多 36、月暗 114 等来源的个位数新增随机波动大，只做定性或合并观察。</li>
+<li><strong>幸存者偏差</strong>：分析对象是「仍在架的岗位」，已关闭/已招满的岗位从快照消失，下架分析需要历史快照补齐。</li>
+<li><strong>可视化误导</strong>：饼图类别过多、双 Y 轴、未排序 3D 图、颜色按排名重映射、截断轴夸大差异——按第 7 节规范规避。</li>
+</ol>
+<p><strong>合规红线（沿用 <code>docs/SPEC.md</code> 第 4 节与 <code>docs/SOURCES.md</code>）</strong></p>
+<ul>
+<li>只读采集公开或已登录可见数据；低频、串行、断点；<strong>不破解验证码/签名、不规避滑块与人机校验</strong>，遇拦截立即停止交人工。</li>
+<li><strong>不读取、不导出、不入库 cookie/token/密码</strong>；浏览器用户目录与 <code>data/auth/</code> 保持 gitignore。</li>
+<li>数据仅用于个人岗位与技术趋势研究；发布物只包含<strong>聚合统计与岗位标题/公开 JD 链接</strong>，不发布个人信息、不二次传播原始数据集。</li>
+<li>遵守目标网站服务条款与 robots 约束；控制请求对站点的负载；商业化或大规模使用前需另行取得授权。</li>
+</ul>
+<hr>
+<h2>11. 立刻可做的 12 个分析题目</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>题目</th>
+<th>主要维度</th>
+<th>方法 / 产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>12 家 AI / 大模型技能覆盖率榜</td>
+<td>D3</td>
+<td>技能词典 + 要求段覆盖率条形图</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Agent 岗位技能栈共现网络</td>
+<td>D3.4</td>
+<td>共现矩阵 + lift，输出栈卡片（Python/LLM/RAG/向量/编排/评测）</td>
+</tr>
+<tr>
+<td>3</td>
+<td>每周新增岗位类型报告</td>
+<td>D7</td>
+<td><code>diff_source_updates.py</code> + 新增类型饼图（已跑通）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>芯片 / 具身 / 汽车岗位的门槛与城市</td>
+<td>D4/D5</td>
+<td>方向筛选 + 经验/学历/城市交叉热力</td>
+</tr>
+<tr>
+<td>5</td>
+<td>校招 vs 社招：技能、学历、经验差异</td>
+<td>D4 + cohort</td>
+<td>分组覆盖率对比条 + 门槛箱线</td>
+</tr>
+<tr>
+<td>6</td>
+<td>城市 × 岗位方向热力与产业集群</td>
+<td>D5</td>
+<td>交叉表行/列百分比 + 城市条形</td>
+</tr>
+<tr>
+<td>7</td>
+<td>「加分项 vs 硬要求」技能缺口 → 学习路径</td>
+<td>D3.2</td>
+<td>两段覆盖率差，接 <code>build_learning_map.py</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>跨公司 AI 人才争夺与差异化技能</td>
+<td>D8</td>
+<td>公司×技能矩阵 + 覆盖率差/比例检验</td>
+</tr>
+<tr>
+<td>9</td>
+<td>JD 需求具体度 / 模板化评分</td>
+<td>D9</td>
+<td>量化密度 + 文本相似度，给岗位质量分层</td>
+</tr>
+<tr>
+<td>10</td>
+<td>岗位新鲜度、在架时长与招聘强度</td>
+<td>D1/D7</td>
+<td>多期匹配算在架天数、刷新与急招率</td>
+</tr>
+<tr>
+<td>11</td>
+<td>薪资 × 方向 × 城市（BOSS 数据）</td>
+<td>D6</td>
+<td>薪资带解析 + P50 分组条形，标注 n 与口径</td>
+</tr>
+<tr>
+<td>12</td>
+<td>招聘信号 × Indeed 宏观指数对照</td>
+<td>D10</td>
+<td>标准化指数双线 + 周期解读</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>12. 附录：字段字典与公式速查</h2>
+<p><strong>JD 行索引（已发布 <code>*-jd/data/index.json</code>）</strong>：<code>[0]</code> 稳定 key · <code>[1]</code> 标题 · <code>[2]</code> 官网类别 · <code>[3]</code> 细分/专长 · <code>[4]</code> 渠道/批次（各源口径不一，跨源慎用）· <code>[5]</code> 城市数组 · <code>[6]</code> 日期 · <code>[7]</code> 正文分片号 · <code>[8]</code> 人类可读职位编号（J/GP/JDZP/XZ/A 等前缀或数字）。</p>
+<p><strong>高频公式</strong></p>
+<ul>
+<li>技能覆盖率：<code>cov(s) = |{JD : s ∈ JD.skills}| / N</code></li>
+<li>方向占比：<code>share(d) = count(d) / N</code></li>
+<li>提升度：<code>lift(a,b) = P(a∩b) / (P(a)·P(b))</code></li>
+<li>Jaccard：<code>J(a,b) = |A∩B| / |A∪B|</code></li>
+<li>新增率 / 下架率：<code>new/N_prev</code>、<code>removed/N_prev</code></li>
+<li>环比：<code>(本期 − 上期) / 上期</code>；指数：<code>本期/首期 × 100</code></li>
+<li>月薪年化：<code>月薪中位数 × 薪数（如 14/15/16）</code></li>
+<li>比例标准误：<code>sqrt(p(1−p)/n)</code></li>
+</ul>
+<p><strong>本手册引用的关键文件</strong>：<code>docs/SOURCES.md</code>、<code>docs/SPEC.md</code>、<code>docs/VNC_JD采集交接.md</code>、<code>config/skills_learning.json</code>、<code>scripts/build_direction_report.py</code>、<code>scripts/build_source_distribution_pies.py</code>、<code>scripts/diff_source_updates.py</code>、<code>scripts/build_update_new_jobs_report.py</code>、<code>reports/2026-12-28/来源岗位分布.html</code>、<code>reports/2026-12-28/招聘数据更新-新增岗位类型.html</code>。</p>
+<blockquote>
+<p>本手册本身是「怎么分析」的元文档；所有结论性数字都可在上述报告与 JSON 中复算。随着多期快照积累，优先把第 5 节 D3.6（技能兴衰）与 D7（时间趋势）做成定期自动产出。</p>
+</blockquote>
+  </article>
+  <footer>本页由 scripts/build_md_html.py 从同名 Markdown 渲染；修改原始 .md 后重跑脚本即可刷新。</footer>
+</div>
+</body>
+</html>
