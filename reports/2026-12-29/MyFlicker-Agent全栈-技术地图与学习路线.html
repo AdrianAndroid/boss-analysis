@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyFlicker 全栈/Agent 工程师 · 技术地图与学习路线</title>
+<style>
+:root{
+  --ink:#111418;--paper:#ffffff;--canvas:#f2f3f5;--line:#d8dbe0;
+  --mute:#5b616b;--accent:#ff4d00;--accent-2:#111418;
+  --c1:#2563eb;--c2:#00b894;--c3:#f2a600;--c4:#ee7fac;--c5:#6a4ce2;--c6:#ec4647;
+  --c7:#008a17;--c8:#0ea5e9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--canvas);color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;font-size:15px}
+a{color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+
+/* ── flat header ── */
+header.top{background:var(--accent);color:#fff;padding:36px 0 30px;margin-bottom:0}
+header.top .wrap{padding-bottom:0}
+.crumb{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.9;margin-bottom:10px}
+.crumb a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45)}
+header.top h1{font-size:clamp(26px,4vw,40px);line-height:1.15;letter-spacing:-.02em;font-weight:850;max-width:22ch}
+header.top p.sub{margin-top:12px;max-width:70ch;font-size:15.5px;opacity:.96}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{background:#fff;color:var(--ink);font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px}
+.chip.dark{background:var(--accent-2);color:#fff}
+.chip.outline{background:transparent;color:#fff;border:1.5px solid #fff}
+
+/* ── flat nav ── */
+nav.flat{background:var(--accent-2);position:sticky;top:0;z-index:50}
+nav.flat .wrap{display:flex;gap:0;overflow-x:auto;padding:0 20px}
+nav.flat a{color:#c9ced6;text-decoration:none;font-size:13px;font-weight:650;padding:13px 16px;white-space:nowrap;border-bottom:3px solid transparent}
+nav.flat a:hover{color:#fff;border-bottom-color:var(--accent)}
+
+/* ── sections ── */
+section{margin-top:44px;scroll-margin-top:56px}
+.sec-head{display:flex;align-items:stretch;gap:0;margin-bottom:6px}
+.sec-head .bar{width:8px;background:var(--accent);flex:none}
+.sec-head .txt{background:var(--paper);border:1.5px solid var(--line);border-left:none;padding:12px 18px;flex:1}
+.sec-head h2{font-size:20px;letter-spacing:-.01em}
+.sec-head .n{font-size:11.5px;font-weight:800;color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
+.lead{background:var(--paper);border:1.5px solid var(--line);border-top:none;padding:14px 18px 18px;color:var(--mute);font-size:14px;max-width:none}
+
+/* ── flat cards ── */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--paper);border:1.5px solid var(--line);padding:18px 20px}
+.card h3{font-size:15.5px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.card h3 .swatch{width:14px;height:14px;flex:none}
+.card p{font-size:13.5px;color:var(--mute)}
+.card .tagline{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+
+/* ── stat strip ── */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1.5px solid var(--line);background:var(--paper);margin-top:14px}
+.stats div{padding:16px 18px;border-right:1.5px solid var(--line)}
+.stats div:last-child{border-right:none}
+.stats strong{display:block;font-size:26px;font-weight:850;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stats span{font-size:12px;color:var(--mute)}
+.stats div.hot strong{color:var(--accent)}
+
+/* ── tech matrix table ── */
+.tbl-wrap{overflow-x:auto;border:1.5px solid var(--line);background:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:13.2px;min-width:720px}
+thead th{background:var(--accent-2);color:#fff;text-align:left;font-size:12px;letter-spacing:.04em;padding:11px 14px;font-weight:750;white-space:nowrap}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fff6f1}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.pill.core{background:var(--accent);color:#fff}
+.pill.must{background:#111418;color:#fff}
+.pill.plus{background:#e8f0fe;color:#1d4ed8}
+.pill.soft{background:#e7f7f2;color:#007a5e}
+td a.doc{color:var(--c1);text-decoration:none;font-weight:650;border-bottom:1.5px solid #bfdbfe}
+td a.doc:hover{border-bottom-color:var(--c1)}
+
+/* ── learning path steps ── */
+.path{background:var(--paper);border:1.5px solid var(--line);padding:0;overflow:hidden}
+.path .ph{display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1.5px solid var(--line);background:#fafbfc}
+.path .ph .step{width:26px;height:26px;background:var(--accent);color:#fff;font-weight:850;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.path .ph h3{font-size:14.5px}
+.path .ph .week{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--mute);background:var(--canvas);padding:3px 10px;border-radius:999px}
+.path .pb{padding:14px 18px}
+.path .pb ul{list-style:none}
+.path .pb li{padding:7px 0 7px 18px;position:relative;font-size:13.3px;border-bottom:1px dashed var(--line)}
+.path .pb li:last-child{border-bottom:none}
+.path .pb li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;background:var(--accent)}
+.path .pb li b{font-weight:750}
+.path .pb .why{color:var(--mute);font-size:12.5px}
+
+/* ── flat callout ── */
+.callout{background:var(--accent-2);color:#e8eaed;padding:18px 22px;border-left:8px solid var(--accent);font-size:14px;margin-top:14px}
+.callout b{color:#fff}
+.callout a{color:#ffb191;font-weight:700}
+
+/* ── checklist ── */
+.check-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.check{background:var(--paper);border:1.5px solid var(--line);padding:14px 16px}
+.check h4{font-size:13.5px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.check h4::before{content:"";width:16px;height:16px;border:2px solid var(--accent);flex:none;background:#fff}
+.check ul{list-style:none}
+.check li{font-size:13px;padding:5px 0 5px 22px;position:relative;color:var(--mute)}
+.check li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:900}
+
+/* ── doc library ── */
+.docs-group{background:var(--paper);border:1.5px solid var(--line);margin-bottom:12px}
+.docs-group h3{font-size:14px;padding:12px 18px;background:var(--accent-2);color:#fff;letter-spacing:.02em}
+.docs-group ul{list-style:none;padding:8px 0}
+.docs-group li{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:9px 18px;border-bottom:1px solid var(--line);font-size:13.3px}
+.docs-group li:last-child{border-bottom:none}
+.docs-group li a{color:var(--c1);font-weight:700;text-decoration:none;border-bottom:1.5px solid #bfdbfe;word-break:break-all}
+.docs-group li a:hover{border-bottom-color:var(--c1)}
+.docs-group li .desc{color:var(--mute);font-size:12.5px;flex:1;min-width:200px}
+.docs-group li .lvl{font-size:10.5px;font-weight:850;padding:2px 8px;border-radius:3px;letter-spacing:.05em;flex:none}
+.lvl.l1{background:#e7f7f2;color:#007a5e}.lvl.l2{background:#e8f0fe;color:#1d4ed8}.lvl.l3{background:#fff1e6;color:#c2410c}
+
+/* ── project blueprint ── */
+.blueprint{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1.5px solid var(--line);background:var(--paper)}
+.blueprint .mod{padding:18px;border-right:1.5px solid var(--line);position:relative}
+.blueprint .mod:last-child{border-right:none}
+.blueprint .mod .no{font-size:32px;font-weight:900;color:var(--line);line-height:1;letter-spacing:-.04em}
+.blueprint .mod h3{font-size:14.5px;margin:8px 0 6px}
+.blueprint .mod p{font-size:12.8px;color:var(--mute)}
+.blueprint .mod .stack{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px}
+.blueprint .mod .stack span{font-size:10.5px;font-weight:750;background:var(--canvas);border:1px solid var(--line);padding:2px 7px}
+.blueprint .mod:nth-child(1){border-top:5px solid var(--c1)}
+.blueprint .mod:nth-child(2){border-top:5px solid var(--c2)}
+.blueprint .mod:nth-child(3){border-top:5px solid var(--c3)}
+.blueprint .mod:nth-child(4){border-top:5px solid var(--c5)}
+
+/* ── footer ── */
+footer{margin-top:56px;padding-top:18px;border-top:3px solid var(--accent-2);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--mute)}
+footer a{color:var(--accent);font-weight:700;text-decoration:none}
+
+@media(max-width:900px){
+  .g2,.g3,.g4,.check-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats div{border-bottom:1.5px solid var(--line)}
+  .blueprint{grid-template-columns:1fr}
+  .blueprint .mod{border-right:none;border-bottom:1.5px solid var(--line)}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="crumb"><a href="../../index.html">招聘分析首页</a> / 单 JD 深拆 · 学习路线</div>
+    <h1>MyFlicker 全栈/Agent 工程师：需要什么技术，怎么学</h1>
+    <p class="sub">把快手「AI 数字员工」JD 的每一条要求拆成可执行的技术清单、8 周学习路线、1 个对标实战项目和官方参考文档。按优先级标注 <b>核心必学 / 达标线 / 加分项 / 软素质</b>，避免平均用力。</p>
+    <div class="meta-row">
+      <span class="chip">快手 · MyFlicker</span>
+      <span class="chip">25–35K · 16薪</span>
+      <span class="chip">1–3 年 · 本科</span>
+      <span class="chip dark">北京 · 海淀上地</span>
+      <span class="chip outline">AI 数字员工 / Agent 平台</span>
+      <span class="chip outline">生成日期 2026-12-29</span>
+    </div>
+    <div class="stats">
+      <div class="hot"><strong>6</strong><span>技术板块</span></div>
+      <div class="hot"><strong>4</strong><span>核心必学模块</span></div>
+      <div><strong>8 周</strong><span>主学习路线</span></div>
+      <div><strong>4</strong><span>实战项目阶段</span></div>
+      <div><strong>40+</strong><span>官方参考文档</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="flat">
+  <div class="wrap">
+    <a href="#map">01 技术全景</a>
+    <a href="#matrix">02 JD × 技术矩阵</a>
+    <a href="#path">03 八周学习路线</a>
+    <a href="#project">04 对标实战项目</a>
+    <a href="#soft">05 软素质训练</a>
+    <a href="#check">06 面试自查清单</a>
+    <a href="#docs">07 官方参考文档</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ═══════ 01 技术全景 ═══════ -->
+<section id="map">
+  <div class="sec-head"><div class="bar"></div><div class="txt">
+    <div class="n">01 · Overview</div>
+    <h2>技术全景：6 个板块，按 JD 权重排序</h2>
+  </div></div>
+  <p class="lead">JD 四条职责的真实权重是 <b>70% Agent 工程 + 20% 产品落地沟通 + 10% 全栈 CRUD</b>。学习时间应按同样比例分配：Agent 板块吃掉近一半精力，全栈只需达到「能交付管理后台」的达标线，不必追求大厂高并发八股。</p>
+
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card">
+      <div class="tagline" style="color:#c2410c">板块 A · 核心必学 · ~40% 精力</div>
+      <h3><span class="swatch" style="background:#ff4d00"></span>Agent 工程</h3>
+      <p>LLM API 调用、Tool Use / Function Calling、提示工程与系统提示词、Agent 流程编排、多 Agent 协作、上下文管理、评估与回归。JD 职责 1/2 直接对应，是面试主战场。</p>
+    </div>
+    <div class="card">
+      <div class="tagline" style="color:#1d4ed8">板块 B · 达标线 · ~20% 精力</div>
+      <h3><span class="swatch" style="background:#2563eb"></span>前端（复杂前端路线）</h3>
+      <p>React + TypeScript 构建高性能管理界面；Vite 工程化；组件设计、状态管理、表格/表单/流式 UI。对应 JD「React/TypeScript 构建管理界面」，走「复杂前端 + 简单后端」路径的人在这里加码。</p>
+    </div>
+    <div class="card">
+      <div class="tagline" style="color:#007a5e">板块 C · 达标线 · ~15% 精力</div>
+      <h3><span class="swatch" style="background:#00b894"></span>后端（单体即可）</h3>
+      <p>一门服务端语言（Node/NestJS 或 Python/FastAPI）、REST API 设计、JWT 鉴权、PostgreSQL 建模、简单单体部署。JD 明确「熟悉单体架构、能编写简单后端服务」；微服务只考概念不考搭建。</p>
+    </div>
+    <div class="card">
+      <div class="tagline" style="color:#7c3aed">板块 D · 加分项 · ~10% 精力</div>
+      <h3><span class="swatch" style="background:#6a4ce2"></span>数据与检索（RAG）</h3>
+      <p>向量数据库（pgvector 起步）、embedding、chunking、召回与重排、知识库更新失效。JD 加分项第 2 条「熟悉向量数据库」；数字员工的「记忆」就靠这层。</p>
+    </div>
+    <div class="card">
+      <div class="tagline" style="color:#b45309">板块 E · 加分项 · ~10% 精力</div>
+      <h3><span class="swatch" style="background:#f2a600"></span>工程化 / DevOps</h3>
+      <p>Git 分支策略、GitHub Actions CI/CD、Docker 基础、日志与监控。JD 加分项 1/3：「AI 代码助手、智能 CI/CD 平台」「DevOps 平台或开发者工具平台建设经验」。</p>
+    </div>
+    <div class="card">
+      <div class="tagline" style="color:#be185d">板块 F · 必考软素质 · ~5% 精力但决定生死</div>
+      <h3><span class="swatch" style="background:#ee7fac"></span>AI-First 工作方式</h3>
+      <p>价值判断（ROI GO/NG）、AI 优先、结构化思维、技术品味（验收标准）、复盘。JD 任职要求 1–5 条全部是它——面试用案例题考，不是背概念。</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>一句话策略：</b>先用 2 周把板块 A 打穿（能独立写一个带工具调用的 Agent），再用 4 周补齐 B+C 达标线，最后 2 周用实战项目把 D/E/F 串起来。不要按「前端 → 后端 → AI」的传统顺序学——JD 的重心在 Agent，传统顺序会把最重要的一块拖到最后。
+  </div>
+</section>
+
+<!-- ═══════ 02 JD × 技术矩阵 ═══════ -->
+<section id="matrix">
+  <div class="sec-head"><div class="bar"></div><div class="txt">
+    <div class="n">02 · Matrix</div>
+    <h2>JD 要求 × 技术对照矩阵</h2>
+  </div></div>
+  <p class="lead">每行对应 JD 原文的一条要求。<b>优先级</b>：核心必学 = 面试必考且试用期就用；达标线 = 能干活即可；加分项 = 有则明显加分；软素质 = 案例题考察。</p>
+
+  <div class="tbl-wrap" style="margin-top:14px">
+  <table>
+    <thead>
+      <tr>
+        <th style="width:22%">JD 原文要求</th>
+        <th style="width:10%">优先级</th>
+        <th style="width:30%">需要掌握的技术</th>
+        <th style="width:12%">学到什么程度</th>
+        <th style="width:26%">首选参考文档</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>职责1</b> Agent 能力构建：流程编排、工具开发与调用、提示工程与系统提示词</td>
+        <td><span class="pill core">核心必学</span></td>
+        <td>LLM Messages API；Tool Use / Function Calling；system prompt 分层设计；Agent loop（规划→调用→观察→修正）；流式输出</td>
+        <td>能独立实现：工具注册、参数校验、失败重试、多轮工具循环</td>
+        <td><a class="doc" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" target="_blank" rel="noopener">Claude · Tool Use</a> · <a class="doc" href="https://platform.openai.com/docs/guides/function-calling" target="_blank" rel="noopener">OpenAI · Function Calling</a></td>
+      </tr>
+      <tr>
+        <td><b>职责1</b> 优化提示工程和系统提示词设计</td>
+        <td><span class="pill core">核心必学</span></td>
+        <td>Prompt 结构（角色/规则/示例/输出格式）；few-shot；XML/结构化分段；输出约束与结构化输出；提示词版本管理</td>
+        <td>能为「数字员工」写一套可维护的分层 system prompt，并解释每段为什么这么写</td>
+        <td><a class="doc" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener">Claude · Prompt Engineering</a> · <a class="doc" href="https://platform.openai.com/docs/guides/prompt-engineering" target="_blank" rel="noopener">OpenAI · Prompt Guide</a></td>
+      </tr>
+      <tr>
+        <td><b>职责2</b> 系统架构设计：可扩展 Agent 架构、高并发与分布式处理</td>
+        <td><span class="pill core">核心必学</span></td>
+        <td>Agent 系统分层（网关/编排/工具/存储）；异步与并发（async/await、队列）；水平扩展思路；会话状态与幂等；只考设计不考手写分布式</td>
+        <td>能画出 MyFlicker 类系统的架构图并说清每层职责、瓶颈与扩展点</td>
+        <td><a class="doc" href="https://langchain-ai.github.io/langgraph/concepts/low_level/" target="_blank" rel="noopener">LangGraph · 低层概念</a> · <a class="doc" href="https://platform.claude.com/docs/en/build-with-claude/streaming" target="_blank" rel="noopener">Claude · Streaming</a></td>
+      </tr>
+      <tr>
+        <td><b>职责3</b> 技术落地：需求分析、技术选型、推动 Agent 在工作场景落地</td>
+        <td><span class="pill soft">软素质</span></td>
+        <td>场景拆解（哪个环节适合 Agent、哪个必须人审）；ROI 估算；POC 方法；灰度与验收标准</td>
+        <td>准备 1 个「把某重复工作 Agent 化」的完整案例：现状→选型→落地→度量</td>
+        <td><a class="doc" href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic · Building Effective Agents</a></td>
+      </tr>
+      <tr>
+        <td><b>职责4</b> 全栈开发：React/TypeScript 管理界面，设计和优化数据库与服务</td>
+        <td><span class="pill must">达标线</span></td>
+        <td>React 18 + TS；Vite；组件与 hooks；表格/表单/流式对话 UI；REST 设计；PostgreSQL 表结构与索引；N+1 与基础优化</td>
+        <td>2–3 天内能搭出带登录的管理后台骨架；能解释一次查询为什么慢</td>
+        <td><a class="doc" href="https://react.dev/learn" target="_blank" rel="noopener">React · Learn</a> · <a class="doc" href="https://www.typescriptlang.org/docs/" target="_blank" rel="noopener">TS Handbook</a> · <a class="doc" href="https://vitejs.dev/guide/" target="_blank" rel="noopener">Vite Guide</a></td>
+      </tr>
+      <tr>
+        <td><b>要求6(1)</b> 意愿：接受用 AI 放大自身能力（前/后端开发能力）</td>
+        <td><span class="pill soft">软素质</span></td>
+        <td>AI 辅助开发工作流：Claude Code / Cursor 类工具；让 AI 先做再验收的习惯；上下文给法</td>
+        <td>日常开发中 AI 产出占比 ≥50% 且你能守住质量</td>
+        <td><a class="doc" href="https://code.claude.com/docs" target="_blank" rel="noopener">Claude Code Docs</a></td>
+      </tr>
+      <tr>
+        <td><b>要求6(2)</b> 路径A：复杂前端 + 简单后端</td>
+        <td><span class="pill must">达标线</span></td>
+        <td>前端深：性能（memo/虚拟列表/懒加载）、可维护（分层/类型/测试）、可扩展（设计系统）；后端浅：单体 CRUD + 鉴权</td>
+        <td>复杂前端指「能设计一个可长期演进的前端架构」，不是会用组件库</td>
+        <td><a class="doc" href="https://react.dev/reference/react" target="_blank" rel="noopener">React Reference</a> · <a class="doc" href="https://www.postgresql.org/docs/current/" target="_blank" rel="noopener">PostgreSQL Docs</a></td>
+      </tr>
+      <tr>
+        <td><b>要求6(2)</b> 路径B：简单前端 + 复杂后端</td>
+        <td><span class="pill must">达标线</span></td>
+        <td>前端浅：React/Vue + Webpack/Vite 工程化能用；后端深：后端架构、微服务边界设计、数据一致性、缓存与消息</td>
+        <td>微服务考「怎么划分服务、何时不该拆」的判断，不考搭 Kubernetes</td>
+        <td><a class="doc" href="https://expressjs.com/en/guide/starting-an-application.html" target="_blank" rel="noopener">Express Guide</a> · <a class="doc" href="https://fastapi.tiangolo.com/tutorial/" target="_blank" rel="noopener">FastAPI Tutorial</a></td>
+      </tr>
+      <tr>
+        <td><b>加分1</b> AI 代码助手、代码生成工具、智能 CI/CD 平台</td>
+        <td><span class="pill plus">加分项</span></td>
+        <td>代码生成管线（补全/Agent 式改码）；CI 中嵌 AI 步骤（自动 review、生成 changelog）；GitHub Actions 自定义</td>
+        <td>做过一条「PR 触发 → AI review → 门禁」的流水线即可讲</td>
+        <td><a class="doc" href="https://docs.github.com/en/actions" target="_blank" rel="noopener">GitHub Actions</a></td>
+      </tr>
+      <tr>
+        <td><b>加分2</b> 向量数据库、多 Agent 协作系统</td>
+        <td><span class="pill plus">加分项</span></td>
+        <td>pgvector / Milvus / Qdrant 任一；相似检索与阈值；多 Agent 模式（supervisor / swarm / 串行流水线）；任务分发与结果聚合</td>
+        <td>能说清「单 Agent + 多工具」vs「多 Agent」的取舍边界</td>
+        <td><a class="doc" href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener">pgvector</a> · <a class="doc" href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">MCP Intro</a></td>
+      </tr>
+      <tr>
+        <td><b>加分3</b> DevOps 平台或开发者工具平台建设经验</td>
+        <td><span class="pill plus">加分项</span></td>
+        <td>Docker 镜像与多阶段构建；环境变量与密钥管理；基础监控（日志/指标/告警）；内部工具的产品化思维</td>
+        <td>把自己的实战项目容器化并写清部署文档</td>
+        <td><a class="doc" href="https://docs.docker.com/get-started/" target="_blank" rel="noopener">Docker Get Started</a></td>
+      </tr>
+      <tr>
+        <td><b>要求1–5</b> ROI 判断 / AI-First / 结构化思维 / 技术品味 / 复盘</td>
+        <td><span class="pill soft">软素质</span></td>
+        <td>需求 GO/NG 决策框架；AI 优先的任务启动习惯；模糊问题拆解；AI 产出的验收标准；失败复盘与 Agent 迭代</td>
+        <td>每个素质准备 1 个真实故事（STAR），面试必被追问</td>
+        <td><a class="doc" href="https://www.anthropic.com/research" target="_blank" rel="noopener">Anthropic Research</a> · 内部实践复盘</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ═══════ 03 八周学习路线 ═══════ -->
+<section id="path">
+  <div class="sec-head"><div class="bar"></div><div class="txt">
+    <div class="n">03 · Roadmap</div>
+    <h2>八周学习路线（每天 2–3 小时可完成）</h2>
+  </div></div>
+  <p class="lead">顺序设计原则：<b>Agent 优先、项目驱动、达标即停</b>。每周有明确产出物（可运行的代码 / 文档），产出物本身就是面试作品。已有某板块基础的可跳过对应周，把时间并入 Agent 板块。</p>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="path">
+      <div class="ph"><div class="step">1</div><h3>LLM API 与提示工程打底</h3><span class="week">Week 1</span></div>
+      <div class="pb"><ul>
+        <li><b>学：</b>Messages API 全参数；system/user/assistant 结构；温度与 max_tokens 取舍</li>
+        <li><b>练：</b>用官方 SDK 写一个命令行对话，实现流式输出</li>
+        <li><b>练：</b>为「报销助手」写分层 system prompt，含输出 JSON 约束</li>
+        <li><b>产出：</b>一篇提示词设计笔记：每段 prompt 为什么这么写</li>
+        <li class="why">对应 JD：职责1 后半 + 任职要求2（AI-First 的地基）</li>
+      </ul></div>
+    </div>
+    <div class="path">
+      <div class="ph"><div class="step">2</div><h3>Tool Use 与 Agent 循环</h3><span class="week">Week 2</span></div>
+      <div class="pb"><ul>
+        <li><b>学：</b>工具 JSON Schema 定义；tool_choice；并行工具调用；结果回填</li>
+        <li><b>练：</b>手写 Agent loop：模型→工具→观察→再调用，直到完成</li>
+        <li><b>练：</b>给工具加参数校验、超时、失败重试、is_error 处理</li>
+        <li><b>产出：</b>一个「查数据 + 发通知」双工具 Agent，含错误路径测试</li>
+        <li class="why">对应 JD：职责1 前半（流程编排、工具开发及调用）——面试主考区</li>
+      </ul></div>
+    </div>
+    <div class="path">
+      <div class="ph"><div class="step">3</div><h3>编排框架与多 Agent</h3><span class="week">Week 3</span></div>
+      <div class="pb"><ul>
+        <li><b>学：</b>LangGraph（或同类）的图/状态/节点；checkpoint 与断点恢复</li>
+        <li><b>学：</b>多 Agent 模式：supervisor 分发、串行流水线、结果聚合</li>
+        <li><b>练：</b>把 Week2 的裸循环迁移到框架，并加 human-in-the-loop 审批节点</li>
+        <li><b>产出：</b>架构图：MyFlicker 类系统的分层 + 你为什么这么分</li>
+        <li class="why">对应 JD：职责2（可扩展 Agent 系统架构）</li>
+      </ul></div>
+    </div>
+    <div class="path">
+      <div class="ph"><div class="step">4</div><h3>React + TS 管理界面达标</h3><span class="week">Week 4</span></div>
+      <div class="pb"><ul>
+        <li><b>学：</b>React hooks 精读（useState/useEffect/useMemo/自定义 hook）；TS 泛型与类型收窄</li>
+        <li><b>练：</b>Vite 起项目：登录页 + 布局 + 对话列表 + 流式打字机 UI</li>
+        <li><b>练：</b>一个复杂表格：筛选、分页、虚拟滚动（性能达标线）</li>
+        <li><b>产出：</b>可演示的前端骨架，对接 Week2 的 Agent API</li>
+        <li class="why">对应 JD：职责4 前端 + 要求6 路径A「复杂前端」</li>
+      </ul></div>
+    </div>
+    <div class="path">
+      <div class="ph"><div class="step">5</div><h3>后端单体与数据库达标</h3><span class="week">Week 5</span></div>
+      <div class="pb"><ul>
+        <li><b>学：</b>NestJS 或 FastAPI 任一：路由/中间件/依赖注入；PostgreSQL 建模与索引</li>
+        <li><b>练：</b>REST：会话 CRUD、Agent 运行记录、SSE 流式接口</li>
+        <li><b>练：</b>JWT 鉴权 + 角色权限；解释一次 EXPLAIN 为什么走索引</li>
+        <li><b>产出：</b>前后端联调跑通的 MVP：建会话→跑 Agent→流式回显→落库</li>
+        <li class="why">对应 JD：职责4 后端 + 要求6 路径A「简单后端 / 单体架构」</li>
+      </ul></div>
+    </div>
+    <div class="path">
+      <div class="ph"><div class="step">6</div><h3>向量检索 / RAG 加分项</h3><span class="week">Week 6</span></div>
+      <div class="pb"><ul>
+        <li><b>学：</b>embedding 原理（会算相似度即可）；chunking 策略；pgvector 安装与 HNSW 索引</li>
+        <li><b>练：</b>上传文档→切块→入库→语义检索→注入 prompt 的完整链路</li>
+        <li><b>练：</b>召回评估：10 个问题的命中率；调 chunk 大小与 top-k</li>
+        <li><b>产出：</b>给数字员工加「公司制度知识库」，能引用来源回答</li>
+        <li class="why">对应 JD：加分2「向量数据库」</li>
+      </ul></div>
+    </div>
+    <div class="path">
+      <div class="ph"><div class="step">7</div><h3>工程化与 DevOps 加分项</h3><span class="week">Week 7</span></div>
+      <div class="pb"><ul>
+        <li><b>学：</b>GitHub Actions：lint/test/build 门禁；Docker 多阶段构建</li>
+        <li><b>练：</b>PR 触发 CI → 单测 + AI 自动 review 步骤（对应加分1「智能 CI/CD」）</li>
+        <li><b>练：</b>docker compose 起 app + postgres + 一键部署脚本</li>
+        <li><b>产出：</b>README 部署文档 + 绿灯流水线截图/链接</li>
+        <li class="why">对应 JD：加分1、加分3（开发者工具平台思维）</li>
+      </ul></div>
+    </div>
+    <div class="path">
+      <div class="ph"><div class="step">8</div><h3>整合、复盘与面试弹药</h3><span class="week">Week 8</span></div>
+      <div class="pb"><ul>
+        <li><b>练：</b>按 JD 7 条要求逐条写「我做到了什么」，缺口立刻补</li>
+        <li><b>练：</b>软素质 5 个 STAR 故事（ROI / AI-First / 拆解 / 品味 / 复盘）</li>
+        <li><b>练：</b>反向尽调 8 问（架构权责 / 16薪构成 / 团队规模…）写进提问清单</li>
+        <li><b>产出：</b>作品集一页纸：项目链接 + 架构图 + 3 个量化结果</li>
+        <li class="why">对应 JD：任职要求 1–5 全部 + 面试反向验证</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 04 对标实战项目 ═══════ -->
+<section id="project">
+  <div class="sec-head"><div class="bar"></div><div class="txt">
+    <div class="n">04 · Capstone</div>
+    <h2>对标实战：做一个「迷你数字员工平台」</h2>
+  </div></div>
+  <p class="lead">不要做玩具 Todo Agent。JD 招的是能交付 <b>MyFlicker 类产品</b> 的人——你的项目应该是它的可运行缩影：管理界面 + Agent 编排 + 知识库 + 部署。四个模块按依赖顺序交付，每个模块都直接映射一条 JD 要求。</p>
+
+  <div class="blueprint" style="margin-top:14px">
+    <div class="mod">
+      <div class="no">01</div>
+      <h3>Agent 内核</h3>
+      <p>对话循环 + 工具调用（查库/发消息/建任务）+ 系统提示词分层 + 流式输出 + 失败重试。这是 JD 职责1 的直接证明。</p>
+      <div class="stack"><span>LLM API</span><span>Tool Use</span><span>Prompt</span><span>SSE</span></div>
+    </div>
+    <div class="mod">
+      <div class="no">02</div>
+      <h3>管理后台</h3>
+      <p>React+TS：会话列表、Agent 配置表单、运行日志查看、人工审批节点。证明职责4 与「复杂前端」。</p>
+      <div class="stack"><span>React</span><span>TypeScript</span><span>Vite</span><span>REST</span></div>
+    </div>
+    <div class="mod">
+      <div class="no">03</div>
+      <h3>知识库</h3>
+      <p>文档上传→切块→pgvector 入库→检索注入→带引用回答。证明加分2 的向量数据库能力。</p>
+      <div class="stack"><span>pgvector</span><span>Embedding</span><span>RAG</span><span>PostgreSQL</span></div>
+    </div>
+    <div class="mod">
+      <div class="no">04</div>
+      <h3>CI/CD 与部署</h3>
+      <p>Docker 化 + Actions 流水线（测试门禁 + AI review 步骤）+ 一键部署。证明加分1/3 的工具平台思维。</p>
+      <div class="stack"><span>Docker</span><span>Actions</span><span>Compose</span><span>监控日志</span></div>
+    </div>
+  </div>
+
+  <div class="callout" style="border-left-color:#2563eb">
+    <b>验收标准（自己定死，面试时展示）：</b>① 从零 clone → <code>docker compose up</code> → 5 分钟内跑通一次带工具调用的会话；② 知识库问题 10 题命中 ≥7；③ 每个模块有测试或手工验收清单；④ 架构图能讲 10 分钟。达到这四条，这个项目就顶得上JD里「有相关经验」的默认门槛。
+  </div>
+</section>
+
+<!-- ═══════ 05 软素质 ═══════ -->
+<section id="soft">
+  <div class="sec-head"><div class="bar"></div><div class="txt">
+    <div class="n">05 · Mindset</div>
+    <h2>软素质训练：JD 任职要求 1–5 怎么准备</h2>
+  </div></div>
+  <p class="lead">这五条不是「了解即可」，面试会用行为面试题（BQ）逐条追问。每条准备 <b>一个真实故事 + 一个现场小题</b> 的双保险。</p>
+
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card">
+      <div class="tagline">要求1 · Value-Driven</div>
+      <h3>价值判断力（ROI GO/NG）</h3>
+      <p><b>练法：</b>对任何需求先写三行：目标指标、预估成本、GO/NG 判据。<br><b>故事模板：</b>曾砍掉/砍半某个需求，用什么数据说服产品。<br><b>现场题预演：</b>「老板说给数字员工加个 XX 功能，你怎么办？」——答：先问替代方案与成功指标，再给 POC 而非直接排期。</p>
+    </div>
+    <div class="card">
+      <div class="tagline">要求2 · AI-First</div>
+      <h3>AI 优先的工作习惯</h3>
+      <p><b>练法：</b>任务启动时强制问「AI 能先试什么」：研究用 Deep Research，原型让 AI 出 3 版，代码让 AI 先写你再验收。<br><b>故事模板：</b>一次「让 AI 先做」节省的具体时间/避免的具体错误。<br><b>现场题预演：</b>演示你的真实工作流（工具、上下文给法、验收动作）。</p>
+    </div>
+    <div class="card">
+      <div class="tagline">要求3 · Structural Thinking</div>
+      <h3>结构化思维</h3>
+      <p><b>练法：</b>模糊问题强制三层拆解：目标层（要什么结果）→ 路径层（几条路、各自代价）→ 执行层（本周可动的第一步）。<br><b>故事模板：</b>把一个说不清的需求拆成可排期任务的经历。<br><b>现场题预演：</b>「数字员工怎么进销售团队？」现场拆给面试官看。</p>
+    </div>
+    <div class="card">
+      <div class="tagline">要求4 · Taste</div>
+      <h3>技术品味（验收 AI 产出）</h3>
+      <p><b>练法：</b>给自己的 AI 产出定 checklist：正确性（测试/边界）、过程（架构是否腐化：重复、耦合、命名漂移）。<br><b>故事模板：</b>一次 AI 产出「能跑但不能要」的经历，你抓出了什么问题。<br><b>现场题预演：</b>「AI 给你一段能跑的代码，你先看哪三件事？」</p>
+    </div>
+    <div class="card">
+      <div class="tagline">要求5 · Retro</div>
+      <h3>复盘反思（含 Agent 进化）</h3>
+      <p><b>练法：</b>每次 AI 表现不达预期，记录：预期→实际→根因（prompt/工具/模型）→改动→复测。这条链就是「Agent 进化」。<br><b>故事模板：</b>通过复盘让某个流程/Agent 明显变好的循环。<br><b>现场题预演：</b>「你的 Agent 连续答错，你怎么迭代？」</p>
+    </div>
+    <div class="card" style="border-color:var(--accent)">
+      <div class="tagline">综合 · 全栈意愿</div>
+      <h3>两条路径选一条押注</h3>
+      <p><b>路径A（前端强）：</b>Week4 加时——虚拟列表、性能剖析、设计系统；后端只到单体。<br><b>路径B（后端强）：</b>Week5 加时——数据一致性、缓存、微服务边界判断；前端只到能交付界面。<br><b>切忌</b>两侧都半吊子：JD 要的是「一侧复杂 + 一侧简单」的明确组合。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 06 自查清单 ═══════ -->
+<section id="check">
+  <div class="sec-head"><div class="bar"></div><div class="txt">
+    <div class="n">06 · Checklist</div>
+    <h2>投递前面试自查清单</h2>
+  </div></div>
+  <p class="lead">全部打勾再投。任何一条空着，先回对应周补——这个 JD 的面试密度高（招聘者日回 10+ 次说明流程快），没有二次准备窗口。</p>
+
+  <div class="check-grid" style="margin-top:14px">
+    <div class="check">
+      <h4>Agent 工程（职责1/2）</h4>
+      <ul>
+        <li>能白板画出 Agent loop：规划→工具→观察→修正</li>
+        <li>能解释工具 Schema 设计：必填、枚举、错误返回</li>
+        <li>能说出并行工具调用的注意事项（结果一次回填）</li>
+        <li>能展示一套分层 system prompt 并逐段解释</li>
+        <li>能画 MyFlicker 类系统架构图并指出瓶颈</li>
+      </ul>
+    </div>
+    <div class="check">
+      <h4>全栈达标（职责4 + 要求6）</h4>
+      <ul>
+        <li>选定路径A或B，能说清为什么选它</li>
+        <li>React+TS 管理界面可演示（含流式 UI）</li>
+        <li>能解释一个 REST 设计取舍与一次索引优化</li>
+        <li>能现场说「单体何时该拆微服务」的判断标准</li>
+        <li>项目可 <code>docker compose up</code> 一键起</li>
+      </ul>
+    </div>
+    <div class="check">
+      <h4>加分项（要求7）</h4>
+      <ul>
+        <li>做过一条含 AI 步骤的 CI 流水线</li>
+        <li>用过向量库并能讲召回评估方法</li>
+        <li>能说清单 Agent vs 多 Agent 的取舍</li>
+        <li>有开发者工具/内部平台的哪怕一个小作品</li>
+      </ul>
+    </div>
+    <div class="check">
+      <h4>软素质与反向尽调（要求1–5）</h4>
+      <ul>
+        <li>5 个 STAR 故事各写好且能讲 3 分钟</li>
+        <li>带 1 个「ROI GO/NG」真实决策案例</li>
+        <li>带 1 个「AI 产出验收」的具体 checklist</li>
+        <li>反向提问 8 问写好（架构权责/16薪构成/团队规模/成功指标…）</li>
+        <li>作品集一页纸：链接 + 架构图 + 3 个量化结果</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 07 参考文档 ═══════ -->
+<section id="docs">
+  <div class="sec-head"><div class="bar"></div><div class="txt">
+    <div class="n">07 · References</div>
+    <h2>官方参考文档库（按学习顺序）</h2>
+  </div></div>
+  <p class="lead">标签含义：<span class="lvl l1" style="display:inline-block">入门必读</span> 先读完再动手 · <span class="lvl l2" style="display:inline-block">达标查阅</span> 做到哪查到哪 · <span class="lvl l3" style="display:inline-block">加分深读</span> 有余力再啃。链接均为官方文档站。</p>
+
+  <div style="margin-top:14px">
+    <div class="docs-group">
+      <h3>A · Agent 工程与 LLM API（板块 A · 核心）</h3>
+      <ul>
+        <li><span class="lvl l1">入门必读</span><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" target="_blank" rel="noopener">Claude · Tool Use Overview</a><span class="desc">工具定义 Schema、tool_choice、结果回填——JD 职责1 的官方教材</span></li>
+        <li><span class="lvl l1">入门必读</span><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener">Claude · Prompt Engineering</a><span class="desc">系统提示词分层、结构化输出、示例设计</span></li>
+        <li><span class="lvl l1">入门必读</span><a href="https://platform.openai.com/docs/guides/function-calling" target="_blank" rel="noopener">OpenAI · Function Calling</a><span class="desc">跨厂商对照读，理解行业通用的工具调用范式</span></li>
+        <li><span class="lvl l2">达标查阅</span><a href="https://platform.claude.com/docs/en/build-with-claude/streaming" target="_blank" rel="noopener">Claude · Streaming</a><span class="desc">流式事件类型——管理界面打字机 UI 的后端依据</span></li>
+        <li><span class="lvl l2">达标查阅</span><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs" target="_blank" rel="noopener">Claude · Structured Outputs</a><span class="desc">JSON Schema 约束输出，数字员工落库必用</span></li>
+        <li><span class="lvl l2">达标查阅</span><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener">Claude · Prompt Caching</a><span class="desc">长 system prompt 降本——架构题加分点</span></li>
+        <li><span class="lvl l2">达标查阅</span><a href="https://langchain-ai.github.io/langgraph/concepts/low_level/" target="_blank" rel="noopener">LangGraph · Low-level Concepts</a><span class="desc">图/状态/checkpoint——职责2「可扩展编排」的实现参照</span></li>
+        <li><span class="lvl l3">加分深读</span><a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">Model Context Protocol · Intro</a><span class="desc">工具与资源的标准协议，多 Agent/工具生态的通用语言</span></li>
+        <li><span class="lvl l3">加分深读</span><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic · Building Effective Agents</a><span class="desc">何时用 workflow 何时用 agent——职责3 技术选型的判断框架</span></li>
+      </ul>
+    </div>
+
+    <div class="docs-group">
+      <h3>B · 前端（板块 B · 达标线，路径A主攻）</h3>
+      <ul>
+        <li><span class="lvl l1">入门必读</span><a href="https://react.dev/learn" target="_blank" rel="noopener">React · Learn</a><span class="desc">官方教程：组件、hooks、状态——从零到能写界面</span></li>
+        <li><span class="lvl l1">入门必读</span><a href="https://www.typescriptlang.org/docs/" target="_blank" rel="noopener">TypeScript Handbook</a><span class="desc">类型收窄、泛型、实用工具类型——JD 明写 TypeScript</span></li>
+        <li><span class="lvl l1">入门必读</span><a href="https://vitejs.dev/guide/" target="_blank" rel="noopener">Vite · Guide</a><span class="desc">JD 原文点名的工程化工具（Webpack/Vite 二选一）</span></li>
+        <li><span class="lvl l2">达标查阅</span><a href="https://react.dev/reference/react" target="_blank" rel="noopener">React · Reference</a><span class="desc">写复杂界面时的 API 手册：memo、lazy、虚拟化依赖</span></li>
+        <li><span class="lvl l2">达标查阅</span><a href="https://webpack.js.org/concepts/" target="_blank" rel="noopener">Webpack · Concepts</a><span class="desc">JD 同时点名 Webpack；理解构建原理（路径A二选一即可）</span></li>
+        <li><span class="lvl l3">加分深读</span><a href="https://developer.chrome.com/docs/devtools/performance" target="_blank" rel="noopener">Chrome · Performance DevTools</a><span class="desc">「复杂前端」的性能达标线：会剖析卡顿与长任务</span></li>
+      </ul>
+    </div>
+
+    <div class="docs-group">
+      <h3>C · 后端与数据库（板块 C · 达标线）</h3>
+      <ul>
+        <li><span class="lvl l1">入门必读</span><a href="https://nodejs.org/en/learn" target="_blank" rel="noopener">Node.js · Learn</a><span class="desc">若走 Node/NestJS 路线：异步、模块、事件循环</span></li>
+        <li><span class="lvl l1">入门必读</span><a href="https://fastapi.tiangolo.com/tutorial/" target="_blank" rel="noopener">FastAPI · Tutorial</a><span class="desc">若走 Python 路线：类型化路由、依赖注入，起步最快</span></li>
+        <li><span class="lvl l1">入门必读</span><a href="https://www.postgresql.org/docs/current/" target="_blank" rel="noopener">PostgreSQL · Current Docs</a><span class="desc">建模、索引、事务——JD「设计和优化数据库」的依据</span></li>
+        <li><span class="lvl l2">达标查阅</span><a href="https://jwt.io/introduction" target="_blank" rel="noopener">JWT · Introduction</a><span class="desc">鉴权标准实现，管理后台登录必备</span></li>
+        <li><span class="lvl l2">达标查阅</span><a href="https://expressjs.com/en/guide/starting-an-application.html" target="_blank" rel="noopener">Express · Getting Started</a><span class="desc">Node 单体最小骨架（路径B的「简单后端」参照）</span></li>
+        <li><span class="lvl l3">加分深读</span><a href="https://microservices.io/patterns/index.html" target="_blank" rel="noopener">microservices.io · Patterns</a><span class="desc">服务拆分模式——路径B「微服务架构设计能力」的判断素材</span></li>
+      </ul>
+    </div>
+
+    <div class="docs-group">
+      <h3>D · 向量检索与 RAG（板块 D · 加分项）</h3>
+      <ul>
+        <li><span class="lvl l1">入门必读</span><a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener">pgvector · README</a><span class="desc">首选向量库：与已有 PostgreSQL 同栈，起步成本最低</span></li>
+        <li><span class="lvl l2">达标查阅</span><a href="https://qdrant.tech/documentation/" target="_blank" rel="noopener">Qdrant · Documentation</a><span class="desc">独立向量库对照：过滤+向量混合检索的完整 API</span></li>
+        <li><span class="lvl l2">达标查阅</span><a href="https://milvus.io/docs" target="_blank" rel="noopener">Milvus · Docs</a><span class="desc">大规模场景对照，了解 HNSW/IVF 索引类型差异</span></li>
+        <li><span class="lvl l3">加分深读</span><a href="https://huggingface.co/docs/hub/en/tutorials/semantic-search" target="_blank" rel="noopener">Hugging Face · Semantic Search</a><span class="desc">embedding 与召回评估的动手教程</span></li>
+      </ul>
+    </div>
+
+    <div class="docs-group">
+      <h3>E · 工程化与 DevOps（板块 E · 加分项）</h3>
+      <ul>
+        <li><span class="lvl l1">入门必读</span><a href="https://docs.github.com/en/actions" target="_blank" rel="noopener">GitHub Actions · Docs</a><span class="desc">CI 门禁与自定义步骤——加分1「智能 CI/CD」的落点</span></li>
+        <li><span class="lvl l1">入门必读</span><a href="https://docs.docker.com/get-started/" target="_blank" rel="noopener">Docker · Get Started</a><span class="desc">容器化四步：镜像、卷、compose、部署</span></li>
+        <li><span class="lvl l2">达标查阅</span><a href="https://docs.docker.com/build/building/multi-stage/" target="_blank" rel="noopener">Docker · Multi-stage Builds</a><span class="desc">生产级镜像瘦身，部署面试常问</span></li>
+        <li><span class="lvl l3">加分深读</span><a href="https://code.claude.com/docs" target="_blank" rel="noopener">Claude Code · Docs</a><span class="desc">AI 代码助手的工程化用法——加分1 与要求2 的交集</span></li>
+      </ul>
+    </div>
+
+    <div class="docs-group">
+      <h3>F · AI 产品思维与软素质（板块 F · 必考）</h3>
+      <ul>
+        <li><span class="lvl l1">入门必读</span><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic · Building Effective Agents</a><span class="desc">workflow vs agent 的选型——职责3「技术选型」的标准答案框架</span></li>
+        <li><span class="lvl l2">达标查阅</span><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">Claude · Agent Skills Overview</a><span class="desc">技能化封装：把重复 SOP 变成可加载能力，数字员工的核心形态</span></li>
+        <li><span class="lvl l2">达标查阅</span><a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener">Nielsen · 10 Usability Heuristics</a><span class="desc">管理界面的体验底线——「技术品味」在 UI 上的体现</span></li>
+        <li><span class="lvl l3">加分深读</span><a href="https://sre.google/sre-book/table-of-contents/" target="_blank" rel="noopener">Google SRE Book</a><span class="desc">SLI/SLO/复盘文化——职责2 高可用与要求5 Retro 的工业级参照</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>使用建议：</b>每周只打开当周对应的 2–3 个「入门必读」，其余文档当字典——学到哪查到哪，不要通读。全部 40+ 篇通读是典型的时间陷阱；JD 的 8 周窗口内，深度 &gt; 广度。
+  </div>
+</section>
+
+<footer>
+  <span>MyFlicker 全栈/Agent 工程师 · 技术地图与学习路线 · 2026-12-29</span>
+  <span><a href="../../index.html">← 招聘分析首页</a> · <a href="../2026-12-28/客户端开发岗位多维分析.html">客户端岗位多维分析</a></span>
+</footer>
+
+</div>
+</body>
+</html>
